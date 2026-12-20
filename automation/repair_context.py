@@ -12,7 +12,8 @@ PROMPT = """Repair the specified text in the bilingual AI Daily Brief. Return on
 Use 1–40 distinct paths from editable_paths. The keys of draft_blocks are absolute JSON
 Pointer prefixes for the original draft. Replace individual strings, never parent objects or lists.
 For forecast criteria, use the same observation, cutoff and tie rule for both outcomes. Multiple
-updates must not allow both outcomes. Missing evidence stays inconclusive. Preserve the forecast.
+updates must not allow both outcomes. Missing evidence stays inconclusive. Preserve the forecast
+unless its prediction text is explicitly editable. Keep the bilingual outlook consistent.
 Other text is read-only context. Preserve unrelated
 facts and style. Resolve every issue, including dependent caveats, maintaining identical facts
 in German (Swiss spelling) and English. Preserve denominators, exclusions, scope and attribution.
@@ -42,7 +43,7 @@ def text_locations(brief):
                 for path in paths:
                     locations[path] = (root or f"/{field}", block if root else pair, paths)
 
-    localized("", brief, ("headline", "dek", "editorial_lead"))
+    localized("", brief, ("headline", "dek", "editorial_lead", "what_next"))
     for i, item in enumerate(brief["executive_summary"]):
         localized(f"/executive_summary/{i}", item, ("title", "body"))
     for i, section in enumerate(brief["sections"]):
@@ -56,8 +57,15 @@ def text_locations(brief):
         for suffix in ["claim", *(f"contradictions/{j}" for j in range(len(claim["contradictions"])))]:
             path = f"{root}/{suffix}"
             locations[path] = (root, claim, (path,))
+    for i, entry in enumerate(brief["research_audit"].get("counterevidence", [])):
+        root = f"/research_audit/counterevidence/{i}"
+        path = root + "/assessment"
+        if isinstance(entry.get("assessment"), str):
+            locations[path] = (root, entry, (path,))
     for i, prediction in enumerate(brief["predictions"]):
         root = f"/predictions/{i}"
+        path = root + "/prediction"
+        locations[path] = (root, prediction, (path,))
         for field in ("confirmation_criteria", "falsification_criteria"):
             for j in range(len(prediction[field])):
                 path = f"{root}/{field}/{j}"
@@ -80,7 +88,7 @@ def source_urls(block):
             for source in block.get(field, []) if isinstance(source, dict) and source.get("url")}
 
 
-def focused_inputs(brief, issues, evidence, checks):
+def focused_inputs(brief, issues, evidence, checks, dossier=None):
     """Fall back for the entire request if any issue cannot be scoped safely."""
     if not issues or any(not isinstance(issue, dict) or not issue.get("paths") for issue in issues):
         print("Targeted repair unavailable: missing structured review paths", flush=True)
@@ -90,18 +98,37 @@ def focused_inputs(brief, issues, evidence, checks):
     grounded_blocks, ungrounded = set(), []
     for issue in issues:
         issue_urls, roots = set(), set()
+        needs_evidence = False
         for path in issue["paths"]:
             location = locations.get(pointer(path))
             if not location:
                 print(f"Targeted repair unavailable: unsupported or unresolved path {str(path)[:150]!r}", flush=True)
                 return None
             root, block, paths = location
+            if root.startswith("/research_audit/counterevidence/"):
+                story_id = block.get("story_id")
+                matches = [s for s in (dossier or {}).get("stories", []) if s.get("id") == story_id]
+                if not story_id or len(matches) != 1:
+                    print("Targeted repair unavailable: ambiguous counterevidence story ID", flush=True)
+                    return None
+                story = matches[0]
+                links = source_urls(story)
+                for fact in story.get("facts", []):
+                    links.update(source_urls(fact))
+                if not links:
+                    return None
+                issue_urls.update(links)
+            if root == "/what_next" or pointer(path).endswith("/prediction"):
+                needs_evidence = True
             roots.add(root)
             blocks[root] = block
             editable.update(paths)
             issue_urls.update(source_urls(block))
         if len(editable) > 40:
             print("Targeted repair unavailable: more than 40 editable fields", flush=True)
+            return None
+        if needs_evidence and not issue_urls:
+            print("Targeted repair unavailable: forecast text lacks linked evidence", flush=True)
             return None
         if issue_urls:
             grounded_blocks.update(roots)
@@ -151,13 +178,22 @@ def validate_patch(patch, editable):
         remaining.remove(change["path"])
 
 
-def second_round_inputs(original, brief, previous, review, evidence, checks):
+def second_round_inputs(original, brief, previous, review, evidence, checks, dossier=None, review_pages=()):
     """Allow only new, grounded findings outside the first correction's scope."""
     if review.get("previous_issues_resolved") is not True or not previous:
         return None
-    focused = focused_inputs(brief, review["issues"], evidence, checks)
+    focused = focused_inputs(brief, review["issues"], evidence, checks, dossier)
     if not focused:
         return None
+
+    # A newly fetched review page may have been cited only in the claim audit.
+    if any(path.startswith("/research_audit/counterevidence/") for path in focused["editable_paths"]):
+        for page in review_pages:
+            if page["status"] != "ok" or not page.get("text") or page in focused["evidence"]:
+                continue
+            focused["evidence"].append(page)
+            aliases = {canonical_url(page["url"]), canonical_url(page.get("final_url", page["url"]))}
+            focused["independent_source_checks"].extend(c for c in checks if canonical_url(c["url"]) in aliases)
 
     # Compare actual draft blocks too. A full-context patch may have edited more
     # than the first reviewer requested or shifted indices in an array.
@@ -165,7 +201,17 @@ def second_round_inputs(original, brief, previous, review, evidence, checks):
     after = text_locations(brief)
     editable = focused["editable_paths"]
     for path in editable:
-        if path not in before or before[path][1] != after[path][1]:
+        if path not in before:
+            return None
+        old_block, new_block = before[path][1], after[path][1]
+        if old_block == new_block:
+            continue
+        # A corrected body may expose a separate contradiction in the untouched
+        # assessment. Require the same headline and all original sources.
+        if not (path.startswith("/sections/") and "/signal_hype/" in path
+                and old_block["signal_hype"] == new_block["signal_hype"]
+                and old_block["title"] == new_block["title"]
+                and source_urls(old_block) and source_urls(old_block) <= source_urls(new_block)):
             return None
     for issue in previous:
         if not isinstance(issue, dict) or not issue.get("paths"):

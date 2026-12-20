@@ -86,6 +86,22 @@ class RepairContextTests(unittest.TestCase):
         self.assertIsNone(repair_context.focused_inputs(
             self.doc, [{"paths": ["$.draft.predictions[1].prediction"]}], [], []))
 
+    def test_grounded_forecast_and_outlook_allow_only_flagged_text_and_translation(self):
+        issue = {"paths": ["$.draft.what_next.de[0]", "$.draft.predictions[0].prediction",
+                           "$.draft.sections[0].stories[0].body.de[0]"]}
+        data = repair_context.focused_inputs(self.doc, [issue], self.inputs["evidence"], [])
+        self.assertEqual(set(data["editable_paths"]), {
+            "/what_next/de/0", "/what_next/en/0", "/predictions/0/prediction",
+            "/sections/0/stories/0/body/de/0", "/sections/0/stories/0/body/en/0"})
+
+    def test_counterevidence_requires_unique_research_story(self):
+        self.doc["research_audit"]["counterevidence"] = [{"story_id": "abc", "assessment": "Gap"}]
+        issue = {"paths": ["$.draft.research_audit.counterevidence[0].assessment"]}
+        story = {"id": "abc", "sources": [{"url": URL}]}
+        for stories in ([], [story, story], [dict(story, id="other")], [{"id": "abc"}]):
+            self.assertIsNone(repair_context.focused_inputs(
+                self.doc, [issue], self.inputs["evidence"], [], {"stories": stories}))
+
     def test_reject_edits_outside_allowlist(self):
         path = "/concept/title/de"
         valid = {"op": "replace", "path": path, "value": "Titel"}

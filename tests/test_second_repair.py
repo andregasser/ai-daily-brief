@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from automation import generate_daily
 from pipeline_fixture import brief, URL
@@ -51,6 +52,28 @@ class SecondRepairTests(unittest.TestCase):
         if stage in ("repair_second", "review_final"):
             self.assertFalse(kwargs["search"])
         return self.responses[stage]
+
+    @patch("automation.generate_daily.prefetch")
+    def test_distinct_signal_and_counterevidence_after_body_repair(self, fetch):
+        help_url = "https://example.org/help"
+        fetch.return_value = [{"url": help_url, "status": "ok", "text": "Shortcut minimizes"}]
+        self.responses["research"]["stories"] = [
+            {"id": "launch", "facts": [{"sources": [{"url": URL}]}], "counterevidence": "Unknown"}]
+        self.responses["review"]["source_checks"] = [{"url": help_url, "excerpt": "Shortcut minimizes"}]
+        root = "/sections/0/stories/0"
+        self.first["paths"] = [root + "/body/de/0", "/what_next/de/0", "/predictions/0/prediction"]
+        self.responses["repair"] = replace(root + "/body/de/0", "Neue Angaben. " * 25)
+        assessment = "/research_audit/counterevidence/0/assessment"
+        self.new["paths"] = [root + "/signal_hype/de", assessment]
+        self.responses["repair_second"] = replace(assessment, "Conflicting shortcut instructions")
+        generate_daily.generate(self.date, self.output, self)
+        self.assertIn(help_url, self.calls["repair"]["allowed_citation_urls"])
+        packet = self.calls["repair_second"]
+        self.assertEqual(set(packet["editable_paths"]), {
+            root + "/signal_hype/de", root + "/signal_hype/en", assessment})
+        self.assertEqual({page["url"] for page in packet["evidence"]}, {URL, help_url})
+        self.assertEqual(self.calls["review_final"]["draft"]["research_audit"]["counterevidence"][0],
+                         {"story_id": "launch", "assessment": "Conflicting shortcut instructions"})
 
     def test_new_forecast_issue_gets_one_targeted_round_then_full_review(self):
         generate_daily.generate(self.date, self.output, self)

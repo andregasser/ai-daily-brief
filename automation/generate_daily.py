@@ -368,7 +368,7 @@ def review_evidence(checks, evidence, output):
     return pages
 
 
-def repair_draft(client, instructions, inputs, brief, issues):
+def repair_draft(client, instructions, inputs, brief, issues, *, new_sources=False):
     prompt = instructions + """\nREPAIR MODE overrides the complete-draft output instruction above.
 Return only JSON {"changes":[{"op":"replace","path":"/field/0/subfield","value":...}]}.
 Use 1–40 JSON Pointer operations (add, replace, remove) addressing the supplied draft.
@@ -382,8 +382,11 @@ Coverage is already in draft.research_audit.source_coverage for editorial repair
     full = {**inputs, "draft": brief, "issues": issues}
     # Only editorial review runs after schema validation. Structural errors need the full schema.
     focused = None
-    if "independent_source_checks" in inputs:
-        focused = repair_context.focused_inputs(brief, issues, inputs["evidence"], inputs["independent_source_checks"])
+    if new_sources:
+        print("Full repair allows citations from newly retrieved review pages", flush=True)
+    elif "independent_source_checks" in inputs:
+        focused = repair_context.focused_inputs(brief, issues, inputs["evidence"],
+                                                inputs["independent_source_checks"], inputs.get("dossier"))
     if focused:
         print(f"Targeted repair: {len(focused['editable_paths'])} editable paths, "
               f"{len(focused['evidence'])} pages, {prompt_chars(repair_context.PROMPT, focused)} "
@@ -456,15 +459,22 @@ def revise_stories(client, dossier, inputs):
     """Return None before calling Codex if the missing evidence cannot be isolated."""
     stories = dossier.get("stories", [])
     missing = set(inputs["unavailable_urls"])
-    if not 4 <= len(stories) <= 7 or missing & all_source_urls(
-            {key: value for key, value in dossier.items() if key != "stories"}):
+
+    def fallback(reason):
+        print(f"Targeted research revision unavailable: {reason}", flush=True)
         return None
+
+    if not 4 <= len(stories) <= 7:
+        return fallback(f"{len(stories)} stories outside 4–7 range")
+    if missing & all_source_urls(
+            {key: value for key, value in dossier.items() if key != "stories"}):
+        return fallback("missing citation outside stories")
     ids = [story.get("id") for story in stories]
     if not all(isinstance(key, str) and key for key in ids) or len(set(ids)) != len(ids):
-        return None
+        return fallback("missing or duplicate story IDs")
     affected = {s["id"]: s for s in stories if missing & all_source_urls(s)}
     if not 1 <= len(affected) <= 2:
-        return None
+        return fallback(f"{len(affected)} affected stories outside 1–2 range")
 
     pages = []
     available = set()
@@ -475,8 +485,11 @@ def revise_stories(client, dossier, inputs):
         if page.get("text") and aliases & required:
             pages.append(page)
             available.update(aliases)
-    if not required <= available or any(not (all_source_urls(s) & needed) for s in affected.values()):
-        return None
+    if not required <= available:
+        return fallback("missing excerpt for remaining citation")
+    for key, story in affected.items():
+        if not all_source_urls(story) & needed:
+            return fallback(f"no remaining source for story {key!r}")
 
     packet = {key: inputs[key] for key in ("run_date", "window_start", "unavailable_urls")}
     packet.update(stories=list(affected.values()), evidence=pages)
@@ -633,7 +646,8 @@ Copy every source URL verbatim from the supplied dossier or evidence."""
         repair_inputs["independent_source_checks"] = checks
         original = brief
         first_issues = review["issues"]
-        brief = repair_draft(client, instructions, repair_inputs, brief, first_issues)
+        brief = repair_draft(client, instructions, repair_inputs, brief, first_issues,
+                             new_sources=any(page["status"] == "ok" for page in extra))
         # Preserve the actual first review evidence even if the recheck returns different excerpts.
         brief["research_audit"]["initial_review_source_checks"] = checks
         brief["research_audit"]["retrieval"] = [
@@ -655,7 +669,7 @@ remaining or newly discovered material issue and its exact paths. Never approve 
         review = client.call("review_repaired", recheck, recheck_inputs, seconds=180, schema=RECHECK_SCHEMA)
         if not review["approved"] or review["issues"]:
             focused = repair_context.second_round_inputs(
-                original, brief, first_issues, review, evidence, checks + review.get("source_checks", []))
+                original, brief, first_issues, review, evidence, checks + review.get("source_checks", []), dossier, extra)
             if not focused:
                 raise ValueError("Material review issues remain; no safe targeted second repair; previous edition retained")
             print(f"Second targeted repair: {len(focused['editable_paths'])} editable paths, "
