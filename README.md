@@ -94,6 +94,8 @@ The last command uses live feeds and Codex quota. It creates an isolated copy of
 
 Each phase runs in a fresh, read-only [codex exec](https://learn.chatgpt.com/docs/non-interactive-mode) session. The CLI selects its default OpenAI model. Only research and independent review enable live search. Search counts are prompt guidance, not enforced quotas. Python retrieves newly cited pages and rejects unavailable evidence. One repair and a fresh review are allowed. The editorial budget is 30 minutes. Missing ChatGPT authentication, CLI errors, malformed output and failed checks stop publication.
 
+For editorial text issues with exact paths and matching evidence, the repair step sends only affected bilingual blocks, related audit claims and relevant sources. It accepts text replacements at the flagged locations and their translation counterparts. Unclear paths, missing evidence or structural changes use the full context from the outset. The console compares prompt sizes in characters. Token metrics measure the actual call. Both modes validate and independently recheck the complete corrected draft.
+
 ### Daily submission
 
 First deploy the generator and both workflows to main. The old scheduled API workflow stays active until replaced. Remove the obsolete OPENAI_API_KEY repository secret after migration. The local account needs Git push access to origin and GitHub Actions needs permission to push tested editions to main. Restrict write access to trusted publishers.

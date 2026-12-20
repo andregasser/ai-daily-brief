@@ -18,11 +18,13 @@ from urllib.parse import urlsplit
 
 from jsonschema import Draft202012Validator, FormatChecker, ValidationError
 try:
+    from . import repair_context
     from .token_metrics import Monitor, format_usage, read_usage
     from .prepare_daily_context import canonical_url
     from .fetch_evidence import prefetch
     from .render_visuals import validate_visuals
 except ImportError:
+    import repair_context
     from token_metrics import Monitor, format_usage, read_usage
     from prepare_daily_context import canonical_url
     from fetch_evidence import prefetch
@@ -250,7 +252,7 @@ style preferences and additional detail are not blockers. A precisely attributed
 limitations need not claim independent verification of the underlying event. Request corrections feasible
 from available evidence; removing or narrowing an unsupported claim is valid when further retrieval fails.
 Approve only if no material issues remain. Return JSON {approved:boolean,
-issues:[{paths:[exact JSON paths],issue:specific material problem,correction:concrete correction}],checks:[checks actually performed],
+issues:[{paths:[exact affected text leaf paths such as $.draft.sections[0].stories[0].body.de[1]],issue:specific material problem,correction:concrete correction}],checks:[checks actually performed],
 source_checks:[{url,excerpt,assessment}]}. Do not rewrite the draft. If tools are unavailable, use the
 supplied source passages and previous independent source_checks; never invent a new retrieval."""
 
@@ -298,7 +300,22 @@ Do not emit temporary edits, cancellations or whitespace typos in paths. Escape 
 Fix all supplied issues in both languages. Independent source checks supplied with review issues
 may supplement the original dossier. Update dependent claims, caveats and audit entries consistently.
 Coverage is already in draft.research_audit.source_coverage for editorial repairs."""
-    patch = client.call("repair", prompt, {**inputs, "draft": brief, "issues": issues}, seconds=240)
+    full = {**inputs, "draft": brief, "issues": issues}
+    # Only editorial review runs after schema validation. Structural errors need the full schema.
+    focused = None
+    if "independent_source_checks" in inputs:
+        focused = repair_context.focused_inputs(brief, issues, inputs["evidence"], inputs["independent_source_checks"])
+    if focused:
+        def size(text, data):
+            return len(text) + len(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
+        print(f"Targeted repair: {len(focused['editable_paths'])} editable paths, "
+              f"{len(focused['evidence'])} pages, {size(repair_context.PROMPT, focused)} "
+              f"vs {size(prompt, full)} characters with full context", flush=True)
+        patch = client.call("repair", repair_context.PROMPT, focused, seconds=240)
+        repair_context.validate_patch(patch, focused["editable_paths"])
+    else:
+        print("Repair using full context", flush=True)
+        patch = client.call("repair", prompt, full, seconds=240)
     return apply_repairs(brief, patch)
 
 

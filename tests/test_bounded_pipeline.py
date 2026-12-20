@@ -269,7 +269,8 @@ class PipelineTests(unittest.TestCase):
         gap = "Five excerpts were truncated. No further retrieval was performed."
         checks = [{"url": URL, "excerpt": "51% of attempted questions",
                    "assessment": "Independent retrieval clarified the denominator."}]
-        issues = ["Limit the percentage to attempted questions"]
+        issues = [{"paths": ["$.draft.research_audit.claims[0].claim"],
+                   "issue": "Wrong denominator", "correction": "Use attempted questions"}]
         calls = []
 
         class Client:
@@ -279,6 +280,11 @@ class PipelineTests(unittest.TestCase):
                     return {"publish": True, "coverage_gaps": [gap]}
                 if stage == "draft":
                     return brief()
+                if stage == "repair":
+                    self.assertNotIn("draft", inputs)
+                    self.assertEqual(inputs["independent_source_checks"], checks)
+                    return {"changes": [{"op": "replace", "path": "/research_audit/claims/0/claim",
+                                         "value": "51% of attempted questions"}]}
                 audit = inputs["draft"]["research_audit"]
                 self.assertNotIn("coverage", inputs)
                 self.assertIn("source_coverage", audit)
@@ -286,10 +292,6 @@ class PipelineTests(unittest.TestCase):
                 if stage == "review":
                     return {"approved": False, "issues": issues, "checks": ["Methodology"],
                             "source_checks": checks}
-                if stage == "repair":
-                    self.assertEqual(inputs["independent_source_checks"], checks)
-                    return {"changes": [{"op": "replace", "path": "/research_audit/claims/0/claim",
-                                         "value": "51% of attempted questions"}]}
                 self.assertFalse(kwargs.get("search"))
                 self.assertEqual(inputs["previous_issues"], issues)
                 self.assertEqual(audit["initial_review_source_checks"], checks)
