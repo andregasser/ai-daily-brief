@@ -144,3 +144,29 @@ def validate_patch(patch, editable):
                 or not isinstance(change.get("path"), str) or change["path"] not in remaining or not isinstance(change.get("value"), str)):
             raise ValueError("Targeted repair requires a unique, allowed text replacement")
         remaining.remove(change["path"])
+
+
+def second_round_inputs(original, brief, previous, review, evidence, checks):
+    """Allow only new, grounded findings outside the first correction's scope."""
+    if review.get("previous_issues_resolved") is not True or not previous:
+        return None
+    focused = focused_inputs(brief, review["issues"], evidence, checks)
+    if not focused:
+        return None
+
+    # Compare actual draft blocks too. A full-context patch may have edited more
+    # than the first reviewer requested or shifted indices in an array.
+    before = text_locations(original)
+    after = text_locations(brief)
+    editable = focused["editable_paths"]
+    for path in editable:
+        if path not in before or before[path][1] != after[path][1]:
+            return None
+    for issue in previous:
+        if not isinstance(issue, dict) or not issue.get("paths"):
+            return None
+        for raw in issue["paths"]:
+            old = pointer(raw)
+            if not old or any(path == old or path.startswith(old + "/") for path in editable):
+                return None
+    return focused

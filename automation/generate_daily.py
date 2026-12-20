@@ -51,6 +51,8 @@ REVIEW_ISSUES = {"type": "array", "items": {"anyOf": [STRING, obj({"paths": STRI
 REVIEW_SCHEMA = obj({"approved": {"type": "boolean"}, "issues": REVIEW_ISSUES, "checks": STRINGS,
                      "source_checks": {"type": "array", "items": obj({"url": STRING, "excerpt": STRING, "assessment": STRING})}})
 
+RECHECK_SCHEMA = obj({**REVIEW_SCHEMA["properties"], "previous_issues_resolved": {"type": "boolean"}})
+
 
 class Codex:
     """Each phase gets a fresh ChatGPT-authenticated, read-only Codex session."""
@@ -446,7 +448,8 @@ Copy every source URL verbatim from the supplied dossier or evidence."""
     else:
         excerpts = select_evidence("draft", evidence, dossier, research)
         brief = client.call("draft", instructions, {**draft_inputs, "evidence": excerpts}, seconds=960)
-    # One bounded repair across schema and editorial review, never an open loop.
+    # A schema repair consumes the normal repair slot. Only an editorial recheck
+    # can authorize a second, strictly targeted repair.
     repaired = False
     try:
         validate_draft(brief, run_date, known_urls)
@@ -482,7 +485,9 @@ Copy every source URL verbatim from the supplied dossier or evidence."""
         checks = review.get("source_checks", [])
         repair_inputs = {k: v for k, v in draft_inputs.items() if k != "coverage"}
         repair_inputs["independent_source_checks"] = checks
-        brief = repair_draft(client, instructions, repair_inputs, brief, review["issues"])
+        original = brief
+        first_issues = review["issues"]
+        brief = repair_draft(client, instructions, repair_inputs, brief, first_issues)
         # Preserve the actual first review evidence even if the recheck returns different excerpts.
         brief["research_audit"]["initial_review_source_checks"] = checks
         validate_draft(brief, run_date, known_urls)
@@ -490,10 +495,32 @@ Copy every source URL verbatim from the supplied dossier or evidence."""
 for supplementary evidence provided to the writer during repair. These may include checks of supplied
 excerpts as well as independent retrieval. Verify the repaired claims against those records and the
 original evidence. Check all previous issues and any new material problems caused by the corrections.
-Report discrepancies in issues. Do not repeat unchanged source_checks."""
+Report discrepancies in issues. Do not repeat unchanged source_checks.
+Include previous_issues_resolved (boolean) in the JSON. Set it true only if ALL previous issues
+were fully resolved. A repeated issue, even when reworded or moved, means false. Report every
+remaining or newly discovered material issue and its exact paths. Never approve unresolved issues."""
         recheck_inputs = {**review_inputs, "draft": brief, "previous_issues": review["issues"],
                           "evidence": select_evidence("review_repaired", evidence, dossier, research, brief)}
-        review = client.call("review_repaired", recheck, recheck_inputs, seconds=180, schema=REVIEW_SCHEMA)
+        review = client.call("review_repaired", recheck, recheck_inputs, seconds=180, schema=RECHECK_SCHEMA)
+        if not review["approved"] or review["issues"]:
+            focused = repair_context.second_round_inputs(
+                original, brief, first_issues, review, evidence, checks + review.get("source_checks", []))
+            if not focused:
+                raise ValueError("Material review issues remain; no safe targeted second repair; previous edition retained")
+            print(f"Second targeted repair: {len(focused['editable_paths'])} editable paths, "
+                  f"{len(focused['evidence'])} pages", flush=True)
+            patch = client.call("repair_second", repair_context.PROMPT, focused, seconds=240, search=False)
+            repair_context.validate_patch(patch, focused["editable_paths"])
+            corrected = apply_repairs(brief, patch)
+            if corrected == brief:
+                raise ValueError("Second repair left the draft unchanged")
+            brief = corrected
+            validate_draft(brief, run_date, known_urls)
+            final_inputs = {**recheck_inputs, "draft": brief, "previous_issues": first_issues + review["issues"],
+                            "previous_recheck_sources": review.get("source_checks", [])}
+            review = client.call("review_final", recheck, final_inputs, seconds=180, search=False, schema=RECHECK_SCHEMA)
+        if review.get("previous_issues_resolved") is not True:
+            raise ValueError("Material review issues remain unresolved; previous edition retained")
     if not review["approved"] or review["issues"]:
         raise ValueError("Material review issues remain; previous edition retained")
     audit = brief["research_audit"]

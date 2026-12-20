@@ -55,7 +55,7 @@ class EvidenceSelectionTests(unittest.TestCase):
                 if stage == "repair":
                     return {"changes": [{"op": "replace", "path": "/sections/0/stories/0/sources/0/url",
                                          "value": pages[4]["url"]}]}
-                return {"approved": True, "issues": [], "checks": ["Corrected"]}
+                return {"approved": True, "previous_issues_resolved": True, "issues": [], "checks": ["Corrected"]}
 
         with tempfile.TemporaryDirectory() as folder:
             output = Path(folder)

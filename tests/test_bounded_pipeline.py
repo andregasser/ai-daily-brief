@@ -296,7 +296,7 @@ class PipelineTests(unittest.TestCase):
                 self.assertEqual(inputs["previous_issues"], issues)
                 self.assertEqual(audit["initial_review_source_checks"], checks)
                 self.assertEqual(audit["claims"][0]["claim"], checks[0]["excerpt"])
-                return {"approved": True, "issues": [], "checks": ["Corrected"], "source_checks": []}
+                return {"approved": True, "previous_issues_resolved": True, "issues": [], "checks": ["Corrected"], "source_checks": []}
 
         generate_daily.generate("2026-09-30", self.path, Client())
         self.assertEqual(calls, ["research", "draft", "review", "repair", "review_repaired"])
@@ -314,7 +314,7 @@ class PipelineTests(unittest.TestCase):
                 if stage == "draft": return brief()
                 if stage == "review": return {"approved": False, "issues": ["Remove unverified continuity observation"], "checks": ["Continuity"]}
                 if stage == "repair": return {"changes": [{"op": "replace", "path": "/research_audit/continuity_reviews", "value": []}]}
-                return {"approved": True, "issues": [], "checks": ["Corrected continuity"]}
+                return {"approved": True, "previous_issues_resolved": True, "issues": [], "checks": ["Corrected continuity"]}
         generate_daily.generate("2026-09-30", self.path, Client())
         final = json.loads((self.path / "daily-brief.json").read_text())
         self.assertEqual(final["research_audit"]["continuity_reviews"], [])
