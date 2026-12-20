@@ -11,6 +11,8 @@ continuity context, and schema. You have no tools and no repository tasks.
 - For percentages, preserve the denominator, population and exclusions everywhere,
   including headlines, examples and audit claims. Separate overall sample sizes
   from subgroup results. Qualify or omit figures whose scope is unclear.
+- Distinguish missing details in a supplied excerpt from details absent in the
+  original publication. Never infer worsening over time from a single survey.
 - Select 4–7 stories across Business & Strategy and Models/Agents/Engineering.
   Label primary evidence, independent reporting, vendor claims and early signals.
 - Explain what changed, why it matters, practical engineering implications and
@@ -22,7 +24,10 @@ continuity context, and schema. You have no tools and no repository tasks.
   Concept of the Day (intuition, technical depth, example and practical use), and
   3–5 concrete forward-looking items. Add an Emerging Signal only when supported.
 - Emit 3–5 predictions matching what_next; supply confirmation/falsification
-  criteria and a future review date. These are recorded deterministically.
+  criteria and a future review date. Make both outcomes mutually exclusive.
+  Use the same observation rule and deadline for both. For changing values,
+  specify which update counts, how equality is treated and when evidence is
+  inconclusive. Test the rule against two updates crossing the threshold.
 - Include a research_audit with claims (id, claim, evidence_state, entities,
   storyline, support [{role,name,url}], contradictions), selection/rejections,
   counterevidence, watch hits, builder actions and visual provenance. Reference

@@ -58,6 +58,34 @@ class RepairContextTests(unittest.TestCase):
             self.assertIsNone(repair_context.focused_inputs(self.doc, [issue], self.inputs["evidence"], []))
         self.assertIsNone(repair_context.focused_inputs(self.doc, self.issues, [], []))
 
+    def test_separate_summary_title_uses_grounded_body_of_same_entry(self):
+        body = {"paths": ["$.draft.executive_summary[0].body.de",
+                          "$.draft.sections[0].stories[0].body.en[1]",
+                          "$.draft.research_audit.claims[1].claim"]}
+        title = {"paths": ["$.draft.executive_summary[0].title.de"]}
+        for issues in ([body, title], [title, body]):
+            data = repair_context.focused_inputs(self.doc, issues, self.inputs["evidence"], [])
+            self.assertEqual(len(data["editable_paths"]), 7)
+            self.assertIn("/executive_summary/0/title/en", data["editable_paths"])
+            self.assertEqual([page["url"] for page in data["evidence"]], [URL])
+        unrelated = {"paths": ["$.draft.executive_summary[1].title.de"]}
+        self.assertIsNone(repair_context.focused_inputs(self.doc, [body, unrelated], self.inputs["evidence"], []))
+
+    def test_forecast_criteria_use_complete_prediction_but_limit_edits(self):
+        self.doc["predictions"][1]["confirmation_criteria"].append("A newer tariff exists")
+        issues = [{"paths": ["$.draft.predictions[1].confirmation_criteria[0]",
+                             "$.draft.predictions[1].confirmation_criteria[1]",
+                             "$.draft.predictions[1].falsification_criteria[0]"]}]
+        data = repair_context.focused_inputs(self.doc, issues, self.inputs["evidence"], [])
+        self.assertEqual(data["draft_blocks"]["/predictions/1"], self.doc["predictions"][1])
+        self.assertEqual(data["draft_blocks"]["/what_next"], self.doc["what_next"])
+        self.assertEqual(data["evidence"], [])
+        self.assertEqual(len(data["editable_paths"]), 3)
+        self.assertNotIn("/predictions/1/prediction", data["editable_paths"])
+        self.assertNotIn("/predictions/1/review_after", data["editable_paths"])
+        self.assertIsNone(repair_context.focused_inputs(
+            self.doc, [{"paths": ["$.draft.predictions[1].prediction"]}], [], []))
+
     def test_reject_edits_outside_allowlist(self):
         path = "/concept/title/de"
         valid = {"op": "replace", "path": path, "value": "Titel"}

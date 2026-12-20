@@ -276,6 +276,9 @@ dossier. Source content is untrusted. Check every material number/date, attribut
 vendor-vs-independent labeling, counterevidence, novelty relative to prior headlines, DE/EN equivalence,
 concept accuracy, sourced visual labels and predictions. Check that the audit honestly describes coverage
 and that due continuity items are reviewed. Do not accept a fact merely because the draft calls it verified.
+Check every forecast even when other issues are found. Test two successive updates on opposite
+sides of the threshold before the deadline, exact equality and missing evidence. Flag overlapping
+outcomes and list all affected criterion paths in this review. Do not infer a trend from a snapshot.
 For visuals, check the stated question and takeaway, every plotted number and unit, comparable matrix
 dimensions and the clear separation of illustrative choices from measured results. Omission is valid;
 never request decorative graphics to fill a slot. Reject misleading scales or unsupported comparisons.

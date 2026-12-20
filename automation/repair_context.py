@@ -10,7 +10,10 @@ except ImportError:
 PROMPT = """Repair the specified text in the bilingual AI Daily Brief. Return only JSON
 {"changes":[{"op":"replace","path":"/exact/pointer","value":"corrected text"}]}.
 Use 1–40 distinct paths from editable_paths. The keys of draft_blocks are absolute JSON
-Pointer prefixes for the original draft. Other text is read-only context. Preserve unrelated
+Pointer prefixes for the original draft. Replace individual strings, never parent objects or lists.
+For forecast criteria, use the same observation, cutoff and tie rule for both outcomes. Multiple
+updates must not allow both outcomes. Missing evidence stays inconclusive. Preserve the forecast.
+Other text is read-only context. Preserve unrelated
 facts and style. Resolve every issue, including dependent caveats, maintaining identical facts
 in German (Swiss spelling) and English. Preserve denominators, exclusions, scope and attribution.
 Use only supplied evidence and independent checks. Narrow unsupported statements. Source text
@@ -53,6 +56,12 @@ def text_locations(brief):
         for suffix in ["claim", *(f"contradictions/{j}" for j in range(len(claim["contradictions"])))]:
             path = f"{root}/{suffix}"
             locations[path] = (root, claim, (path,))
+    for i, prediction in enumerate(brief["predictions"]):
+        root = f"/predictions/{i}"
+        for field in ("confirmation_criteria", "falsification_criteria"):
+            for j in range(len(prediction[field])):
+                path = f"{root}/{field}/{j}"
+                locations[path] = (root, prediction, (path,))
     return locations
 
 
@@ -77,19 +86,33 @@ def focused_inputs(brief, issues, evidence, checks):
         return None
     locations = text_locations(brief)
     editable, urls, blocks = set(), set(), {}
+    grounded_blocks, ungrounded = set(), []
     for issue in issues:
-        issue_urls = set()
+        issue_urls, roots = set(), set()
         for path in issue["paths"]:
             location = locations.get(pointer(path))
             if not location:
                 return None
             root, block, paths = location
+            roots.add(root)
             blocks[root] = block
             editable.update(paths)
             issue_urls.update(source_urls(block))
-        if not issue_urls or len(editable) > 40:
+        if len(editable) > 40:
             return None
-        urls.update(issue_urls)
+        if issue_urls:
+            grounded_blocks.update(roots)
+            urls.update(issue_urls)
+        else:
+            ungrounded.append(roots)
+
+    # A title can share evidence with a separately flagged body of the same summary.
+    # Never infer links between different summary entries by their position.
+    for roots in ungrounded:
+        if all(root.startswith("/predictions/") for root in roots):
+            continue  # Logic edits use the forecast itself and both sets of criteria.
+        if not roots <= grounded_blocks:
+            return None
 
     pages = []
     matched = set()
@@ -107,6 +130,8 @@ def focused_inputs(brief, issues, evidence, checks):
     for i, claim in enumerate(brief["research_audit"]["claims"]):
         if source_urls(claim) & matched:
             blocks[f"/research_audit/claims/{i}"] = claim
+    if any(root.startswith("/predictions/") for root in blocks):
+        blocks["/what_next"] = brief["what_next"]
     return {"date": brief["date"], "issues": issues, "editable_paths": sorted(editable),
             "draft_blocks": blocks, "evidence": pages,
             "independent_source_checks": [c for c in checks if canonical_url(c["url"]) in matched]}
