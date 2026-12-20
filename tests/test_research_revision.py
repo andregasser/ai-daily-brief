@@ -42,7 +42,14 @@ class ResearchRevisionTests(unittest.TestCase):
             generate_daily.generate(self.inputs["run_date"], root, self.client)
         calls = self.client.call.call_args_list
         self.assertEqual([c.args[0] for c in calls], ["research", "research_revision", "draft", "review"])
-        self.assertFalse(calls[1].kwargs["search"])
+        research, revision, draft, review = calls
+        self.assertTrue(research.kwargs["search"])
+        self.assertIn("at most ONE web tool call", research.args[1])
+        self.assertNotIn("at most THREE", research.args[1])
+        self.assertFalse(revision.kwargs["search"])
+        self.assertFalse(draft.kwargs.get("search", False))
+        self.assertTrue(review.kwargs["search"])
+        self.assertIn("at most THREE web calls", review.args[1])
         packet = calls[1].args[2]
         self.assertNotIn("previous_dossier", packet)
         self.assertNotIn("context", packet)
