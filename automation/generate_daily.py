@@ -389,13 +389,34 @@ Coverage is already in draft.research_audit.source_coverage for editorial repair
         full["evidence"] = pages
         full["allowed_citation_urls"] = sorted(allowed)
         if "independent_source_checks" in full:
+            # Python restores the authoritative retrieval log before rechecking.
+            # Keep failed URLs out of the repair prompt, even via audit metadata.
+            audit = {k: v for k, v in brief["research_audit"].items() if k != "retrieval"}
+            full["draft"] = {**brief, "research_audit": audit}
+            checks = full["independent_source_checks"]
             full["independent_source_checks"] = [
-                check for check in full["independent_source_checks"] if canonical_url(check["url"]) in allowed_keys]
+                check for check in checks if canonical_url(check["url"]) in allowed_keys]
+            blocked = {canonical_url(c["url"]) for c in checks} - allowed_keys
+            if blocked:
+                errors = {canonical_url(p["url"]): p.get("error", "unavailable")
+                          for p in inputs["evidence"] if p["status"] != "ok"}
+                unavailable = []
+                for url in sorted(blocked):
+                    try:
+                        host = urlsplit(url).hostname or "invalid URL"
+                    except ValueError:
+                        host = "invalid URL"
+                    reason = errors.get(url, "not retrieved")
+                    print(f"Review citation excluded: {host} ({reason})", flush=True)
+                    unavailable.append({"host": host, "reason": reason})
+                full["unavailable_review_pages"] = unavailable
         prompt += """
 CITATION RULE: Use only exact URLs from allowed_citation_urls in sources and support.
 Review suggestions, failed retrieval logs and URLs in prose do not grant citation permission.
 If a proposed source is unavailable, narrow or remove the unsupported claim. Never substitute
-an unrelated URL. Keep the retrieval log intact and describe any remaining limitation."""
+an unrelated URL. This rule takes precedence over requests to cite unavailable review pages.
+Attribute disputed details to the available source and leave unresolved points open. Never report
+an unavailable source as verified. Python maintains the retrieval log separately."""
         print(f"Repair using full context with {len(pages)} retrieved pages", flush=True)
         patch = client.call("repair", prompt, full, seconds=240)
     corrected = apply_repairs(brief, patch)
@@ -540,7 +561,9 @@ Copy every source URL verbatim from the supplied dossier or evidence."""
         recheck = REVIEW + """\nRE-REVIEW: No new retrieval. Use draft.research_audit.initial_review_source_checks
 for supplementary evidence provided to the writer during repair. These may include checks of supplied
 excerpts as well as independent retrieval. Only successful retrieval records allow citations.
-A failed source check can justify removing a claim, never adding that URL. Verify repairs against the
+A failed source check can justify removing a claim, never adding that URL. Accept a narrower,
+accurately attributed claim when the requested citation was unavailable and the discrepancy
+is no longer presented as settled. Verify repairs against the
 original evidence. Check all previous issues and any new material problems caused by the corrections.
 Report discrepancies in issues. Do not repeat unchanged source_checks.
 Include previous_issues_resolved (boolean) in the JSON. Set it true only if ALL previous issues

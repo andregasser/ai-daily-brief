@@ -283,10 +283,19 @@ class PipelineTests(unittest.TestCase):
                 if stage == "draft":
                     return brief()
                 if stage == "review":
-                    return {"approved": False, "issues": ["Add corroboration"], "source_checks": checks}
+                    return {"approved": False, "source_checks": checks, "issues": [
+                        {"paths": ["$.draft.sections[0].stories[0].body.de[0]",
+                                   "$.draft.research_audit.counterevidence[0].assessment"],
+                         "issue": "Conflicting reports", "correction": "Disclose the discrepancy"},
+                        {"paths": ["$.draft.sections[1].stories[0].signal_hype.en"],
+                         "issue": "Additional benchmark", "correction": "Add corroboration"}]}
                 if stage == "repair":
                     self.assertEqual(set(inputs["allowed_citation_urls"]), {URL, discovered})
                     self.assertNotIn(checks[0], inputs["independent_source_checks"])
+                    self.assertNotIn(blocked, json.dumps(inputs))
+                    self.assertEqual(inputs["unavailable_review_pages"],
+                                     [{"host": "apnews.com", "reason": "HTTP 403"}])
+                    self.assertNotIn("retrieval", inputs["draft"]["research_audit"])
                     self.assertTrue(all(p["status"] == "ok" for p in inputs["evidence"]))
                     return {"changes": [{"op": "add", "path": "/sections/0/stories/0/sources/1",
                                          "value": {"label": "Analysis", "url": discovered}}]}

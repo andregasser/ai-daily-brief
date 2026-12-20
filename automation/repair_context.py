@@ -83,6 +83,7 @@ def source_urls(block):
 def focused_inputs(brief, issues, evidence, checks):
     """Fall back for the entire request if any issue cannot be scoped safely."""
     if not issues or any(not isinstance(issue, dict) or not issue.get("paths") for issue in issues):
+        print("Targeted repair unavailable: missing structured review paths", flush=True)
         return None
     locations = text_locations(brief)
     editable, urls, blocks = set(), set(), {}
@@ -92,6 +93,7 @@ def focused_inputs(brief, issues, evidence, checks):
         for path in issue["paths"]:
             location = locations.get(pointer(path))
             if not location:
+                print(f"Targeted repair unavailable: unsupported or unresolved path {str(path)[:150]!r}", flush=True)
                 return None
             root, block, paths = location
             roots.add(root)
@@ -99,6 +101,7 @@ def focused_inputs(brief, issues, evidence, checks):
             editable.update(paths)
             issue_urls.update(source_urls(block))
         if len(editable) > 40:
+            print("Targeted repair unavailable: more than 40 editable fields", flush=True)
             return None
         if issue_urls:
             grounded_blocks.update(roots)
@@ -112,6 +115,7 @@ def focused_inputs(brief, issues, evidence, checks):
         if all(root.startswith("/predictions/") for root in roots):
             continue  # Logic edits use the forecast itself and both sets of criteria.
         if not roots <= grounded_blocks:
+            print(f"Targeted repair unavailable: no linked evidence for {sorted(roots)}", flush=True)
             return None
 
     pages = []
@@ -124,6 +128,7 @@ def focused_inputs(brief, issues, evidence, checks):
             pages.append(page)
             matched.update(aliases)
     if not urls <= matched:
+        print(f"Targeted repair unavailable: missing retrieved text for {len(urls - matched)} source(s)", flush=True)
         return None
 
     # Include connected audit statements as context without opening them for edits.
