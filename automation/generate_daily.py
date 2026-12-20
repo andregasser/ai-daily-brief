@@ -121,6 +121,8 @@ class Codex:
             elapsed = round(time.monotonic() - start, 2)
             usage = read_usage(stream, interrupted=interrupted)
             record = dict(stage=stage, status=status, elapsed_seconds=elapsed, **usage)
+            if isinstance(inputs.get("evidence"), list):
+                record.update(evidence_stats(inputs["evidence"]))
             print(f"Codex {stage} {status} after {elapsed}s | {format_usage(usage)}", flush=True)
             if self.monitor:
                 self.monitor.record(record)
@@ -141,6 +143,44 @@ def all_source_urls(value):
         for child in value:
             urls |= all_source_urls(child)
     return urls
+
+
+def evidence_stats(pages):
+    return {"evidence_pages": sum(bool(p.get("text")) for p in pages),
+            "evidence_chars": sum(len(p.get("text", "")) for p in pages)}
+
+
+def select_evidence(stage, pages, dossier, research, draft=None):
+    """Filter prompt excerpts only. Validation and the retrieval audit use all pages."""
+    stories = dossier.get("stories", [])
+    required = {canonical_url(url) for url in all_source_urls(dossier)}
+    protected = set()
+    if draft is not None:
+        required.update(canonical_url(url) for url in all_source_urls(draft))
+        # Retain independent voices even when the writer did not cite them.
+        for item in research.get("candidates", []) + research.get("manual_checks", []):
+            if {"journalism", "contrarian"}.intersection(item.get("roles") or [item.get("role")]):
+                protected.add(canonical_url(item["url"]))
+        checks = draft["research_audit"].get("initial_review_source_checks", [])
+        protected.update(canonical_url(check["url"]) for check in checks)
+
+    selected, matched = [], set()
+    for page in pages:
+        if page["status"] != "ok" or not page.get("text"):
+            continue
+        aliases = {canonical_url(page["url"]), canonical_url(page.get("final_url", page["url"]))}
+        if aliases & required or aliases & protected:
+            selected.append(page)
+            matched.update(aliases)
+
+    # A partial/legacy dossier cannot safely identify all necessary excerpts.
+    if not stories or any(not all_source_urls(story) for story in stories) or not required <= matched:
+        print(f"{stage}: incomplete source mapping, keeping all evidence", flush=True)
+        return pages
+    before, after = evidence_stats(pages), evidence_stats(selected)
+    print(f"{stage}: {after['evidence_pages']}/{before['evidence_pages']} source excerpts, "
+          f"{after['evidence_chars']}/{before['evidence_chars']} characters", flush=True)
+    return selected
 
 
 def align_retrieved_sources(value, known_urls):
@@ -211,7 +251,7 @@ Distinguish primary confirmation, independent reporting, vendor claims and early
 facts, dates, URLs, benchmarks, tests or quotes. If evidence cannot support 4 stories, return publish=false.
 Review supplied due predictions/builder items/theses against relevant evidence; preserve unchanged status.
 Return JSON {publish: boolean, stories: [{id, title, category, changed, facts: [{claim, evidence_state,
-sources:[{label,url,role}], caveats}], why, counterevidence, builder_action}], rejected:[{title,reason}],
+sources:[{label,url,role}], caveats}], why, counterevidence, sources:[{label,url,role}], builder_action}], rejected:[{title,reason}],
 concept:{title, explanation, sources:[{label,url}]}, continuity_reviews:[{kind,id,assessment,sources:[{label,url}]}],
 watch_hits:[string], coverage_gaps:[string], emerging_signal:string, weekly_assessment:string}.
 This is an internal handoff, not the finished article. Target 1200 words; never exceed 1800 words
@@ -222,8 +262,9 @@ For each story, keep at most three material facts with the sources needed to est
 and avoid repeating a caveat across fields. Keep why, changed and builder_action to one short sentence each.
 Keep each continuity assessment to one sentence and cite new evidence only when relevant; an unchanged
 item still needs its supplied ID and an honest assessment. Do not omit due items to meet the budget.
-List rejected events, watch hits and coverage gaps concisely. The writer receives the original evidence
-separately, so do not copy long excerpts or write the final analysis here. Retain material numbers, dates,
+List rejected events, watch hits and coverage gaps concisely. Include URLs for counterevidence and
+independent corroboration in each story's sources when absent from its facts. Only referenced
+excerpts go to the writer, so do not copy long excerpts or write the final analysis here. Retain material numbers, dates,
 attribution, availability limits and uncertainty. All sources must be URLs actually supplied as page evidence
 or returned by web search. Copy source URLs verbatim; do not reconstruct a title slug or alter an article ID.
 Continuity kind must be prediction, builder, thesis, storyline or trend;
@@ -244,6 +285,7 @@ Record source_checks with exact supporting excerpts, their original URLs and wha
 Distinguish checks of supplied excerpts from independent retrieval in each assessment.
 Coverage gaps describe the original research stage only. Check later evidence separately.
 Do not treat a local HTTP fetch failure as proof the separate web search failed to retrieve the page.
+Use draft.research_audit.retrieval for all page outcomes. Only selected excerpts are included.
 Use draft.research_audit.source_coverage for feed failures; page fetch outcomes and feed fetch outcomes are distinct.
 Prior continuity status is historical, not newly verified; lack of evidence is inconclusive, not falsification.
 omitted_context counts records OMITTED from the compact packet, not records included or reviewed.
@@ -396,7 +438,11 @@ short auditable claims with their actual sources and caveats; do not omit materi
 Copy every source URL verbatim from the supplied dossier or evidence."""
     draft_inputs = {"date": run_date, "updated_at": datetime.now(timezone.utc).isoformat(), "dossier": dossier, "context": context, "schema": schema,
                     "weekly_evidence": research.get("weekly_evidence", []), "evidence": evidence, "coverage": research["coverage"]}
-    brief = json.loads((output / "draft.json").read_text()) if 'draft' in phases else client.call("draft", instructions, draft_inputs, seconds=960)
+    if "draft" in phases:
+        brief = json.loads((output / "draft.json").read_text())
+    else:
+        excerpts = select_evidence("draft", evidence, dossier, research)
+        brief = client.call("draft", instructions, {**draft_inputs, "evidence": excerpts}, seconds=960)
     # One bounded repair across schema and editorial review, never an open loop.
     repaired = False
     try:
@@ -424,7 +470,8 @@ Copy every source URL verbatim from the supplied dossier or evidence."""
         omitted_context=context.get("omitted_context", {}), model="Codex (ChatGPT, CLI default)")
     # Python owns review provenance, including when resuming a saved draft.
     brief["research_audit"].pop("initial_review_source_checks", None)
-    review_inputs = {"draft": brief, "dossier": dossier, "evidence": evidence, "context": context}
+    review_inputs = {"draft": brief, "dossier": dossier, "context": context,
+                     "evidence": select_evidence("review", evidence, dossier, research, brief)}
     review = client.call("review", REVIEW, review_inputs, seconds=360, search=True, schema=REVIEW_SCHEMA)
     if not review["approved"] or review["issues"]:
         if repaired:
@@ -441,7 +488,8 @@ for supplementary evidence provided to the writer during repair. These may inclu
 excerpts as well as independent retrieval. Verify the repaired claims against those records and the
 original evidence. Check all previous issues and any new material problems caused by the corrections.
 Report discrepancies in issues. Do not repeat unchanged source_checks."""
-        recheck_inputs = {**review_inputs, "draft": brief, "previous_issues": review["issues"]}
+        recheck_inputs = {**review_inputs, "draft": brief, "previous_issues": review["issues"],
+                          "evidence": select_evidence("review_repaired", evidence, dossier, research, brief)}
         review = client.call("review_repaired", recheck, recheck_inputs, seconds=180, schema=REVIEW_SCHEMA)
     if not review["approved"] or review["issues"]:
         raise ValueError("Material review issues remain; previous edition retained")

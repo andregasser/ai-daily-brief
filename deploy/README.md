@@ -70,3 +70,5 @@ cat "/srv/data/ai-daily-brief/runs/metrics/$(TZ=Europe/Zurich date +%F).json"
 ```
 
 Im einzelnen Lauf liegt eine Kopie unter `.ai-daily/diagnostics/token-usage.json`. Der Generierungsstatus sagt nichts über das spätere Rendering oder die Veröffentlichung aus. Cache-Tokens sind in der Eingabe und Reasoning-Tokens in der Ausgabe enthalten. Die Summe ist Eingabe plus Ausgabe. Bei fehlenden Angaben steht `null` bzw. `?`. Bei `complete: false` sind die gemeldeten Summen unvollständig. Das ist keine Abrechnung des ChatGPT-Kontingents. Laufende und frühere Versuche ohne Monitoring werden nicht nachträglich erfasst.
+
+Unter `stages` stehen je Aufruf die Anzahl der übergebenen Quellenauszüge (`evidence_pages`) und die Zeichenanzahl ihrer Texte (`evidence_chars`). Die Konsole zeigt für Entwurf und Review zusätzlich die Werte vor der Auswahl. Die Zeichenanzahl umfasst nur die Auszüge, keine weiteren Anweisungen oder Websuchergebnisse.

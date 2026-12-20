@@ -70,13 +70,16 @@ class TokenMetricsTests(unittest.TestCase):
         run.side_effect = fake_cli
         with tempfile.TemporaryDirectory() as folder:
             output = Path(folder)
-            monitor = Monitor(output, "2026-12-20")
+            monitor = Monitor(output, "2026-12-20", output / "metrics")
             client = Codex(output, monitor)
             for error in (ValueError, TimeoutError):
                 with self.assertRaises(error):
-                    client.call("draft", "SECRET", {}, seconds=1)
+                    client.call("draft", "SECRET", {"evidence": [{"text": "SECRET"}, {"status": "error"}]}, seconds=1)
             report = json.loads(monitor.local.read_text())
             self.assertEqual(report["totals"]["total_tokens"], 240)
             self.assertTrue(report["stages"][0]["complete"])
             self.assertFalse(report["stages"][1]["complete"])
-            self.assertNotIn("SECRET", monitor.local.read_text() + client.events.read_text())
+            daily = json.loads(monitor.daily.read_text())["runs"][monitor.run_id]
+            self.assertEqual(daily["stages"][0]["evidence_pages"], 1)
+            self.assertEqual(daily["stages"][0]["evidence_chars"], 6)
+            self.assertNotIn("SECRET", monitor.local.read_text() + client.events.read_text() + monitor.daily.read_text())
