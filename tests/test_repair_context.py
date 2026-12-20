@@ -94,6 +94,55 @@ class RepairContextTests(unittest.TestCase):
             "/what_next/de/0", "/what_next/en/0", "/predictions/0/prediction",
             "/sections/0/stories/0/body/de/0", "/sections/0/stories/0/body/en/0"})
 
+    def test_two_forecast_conflicts_share_one_targeted_call_without_sources(self):
+        # Mobile rollout and follow-up study from the December 20 preview.
+        for field in ("confirmation_criteria", "falsification_criteria"):
+            self.doc["predictions"][1][field].append("Only the first announcement counts")
+        issues = [
+            {"forecast_logic_only": True, "issue": "Announcement versus access",
+             "correction": "Use the first statement of actual access", "paths": [
+                 "$.draft.what_next.de[1]", "$.draft.what_next.en[1]", "$.draft.predictions[1].prediction",
+                 "$.draft.predictions[1].confirmation_criteria[0]", "$.draft.predictions[1].confirmation_criteria[1]",
+                 "$.draft.predictions[1].falsification_criteria[0]", "$.draft.predictions[1].falsification_criteria[1]"]},
+            {"forecast_logic_only": True, "issue": "Any study versus first comprehension study",
+             "correction": "Restrict both criteria to the first comprehension study", "paths": [
+                 "$.draft.what_next.de[2]", "$.draft.what_next.en[2]",
+                 "$.draft.predictions[2].confirmation_criteria[0]", "$.draft.predictions[2].falsification_criteria[0]"]},
+        ]
+        generate_daily.Draft202012Validator(generate_daily.REVIEW_ISSUES).validate(issues)
+        client = Mock()
+        paths = [repair_context.pointer(p) for issue in issues for p in issue["paths"]]
+        client.call.return_value = {"changes": [
+            {"op": "replace", "path": p, "value": "Aligned forecast text"} for p in paths]}
+        fixed = generate_daily.repair_draft(client, "Full draft", self.inputs, self.doc, issues)
+        client.call.assert_called_once()
+        packet = client.call.call_args.args[2]
+        self.assertEqual(packet["editable_paths"], sorted(paths))
+        self.assertEqual(set(packet["draft_blocks"]), {"/predictions/1", "/predictions/2", "/what_next"})
+        self.assertEqual(packet["evidence"], [])
+        self.assertEqual(packet["independent_source_checks"], [])
+        self.assertNotIn("draft", packet)
+        self.assertEqual(fixed["predictions"][2]["prediction"], self.doc["predictions"][2]["prediction"])
+
+    def test_logic_flag_cannot_bypass_missing_evidence_or_ambiguous_paths(self):
+        criterion = "/predictions/1/confirmation_criteria/0"
+        outlook = "/what_next/de/1"
+        for paths in ([outlook], [outlook, "/predictions/1/prediction"],
+                      [criterion, "/what_next/en/0"], [criterion, "/predictions/2/prediction"],
+                      [criterion, "/headline/de"], [criterion, "/predictions/1/review_after"]):
+            with self.subTest(paths=paths):
+                issue = {"forecast_logic_only": True, "paths": paths}
+                self.assertIsNone(repair_context.focused_inputs(self.doc, [issue], [], []))
+        logic = {"forecast_logic_only": True, "paths": [criterion, outlook]}
+        data = repair_context.focused_inputs(self.doc, [logic], [], [])
+        self.assertEqual(set(data["editable_paths"]), {criterion, outlook, "/what_next/en/1"})
+        for factual in ({"paths": [criterion, outlook]}, {"forecast_logic_only": False, "paths": [criterion]},
+                        {"forecast_logic_only": False, "paths": ["/predictions/2/prediction"]}):
+            self.assertIsNone(repair_context.focused_inputs(self.doc, [logic, factual], [], []))
+        for language in ("de", "en"):
+            self.doc["what_next"][language].pop()
+        self.assertIsNone(repair_context.focused_inputs(self.doc, [logic], [], []))
+
     def test_counterevidence_requires_unique_research_story(self):
         self.doc["research_audit"]["counterevidence"] = [{"story_id": "abc", "assessment": "Gap"}]
         issue = {"paths": ["$.draft.research_audit.counterevidence[0].assessment"]}

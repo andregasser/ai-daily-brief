@@ -87,6 +87,18 @@ class SecondRepairTests(unittest.TestCase):
         self.assertEqual(self.calls["review_final"]["draft"]["research_audit"]["builder_actions"],
                          [{"story_id": "launch", "action": "Verify eligibility first"}])
 
+    def test_second_round_can_align_outlook_with_existing_criteria(self):
+        self.new["forecast_logic_only"] = True
+        self.new["paths"].append("$.draft.what_next.de[1]")
+        for language in ("de", "en"):
+            self.responses["repair_second"]["changes"].append({
+                "op": "replace", "path": f"/what_next/{language}/1", "value": "Latest qualifying price"})
+        generate_daily.generate(self.date, self.output, self)
+        packet = self.calls["repair_second"]
+        self.assertEqual(packet["evidence"], [])
+        self.assertNotIn("/predictions/1/prediction", packet["editable_paths"])
+        self.assertEqual(self.calls["review_final"]["draft"]["what_next"]["en"][1], "Latest qualifying price")
+
     def test_new_forecast_issue_gets_one_targeted_round_then_full_review(self):
         generate_daily.generate(self.date, self.output, self)
         self.assertEqual(list(self.calls), list(self.responses))

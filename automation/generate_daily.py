@@ -49,7 +49,9 @@ def obj(properties):
 
 STRING = {"type": "string"}
 STRINGS = {"type": "array", "items": STRING}
-REVIEW_ISSUES = {"type": "array", "items": {"anyOf": [STRING, obj({"paths": STRINGS, "issue": STRING, "correction": STRING})]}}
+REVIEW_ISSUES = {"type": "array", "items": {"anyOf": [STRING, obj({
+    "paths": STRINGS, "issue": STRING, "correction": STRING, "forecast_logic_only": {"type": "boolean"}
+})]}}
 REVIEW_SCHEMA = obj({"approved": {"type": "boolean"}, "issues": REVIEW_ISSUES, "checks": STRINGS,
                      "source_checks": {"type": "array", "items": obj({"url": STRING, "excerpt": STRING, "assessment": STRING})}})
 
@@ -297,6 +299,11 @@ and that due continuity items are reviewed. Do not accept a fact merely because 
 Check every forecast even when other issues are found. Test two successive updates on opposite
 sides of the threshold before the deadline, exact equality and missing evidence. Flag overlapping
 outcomes and list all affected criterion paths in this review. Do not infer a trend from a snapshot.
+Report each forecast separately. Set forecast_logic_only=true only for internal inconsistencies
+resolvable from one prediction, its criteria and the matching bilingual outlook alone. Include
+the affected criterion paths and any affected prediction or what_next text at the same index.
+Use false for all other findings, including factual premises, current availability, new evidence
+and uncertain matches. Never introduce a new factual premise to resolve a logical conflict.
 For visuals, check the stated question and takeaway, every plotted number and unit, comparable matrix
 dimensions and the clear separation of illustrative choices from measured results. Omission is valid;
 never request decorative graphics to fill a slot. Reject misleading scales or unsupported comparisons.
@@ -316,7 +323,7 @@ style preferences and additional detail are not blockers. A precisely attributed
 limitations need not claim independent verification of the underlying event. Request corrections feasible
 from available evidence; removing or narrowing an unsupported claim is valid when further retrieval fails.
 Approve only if no material issues remain. Return JSON {approved:boolean,
-issues:[{paths:[exact affected text leaf paths such as $.draft.sections[0].stories[0].body.de[1]],issue:specific material problem,correction:concrete correction}],checks:[checks actually performed],
+issues:[{paths:[exact affected text leaf paths such as $.draft.sections[0].stories[0].body.de[1]],issue:specific material problem,correction:concrete correction,forecast_logic_only:boolean}],checks:[checks actually performed],
 source_checks:[{url,excerpt,assessment}]}. Do not rewrite the draft. If tools are unavailable, use the
 supplied source passages and previous independent source_checks; never invent a new retrieval."""
 
@@ -597,6 +604,9 @@ def generate(run_date, output, client):
     instructions = (ROOT / ".github/codex/prompts/publish-daily-brief.md").read_text() + """\nUse the supplied original evidence and measured coverage records.
 Predictions must name an observable event and deadline, with non-tautological confirmation/falsification
 criteria. Missing evidence is inconclusive. Do not promise an unspecified local experiment as a forecast.
+Keep what_next.de, what_next.en and predictions in the same order. Use the same qualifying event,
+population, deadline and first/latest/any rule in both languages, the prediction and both criteria.
+Distinguish announcements of future availability from actual access.
 Treat inherited continuity statuses as historical unless current evidence supports reassessment.
 Role primary_<source type> denotes an original source; this does not establish that vendor claims are true.
 OUTPUT BUDGET: Target 35000 characters for the complete JSON, with at most 45000 characters.

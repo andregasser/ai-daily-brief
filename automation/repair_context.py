@@ -19,6 +19,9 @@ Pointer prefixes for the original draft. Replace individual strings, never paren
 For forecast criteria, use the same observation, cutoff and tie rule for both outcomes. Multiple
 updates must not allow both outcomes. Missing evidence stays inconclusive. Preserve the forecast
 unless its prediction text is explicitly editable. Keep the bilingual outlook consistent.
+For forecast_logic_only findings, reconcile the event, population and first/latest/any rule
+using only the supplied forecast and its criteria. Preserve the deadline and factual premises.
+Do not introduce new facts or treat a hypothetical outcome as an observed event.
 Other text is read-only context. Preserve unrelated
 facts and style. Resolve every issue, including dependent caveats, maintaining identical facts
 in German (Swiss spelling) and English. Preserve denominators, exclusions, scope and attribution.
@@ -94,6 +97,21 @@ def source_urls(block):
             for source in block.get(field, []) if isinstance(source, dict) and source.get("url")}
 
 
+def single_forecast_scope(brief, paths):
+    """Paths already resolve to editable text. Require a criterion and one matching forecast."""
+    indices = {path.split("/")[2] for path in paths if path.startswith("/predictions/")}
+    if len(indices) != 1:
+        return False
+    index = indices.pop()
+    prefix = f"/predictions/{index}/"
+    if not any(path.startswith((prefix + "confirmation_criteria/", prefix + "falsification_criteria/"))
+               for path in paths):
+        return False
+    other = {path for path in paths if not path.startswith(prefix)}
+    return not other or (other <= {f"/what_next/de/{index}", f"/what_next/en/{index}"}
+                         and len(brief["what_next"]["de"]) == len(brief["predictions"]))
+
+
 def focused_inputs(brief, issues, evidence, checks, dossier=None):
     """Fall back for the entire request if any issue cannot be scoped safely."""
     if not issues or any(not isinstance(issue, dict) or not issue.get("paths") for issue in issues):
@@ -104,9 +122,10 @@ def focused_inputs(brief, issues, evidence, checks, dossier=None):
     grounded_blocks, ungrounded = set(), []
     for issue in issues:
         issue_urls, roots = set(), set()
-        needs_evidence = False
+        issue_paths = set()
         for path in issue["paths"]:
-            location = locations.get(pointer(path))
+            normalized = pointer(path)
+            location = locations.get(normalized)
             if not location:
                 print(f"Targeted repair unavailable: unsupported or unresolved path {str(path)[:150]!r}", flush=True)
                 return None
@@ -125,8 +144,7 @@ def focused_inputs(brief, issues, evidence, checks, dossier=None):
                     print(f"Targeted repair unavailable: no story sources for {root}", flush=True)
                     return None
                 issue_urls.update(links)
-            if root == "/what_next" or pointer(path).endswith("/prediction"):
-                needs_evidence = True
+            issue_paths.add(normalized)
             roots.add(root)
             blocks[root] = block
             editable.update(paths)
@@ -134,7 +152,16 @@ def focused_inputs(brief, issues, evidence, checks, dossier=None):
         if len(editable) > 40:
             print("Targeted repair unavailable: more than 40 editable fields", flush=True)
             return None
-        if needs_evidence and not issue_urls:
+        if issue.get("forecast_logic_only") is True:
+            if not single_forecast_scope(brief, issue_paths):
+                print("Targeted repair unavailable: ambiguous forecast logic paths", flush=True)
+                return None
+            continue
+        # Older reviews only allowed criteria-only edits without linked evidence.
+        forecast_text = "/what_next" in roots or any(p.endswith("/prediction") for p in issue_paths)
+        factual_forecast = issue.get("forecast_logic_only") is False and any(
+            root.startswith("/predictions/") for root in roots)
+        if not issue_urls and (forecast_text or factual_forecast):
             print("Targeted repair unavailable: forecast text lacks linked evidence", flush=True)
             return None
         if issue_urls:
