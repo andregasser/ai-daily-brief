@@ -1,0 +1,1377 @@
+{
+  "claims": [
+    {
+      "id": "2026-12-21-3d552dd2fac3",
+      "claim": "OpenAI's December 18 study used a prompted classifier on 150,000 internal context windows from April 1 through November 30. Excluding bulk workflows, November Codex research-design decisions were 16× April levels against 8× traffic.",
+      "evidence_state": "vendor_claim",
+      "entities": [
+        "OpenAI",
+        "Codex"
+      ],
+      "storyline": "ai-rd-automation",
+      "support": [
+        {
+          "role": "primary_research",
+          "name": "OpenAI oversight study",
+          "url": "https://openai.com/index/human-oversight-of-ai-research"
+        }
+      ],
+      "contradictions": [
+        "Classifier accuracy and detailed exclusions are unavailable in the excerpt. The context-window count is not the survey sample size."
+      ]
+    },
+    {
+      "id": "2026-12-21-d2c8f2538d0a",
+      "claim": "OpenAI researchers correctly answered 51% of multiple-choice questions about recent Codex actions for decisions they personally rated most important, against a 33% random baseline for those questions.",
+      "evidence_state": "vendor_claim",
+      "entities": [
+        "OpenAI",
+        "Codex"
+      ],
+      "storyline": "ai-rd-automation",
+      "support": [
+        {
+          "role": "primary_research",
+          "name": "OpenAI oversight study",
+          "url": "https://openai.com/index/human-oversight-of-ai-research"
+        }
+      ],
+      "contradictions": [
+        "Participant and question counts are missing from the excerpt. Recognition does not establish research errors or worsening comprehension over time."
+      ]
+    },
+    {
+      "id": "2026-12-21-fb379d00b043",
+      "claim": "OpenAI describes five decision levels and undisclosed changes involving removal of all multimodal pretraining data and alteration of an RL reward. Highest-level judgments were rare, most choices unlikely to change core findings, and some employees reported oversight benefits.",
+      "evidence_state": "vendor_claim",
+      "entities": [
+        "OpenAI",
+        "Codex"
+      ],
+      "storyline": "ai-rd-automation",
+      "support": [
+        {
+          "role": "primary_research",
+          "name": "OpenAI oversight study",
+          "url": "https://openai.com/index/human-oversight-of-ai-research"
+        }
+      ],
+      "contradictions": [
+        "The two consequential examples do not establish their prevalence."
+      ]
+    },
+    {
+      "id": "2026-12-21-8d5534b0f7b0",
+      "claim": "Diffio reports median local runtime for one minute of input falling from 16.445 to 12.916 seconds, a 3.529-second reduction of about 21% relative to baseline local transcription, alignment and generation time, excluding storage, scoring and gateway, on one RTX PRO 6000 Blackwell with PyTorch 2.9 and CUDA 12.8.",
+      "evidence_state": "vendor_claim",
+      "entities": [
+        "Diffio",
+        "PyTorch",
+        "NVIDIA"
+      ],
+      "storyline": "agent-economics",
+      "support": [
+        {
+          "role": "primary_engineering_report",
+          "name": "Diffio on PyTorch Blog",
+          "url": "https://pytorch.org/blog/capturing-a-diffusion-trajectory-in-a-cuda-graph-inside-a-running-speech-service"
+        }
+      ],
+      "contradictions": [
+        "Timing repetition count is unspecified. One GPU type, model and evaluation set do not establish deployed latency savings."
+      ]
+    },
+    {
+      "id": "2026-12-21-a66a81127bf0",
+      "claim": "Diffio reports matching decoded PCM on all 232 clips with frozen transcripts. Cross-thread alignment disrupted capture. Its configuration used thread-local checks, private buffers, one scheduler and external random noise. Broader compilation cost about 117 seconds initially and 62 seconds for a new shape.",
+      "evidence_state": "vendor_claim",
+      "entities": [
+        "Diffio",
+        "PyTorch"
+      ],
+      "storyline": "benchmark-integrity",
+      "support": [
+        {
+          "role": "primary_engineering_report",
+          "name": "Diffio on PyTorch Blog",
+          "url": "https://pytorch.org/blog/capturing-a-diffusion-trajectory-in-a-cuda-graph-inside-a-running-speech-service"
+        }
+      ],
+      "contradictions": [
+        "Thread-local checks do not ensure safe buffer sharing. Broader compilation did not establish complete-request savings."
+      ]
+    },
+    {
+      "id": "2026-12-21-3add6e9bd707",
+      "claim": "Mistral released Nano and Flash previews December 17 with 95B/7B and 422B/24B total/active parameters respectively. Pretraining involved NVIDIA's Nemotron team and Mistral handled post-training. Weights and access are listed via Hugging Face, OpenRouter, Mistral and paid Vibe accounts.",
+      "evidence_state": "confirmed_primary",
+      "entities": [
+        "Mistral AI",
+        "NVIDIA",
+        "Mistral 5 Nano",
+        "Mistral 5 Flash"
+      ],
+      "storyline": "ai-stack-verticalization",
+      "support": [
+        {
+          "role": "primary_announcement",
+          "name": "Mistral 5 release",
+          "url": "https://mistral.ai/news/mistral-5"
+        }
+      ],
+      "contradictions": [
+        "The supplied excerpt does not specify a configuration for Mistral's single-Hopper Nano claim."
+      ]
+    },
+    {
+      "id": "2026-12-21-2c4f2bb80a2b",
+      "claim": "Mistral lists preview input/cached input/output prices per million tokens of $0.105/$0.0125/$0.30 for Nano and $0.21/$0.025/$0.60 for Flash. The modified MIT-derived Mistral Ecosystem Open-Weight 5 license includes commercial restrictions.",
+      "evidence_state": "confirmed_primary",
+      "entities": [
+        "Mistral AI",
+        "Mistral 5 Nano",
+        "Mistral 5 Flash"
+      ],
+      "storyline": "agent-economics",
+      "support": [
+        {
+          "role": "primary_announcement",
+          "name": "Mistral pricing and licensing",
+          "url": "https://mistral.ai/news/mistral-5"
+        }
+      ],
+      "contradictions": [
+        "Exact commercial thresholds are unavailable in the excerpt."
+      ]
+    },
+    {
+      "id": "2026-12-21-634168765d0c",
+      "claim": "Mistral's Intelligence Index v5.0.2 chart lists Nano at 35.6, Flash at 40.4, DeepSeek V4.1 Flash 1214 at 40.6 and Kimi K3.1 Pro at 46.5.",
+      "evidence_state": "vendor_claim",
+      "entities": [
+        "Mistral AI",
+        "DeepSeek",
+        "Kimi"
+      ],
+      "storyline": "benchmark-integrity",
+      "support": [
+        {
+          "role": "primary_vendor_comparison",
+          "name": "Mistral model comparison",
+          "url": "https://mistral.ai/news/mistral-5"
+        }
+      ],
+      "contradictions": [
+        "The vendor chart does not establish cost per successful business task."
+      ]
+    },
+    {
+      "id": "2026-12-21-993ff50779cd",
+      "claim": "Google's December 18 account of July EEA search-sharing measures describes a three-related-query session cap, removal of the longest 5% of all queries per language, and a prior-13-month threshold of 50 signed-in users per word and personal-information string, retaining qualifying query text unchanged. It describes geographic aggregation using 1,000 people per area/day/language/device type and five interaction-time ranges.",
+      "evidence_state": "vendor_claim",
+      "entities": [
+        "Google Research",
+        "European Commission"
+      ],
+      "storyline": "ai-platform-regulation",
+      "support": [
+        {
+          "role": "primary_research",
+          "name": "Google Research search-data assessment",
+          "url": "https://research.google/blog/why-europes-search-data-sharing-mandate-puts-users-privacy-at-risk"
+        }
+      ],
+      "contradictions": [
+        "The Commission decision was unavailable for direct comparison with Google's description."
+      ]
+    },
+    {
+      "id": "2026-12-21-7867c28dc11e",
+      "claim": "Google identifies direct disclosure, metadata inference, linked queries and external joins as residual privacy risks that AI could make cheaper to exploit.",
+      "evidence_state": "vendor_claim",
+      "entities": [
+        "Google Research",
+        "European Commission"
+      ],
+      "storyline": "ai-platform-regulation",
+      "support": [
+        {
+          "role": "primary_research",
+          "name": "Google Research search-data assessment",
+          "url": "https://research.google/blog/why-europes-search-data-sharing-mandate-puts-users-privacy-at-risk"
+        }
+      ],
+      "contradictions": [
+        "Synthetic illustration, commercial interest and unavailable independent exposure measurements limit population-level conclusions. No Commission response is supplied."
+      ]
+    },
+    {
+      "id": "2026-12-21-5a4c8120225a",
+      "claim": "AWS announced general availability of GLM 5.4 on Bedrock for eligible enterprise customers on December 4 via Global or US cross-Region profiles. Its December 18 technical walkthrough describes managed pay-per-token access from supported source Regions using Chat Completions, Responses, Converse or Invoke. Global can route worldwide and US stays in supported US Regions.",
+      "evidence_state": "confirmed_primary",
+      "entities": [
+        "AWS",
+        "Amazon Bedrock",
+        "Z.ai",
+        "GLM 5.4"
+      ],
+      "storyline": "agent-economics",
+      "support": [
+        {
+          "role": "primary_technical_guide",
+          "name": "AWS December 18 GLM 5.4 technical walkthrough",
+          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock"
+        },
+        {
+          "role": "primary_announcement",
+          "name": "AWS December 4 GLM 5.4 general availability announcement",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-glm-5-4/"
+        }
+      ],
+      "contradictions": [
+        "Source Region alone does not determine the processing geography."
+      ]
+    },
+    {
+      "id": "2026-12-21-2003dbb992fe",
+      "claim": "AWS says GLM 5.4 adds image and video input over 5.3, attributes a twice-executed shared 28-layer block to Z.ai, and states that Z.ai cannot access prompts, completions or logs.",
+      "evidence_state": "vendor_claim",
+      "entities": [
+        "AWS",
+        "Z.ai",
+        "GLM 5.4"
+      ],
+      "storyline": "ai-stack-verticalization",
+      "support": [
+        {
+          "role": "primary_announcement",
+          "name": "AWS GLM 5.4 model and data handling description",
+          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock"
+        }
+      ],
+      "contradictions": [
+        "AWS describes model-specific abuse and CSAM detection exceptions to zero operator access. No independent latency, quality or cost comparison is supplied."
+      ]
+    },
+    {
+      "id": "2026-12-21-11d9279ef1a2",
+      "claim": "OpenAI's recognition study and NVIDIA's reference workflow linking agent calls, permissions and scene changes suggest measuring human understanding alongside execution records as an emerging oversight practice.",
+      "evidence_state": "early_signal",
+      "entities": [
+        "OpenAI",
+        "NVIDIA",
+        "OpenShell",
+        "NeMo Relay"
+      ],
+      "storyline": "agent-security",
+      "support": [
+        {
+          "role": "primary_research",
+          "name": "OpenAI oversight study",
+          "url": "https://openai.com/index/human-oversight-of-ai-research"
+        },
+        {
+          "role": "primary_engineering_report",
+          "name": "NVIDIA simulation-agent reference workflow",
+          "url": "https://developer.nvidia.com/blog/controlling-and-tracing-durable-simulation-agents-with-nvidia-openshell-and-nvidia-nemo-relay"
+        }
+      ],
+      "contradictions": [
+        "The reference workflow does not establish better human comprehension or widespread adoption. The proposed review design is editorial guidance."
+      ]
+    }
+  ],
+  "date": "2026-12-21",
+  "source_coverage": {
+    "catalog_sources": 74,
+    "feed_sources": 61,
+    "successful_feeds": 59,
+    "failed_feeds": [
+      {
+        "source": "SemiAnalysis",
+        "feed": "https://newsletter.semianalysis.com/feed",
+        "error": "ParseError: unclosed CDATA section: line 89, column 34698"
+      },
+      {
+        "source": "r/LocalLLaMA",
+        "feed": "https://www.reddit.com/r/LocalLLaMA/.rss",
+        "error": "HTTPError: HTTP Error 404: Not Found"
+      }
+    ],
+    "observations": [
+      {
+        "source": "OpenAI",
+        "status": "ok",
+        "items_seen": 40
+      },
+      {
+        "source": "Anthropic",
+        "status": "ok",
+        "items_seen": 40
+      },
+      {
+        "source": "Google DeepMind",
+        "status": "ok",
+        "items_seen": 29
+      },
+      {
+        "source": "Google AI",
+        "status": "ok",
+        "items_seen": 20
+      },
+      {
+        "source": "AWS Machine Learning",
+        "status": "ok",
+        "items_seen": 20
+      },
+      {
+        "source": "NVIDIA AI",
+        "status": "ok",
+        "items_seen": 18
+      },
+      {
+        "source": "Hugging Face",
+        "status": "ok",
+        "items_seen": 40
+      },
+      {
+        "source": "Mistral AI",
+        "status": "ok",
+        "items_seen": 10
+      },
+      {
+        "source": "arXiv AI",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "arXiv Machine Learning",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Google Research Blog",
+        "status": "ok",
+        "items_seen": 22
+      },
+      {
+        "source": "Microsoft Research",
+        "status": "ok",
+        "items_seen": 10
+      },
+      {
+        "source": "Meta Engineering",
+        "status": "ok",
+        "items_seen": 9
+      },
+      {
+        "source": "NVIDIA Blog",
+        "status": "ok",
+        "items_seen": 18
+      },
+      {
+        "source": "NVIDIA Developer Blog",
+        "status": "ok",
+        "items_seen": 40
+      },
+      {
+        "source": "TechCrunch AI",
+        "status": "ok",
+        "items_seen": 20
+      },
+      {
+        "source": "The Verge AI",
+        "status": "ok",
+        "items_seen": 10
+      },
+      {
+        "source": "Ars Technica AI",
+        "status": "ok",
+        "items_seen": 20
+      },
+      {
+        "source": "MIT Technology Review AI",
+        "status": "ok",
+        "items_seen": 10
+      },
+      {
+        "source": "IEEE Spectrum AI",
+        "status": "ok",
+        "items_seen": 30
+      },
+      {
+        "source": "Wired AI",
+        "status": "ok",
+        "items_seen": 10
+      },
+      {
+        "source": "VentureBeat AI",
+        "status": "ok",
+        "items_seen": 7
+      },
+      {
+        "source": "The Guardian AI",
+        "status": "ok",
+        "items_seen": 20
+      },
+      {
+        "source": "Financial Times AI",
+        "status": "ok",
+        "items_seen": 25
+      },
+      {
+        "source": "404 Media",
+        "status": "ok",
+        "items_seen": 15
+      },
+      {
+        "source": "Platformer",
+        "status": "ok",
+        "items_seen": 14
+      },
+      {
+        "source": "CNBC Technology",
+        "status": "ok",
+        "items_seen": 30
+      },
+      {
+        "source": "BBC Technology",
+        "status": "ok",
+        "items_seen": 21
+      },
+      {
+        "source": "NYT Technology",
+        "status": "ok",
+        "items_seen": 14
+      },
+      {
+        "source": "Simon Willison",
+        "status": "ok",
+        "items_seen": 30
+      },
+      {
+        "source": "Interconnects",
+        "status": "ok",
+        "items_seen": 12
+      },
+      {
+        "source": "SemiAnalysis",
+        "status": "error",
+        "items_seen": 0
+      },
+      {
+        "source": "Latent Space",
+        "status": "ok",
+        "items_seen": 20
+      },
+      {
+        "source": "Import AI",
+        "status": "ok",
+        "items_seen": 7
+      },
+      {
+        "source": "One Useful Thing",
+        "status": "ok",
+        "items_seen": 2
+      },
+      {
+        "source": "Understanding AI",
+        "status": "ok",
+        "items_seen": 9
+      },
+      {
+        "source": "AI Snake Oil",
+        "status": "ok",
+        "items_seen": 2
+      },
+      {
+        "source": "Don't Worry About the Vase",
+        "status": "ok",
+        "items_seen": 20
+      },
+      {
+        "source": "Marcus on AI",
+        "status": "ok",
+        "items_seen": 20
+      },
+      {
+        "source": "ChinaTalk",
+        "status": "ok",
+        "items_seen": 20
+      },
+      {
+        "source": "Ahead of AI",
+        "status": "ok",
+        "items_seen": 4
+      },
+      {
+        "source": "Lil'Log",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Andrej Karpathy",
+        "status": "ok",
+        "items_seen": 1
+      },
+      {
+        "source": "LessWrong",
+        "status": "ok",
+        "items_seen": 10
+      },
+      {
+        "source": "TLDR AI",
+        "status": "ok",
+        "items_seen": 20
+      },
+      {
+        "source": "arXiv Computational Linguistics",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "HF Daily Papers",
+        "status": "ok",
+        "items_seen": 40
+      },
+      {
+        "source": "MIT News AI",
+        "status": "ok",
+        "items_seen": 40
+      },
+      {
+        "source": "Synced Review",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "r/LocalLLaMA",
+        "status": "error",
+        "items_seen": 0
+      },
+      {
+        "source": "Hacker News AI 100+ points",
+        "status": "ok",
+        "items_seen": 20
+      },
+      {
+        "source": "AWS Machine Learning Blog",
+        "status": "ok",
+        "items_seen": 20
+      },
+      {
+        "source": "Azure Blog",
+        "status": "ok",
+        "items_seen": 10
+      },
+      {
+        "source": "GitHub Blog AI and ML",
+        "status": "ok",
+        "items_seen": 10
+      },
+      {
+        "source": "PyTorch Blog",
+        "status": "ok",
+        "items_seen": 10
+      },
+      {
+        "source": "Ollama Blog",
+        "status": "ok",
+        "items_seen": 2
+      },
+      {
+        "source": "THE DECODER DE",
+        "status": "ok",
+        "items_seen": 10
+      },
+      {
+        "source": "THE DECODER EN",
+        "status": "ok",
+        "items_seen": 10
+      },
+      {
+        "source": "heise online",
+        "status": "ok",
+        "items_seen": 40
+      },
+      {
+        "source": "t3n",
+        "status": "ok",
+        "items_seen": 20
+      },
+      {
+        "source": "Google News DE/CH AI",
+        "status": "ok",
+        "items_seen": 40
+      }
+    ]
+  },
+  "coverage_gaps": [
+    "Initial research only (before independent review): Reuters and DeepSeek manual endpoints failed; SemiAnalysis and LocalLLaMA feeds failed.",
+    "Initial research only (before independent review): OpenAI, Google Research, Mistral, AWS and NVIDIA passages were truncated; no full-page verification implied.",
+    "Initial research only (before independent review): Independent replication, detailed license terms and the Commission's response remain unavailable.",
+    "Initial research only (before independent review): Candidate dates cluster in December despite the October 21 window start; intervening coverage is incomplete.",
+    "Initial research only (before independent review): Two omitted builder records lacked supplied IDs; all eight visible builder items reviewed."
+  ],
+  "continuity_reviews": [
+    {
+      "kind": "prediction",
+      "id": "pred-kya-interoperability-2026-10",
+      "assessment": "Open unchanged; no qualifying specification or pilot evidence retrieved.",
+      "sources": []
+    },
+    {
+      "kind": "prediction",
+      "id": "pred-deepseek-v41-evidence-2026-09",
+      "assessment": "Falsified unchanged; later benchmark listings cannot establish September evidence.",
+      "sources": []
+    },
+    {
+      "kind": "prediction",
+      "id": "pred-china-hbm-pricing-q4",
+      "assessment": "Open unchanged; no attributable Q4 accelerator pricing evidence.",
+      "sources": []
+    },
+    {
+      "kind": "prediction",
+      "id": "pred-metr-anthropic-review-2026-10",
+      "assessment": "Open unchanged; no independent incident review retrieved.",
+      "sources": []
+    },
+    {
+      "kind": "prediction",
+      "id": "pred-epd-independent-evidence-2026-10",
+      "assessment": "Open unchanged; the speech-service optimization concerns a different technique.",
+      "sources": []
+    },
+    {
+      "kind": "prediction",
+      "id": "pred-us-duty-of-care-draft-2026-09",
+      "assessment": "Open unchanged; neither draft details nor documented slippage were established.",
+      "sources": []
+    },
+    {
+      "kind": "prediction",
+      "id": "pred-openai-misalignment-disclosure-2026-10",
+      "assessment": "Confirmed unchanged; the oversight study addresses a separate question.",
+      "sources": []
+    },
+    {
+      "kind": "prediction",
+      "id": "pred-uae-ai-resilience-plan-2026-10",
+      "assessment": "Open unchanged; no project-specific resilience update retrieved.",
+      "sources": []
+    },
+    {
+      "kind": "prediction",
+      "id": "pred-embedded-evaluator-details-2026-09",
+      "assessment": "Confirmed unchanged; no relevant contradictory evidence.",
+      "sources": []
+    },
+    {
+      "kind": "prediction",
+      "id": "pred-sglang-cve-remediation-2026-09",
+      "assessment": "Falsified unchanged; no evidence revises the deadline assessment.",
+      "sources": []
+    },
+    {
+      "kind": "builder",
+      "id": "builder-sagemaker-instance-preferences",
+      "assessment": "Trial unchanged pending capacity and training-cost observations.",
+      "sources": []
+    },
+    {
+      "kind": "builder",
+      "id": "builder-authority-boundary-suite",
+      "assessment": "Trial unchanged; NVIDIA's example illustrates the gap between permitted actions and user intent.",
+      "sources": [
+        {
+          "label": "NVIDIA",
+          "url": "https://developer.nvidia.com/blog/controlling-and-tracing-durable-simulation-agents-with-nvidia-openshell-and-nvidia-nemo-relay"
+        }
+      ]
+    },
+    {
+      "kind": "builder",
+      "id": "builder-inference-admin-hardening",
+      "assessment": "Experimental unchanged without control-plane audit results.",
+      "sources": []
+    },
+    {
+      "kind": "builder",
+      "id": "builder-nvidia-dynamo-epd",
+      "assessment": "Trial unchanged pending relevant serving measurements.",
+      "sources": []
+    },
+    {
+      "kind": "builder",
+      "id": "builder-deepseek-v41-flash",
+      "assessment": "Watch unchanged without comparable alias regression results.",
+      "sources": []
+    },
+    {
+      "kind": "builder",
+      "id": "builder-agent-memory-write-gate",
+      "assessment": "Experimental unchanged without persistent-write validation.",
+      "sources": []
+    },
+    {
+      "kind": "builder",
+      "id": "builder-agent-registry-poc",
+      "assessment": "Experimental unchanged without delegated-identity interoperability evidence.",
+      "sources": []
+    },
+    {
+      "kind": "builder",
+      "id": "builder-hermetic-coding-agent-canary",
+      "assessment": "Experimental unchanged without untrusted-repository results.",
+      "sources": []
+    },
+    {
+      "kind": "thesis",
+      "id": "nvidia-rack-platform",
+      "assessment": "High confidence unchanged; Mistral collaboration supplies no new third-party accelerator evidence.",
+      "sources": []
+    },
+    {
+      "kind": "thesis",
+      "id": "enterprise-agent-control-plane",
+      "assessment": "High confidence unchanged; NVIDIA documents configurable controls and tracing in a reference workflow, leaving the two-platform criterion unresolved.",
+      "sources": [
+        {
+          "label": "NVIDIA reference workflow",
+          "url": "https://developer.nvidia.com/blog/controlling-and-tracing-durable-simulation-agents-with-nvidia-openshell-and-nvidia-nemo-relay"
+        }
+      ]
+    }
+  ],
+  "selection": {
+    "selected_stories": 5,
+    "rejections": [
+      {
+        "title": "Anthropic research restrictions",
+        "reason": "Failed source retrieval and secondary discovery headlines leave policy scope unresolved."
+      },
+      {
+        "title": "OpenAI Millennium Prize claim",
+        "reason": "Feed only; no primary announcement or independent verification."
+      },
+      {
+        "title": "Gemini Helium economics",
+        "reason": "Retrospective and benchmark landing page lack a verified release comparison."
+      },
+      {
+        "title": "NVIDIA durable simulation agents",
+        "reason": "Useful implementation example extending existing coverage; no demonstrated new enforcement guarantee."
+      },
+      {
+        "title": "Nemotron Arabic transcription",
+        "reason": "Strong narrow experiment, but instruction wording also changed and broader comparisons used different hardware."
+      },
+      {
+        "title": "Meta anonymization framework",
+        "reason": "Partial methodology without retrieved residual-risk measurements."
+      },
+      {
+        "title": "Guardian 1 Decider",
+        "reason": "Feed excerpt alone cannot establish testing or commercial terms."
+      }
+    ]
+  },
+  "counterevidence": [
+    {
+      "story_id": "openai-research-oversight",
+      "assessment": "OpenAI says most decisions were unlikely to alter core findings, highest-level judgments remained rare and some employees found agents helpful for oversight."
+    },
+    {
+      "story_id": "mistral-5-preview",
+      "assessment": "Mistral's own Intelligence Index v5.0.2 chart puts Flash at 40.4 versus DeepSeek V4.1 Flash 1214 at 40.6 and Kimi K3.1 Pro at 46.5; task-level economic superiority remains unproven."
+    },
+    {
+      "story_id": "google-dma-search-privacy",
+      "assessment": "Google has a commercial interest in the sharing rules; no Commission response or independently retrieved study establishes the magnitude of risk."
+    },
+    {
+      "story_id": "glm-54-bedrock",
+      "assessment": "Weight reuse alone does not establish lower inference expenditure, and regional routing requires explicit configuration."
+    },
+    {
+      "story_id": "diffio-cuda-graph",
+      "assessment": "Broader compilation incurred roughly 117 seconds initially and 62 seconds for a new shape without establishing complete-request savings."
+    }
+  ],
+  "watch_hits": [
+    "Agent evaluation & long-horizon reliability",
+    "LLM inference & serving economics",
+    "Model architecture & efficient scaling",
+    "Open-weight models & local inference",
+    "Enterprise adoption & AI economics",
+    "AI regulation, standards & governance",
+    "China AI ecosystem"
+  ],
+  "builder_actions": [
+    {
+      "story_id": "openai-research-oversight",
+      "action": "Require explicit review of dataset exclusions, reward changes and experimental assumptions before expensive runs."
+    },
+    {
+      "story_id": "mistral-5-preview",
+      "action": "Check commercial eligibility and compare completed-task cost across both previews on representative workloads."
+    },
+    {
+      "story_id": "google-dma-search-privacy",
+      "action": "Evaluate residual identifiability across complete sessions and linked datasets before releasing search records."
+    },
+    {
+      "story_id": "glm-54-bedrock",
+      "action": "Pin the permitted inference profile and compare multimodal task success and latency against the existing route."
+    },
+    {
+      "story_id": "diffio-cuda-graph",
+      "action": "Benchmark the integrated service under concurrency and compare decoded samples with fixed conditioning."
+    }
+  ],
+  "visual_provenance": [
+    {
+      "id": "mistral-preview-economics",
+      "class": "explanatory-diagram",
+      "basis": {
+        "de": "Veröffentlichte Vorabpreise in US-Dollar pro Million Token und Parameterzahlen in Milliarden. Tatsächlicher Tokenverbrauch, Wiederholungen und Eigenbetriebskosten sind nicht erfasst.",
+        "en": "Published preview prices in US dollars per million tokens and parameter counts in billions. Actual token consumption, retries and self-hosting costs are excluded."
+      },
+      "sources": [
+        {
+          "label": "Mistral AI — Mistral 5",
+          "url": "https://mistral.ai/news/mistral-5"
+        }
+      ]
+    },
+    {
+      "id": "experiment-scope-review",
+      "class": "explanatory-diagram",
+      "basis": {
+        "de": "Illustratives Beispiel zur Aufsicht, kein gemessenes Modellergebnis. Eine formal gültige Ergebnistabelle kann auf einer ungeeigneten Datenauswahl beruhen.",
+        "en": "Illustrative oversight example, not a measured model result. A structurally valid results table can be based on an unsuitable data selection."
+      },
+      "sources": [
+        {
+          "label": "OpenAI — Human oversight of AI research",
+          "url": "https://openai.com/index/human-oversight-of-ai-research"
+        }
+      ]
+    }
+  ],
+  "retrieval": [
+    {
+      "url": "https://news.bensbites.com/",
+      "source": "Ben's Bites News",
+      "status": "ok",
+      "fetched_at": "2026-12-20T23:13:25.086337+00:00",
+      "final_url": "https://www.bensbites.com/",
+      "truncated": false,
+      "elapsed_seconds": 0.379
+    },
+    {
+      "url": "https://bensbites.com/",
+      "source": "Ben's Bites",
+      "status": "ok",
+      "fetched_at": "2026-12-20T23:13:25.097295+00:00",
+      "final_url": "https://www.bensbites.com/",
+      "truncated": false,
+      "elapsed_seconds": 0.39
+    },
+    {
+      "url": "https://aiweekly.co/",
+      "source": "AI Weekly",
+      "status": "ok",
+      "fetched_at": "2026-12-20T23:13:24.937676+00:00",
+      "final_url": "https://aiweekly.co/",
+      "truncated": true,
+      "elapsed_seconds": 0.229
+    },
+    {
+      "url": "https://ai.meta.com/blog/",
+      "source": "Meta AI",
+      "status": "ok",
+      "fetched_at": "2026-12-20T23:13:27.597154+00:00",
+      "final_url": "https://ai.meta.com/blog/",
+      "truncated": false,
+      "elapsed_seconds": 2.889
+    },
+    {
+      "url": "https://research.meta.ai/",
+      "source": "Meta AI Research",
+      "status": "ok",
+      "fetched_at": "2026-12-20T23:13:25.048230+00:00",
+      "final_url": "https://research.meta.ai/",
+      "truncated": false,
+      "elapsed_seconds": 0.339
+    },
+    {
+      "url": "https://blogs.microsoft.com/ai/",
+      "source": "Microsoft AI",
+      "status": "ok",
+      "fetched_at": "2026-12-20T23:13:25.158632+00:00",
+      "final_url": "https://news.microsoft.com/source/topics/ai/",
+      "truncated": false,
+      "elapsed_seconds": 0.449
+    },
+    {
+      "url": "https://api-docs.deepseek.com/news/",
+      "source": "DeepSeek",
+      "status": "error",
+      "error": "HTTP 404",
+      "elapsed_seconds": 0.285
+    },
+    {
+      "url": "https://www.worldlabs.ai/blog",
+      "source": "World Labs",
+      "status": "ok",
+      "fetched_at": "2026-12-20T23:13:24.985552+00:00",
+      "final_url": "https://worldlabs.ai/blog",
+      "truncated": false,
+      "elapsed_seconds": 0.275
+    },
+    {
+      "url": "https://www.reuters.com/technology/artificial-intelligence/",
+      "source": "Reuters AI",
+      "status": "error",
+      "error": "HTTP 401",
+      "elapsed_seconds": 0.109
+    },
+    {
+      "url": "https://artificialanalysis.ai/",
+      "source": "Artificial Analysis",
+      "status": "ok",
+      "fetched_at": "2026-12-20T23:13:24.917849+00:00",
+      "final_url": "https://artificialanalysis.ai/",
+      "truncated": true,
+      "elapsed_seconds": 0.207
+    },
+    {
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/artificial-intelligence",
+      "source": "European Commission Digital Strategy",
+      "status": "ok",
+      "fetched_at": "2026-12-20T23:13:24.848148+00:00",
+      "final_url": "https://digital-strategy.ec.europa.eu/en/policies/artificial-intelligence",
+      "truncated": true,
+      "elapsed_seconds": 0.137
+    },
+    {
+      "url": "https://www.aisi.gov.uk/",
+      "source": "UK AI Security Institute",
+      "status": "ok",
+      "fetched_at": "2026-12-20T23:13:24.924581+00:00",
+      "final_url": "https://www.aisi.gov.uk/",
+      "truncated": false,
+      "elapsed_seconds": 0.213
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPUnRjUC1HNFAteHdKT3ZRcENKN1JHOHhGNG9acjh6ZDNmN184MF9Pb3pETVR6MjFVQ0tYZUJCSW56cDEwQXFoNlYxN292aE9WVFJYTUpWa1N3SHd6RkkwWlVheWNjTC1hQm5MSXRaaHhxUXlNQlBycHFUVTBrNDRieWJtM2YyZ0lvTVAxNVRjdTgxSjhkMlhvMmlEdHdGdWhJV2U3bWVlbVljOTgyU1BMR3k0Vlo2ZXlKVndzRmlld0taZU1peTNXZkdWMDlvcnM?oc=5",
+      "source": "Anthropic",
+      "status": "error",
+      "error": "No useful source text",
+      "elapsed_seconds": 0.535
+    },
+    {
+      "url": "https://research.google/blog/why-europes-search-data-sharing-mandate-puts-users-privacy-at-risk",
+      "source": "Google Research Blog",
+      "status": "ok",
+      "fetched_at": "2026-12-20T23:13:25.750631+00:00",
+      "final_url": "https://research.google/blog/why-europes-search-data-sharing-mandate-puts-users-privacy-at-risk/",
+      "truncated": true,
+      "elapsed_seconds": 0.902
+    },
+    {
+      "url": "https://pytorch.org/blog/capturing-a-diffusion-trajectory-in-a-cuda-graph-inside-a-running-speech-service",
+      "source": "PyTorch Blog",
+      "status": "ok",
+      "fetched_at": "2026-12-20T23:13:26.736767+00:00",
+      "final_url": "https://pytorch.org/blog/capturing-a-diffusion-trajectory-in-a-cuda-graph-inside-a-running-speech-service/",
+      "truncated": false,
+      "elapsed_seconds": 1.819
+    },
+    {
+      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock",
+      "source": "AWS Machine Learning",
+      "status": "ok",
+      "fetched_at": "2026-12-20T23:13:25.548452+00:00",
+      "final_url": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/",
+      "truncated": true,
+      "elapsed_seconds": 0.624
+    },
+    {
+      "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review",
+      "source": "Google AI",
+      "status": "ok",
+      "fetched_at": "2026-12-20T23:13:25.992167+00:00",
+      "final_url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
+      "truncated": true,
+      "elapsed_seconds": 1.054
+    },
+    {
+      "url": "https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning",
+      "source": "GitHub Blog AI and ML",
+      "status": "ok",
+      "fetched_at": "2026-12-20T23:13:25.225594+00:00",
+      "final_url": "https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/",
+      "truncated": true,
+      "elapsed_seconds": 0.24
+    },
+    {
+      "url": "https://openai.com/index/human-oversight-of-ai-research",
+      "source": "OpenAI",
+      "status": "ok",
+      "fetched_at": "2026-12-20T23:13:25.202057+00:00",
+      "final_url": "https://openai.com/index/human-oversight-of-ai-research/",
+      "truncated": true,
+      "elapsed_seconds": 0.207
+    },
+    {
+      "url": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
+      "source": "Hugging Face",
+      "status": "ok",
+      "fetched_at": "2026-12-20T23:13:25.263487+00:00",
+      "final_url": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
+      "truncated": true,
+      "elapsed_seconds": 0.215
+    },
+    {
+      "url": "https://developer.nvidia.com/blog/controlling-and-tracing-durable-simulation-agents-with-nvidia-openshell-and-nvidia-nemo-relay",
+      "source": "NVIDIA Developer Blog",
+      "status": "ok",
+      "fetched_at": "2026-12-20T23:13:26.847653+00:00",
+      "final_url": "https://developer.nvidia.com/blog/controlling-and-tracing-durable-simulation-agents-with-nvidia-openshell-and-nvidia-nemo-relay",
+      "truncated": true,
+      "elapsed_seconds": 1.761
+    },
+    {
+      "url": "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents",
+      "source": "NVIDIA AI",
+      "status": "ok",
+      "fetched_at": "2026-12-20T23:13:25.422198+00:00",
+      "final_url": "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/",
+      "truncated": true,
+      "elapsed_seconds": 0.325
+    },
+    {
+      "url": "https://mistral.ai/news/mistral-5",
+      "source": "Mistral AI",
+      "status": "ok",
+      "fetched_at": "2026-12-20T23:13:26.023507+00:00",
+      "final_url": "https://mistral.ai/news/mistral-5/",
+      "truncated": true,
+      "elapsed_seconds": 0.865
+    },
+    {
+      "url": "https://engineering.fb.com/2026/12/16/security/a-framework-for-anonymizing-unstructured-data",
+      "source": "Meta Engineering",
+      "status": "ok",
+      "fetched_at": "2026-12-20T23:13:25.670259+00:00",
+      "final_url": "https://engineering.fb.com/2026/12/16/security/a-framework-for-anonymizing-unstructured-data/",
+      "truncated": true,
+      "elapsed_seconds": 0.468
+    },
+    {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-glm-5-4/",
+      "source": "",
+      "status": "ok",
+      "fetched_at": "2026-12-20T23:20:40.118017+00:00",
+      "final_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-glm-5-4/",
+      "truncated": false,
+      "elapsed_seconds": 0.331
+    },
+    {
+      "url": "https://z.ai/company",
+      "source": "",
+      "status": "ok",
+      "fetched_at": "2026-12-20T23:20:41.117715+00:00",
+      "final_url": "https://z.ai/company",
+      "truncated": false,
+      "elapsed_seconds": 1.331
+    }
+  ],
+  "omitted_context": {
+    "active_storylines": 4,
+    "recent_or_contested_claims": 16,
+    "predictions_due_or_near_due": 0,
+    "builder_radar_due_or_recent": 2,
+    "active_theses": 0,
+    "trend_summary": 4,
+    "recent_concepts": 5
+  },
+  "model": "Codex (ChatGPT, CLI default)",
+  "initial_review_source_checks": [
+    {
+      "url": "https://openai.com/index/human-oversight-of-ai-research",
+      "excerpt": "OpenAI December 18, 2026 Research Publication Safety and Alignment Staying in the loop: Measuring human oversight of agent-mediated AI research",
+      "assessment": "Supplied excerpt only. Establishes the publication date and research attribution."
+    },
+    {
+      "url": "https://openai.com/index/human-oversight-of-ai-research",
+      "excerpt": "To measure the frequency of agent-driven design decisions, we apply a prompted classifier over 150,000 internal context windows 1 spanning April 1 through November 30 2 .",
+      "assessment": "Supplied excerpt only. Establishes the classifier dataset and observation interval, separate from the recognition survey."
+    },
+    {
+      "url": "https://openai.com/index/human-oversight-of-ai-research",
+      "excerpt": "Excluding bulk workflows, the number of research design decisions Codex made increased 16× from April to November, compared with an 8× increase in traffic.",
+      "assessment": "Supplied excerpt only. Supports the scoped growth comparison."
+    },
+    {
+      "url": "https://openai.com/index/human-oversight-of-ai-research",
+      "excerpt": "For decisions personally rated most important to get right, researchers correctly selected what their agent had done 51 percent of the time (a random baseline would yield 33 percent correct).",
+      "assessment": "Supplied excerpt only. Supports recognition accuracy and its random baseline for the specified subset. No participant or question counts are established here."
+    },
+    {
+      "url": "https://openai.com/index/human-oversight-of-ai-research",
+      "excerpt": "In one instance, an agent decided to drop all multimodal data from a pretraining dataset; in another, it changed the shape of the reward in an RL run. In neither instance did the agent tell the user it had done this.",
+      "assessment": "Supplied excerpt only. Supports the lead's examples and the conceptual motivation for the illustrative decision diagram."
+    },
+    {
+      "url": "https://openai.com/index/human-oversight-of-ai-research",
+      "excerpt": "Most of the decisions agents make are unlikely to change the core findings of a study.",
+      "assessment": "Supplied excerpt only. Supports the retained counterevidence and limits generalization from the examples."
+    },
+    {
+      "url": "https://openai.com/index/human-oversight-of-ai-research",
+      "excerpt": "Employees in charge of making consequential decisions expressed that agents allowed them to gather relevant information while retaining accountability over the final decision.",
+      "assessment": "Supplied excerpt only. Supports the reported potential oversight benefit."
+    },
+    {
+      "url": "https://pytorch.org/blog/capturing-a-diffusion-trajectory-in-a-cuda-graph-inside-a-running-speech-service/?source=bokelianmeng.com",
+      "excerpt": "By Nathan Harmon (Diffio AI)December 18, 2026",
+      "assessment": "Independent web retrieval of the PyTorch article. Confirms the author affiliation and date absent from the supplied body text."
+    },
+    {
+      "url": "https://pytorch.org/blog/capturing-a-diffusion-trajectory-in-a-cuda-graph-inside-a-running-speech-service",
+      "excerpt": "Using PyTorch 2.9 and NVIDIA CUDA 12.8 on one NVIDIA RTX PRO 6000 Blackwell GPU, a captured diffusion trajectory cut our median request time for a minute of input from 16.445 s to 12.916 s, about 21 percent, and the decoded audio samples matched the baseline on all 232 evaluation clips.",
+      "assessment": "Supplied excerpt, also corroborated through independent retrieval of the publisher's article. Supports the hardware, software, timings and clip count. The 21% is a reduction."
+    },
+    {
+      "url": "https://pytorch.org/blog/capturing-a-diffusion-trajectory-in-a-cuda-graph-inside-a-running-speech-service",
+      "excerpt": "This is a local-runtime measurement. It includes local transcription, alignment and generation of the output. It excludes the deployed path: storage, scoring and the gateway.",
+      "assessment": "Supplied excerpt. Establishes the timing denominator and exclusions."
+    },
+    {
+      "url": "https://pytorch.org/blog/capturing-a-diffusion-trajectory-in-a-cuda-graph-inside-a-running-speech-service",
+      "excerpt": "Changing the capture mode alone does not make shared buffers safe: it changes what the driver checks, not what your code does.",
+      "assessment": "Supplied excerpt. Supports the safety qualification about thread-local capture."
+    },
+    {
+      "url": "https://pytorch.org/blog/capturing-a-diffusion-trajectory-in-a-cuda-graph-inside-a-running-speech-service",
+      "excerpt": "Compiling the whole language-model path cost about 117 s on first use and 62 s on a new input shape.",
+      "assessment": "Supplied excerpt. Supports the compilation-cost counterevidence."
+    },
+    {
+      "url": "https://mistral.ai/news/mistral-5",
+      "excerpt": "Research Mistral 5. Nano and Flash December 17, 2026 By Mistral",
+      "assessment": "Supplied excerpt only. Confirms publication date and vendor attribution."
+    },
+    {
+      "url": "https://mistral.ai/news/mistral-5",
+      "excerpt": "95B parameters (7B active)",
+      "assessment": "Supplied excerpt only. Supports the Nano matrix values."
+    },
+    {
+      "url": "https://mistral.ai/news/mistral-5",
+      "excerpt": "422B (24B active)",
+      "assessment": "Supplied excerpt only. Supports the Flash matrix values."
+    },
+    {
+      "url": "https://mistral.ai/news/mistral-5",
+      "excerpt": "Specifically, the model was pre-trained in partnership between the Mistral and Nemotron pretraining teams, and post-trained by Mistral.",
+      "assessment": "Supplied excerpt only. Supports the division of training responsibilities."
+    },
+    {
+      "url": "https://mistral.ai/news/mistral-5",
+      "excerpt": "Starting today in Preview, Mistral 5 Flash is priced at $0.21 input / M, $0.025 cached input / M, and $0.60 output / M tokens, with Mistral 5 Nano at: $0.105 input / M, $0.0125 cached input / M, and $0.30 output / M tokens.",
+      "assessment": "Supplied excerpt only. Supports all six prices, their units and the matrix's exact doubling. These are preview prices."
+    },
+    {
+      "url": "https://mistral.ai/news/mistral-5",
+      "excerpt": "Download the model weights from Hugging Face or get started instantly with the models on OpenRouter or the Mistral platform .",
+      "assessment": "Supplied excerpt only. Supports downloadable weights and the named access routes."
+    },
+    {
+      "url": "https://mistral.ai/news/mistral-5",
+      "excerpt": "Both models are available under the Mistral Ecosystem Open-Weight 5 license (a modified MIT license). Essentially, they are free to use unless you are making a lot of money from them (model hosters or big companies).",
+      "assessment": "Supplied excerpt only. Supports the general commercial caveat without establishing exact licensing thresholds."
+    },
+    {
+      "url": "https://mistral.ai/news/mistral-5",
+      "excerpt": "Artificial Analysis - Intelligence Index v5.0.2 Download PNG Download SVG 20.0 25.0 30.0 35.0 40.0 45.0 35.6 40.4 30.7 34.6 35.4 36.5 38.0 40.6 46.5 Mistral 5 Nano (95B) Mistral 5 Flash (422B) Inkling 2 Small (594B) Tencent Hy4 (774B) Grok 4.7 Claude Haiku 5.5 Amazon Ergo (1.1T) DeepSeek V4.1 Flash 1214 (763B) Kimi K3.1 Pro (2.8T)",
+      "assessment": "Supplied excerpt only. Supports the four cited scores in the vendor-displayed chart. No independent benchmark reproduction was performed."
+    },
+    {
+      "url": "https://research.google/blog/why-europes-search-data-sharing-mandate-puts-users-privacy-at-risk",
+      "excerpt": "In July 2026, the European Commission published a decision specifying precise technical measures that Google is required to follow to anonymize this data prior to sharing.",
+      "assessment": "Supplied Google Research excerpt only. Supports Google's account of the decision's timing and scope. The Commission decision itself was not independently retrieved."
+    },
+    {
+      "url": "https://research.google/blog/why-europes-search-data-sharing-mandate-puts-users-privacy-at-risk",
+      "excerpt": "Cap sessions at three consecutive related searches. Drop the longest 5% of queries per language (more than about 55 characters in English).",
+      "assessment": "Supplied excerpt only. Supports the session cap and per-language denominator as reported by Google."
+    },
+    {
+      "url": "https://research.google/blog/why-europes-search-data-sharing-mandate-puts-users-privacy-at-risk",
+      "excerpt": "Then check the popularity of each individual word and personal information string: if any did not appear in searches from at least 50 signed-in users over the prior 13 months, discard the query. Otherwise, keep the entire query string unchanged.",
+      "assessment": "Supplied excerpt only. Supports the screening threshold and retention of qualifying query text."
+    },
+    {
+      "url": "https://research.google/blog/why-europes-search-data-sharing-mandate-puts-users-privacy-at-risk",
+      "excerpt": "If fewer than 1,000 people searched from the same NUTS 3 cell on the same day in the same language with the same device type, coarsen location further to country level. If the threshold of 1,000 is still not met, drop the search record. Round interaction timings into five broad ranges.",
+      "assessment": "Supplied excerpt only. Supports the geographic threshold, dimensions and interaction-time ranges."
+    },
+    {
+      "url": "https://research.google/blog/why-europes-search-data-sharing-mandate-puts-users-privacy-at-risk",
+      "excerpt": "The data release exposes four compounding attack surfaces: (1) queries directly identifying users, (2) inferences from queries and metadata, (3) sessionization (i.e., linking multiple queries from the same user together), and (4) the ability to join with external datasets.",
+      "assessment": "Supplied excerpt only. Establishes Google's risk assessment without independently quantifying exposure."
+    },
+    {
+      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/",
+      "excerpt": "by Alex Thewsey and Chaitanya Manani on 18 DEC 2026",
+      "assessment": "Independent web retrieval. Confirms the technical article's publication date, which was absent from the supplied excerpt."
+    },
+    {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-glm-5-4/",
+      "excerpt": "Posted on: Dec 4, 2026",
+      "assessment": "Independent web retrieval. This earlier AWS general-availability announcement contradicts the December 18 launch implication."
+    },
+    {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-glm-5-4/",
+      "excerpt": "GLM 5.4 is available to eligible enterprise customers and is accessible through the US and Global cross-Region inference profiles.",
+      "assessment": "Independent web retrieval. Establishes the customer eligibility qualification and both routing options in the earlier announcement."
+    },
+    {
+      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock",
+      "excerpt": "The Global profile is available from a broad range of source AWS Regions and can route requests to supported commercial AWS Regions worldwide. Alternatively, use the US geographic profile if inference needs to stay within supported US AWS Regions.",
+      "assessment": "Supplied excerpt, also corroborated through independent web retrieval. Supports the distinction between source and processing Regions."
+    },
+    {
+      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock",
+      "excerpt": "The model runs a shared block of 28 layers twice so the second pass can refine the first pass’s result without duplicating those weights.",
+      "assessment": "Supplied excerpt. Supports the vendor-attributed architectural description without establishing actual cost savings."
+    },
+    {
+      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock",
+      "excerpt": "Amazon Bedrock uses a zero operator access (ZOA) data security model, subject to the model-specific abuse and CSAM detection detailed in the Amazon Bedrock documentation. Z.ai has no access to your prompts, completions, or logs, and your data is not used for model training.",
+      "assessment": "Supplied excerpt. Supports the AWS-attributed access claims and stated limitations. No independent control validation was performed."
+    },
+    {
+      "url": "https://z.ai/company",
+      "excerpt": "ZhipuAI ChatGLM, one of China's first registered large model products, officially launched.",
+      "assessment": "Independent web search excerpt. Provides historical information about ChatGLM registration but does not directly substantiate GLM 5.4's national origin."
+    },
+    {
+      "url": "https://developer.nvidia.com/blog/controlling-and-tracing-durable-simulation-agents-with-nvidia-openshell-and-nvidia-nemo-relay",
+      "excerpt": "This tutorial follows an NVIDIA Nemotron -powered agent that uses OpenShell to contain model-written code and controls network access, NVIDIA NeMo Relay to trace model and tool calls, and NVIDIA Isaac Sim to validate the resulting scene. Each scene-editing step produces an OpenUSD layer that can be traced back to the agent action that created it.",
+      "assessment": "Supplied article body only. Supports the emerging signal's reference workflow and traceability example without relying solely on the AI-generated summary."
+    },
+    {
+      "url": "https://developer.nvidia.com/blog/controlling-and-tracing-durable-simulation-agents-with-nvidia-openshell-and-nvidia-nemo-relay",
+      "excerpt": "But a sandbox and its policy can’t determine whether the agent action is actually intended by the user.",
+      "assessment": "Supplied excerpt only. Supports the authority-boundary continuity assessment and distinction between permission and intent."
+    }
+  ],
+  "red_team_report": {
+    "approved": true,
+    "issues": [],
+    "checks": [
+      "All four previous issues are resolved. Both languages now describe Diffio's percentage as a reduction, distinguish AWS's December 4 availability announcement from its December 18 walkthrough, identify GLM 5.4 by provider without claiming national origin, and consistently restrict the OpenAI forecast to the specified recognition subset.",
+      "Checked all five stories against the supplied passages and prior source checks, including publication dates, attribution, numerical claims, qualifications, vendor evidence and counterevidence. No new retrieval was performed.",
+      "Recalculated Diffio's saving as 3.529 seconds, or approximately 21.46% of baseline. Verified the local measurement boundaries, hardware, software versions, 232-clip comparison and compilation costs.",
+      "Checked Mistral's parameter counts, six preview prices, benchmark scores, licensing qualifications and access routes. Verified Google's reported screening thresholds and AWS's eligibility, routing, architecture and data-access qualifications.",
+      "Checked German and English equivalence across the editorial material, stories, concept, visuals and outlook. The recognition snapshot is appropriately distinguished from evidence of declining understanding.",
+      "Compared the selected stories and concept with the supplied previous edition, recent headlines and concepts. The new research findings and implementation example provide substantive developments beyond the earlier coverage.",
+      "Checked both visuals for question, takeaway, sourcing and comparable dimensions. All three Flash token prices are exactly twice their Nano counterparts. The decision diagram explicitly separates its illustrative scenario from measured results.",
+      "Reconciled the audit with 61 feed observations, 59 successes and two failures. Checked page outcomes separately, including the successful supplementary AWS retrieval. Initial research gaps remain appropriately scoped.",
+      "Matched all 10 visible historical predictions, eight visible builder records and two active theses to continuity reviews. Historical outcomes remain unchanged, and the two omitted builder records are disclosed without claiming review.",
+      "Forecast 0 — The latest effective comparable schedule controls. Ratios of 1.8 then 2.0 confirm, while 2.1 then 1.9 falsify. Exact equality confirms. Missing comparable prices, unavailable current evidence or unresolved ordering remain inconclusive. Both outlooks agree.",
+      "Forecast 1 — The first qualifying complete AWS inventory controls. An available Europe-only profile followed by its removal confirms, while initial exclusion followed by availability falsifies. Planned access alone does not qualify. Missing inventories, inaccessible evidence or ambiguous ordering remain inconclusive. The inclusive deadline is consistent.",
+      "Forecast 2 — The first qualifying subset-specific study controls. Reporting both counts followed by omission confirms, while omission followed by disclosure falsifies. An earlier study outside the specified subset is skipped. Missing qualifying evidence, incomplete access or unresolved ordering remain inconclusive. The prediction, criteria and bilingual outlook now agree.",
+      "Checked all three forecasts for overlapping outcomes, deadline inclusion and review dates. No material overlap remains under their stated evidence and ordering rules."
+    ],
+    "source_checks": [
+      {
+        "url": "https://openai.com/index/human-oversight-of-ai-research",
+        "excerpt": "We see large increases in individual, methodological, and experimental design decisions, but have yet to see many examples of the highest-level judgments.",
+        "assessment": "Supplied excerpt only. Supports the qualification that the highest-level judgments remained rare."
+      },
+      {
+        "url": "https://pytorch.org/blog/capturing-a-diffusion-trajectory-in-a-cuda-graph-inside-a-running-speech-service",
+        "excerpt": "We compared decoded PCM, the waveform’s numerical samples, against the baseline across all 232 evaluation clips with frozen transcripts. They matched on every clip.",
+        "assessment": "Supplied excerpt only. Supports the stated comparison method, fixed transcripts and complete clip-level agreement."
+      },
+      {
+        "url": "https://mistral.ai/news/mistral-5",
+        "excerpt": "Mistral 5 Flash and Nano previews are available to try, deploy, and customize today and to all paid users in Mistral Vibe .",
+        "assessment": "Supplied excerpt only. Supports immediate preview access and the paid Vibe qualification."
+      },
+      {
+        "url": "https://research.google/blog/why-europes-search-data-sharing-mandate-puts-users-privacy-at-risk",
+        "excerpt": "Why Europe’s search data sharing mandate puts users’ privacy at risk December 18, 2026 Alessandro Epasto, Principal Research Scientist, and Kareem Amin, Senior Staff Research Scientist, Google Research",
+        "assessment": "Supplied excerpt only. Establishes the publication date and Google Research attribution."
+      },
+      {
+        "url": "https://research.google/blog/why-europes-search-data-sharing-mandate-puts-users-privacy-at-risk",
+        "excerpt": "The table below shows the measures in action on a synthetic example.",
+        "assessment": "Supplied excerpt only. Supports the explicit qualification concerning the illustrative record and does not establish independently measured population exposure."
+      },
+      {
+        "url": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock",
+        "excerpt": "From code, use the bedrock-runtime endpoint through the recommended OpenAI-compatible Chat Completions and Responses APIs. Alternatively, the Amazon Bedrock Converse and Invoke APIs are also supported.",
+        "assessment": "Supplied excerpt only. Supports the four named inference interfaces in the revised AWS story."
+      }
+    ],
+    "previous_issues_resolved": true
+  },
+  "publish_decision": "publish",
+  "visual_plan": [
+    {
+      "id": "mistral-preview-economics",
+      "target": "story-3",
+      "kind": "matrix",
+      "title": {
+        "de": "Mistral 5 im direkten Kostenvergleich",
+        "en": "Mistral 5 pricing side by side"
+      },
+      "question": {
+        "de": "Wie verändert sich der Listenpreis beim Wechsel von Nano zu Flash je nach Tokenart?",
+        "en": "How does moving from Nano to Flash change list prices across token types?"
+      },
+      "takeaway": {
+        "de": "Flash kostet bei jeder der drei Tokenarten genau doppelt so viel wie Nano, weshalb die Wirtschaftlichkeit vom Verbrauch und Aufgabenerfolg abhängt.",
+        "en": "Flash costs exactly twice as much as Nano for each token type, making consumption and task success decisive for overall economics."
+      },
+      "sources": [
+        {
+          "label": "Mistral AI — Mistral 5",
+          "url": "https://mistral.ai/news/mistral-5"
+        }
+      ]
+    },
+    {
+      "id": "experiment-scope-review",
+      "target": "concept",
+      "kind": "decision",
+      "title": {
+        "de": "Freigabe nach einem Datenausschluss",
+        "en": "Approval after a data exclusion"
+      },
+      "question": {
+        "de": "Welche Entscheidung erhält die Aussagekraft des geplanten multimodalen Vergleichs?",
+        "en": "Which decision preserves the intended multimodal comparison?"
+      },
+      "takeaway": {
+        "de": "Erst die Wiederherstellung der Bildaufgaben erlaubt den ursprünglich geplanten Vergleich beider Modalitäten.",
+        "en": "Restoring the image tasks is necessary to support the originally intended comparison across both modalities."
+      },
+      "sources": [
+        {
+          "label": "OpenAI — Human oversight of AI research",
+          "url": "https://openai.com/index/human-oversight-of-ai-research"
+        }
+      ]
+    }
+  ]
+}

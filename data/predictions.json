@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-10-21",
+  "updated_at": "2026-12-21",
   "predictions": [
     {
       "id": "pred-kya-interoperability-2026-10",
@@ -92,9 +92,14 @@
               "url": "https://open-kya.github.io/kya-standard/"
             }
           ]
+        },
+        {
+          "date": "2026-12-21",
+          "note": "Open unchanged; no qualifying specification or pilot evidence retrieved.",
+          "sources": []
         }
       ],
-      "last_reviewed": "2026-10-21"
+      "last_reviewed": "2026-12-21"
     },
     {
       "id": "pred-deepseek-v41-evidence-2026-09",
@@ -180,9 +185,14 @@
           "date": "2026-10-21",
           "note": "Falsified unchanged: no newly verified evidence changes the deadline-specific assessment.",
           "sources": []
+        },
+        {
+          "date": "2026-12-21",
+          "note": "Falsified unchanged; later benchmark listings cannot establish September evidence.",
+          "sources": []
         }
       ],
-      "last_reviewed": "2026-10-21"
+      "last_reviewed": "2026-12-21"
     },
     {
       "id": "pred-china-hbm-pricing-q4",
@@ -203,7 +213,15 @@
           "date": "2026-09-10",
           "url": "https://www.reuters.com/world/asia-pacific/chinas-ai-chipmakers-raise-prices-high-bandwidth-memory-shortage-bites-2026-09-10/"
         }
-      ]
+      ],
+      "reviews": [
+        {
+          "date": "2026-12-21",
+          "note": "Open unchanged; no attributable Q4 accelerator pricing evidence.",
+          "sources": []
+        }
+      ],
+      "last_reviewed": "2026-12-21"
     },
     {
       "id": "pred-metr-anthropic-review-2026-10",
@@ -244,9 +262,14 @@
           "date": "2026-10-21",
           "note": "Open unchanged: targeted search did not establish material independent findings, and the October 31 deadline remains ahead.",
           "sources": []
+        },
+        {
+          "date": "2026-12-21",
+          "note": "Open unchanged; no independent incident review retrieved.",
+          "sources": []
         }
       ],
-      "last_reviewed": "2026-10-21"
+      "last_reviewed": "2026-12-21"
     },
     {
       "id": "pred-epd-independent-evidence-2026-10",
@@ -341,9 +364,14 @@
               "url": "https://community.intel.com/t5/Blogs/Tech-Innovation/Data-Center/Lowering-Multimodal-Inference-Cost-with-Heterogeneous-E-PD/post/1752499/jump-to/first-unread-message"
             }
           ]
+        },
+        {
+          "date": "2026-12-21",
+          "note": "Open unchanged; the speech-service optimization concerns a different technique.",
+          "sources": []
         }
       ],
-      "last_reviewed": "2026-10-21"
+      "last_reviewed": "2026-12-21"
     },
     {
       "id": "pred-us-duty-of-care-draft-2026-09",
@@ -475,9 +503,14 @@
               "url": "https://techcrunch.com/2026/10/20/anthropic-pitches-ai-safety-bill-that-may-block-a-model-if-50-people-could-be-killed"
             }
           ]
+        },
+        {
+          "date": "2026-12-21",
+          "note": "Open unchanged; neither draft details nor documented slippage were established.",
+          "sources": []
         }
       ],
-      "last_reviewed": "2026-10-21"
+      "last_reviewed": "2026-12-21"
     },
     {
       "id": "pred-openai-misalignment-disclosure-2026-10",
@@ -535,9 +568,14 @@
           "date": "2026-10-21",
           "note": "Confirmed unchanged; no verified new evidence warrants reassessment.",
           "sources": []
+        },
+        {
+          "date": "2026-12-21",
+          "note": "Confirmed unchanged; the oversight study addresses a separate question.",
+          "sources": []
         }
       ],
-      "last_reviewed": "2026-10-21"
+      "last_reviewed": "2026-12-21"
     },
     {
       "id": "pred-uae-ai-resilience-plan-2026-10",
@@ -575,9 +613,14 @@
           "date": "2026-10-21",
           "note": "Open unchanged; no relevant primary update was verified and October 31 remains ahead.",
           "sources": []
+        },
+        {
+          "date": "2026-12-21",
+          "note": "Open unchanged; no project-specific resilience update retrieved.",
+          "sources": []
         }
       ],
-      "last_reviewed": "2026-10-21"
+      "last_reviewed": "2026-12-21"
     },
     {
       "id": "pred-embedded-evaluator-details-2026-09",
@@ -700,9 +743,14 @@
           "date": "2026-10-21",
           "note": "Confirmed unchanged; today's architecture announcements do not alter evaluator-access evidence.",
           "sources": []
+        },
+        {
+          "date": "2026-12-21",
+          "note": "Confirmed unchanged; no relevant contradictory evidence.",
+          "sources": []
         }
       ],
-      "last_reviewed": "2026-10-21"
+      "last_reviewed": "2026-12-21"
     },
     {
       "id": "pred-sglang-cve-remediation-2026-09",
@@ -800,9 +848,14 @@
           "date": "2026-10-21",
           "note": "Falsified unchanged; no official remediation evidence was verified in this pass.",
           "sources": []
+        },
+        {
+          "date": "2026-12-21",
+          "note": "Falsified unchanged; no evidence revises the deadline assessment.",
+          "sources": []
         }
       ],
-      "last_reviewed": "2026-10-21"
+      "last_reviewed": "2026-12-21"
     },
     {
       "id": "pred-deepseek-alias-regression-2026-09",
@@ -2067,6 +2120,57 @@
       "confidence": "medium",
       "id": "pred-2026-10-21-105fdc845544",
       "created": "2026-10-21",
+      "status": "open",
+      "evidence": []
+    },
+    {
+      "prediction": "Through January 31, 2027 inclusive, Mistral's latest publicly documented effective standard API price list for both Mistral 5 Nano and Flash will price Flash output at least twice as high as Nano output per million tokens.",
+      "review_after": "2027-02-01",
+      "confirmation_criteria": [
+        "Use the latest official Mistral standard API price schedule effective by January 31, 2027 inclusive that establishes contemporaneous output prices for both variants in USD per million tokens. Confirm if Flash divided by Nano is greater than or equal to 2.0, including equality.",
+        "The latest effective schedule controls. For example, successive qualifying ratios of 1.8 and 2.0 confirm. Missing comparable effective prices, unresolved ordering or an unavailable current schedule is inconclusive. Future price announcements do not count."
+      ],
+      "falsification_criteria": [
+        "Use the latest official Mistral standard API price schedule effective by January 31, 2027 inclusive that establishes contemporaneous output prices for both variants in USD per million tokens. Falsify if Flash divided by Nano is strictly below 2.0.",
+        "The latest effective schedule controls. For example, successive qualifying ratios of 2.1 and 1.9 falsify. Missing comparable effective prices, unresolved ordering or an unavailable current schedule is inconclusive. Future price announcements do not count."
+      ],
+      "confidence": "medium",
+      "id": "pred-2026-12-21-90f498ba9806",
+      "created": "2026-12-21",
+      "status": "open",
+      "evidence": []
+    },
+    {
+      "prediction": "The first public AWS regional availability update after December 21, 2026 through February 28, 2027 inclusive containing a complete inventory of active geographic inference profiles for GLM 5.4 on Bedrock will include an actually usable Europe-only profile.",
+      "review_after": "2027-03-01",
+      "confirmation_criteria": [
+        "Use the first dated public AWS update after December 21, 2026 through February 28, 2027 inclusive with a complete inventory of active GLM 5.4 Bedrock geographic inference profiles. Confirm if it documents a currently invocable profile restricted to European processing Regions.",
+        "A planned launch does not establish access. No qualifying inventory, inaccessible evidence or ambiguous publication order is inconclusive. Later updates do not replace the first qualifying one."
+      ],
+      "falsification_criteria": [
+        "Use the first dated public AWS update after December 21, 2026 through February 28, 2027 inclusive with a complete inventory of active GLM 5.4 Bedrock geographic inference profiles. Falsify if that complete inventory excludes a currently invocable profile restricted to European processing Regions.",
+        "A planned launch does not establish access. No qualifying inventory, inaccessible evidence or ambiguous publication order is inconclusive. Later updates do not replace the first qualifying one."
+      ],
+      "confidence": "low",
+      "id": "pred-2026-12-21-460436bd40dd",
+      "created": "2026-12-21",
+      "status": "open",
+      "evidence": []
+    },
+    {
+      "prediction": "The first complete public OpenAI technical follow-up published after December 21, 2026 through March 31, 2027 inclusive that measures researchers’ recognition of decisions they personally rated most important in recent Codex research sessions will disclose both the participating researcher count and the question count for that subset in the study or its accompanying methods.",
+      "review_after": "2027-04-01",
+      "confirmation_criteria": [
+        "Use the first complete public OpenAI technical follow-up published after December 21, 2026 through March 31, 2027 inclusive that measures researchers’ recognition of decisions they personally rated most important in recent Codex research sessions. Confirm if the study or its accompanying methods explicitly reports both the participating researcher count and the question count for that subset.",
+        "Studies that do not measure recognition for this subset do not qualify. No qualifying study, incomplete access to the study or its accompanying methods, or unresolved publication order is inconclusive. Later studies do not replace the first qualifying study."
+      ],
+      "falsification_criteria": [
+        "Use the first complete public OpenAI technical follow-up published after December 21, 2026 through March 31, 2027 inclusive that measures researchers’ recognition of decisions they personally rated most important in recent Codex research sessions. Falsify if the complete study and its accompanying methods together omit at least one of the participating researcher count and the question count for that subset.",
+        "Studies that do not measure recognition for this subset do not qualify. No qualifying study, incomplete access to the study or its accompanying methods, or unresolved publication order is inconclusive. Later studies do not replace the first qualifying study."
+      ],
+      "confidence": "medium",
+      "id": "pred-2026-12-21-133d3768ff94",
+      "created": "2026-12-21",
       "status": "open",
       "evidence": []
     }

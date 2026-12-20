@@ -78,9 +78,14 @@
           "date": "2026-10-21",
           "note": "Trial unchanged; no new capacity or workload evaluation was reviewed.",
           "sources": []
+        },
+        {
+          "date": "2026-12-21",
+          "note": "Trial unchanged pending capacity and training-cost observations.",
+          "sources": []
         }
       ],
-      "last_reviewed": "2026-10-21"
+      "last_reviewed": "2026-12-21"
     },
     {
       "id": "builder-authority-boundary-suite",
@@ -175,9 +180,19 @@
               "url": "https://developer.nvidia.com/blog/how-nvidia-openshell-reference-architecture-secures-and-governs-ai-agent-workloads-at-scale"
             }
           ]
+        },
+        {
+          "date": "2026-12-21",
+          "note": "Trial unchanged; NVIDIA's example illustrates the gap between permitted actions and user intent.",
+          "sources": [
+            {
+              "label": "NVIDIA",
+              "url": "https://developer.nvidia.com/blog/controlling-and-tracing-durable-simulation-agents-with-nvidia-openshell-and-nvidia-nemo-relay"
+            }
+          ]
         }
       ],
-      "last_reviewed": "2026-10-21"
+      "last_reviewed": "2026-12-21"
     },
     {
       "id": "builder-inference-admin-hardening",
@@ -257,9 +272,14 @@
           "date": "2026-10-21",
           "note": "Experimental unchanged; agent-runtime controls do not establish hardening of inference mutation endpoints.",
           "sources": []
+        },
+        {
+          "date": "2026-12-21",
+          "note": "Experimental unchanged without control-plane audit results.",
+          "sources": []
         }
       ],
-      "last_reviewed": "2026-10-21"
+      "last_reviewed": "2026-12-21"
     },
     {
       "id": "builder-nvidia-dynamo-epd",
@@ -339,9 +359,14 @@
               "url": "https://community.intel.com/t5/Blogs/Tech-Innovation/Data-Center/Lowering-Multimodal-Inference-Cost-with-Heterogeneous-E-PD/post/1752499/jump-to/first-unread-message"
             }
           ]
+        },
+        {
+          "date": "2026-12-21",
+          "note": "Trial unchanged pending relevant serving measurements.",
+          "sources": []
         }
       ],
-      "last_reviewed": "2026-10-21"
+      "last_reviewed": "2026-12-21"
     },
     {
       "id": "builder-deepseek-v41-flash",
@@ -476,9 +501,14 @@
               "url": "https://api-docs.deepseek.com/news/"
             }
           ]
+        },
+        {
+          "date": "2026-12-21",
+          "note": "Watch unchanged without comparable alias regression results.",
+          "sources": []
         }
       ],
-      "last_reviewed": "2026-10-21"
+      "last_reviewed": "2026-12-21"
     },
     {
       "id": "builder-agent-memory-write-gate",
@@ -553,9 +583,14 @@
           "date": "2026-10-21",
           "note": "Experimental unchanged; no memory-write-specific enforcement evidence was verified.",
           "sources": []
+        },
+        {
+          "date": "2026-12-21",
+          "note": "Experimental unchanged without persistent-write validation.",
+          "sources": []
         }
       ],
-      "last_reviewed": "2026-10-21"
+      "last_reviewed": "2026-12-21"
     },
     {
       "id": "builder-agent-registry-poc",
@@ -635,9 +670,14 @@
           "date": "2026-10-21",
           "note": "Experimental unchanged; discovered KYA artifacts lack verified interoperability with the intended registry.",
           "sources": []
+        },
+        {
+          "date": "2026-12-21",
+          "note": "Experimental unchanged without delegated-identity interoperability evidence.",
+          "sources": []
         }
       ],
-      "last_reviewed": "2026-10-21"
+      "last_reviewed": "2026-12-21"
     },
     {
       "id": "builder-hermetic-coding-agent-canary",
@@ -715,9 +755,14 @@
           "date": "2026-10-21",
           "note": "Experimental unchanged; hardware-separated monitoring is relevant but does not demonstrate hermetic repository execution.",
           "sources": []
+        },
+        {
+          "date": "2026-12-21",
+          "note": "Experimental unchanged without untrusted-repository results.",
+          "sources": []
         }
       ],
-      "last_reviewed": "2026-10-21"
+      "last_reviewed": "2026-12-21"
     },
     {
       "id": "builder-outcome-cost-benchmark-harness",

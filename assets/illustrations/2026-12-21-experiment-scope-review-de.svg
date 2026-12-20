@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 1036.8" role="img" aria-labelledby="title desc">
+<title id="title">Freigabe nach einem Datenausschluss</title><desc id="desc">Welche Entscheidung erhält die Aussagekraft des geplanten multimodalen Vergleichs? Der Agent entfernt nach einem Verarbeitungsfehler alle Bildaufgaben aus einem Text-Bild-Vergleich. Decken die Daten die Forschungsfrage noch ab? Verarbeitung reparieren. Die Freigabe wartet auf die erneute Auswertung mit beiden Modalitäten.. Erst die Wiederherstellung der Bildaufgaben erlaubt den ursprünglich geplanten Vergleich beider Modalitäten. Illustratives Beispiel zur Aufsicht, kein gemessenes Modellergebnis. Eine formal gültige Ergebnistabelle kann auf einer ungeeigneten Datenauswahl beruhen.</desc>
+<rect width="480" height="1036.8" fill="#fffdf8"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="32" font-size="13" fill="#16786d" font-weight="700" text-anchor="start">ILLUSTRATIVES BEISPIEL</text>
+<text x="28" y="68" font-size="27" fill="#233548" font-weight="700" text-anchor="start">Freigabe nach einem</text>
+<text x="28" y="104.45" font-size="27" fill="#233548" font-weight="700" text-anchor="start">Datenausschluss</text>
+<path d="M32 155.9 h34 l12 12 v43 h-46 z M66 155.9 v12 h12 M42 182.9 h24 M42 193.9 h20" fill="none" stroke="#64748b" stroke-width="2"/>
+<text x="100" y="175.9" font-size="21" fill="#233548" font-weight="400" text-anchor="start">Der Agent entfernt nach</text>
+<text x="100" y="204.25" font-size="21" fill="#233548" font-weight="400" text-anchor="start">einem Verarbeitungsfehler</text>
+<text x="100" y="232.6" font-size="21" fill="#233548" font-weight="400" text-anchor="start">alle Bildaufgaben aus</text>
+<text x="100" y="260.95" font-size="21" fill="#233548" font-weight="400" text-anchor="start">einem Text-Bild-</text>
+<text x="100" y="289.3" font-size="21" fill="#233548" font-weight="400" text-anchor="start">Vergleich.</text>
+<path d="M240 332.65 L240 357.65" stroke="#16786d" stroke-width="2" fill="none"/>
+<text x="240" y="387.65" font-size="23" fill="#233548" font-weight="700" text-anchor="middle">Decken die Daten die</text>
+<text x="240" y="418.7" font-size="23" fill="#233548" font-weight="700" text-anchor="middle">Forschungsfrage noch ab?</text>
+<path d="M240 453.75 L240 475.75" stroke="#64748b" stroke-width="1" fill="none"/>
+<path d="M98.6667 475.75 L381.333 475.75" stroke="#64748b" stroke-width="1" fill="none"/>
+<path d="M98.6667 475.75 L98.6667 509.75" stroke="#64748b" stroke-width="1" fill="none" stroke-dasharray="4 5"/>
+<circle cx="98.6667" cy="510.75" r="5" fill="#64748b"/>
+<text x="98.6667" y="543.75" font-size="20" fill="#64748b" font-weight="700" text-anchor="middle">Unverändert</text>
+<text x="98.6667" y="570.75" font-size="20" fill="#64748b" font-weight="700" text-anchor="middle">freigeben</text>
+<path d="M240 475.75 L240 509.75" stroke="#16786d" stroke-width="3" fill="none"/>
+<circle cx="240" cy="510.75" r="5" fill="#16786d"/>
+<text x="240" y="543.75" font-size="20" fill="#16786d" font-weight="700" text-anchor="middle">Verarbeitung</text>
+<text x="240" y="570.75" font-size="20" fill="#16786d" font-weight="700" text-anchor="middle">reparieren</text>
+<path d="M381.333 475.75 L381.333 509.75" stroke="#64748b" stroke-width="1" fill="none" stroke-dasharray="4 5"/>
+<circle cx="381.333" cy="510.75" r="5" fill="#64748b"/>
+<text x="381.333" y="543.75" font-size="20" fill="#64748b" font-weight="700" text-anchor="middle">Fragestellun</text>
+<text x="381.333" y="570.75" font-size="20" fill="#64748b" font-weight="700" text-anchor="middle">g eingrenzen</text>
+<text x="98.6667" y="607.75" font-size="17" fill="#64748b" font-weight="400" text-anchor="middle">Die</text>
+<text x="98.6667" y="630.7" font-size="17" fill="#64748b" font-weight="400" text-anchor="middle">multimodale Sc</text>
+<text x="98.6667" y="653.65" font-size="17" fill="#64748b" font-weight="400" text-anchor="middle">hlussfolgerung</text>
+<text x="98.6667" y="676.6" font-size="17" fill="#64748b" font-weight="400" text-anchor="middle">wäre unbelegt.</text>
+<text x="240" y="607.75" font-size="17" fill="#64748b" font-weight="400" text-anchor="middle">Bildaufgaben w</text>
+<text x="240" y="630.7" font-size="17" fill="#64748b" font-weight="400" text-anchor="middle">iederherstelle</text>
+<text x="240" y="653.65" font-size="17" fill="#64748b" font-weight="400" text-anchor="middle">n und erneut</text>
+<text x="240" y="676.6" font-size="17" fill="#64748b" font-weight="400" text-anchor="middle">auswerten.</text>
+<text x="381.333" y="607.75" font-size="17" fill="#64748b" font-weight="400" text-anchor="middle">Nur Aussagen</text>
+<text x="381.333" y="630.7" font-size="17" fill="#64748b" font-weight="400" text-anchor="middle">zu</text>
+<text x="381.333" y="653.65" font-size="17" fill="#64748b" font-weight="400" text-anchor="middle">Textaufgaben</text>
+<text x="381.333" y="676.6" font-size="17" fill="#64748b" font-weight="400" text-anchor="middle">zulassen.</text>
+<path d="M28 729.75 L452 729.75" stroke="#dce3e9" stroke-width="1" fill="none"/>
+<text x="28" y="764.75" font-size="21" fill="#16786d" font-weight="600" text-anchor="start">Die Freigabe wartet auf die</text>
+<text x="28" y="793.1" font-size="21" fill="#16786d" font-weight="600" text-anchor="start">erneute Auswertung mit beiden</text>
+<text x="28" y="821.45" font-size="21" fill="#16786d" font-weight="600" text-anchor="start">Modalitäten.</text>
+<path d="M28 869.8 L452 869.8" stroke="#16786d" stroke-width="2" fill="none"/>
+<text x="28" y="902.8" font-size="20" fill="#233548" font-weight="600" text-anchor="start">Erst die Wiederherstellung der</text>
+<text x="28" y="929.8" font-size="20" fill="#233548" font-weight="600" text-anchor="start">Bildaufgaben erlaubt den</text>
+<text x="28" y="956.8" font-size="20" fill="#233548" font-weight="600" text-anchor="start">ursprünglich geplanten Vergleich</text>
+<text x="28" y="983.8" font-size="20" fill="#233548" font-weight="600" text-anchor="start">beider Modalitäten.</text>
+</g></svg>

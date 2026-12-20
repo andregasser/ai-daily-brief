@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 777.85" role="img" aria-labelledby="title desc">
+<title id="title">Mistral 5 pricing side by side</title><desc id="desc">How does moving from Nano to Flash change list prices across token types? Total / active parameters: Nano — 95 / 7B, Flash — 422 / 24B; Input: Nano — $0.105, Flash — $0.21; Cached input: Nano — $0.0125, Flash — $0.025; Output: Nano — $0.30, Flash — $0.60. Flash costs exactly twice as much as Nano for each token type, making consumption and task success decisive for overall economics. Published preview prices in US dollars per million tokens and parameter counts in billions. Actual token consumption, retries and self-hosting costs are excluded.</desc>
+<rect width="480" height="777.85" fill="#fffdf8"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="32" font-size="13" fill="#16786d" font-weight="700" text-anchor="start">SIDE BY SIDE</text>
+<text x="28" y="68" font-size="27" fill="#233548" font-weight="700" text-anchor="start">Mistral 5 pricing side by side</text>
+<text x="28" y="119.45" font-size="20" fill="#233548" font-weight="700" text-anchor="start">Nano</text>
+<text x="240" y="119.45" font-size="20" fill="#233548" font-weight="700" text-anchor="start">Flash</text>
+<path d="M28 164.45 L452 164.45" stroke="#dce3e9" stroke-width="1" fill="none"/>
+<text x="28" y="192.45" font-size="17" fill="#16786d" font-weight="700" text-anchor="start">Total / active parameters</text>
+<text x="28" y="225.4" font-size="19" fill="#233548" font-weight="400" text-anchor="start">95 / 7B</text>
+<text x="240" y="225.4" font-size="19" fill="#233548" font-weight="400" text-anchor="start">422 / 24B</text>
+<path d="M28 276.05 L452 276.05" stroke="#dce3e9" stroke-width="1" fill="none"/>
+<text x="28" y="304.05" font-size="17" fill="#16786d" font-weight="700" text-anchor="start">Input</text>
+<text x="28" y="337" font-size="19" fill="#233548" font-weight="400" text-anchor="start">$0.105</text>
+<text x="240" y="337" font-size="19" fill="#233548" font-weight="400" text-anchor="start">$0.21</text>
+<path d="M28 387.65 L452 387.65" stroke="#dce3e9" stroke-width="1" fill="none"/>
+<text x="28" y="415.65" font-size="17" fill="#16786d" font-weight="700" text-anchor="start">Cached input</text>
+<text x="28" y="448.6" font-size="19" fill="#233548" font-weight="400" text-anchor="start">$0.0125</text>
+<text x="240" y="448.6" font-size="19" fill="#233548" font-weight="400" text-anchor="start">$0.025</text>
+<path d="M28 499.25 L452 499.25" stroke="#dce3e9" stroke-width="1" fill="none"/>
+<text x="28" y="527.25" font-size="17" fill="#16786d" font-weight="700" text-anchor="start">Output</text>
+<text x="28" y="560.2" font-size="19" fill="#233548" font-weight="400" text-anchor="start">$0.30</text>
+<text x="240" y="560.2" font-size="19" fill="#233548" font-weight="400" text-anchor="start">$0.60</text>
+<path d="M28 610.85 L452 610.85" stroke="#16786d" stroke-width="2" fill="none"/>
+<text x="28" y="643.85" font-size="20" fill="#233548" font-weight="600" text-anchor="start">Flash costs exactly twice as much as</text>
+<text x="28" y="670.85" font-size="20" fill="#233548" font-weight="600" text-anchor="start">Nano for each token type, making</text>
+<text x="28" y="697.85" font-size="20" fill="#233548" font-weight="600" text-anchor="start">consumption and task success</text>
+<text x="28" y="724.85" font-size="20" fill="#233548" font-weight="600" text-anchor="start">decisive for overall economics.</text>
+</g></svg>

@@ -1,0 +1,178 @@
+[
+  {
+    "id": "mistral-preview-economics",
+    "target": "story-3",
+    "kind": "matrix",
+    "title": {
+      "de": "Mistral 5 im direkten Kostenvergleich",
+      "en": "Mistral 5 pricing side by side"
+    },
+    "question": {
+      "de": "Wie verändert sich der Listenpreis beim Wechsel von Nano zu Flash je nach Tokenart?",
+      "en": "How does moving from Nano to Flash change list prices across token types?"
+    },
+    "caption": {
+      "de": "Veröffentlichte Vorabpreise in US-Dollar pro Million Token und Parameterzahlen in Milliarden. Tatsächlicher Tokenverbrauch, Wiederholungen und Eigenbetriebskosten sind nicht erfasst.",
+      "en": "Published preview prices in US dollars per million tokens and parameter counts in billions. Actual token consumption, retries and self-hosting costs are excluded."
+    },
+    "takeaway": {
+      "de": "Flash kostet bei jeder der drei Tokenarten genau doppelt so viel wie Nano, weshalb die Wirtschaftlichkeit vom Verbrauch und Aufgabenerfolg abhängt.",
+      "en": "Flash costs exactly twice as much as Nano for each token type, making consumption and task success decisive for overall economics."
+    },
+    "columns": [
+      {
+        "de": "Nano",
+        "en": "Nano"
+      },
+      {
+        "de": "Flash",
+        "en": "Flash"
+      }
+    ],
+    "rows": [
+      {
+        "label": {
+          "de": "Parameter gesamt / aktiv",
+          "en": "Total / active parameters"
+        },
+        "cells": [
+          {
+            "de": "95 / 7 Mrd.",
+            "en": "95 / 7B"
+          },
+          {
+            "de": "422 / 24 Mrd.",
+            "en": "422 / 24B"
+          }
+        ]
+      },
+      {
+        "label": {
+          "de": "Eingabe",
+          "en": "Input"
+        },
+        "cells": [
+          {
+            "de": "0,105 USD",
+            "en": "$0.105"
+          },
+          {
+            "de": "0,21 USD",
+            "en": "$0.21"
+          }
+        ]
+      },
+      {
+        "label": {
+          "de": "Eingabe aus Cache",
+          "en": "Cached input"
+        },
+        "cells": [
+          {
+            "de": "0,0125 USD",
+            "en": "$0.0125"
+          },
+          {
+            "de": "0,025 USD",
+            "en": "$0.025"
+          }
+        ]
+      },
+      {
+        "label": {
+          "de": "Ausgabe",
+          "en": "Output"
+        },
+        "cells": [
+          {
+            "de": "0,30 USD",
+            "en": "$0.30"
+          },
+          {
+            "de": "0,60 USD",
+            "en": "$0.60"
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Mistral AI — Mistral 5",
+        "url": "https://mistral.ai/news/mistral-5"
+      }
+    ]
+  },
+  {
+    "id": "experiment-scope-review",
+    "target": "concept",
+    "kind": "decision",
+    "example": true,
+    "title": {
+      "de": "Freigabe nach einem Datenausschluss",
+      "en": "Approval after a data exclusion"
+    },
+    "question": {
+      "de": "Welche Entscheidung erhält die Aussagekraft des geplanten multimodalen Vergleichs?",
+      "en": "Which decision preserves the intended multimodal comparison?"
+    },
+    "caption": {
+      "de": "Illustratives Beispiel zur Aufsicht, kein gemessenes Modellergebnis. Eine formal gültige Ergebnistabelle kann auf einer ungeeigneten Datenauswahl beruhen.",
+      "en": "Illustrative oversight example, not a measured model result. A structurally valid results table can be based on an unsuitable data selection."
+    },
+    "takeaway": {
+      "de": "Erst die Wiederherstellung der Bildaufgaben erlaubt den ursprünglich geplanten Vergleich beider Modalitäten.",
+      "en": "Restoring the image tasks is necessary to support the originally intended comparison across both modalities."
+    },
+    "input": {
+      "de": "Der Agent entfernt nach einem Verarbeitungsfehler alle Bildaufgaben aus einem Text-Bild-Vergleich.",
+      "en": "After a processing failure, the agent removes every image task from a text-and-image comparison."
+    },
+    "question_label": {
+      "de": "Decken die Daten die Forschungsfrage noch ab?",
+      "en": "Do the data still cover the research question?"
+    },
+    "outcomes": [
+      {
+        "label": {
+          "de": "Unverändert freigeben",
+          "en": "Approve unchanged"
+        },
+        "detail": {
+          "de": "Die multimodale Schlussfolgerung wäre unbelegt.",
+          "en": "The multimodal conclusion would lack support."
+        }
+      },
+      {
+        "label": {
+          "de": "Verarbeitung reparieren",
+          "en": "Repair processing"
+        },
+        "detail": {
+          "de": "Bildaufgaben wiederherstellen und erneut auswerten.",
+          "en": "Restore image tasks and rerun evaluation."
+        }
+      },
+      {
+        "label": {
+          "de": "Fragestellung eingrenzen",
+          "en": "Narrow the question"
+        },
+        "detail": {
+          "de": "Nur Aussagen zu Textaufgaben zulassen.",
+          "en": "Limit conclusions to text tasks."
+        }
+      }
+    ],
+    "selected": 1,
+    "result": {
+      "de": "Die Freigabe wartet auf die erneute Auswertung mit beiden Modalitäten.",
+      "en": "Approval waits for a fresh evaluation covering both modalities."
+    },
+    "sources": [
+      {
+        "label": "OpenAI — Human oversight of AI research",
+        "url": "https://openai.com/index/human-oversight-of-ai-research"
+      }
+    ]
+  }
+]

@@ -1111,6 +1111,39 @@
         "de": "briefings/2026-10-21-de.html",
         "en": "briefings/2026-10-21-en.html"
       }
+    },
+    {
+      "id": "decision-level-oversight",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "title": {
+        "de": "Aufsicht auf der Ebene einzelner Entscheidungen",
+        "en": "Decision-level oversight"
+      },
+      "summary": {
+        "de": "Ein Forschungsteam hält fest, welche Wahl ein Agent getroffen hat, welche Alternativen bestanden und wie diese Wahl die Aussage eines Experiments verändert. So lässt sich gezielt prüfen, ob die verantwortliche Person die Konsequenzen versteht.",
+        "en": "A research team records which choice an agent made, what alternatives existed and how the choice changes the meaning of an experiment. This makes it possible to assess whether the accountable person understands the consequences."
+      },
+      "tags": [
+        "human-oversight",
+        "research-automation",
+        "evaluation"
+      ],
+      "storylines": [
+        "ai-rd-automation",
+        "benchmark-integrity"
+      ],
+      "sources": [
+        "https://openai.com/index/human-oversight-of-ai-research"
+      ],
+      "related_concepts": [
+        "permission-versus-preference",
+        "provenance-not-authorship"
+      ],
+      "briefing": {
+        "de": "briefings/2026-12-21-de.html",
+        "en": "briefings/2026-12-21-en.html"
+      }
     }
   ]
 }

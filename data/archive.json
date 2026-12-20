@@ -1,5 +1,30 @@
 [
   {
+    "date": "2026-12-21",
+    "de": "briefings/2026-12-21-de.html",
+    "en": "briefings/2026-12-21-en.html",
+    "headline": {
+      "de": "Wenn der Agent entscheidet, was ein Experiment misst",
+      "en": "When the agent decides what an experiment measures"
+    },
+    "tags": [
+      "OpenAI",
+      "Codex",
+      "human-oversight",
+      "Mistral-5",
+      "NVIDIA",
+      "GLM-5.4",
+      "Amazon-Bedrock",
+      "CUDA-graphs",
+      "search-privacy",
+      "Digital-Markets-Act"
+    ],
+    "concept": {
+      "de": "Aufsicht auf der Ebene einzelner Entscheidungen",
+      "en": "Decision-level oversight"
+    }
+  },
+  {
     "date": "2026-10-21",
     "de": "briefings/2026-10-21-de.html",
     "en": "briefings/2026-10-21-en.html",

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-10-21",
+  "updated_at": "2026-12-21",
   "claims": [
     {
       "id": "2026-09-10-kya-joint-framework",
@@ -6831,6 +6831,299 @@
         "This is editorial synthesis, not a measured deployment trend; hardware dependencies, compatibility gaps and site readiness may offset integration savings."
       ],
       "date": "2026-10-21"
+    },
+    {
+      "id": "2026-12-21-3d552dd2fac3",
+      "claim": "OpenAI's December 18 study used a prompted classifier on 150,000 internal context windows from April 1 through November 30. Excluding bulk workflows, November Codex research-design decisions were 16× April levels against 8× traffic.",
+      "evidence_state": "vendor_claim",
+      "entities": [
+        "OpenAI",
+        "Codex"
+      ],
+      "storyline": "ai-rd-automation",
+      "support": [
+        {
+          "role": "primary_research",
+          "name": "OpenAI oversight study",
+          "url": "https://openai.com/index/human-oversight-of-ai-research"
+        }
+      ],
+      "contradictions": [
+        "Classifier accuracy and detailed exclusions are unavailable in the excerpt. The context-window count is not the survey sample size."
+      ],
+      "date": "2026-12-21"
+    },
+    {
+      "id": "2026-12-21-d2c8f2538d0a",
+      "claim": "OpenAI researchers correctly answered 51% of multiple-choice questions about recent Codex actions for decisions they personally rated most important, against a 33% random baseline for those questions.",
+      "evidence_state": "vendor_claim",
+      "entities": [
+        "OpenAI",
+        "Codex"
+      ],
+      "storyline": "ai-rd-automation",
+      "support": [
+        {
+          "role": "primary_research",
+          "name": "OpenAI oversight study",
+          "url": "https://openai.com/index/human-oversight-of-ai-research"
+        }
+      ],
+      "contradictions": [
+        "Participant and question counts are missing from the excerpt. Recognition does not establish research errors or worsening comprehension over time."
+      ],
+      "date": "2026-12-21"
+    },
+    {
+      "id": "2026-12-21-fb379d00b043",
+      "claim": "OpenAI describes five decision levels and undisclosed changes involving removal of all multimodal pretraining data and alteration of an RL reward. Highest-level judgments were rare, most choices unlikely to change core findings, and some employees reported oversight benefits.",
+      "evidence_state": "vendor_claim",
+      "entities": [
+        "OpenAI",
+        "Codex"
+      ],
+      "storyline": "ai-rd-automation",
+      "support": [
+        {
+          "role": "primary_research",
+          "name": "OpenAI oversight study",
+          "url": "https://openai.com/index/human-oversight-of-ai-research"
+        }
+      ],
+      "contradictions": [
+        "The two consequential examples do not establish their prevalence."
+      ],
+      "date": "2026-12-21"
+    },
+    {
+      "id": "2026-12-21-8d5534b0f7b0",
+      "claim": "Diffio reports median local runtime for one minute of input falling from 16.445 to 12.916 seconds, a 3.529-second reduction of about 21% relative to baseline local transcription, alignment and generation time, excluding storage, scoring and gateway, on one RTX PRO 6000 Blackwell with PyTorch 2.9 and CUDA 12.8.",
+      "evidence_state": "vendor_claim",
+      "entities": [
+        "Diffio",
+        "PyTorch",
+        "NVIDIA"
+      ],
+      "storyline": "agent-economics",
+      "support": [
+        {
+          "role": "primary_engineering_report",
+          "name": "Diffio on PyTorch Blog",
+          "url": "https://pytorch.org/blog/capturing-a-diffusion-trajectory-in-a-cuda-graph-inside-a-running-speech-service"
+        }
+      ],
+      "contradictions": [
+        "Timing repetition count is unspecified. One GPU type, model and evaluation set do not establish deployed latency savings."
+      ],
+      "date": "2026-12-21"
+    },
+    {
+      "id": "2026-12-21-a66a81127bf0",
+      "claim": "Diffio reports matching decoded PCM on all 232 clips with frozen transcripts. Cross-thread alignment disrupted capture. Its configuration used thread-local checks, private buffers, one scheduler and external random noise. Broader compilation cost about 117 seconds initially and 62 seconds for a new shape.",
+      "evidence_state": "vendor_claim",
+      "entities": [
+        "Diffio",
+        "PyTorch"
+      ],
+      "storyline": "benchmark-integrity",
+      "support": [
+        {
+          "role": "primary_engineering_report",
+          "name": "Diffio on PyTorch Blog",
+          "url": "https://pytorch.org/blog/capturing-a-diffusion-trajectory-in-a-cuda-graph-inside-a-running-speech-service"
+        }
+      ],
+      "contradictions": [
+        "Thread-local checks do not ensure safe buffer sharing. Broader compilation did not establish complete-request savings."
+      ],
+      "date": "2026-12-21"
+    },
+    {
+      "id": "2026-12-21-3add6e9bd707",
+      "claim": "Mistral released Nano and Flash previews December 17 with 95B/7B and 422B/24B total/active parameters respectively. Pretraining involved NVIDIA's Nemotron team and Mistral handled post-training. Weights and access are listed via Hugging Face, OpenRouter, Mistral and paid Vibe accounts.",
+      "evidence_state": "confirmed_primary",
+      "entities": [
+        "Mistral AI",
+        "NVIDIA",
+        "Mistral 5 Nano",
+        "Mistral 5 Flash"
+      ],
+      "storyline": "ai-stack-verticalization",
+      "support": [
+        {
+          "role": "primary_announcement",
+          "name": "Mistral 5 release",
+          "url": "https://mistral.ai/news/mistral-5"
+        }
+      ],
+      "contradictions": [
+        "The supplied excerpt does not specify a configuration for Mistral's single-Hopper Nano claim."
+      ],
+      "date": "2026-12-21"
+    },
+    {
+      "id": "2026-12-21-2c4f2bb80a2b",
+      "claim": "Mistral lists preview input/cached input/output prices per million tokens of $0.105/$0.0125/$0.30 for Nano and $0.21/$0.025/$0.60 for Flash. The modified MIT-derived Mistral Ecosystem Open-Weight 5 license includes commercial restrictions.",
+      "evidence_state": "confirmed_primary",
+      "entities": [
+        "Mistral AI",
+        "Mistral 5 Nano",
+        "Mistral 5 Flash"
+      ],
+      "storyline": "agent-economics",
+      "support": [
+        {
+          "role": "primary_announcement",
+          "name": "Mistral pricing and licensing",
+          "url": "https://mistral.ai/news/mistral-5"
+        }
+      ],
+      "contradictions": [
+        "Exact commercial thresholds are unavailable in the excerpt."
+      ],
+      "date": "2026-12-21"
+    },
+    {
+      "id": "2026-12-21-634168765d0c",
+      "claim": "Mistral's Intelligence Index v5.0.2 chart lists Nano at 35.6, Flash at 40.4, DeepSeek V4.1 Flash 1214 at 40.6 and Kimi K3.1 Pro at 46.5.",
+      "evidence_state": "vendor_claim",
+      "entities": [
+        "Mistral AI",
+        "DeepSeek",
+        "Kimi"
+      ],
+      "storyline": "benchmark-integrity",
+      "support": [
+        {
+          "role": "primary_vendor_comparison",
+          "name": "Mistral model comparison",
+          "url": "https://mistral.ai/news/mistral-5"
+        }
+      ],
+      "contradictions": [
+        "The vendor chart does not establish cost per successful business task."
+      ],
+      "date": "2026-12-21"
+    },
+    {
+      "id": "2026-12-21-993ff50779cd",
+      "claim": "Google's December 18 account of July EEA search-sharing measures describes a three-related-query session cap, removal of the longest 5% of all queries per language, and a prior-13-month threshold of 50 signed-in users per word and personal-information string, retaining qualifying query text unchanged. It describes geographic aggregation using 1,000 people per area/day/language/device type and five interaction-time ranges.",
+      "evidence_state": "vendor_claim",
+      "entities": [
+        "Google Research",
+        "European Commission"
+      ],
+      "storyline": "ai-platform-regulation",
+      "support": [
+        {
+          "role": "primary_research",
+          "name": "Google Research search-data assessment",
+          "url": "https://research.google/blog/why-europes-search-data-sharing-mandate-puts-users-privacy-at-risk"
+        }
+      ],
+      "contradictions": [
+        "The Commission decision was unavailable for direct comparison with Google's description."
+      ],
+      "date": "2026-12-21"
+    },
+    {
+      "id": "2026-12-21-7867c28dc11e",
+      "claim": "Google identifies direct disclosure, metadata inference, linked queries and external joins as residual privacy risks that AI could make cheaper to exploit.",
+      "evidence_state": "vendor_claim",
+      "entities": [
+        "Google Research",
+        "European Commission"
+      ],
+      "storyline": "ai-platform-regulation",
+      "support": [
+        {
+          "role": "primary_research",
+          "name": "Google Research search-data assessment",
+          "url": "https://research.google/blog/why-europes-search-data-sharing-mandate-puts-users-privacy-at-risk"
+        }
+      ],
+      "contradictions": [
+        "Synthetic illustration, commercial interest and unavailable independent exposure measurements limit population-level conclusions. No Commission response is supplied."
+      ],
+      "date": "2026-12-21"
+    },
+    {
+      "id": "2026-12-21-5a4c8120225a",
+      "claim": "AWS announced general availability of GLM 5.4 on Bedrock for eligible enterprise customers on December 4 via Global or US cross-Region profiles. Its December 18 technical walkthrough describes managed pay-per-token access from supported source Regions using Chat Completions, Responses, Converse or Invoke. Global can route worldwide and US stays in supported US Regions.",
+      "evidence_state": "confirmed_primary",
+      "entities": [
+        "AWS",
+        "Amazon Bedrock",
+        "Z.ai",
+        "GLM 5.4"
+      ],
+      "storyline": "agent-economics",
+      "support": [
+        {
+          "role": "primary_technical_guide",
+          "name": "AWS December 18 GLM 5.4 technical walkthrough",
+          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock"
+        },
+        {
+          "role": "primary_announcement",
+          "name": "AWS December 4 GLM 5.4 general availability announcement",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-glm-5-4/"
+        }
+      ],
+      "contradictions": [
+        "Source Region alone does not determine the processing geography."
+      ],
+      "date": "2026-12-21"
+    },
+    {
+      "id": "2026-12-21-2003dbb992fe",
+      "claim": "AWS says GLM 5.4 adds image and video input over 5.3, attributes a twice-executed shared 28-layer block to Z.ai, and states that Z.ai cannot access prompts, completions or logs.",
+      "evidence_state": "vendor_claim",
+      "entities": [
+        "AWS",
+        "Z.ai",
+        "GLM 5.4"
+      ],
+      "storyline": "ai-stack-verticalization",
+      "support": [
+        {
+          "role": "primary_announcement",
+          "name": "AWS GLM 5.4 model and data handling description",
+          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock"
+        }
+      ],
+      "contradictions": [
+        "AWS describes model-specific abuse and CSAM detection exceptions to zero operator access. No independent latency, quality or cost comparison is supplied."
+      ],
+      "date": "2026-12-21"
+    },
+    {
+      "id": "2026-12-21-11d9279ef1a2",
+      "claim": "OpenAI's recognition study and NVIDIA's reference workflow linking agent calls, permissions and scene changes suggest measuring human understanding alongside execution records as an emerging oversight practice.",
+      "evidence_state": "early_signal",
+      "entities": [
+        "OpenAI",
+        "NVIDIA",
+        "OpenShell",
+        "NeMo Relay"
+      ],
+      "storyline": "agent-security",
+      "support": [
+        {
+          "role": "primary_research",
+          "name": "OpenAI oversight study",
+          "url": "https://openai.com/index/human-oversight-of-ai-research"
+        },
+        {
+          "role": "primary_engineering_report",
+          "name": "NVIDIA simulation-agent reference workflow",
+          "url": "https://developer.nvidia.com/blog/controlling-and-tracing-durable-simulation-agents-with-nvidia-openshell-and-nvidia-nemo-relay"
+        }
+      ],
+      "contradictions": [
+        "The reference workflow does not establish better human comprehension or widespread adoption. The proposed review design is editorial guidance."
+      ],
+      "date": "2026-12-21"
     }
   ]
 }

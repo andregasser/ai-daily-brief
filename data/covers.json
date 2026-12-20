@@ -205,5 +205,15 @@
       "de": "NVIDIA verlagert Agentenkontrolle in eine separate Hardware-Vertrauensdomäne und Infrastrukturintegration in die Fabrik. TorchTPU und Voxtral 3 senken andere Integrationshürden; keine dieser Ankündigungen ersetzt den Nachweis im konkreten Betrieb.",
       "en": "NVIDIA moves agent controls into a separate hardware trust domain and infrastructure integration into the factory. TorchTPU and Voxtral 3 lower other integration barriers; none of these announcements replaces evidence from the intended operating environment."
     }
+  },
+  "2026-12-21": {
+    "kicker": {
+      "de": "Die Leitgeschichte",
+      "en": "The lead story"
+    },
+    "deck": {
+      "de": "OpenAI misst, wie gut Forschende Entscheidungen ihrer Agenten nachvollziehen können. Mistral und AWS erweitern die Modellauswahl, während ein Praxisbericht von Diffio zeigt, wie präzise sich ein Leistungsgewinn eingrenzen lässt.",
+      "en": "OpenAI measures how well researchers can reconstruct their agents’ decisions. Mistral and AWS expand model choices, while a Diffio engineering report shows how precisely a performance gain can be defined."
+    }
   }
 }
