@@ -72,3 +72,9 @@ cat "/srv/data/ai-daily-brief/runs/metrics/$(TZ=Europe/Zurich date +%F).json"
 Im einzelnen Lauf liegt eine Kopie unter `.ai-daily/diagnostics/token-usage.json`. Der Generierungsstatus sagt nichts über das spätere Rendering oder die Veröffentlichung aus. Cache-Tokens sind in der Eingabe und Reasoning-Tokens in der Ausgabe enthalten. Die Summe ist Eingabe plus Ausgabe. Bei fehlenden Angaben steht `null` bzw. `?`. Bei `complete: false` sind die gemeldeten Summen unvollständig. Das ist keine Abrechnung des ChatGPT-Kontingents. Laufende und frühere Versuche ohne Monitoring werden nicht nachträglich erfasst.
 
 Unter `stages` stehen je Aufruf die Anzahl der übergebenen Quellenauszüge (`evidence_pages`) und die Zeichenanzahl ihrer Texte (`evidence_chars`). Die Konsole zeigt für Entwurf und Review zusätzlich die Werte vor der Auswahl. Die Zeichenanzahl umfasst nur die Auszüge, keine weiteren Anweisungen oder Websuchergebnisse.
+
+## Tagescache für Quellenauszüge
+
+Der Starter speichert erfolgreich geladene Artikelauszüge in `/srv/data/ai-daily-brief/runs/evidence.sqlite3`. Vorschau und reguläre Läufe teilen sich den Cache. Beim ersten Zugriff nach Mitternacht in der konfigurierten Zeitzone werden ältere Auszüge entfernt. Änderungen am selben Artikel können deshalb bis zum nächsten Tag fehlen. Die RSS-Feeds werden weiterhin bei jeder neuen Vorbereitung abgefragt.
+
+Die Konsole meldet pro Abrufgruppe die Anzahl neuer Abrufe, wiederverwendeter Auszüge und vorübergehend ausgesetzter Abrufe. HTTP 403 pausiert die URL für 30 Minuten, HTTP 429 die Domain. Bereits laufende Anfragen werden nicht abgebrochen. Bei zwei Fehlern oder einem HTTP 429 innerhalb von sechs Stunden erhält die Domain niedrigere Priorität. Codex erhält diese Hinweise unter `recent_fetch_problems`. Fehler und pausierte Abrufe zählen nie als Beleg.

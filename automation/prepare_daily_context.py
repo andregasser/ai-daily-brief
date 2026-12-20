@@ -28,8 +28,10 @@ from pathlib import Path
 from typing import Any
 
 try:
+    from .evidence_cache import retrieval_warnings
     from .fetch_evidence import prefetch
 except ImportError:
+    from evidence_cache import retrieval_warnings
     from fetch_evidence import prefetch
 
 
@@ -437,6 +439,7 @@ def build(run_date: str, output_dir: Path) -> None:
         temporary.replace(target)
     evidence = prefetch(candidates, research["manual_checks"], checkpoint=checkpoint)
     (output_dir / "evidence.json").write_text(json.dumps(evidence, ensure_ascii=False) + "\n", encoding="utf-8")
+    research["recent_fetch_problems"] = retrieval_warnings()
     research["watch_themes"] = re.findall(r"^    title: (.+)$", (ROOT / "config/research_watches.yaml").read_text(), re.MULTILINE)
     if date.fromisoformat(run_date).weekday() == 6:
         # The weekly synthesis gets real week's audits, not just today's stories.
