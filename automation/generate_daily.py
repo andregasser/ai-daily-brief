@@ -160,7 +160,7 @@ def evidence_stats(pages):
             "evidence_chars": sum(len(p.get("text", "")) for p in pages)}
 
 
-def select_evidence(stage, pages, dossier, research, draft=None):
+def select_evidence(stage, pages, dossier, research, draft=None, *, review_checks=()):
     """Filter prompt excerpts only. Validation and the retrieval audit use all pages."""
     stories = dossier.get("stories", [])
     required = {canonical_url(url) for url in all_source_urls(dossier)}
@@ -173,6 +173,7 @@ def select_evidence(stage, pages, dossier, research, draft=None):
                 protected.add(canonical_url(item["url"]))
         checks = draft["research_audit"].get("initial_review_source_checks", [])
         protected.update(canonical_url(check["url"]) for check in checks)
+        protected.update(canonical_url(check["url"]) for check in review_checks)
 
     selected, matched = [], set()
     for page in pages:
@@ -390,7 +391,11 @@ def review_evidence(checks, evidence, output):
     return pages
 
 
-def repair_draft(client, instructions, inputs, brief, issues, *, new_sources=False):
+def citation_urls(pages):
+    return {url for page in pages for url in (page["url"], page.get("final_url", page["url"]))}
+
+
+def repair_draft(client, instructions, inputs, brief, issues, *, new_sources=False, research=None):
     prompt = instructions + """\nREPAIR MODE overrides the complete-draft output instruction above.
 Return only JSON {"changes":[{"op":"replace","path":"/field/0/subfield","value":...}]}.
 Use 1–40 JSON Pointer operations (add, replace, remove) addressing the supplied draft.
@@ -405,7 +410,7 @@ Coverage is already in draft.research_audit.source_coverage for editorial repair
     # Only editorial review runs after schema validation. Structural errors need the full schema.
     focused = None
     if new_sources:
-        print("Full repair allows citations from newly retrieved review pages", flush=True)
+        print("Targeted repair skipped to allow citations from newly retrieved review pages", flush=True)
     elif "independent_source_checks" in inputs:
         focused = repair_context.focused_inputs(brief, issues, inputs["evidence"],
                                                 inputs["independent_source_checks"], inputs.get("dossier"))
@@ -417,7 +422,7 @@ Coverage is already in draft.research_audit.source_coverage for editorial repair
         repair_context.validate_patch(patch, focused["editable_paths"])
     else:
         pages = [page for page in inputs["evidence"] if page["status"] == "ok" and page.get("text")]
-        allowed = {url for page in pages for url in (page["url"], page.get("final_url", page["url"]))}
+        allowed = citation_urls(pages)
         allowed_keys = {canonical_url(url) for url in allowed}
         full["evidence"] = pages
         full["allowed_citation_urls"] = sorted(allowed)
@@ -450,11 +455,26 @@ If a proposed source is unavailable, narrow or remove the unsupported claim. Nev
 an unrelated URL. This rule takes precedence over requests to cite unavailable review pages.
 Attribute disputed details to the available source and leave unresolved points open. Never report
 an unavailable source as verified. Python maintains the retrieval log separately."""
-        print(f"Repair using full context with {len(pages)} retrieved pages", flush=True)
-        patch = client.call("repair", prompt, full, seconds=240)
+        # Choose the packet before spending the single first-round repair call.
+        packet = full
+        if "independent_source_checks" in full and repair_context.can_compact(brief, issues):
+            selected = select_evidence("repair", pages, inputs.get("dossier", {}), research or {}, brief,
+                                       review_checks=full["independent_source_checks"])
+            if len(selected) < len(pages):
+                allowed = citation_urls(selected)
+                packet = {**full, "evidence": selected, "allowed_citation_urls": sorted(allowed)}
+                print(f"Compact repair: {len(selected)}/{len(pages)} pages, {prompt_chars(prompt, packet)} "
+                      f"vs {prompt_chars(prompt, full)} characters with full context", flush=True)
+        if packet is full:
+            print(f"Repair using full context with {len(pages)} retrieved pages", flush=True)
+        patch = client.call("repair", prompt, packet, seconds=240, search=False)
     corrected = apply_repairs(brief, patch)
     if not focused:
         align_retrieved_sources(corrected, allowed)
+        if packet is not full:
+            sent = {canonical_url(url) for url in allowed}
+            if any(canonical_url(url) not in sent for url in all_source_urls(corrected)):
+                raise ValueError("Compact repair cited a source outside the supplied excerpts")
     return corrected
 
 
@@ -671,7 +691,7 @@ Copy every source URL verbatim from the supplied dossier or evidence."""
         repair_inputs["independent_source_checks"] = checks
         original = brief
         first_issues = review["issues"]
-        brief = repair_draft(client, instructions, repair_inputs, brief, first_issues,
+        brief = repair_draft(client, instructions, repair_inputs, brief, first_issues, research=research,
                              new_sources=any(page["status"] == "ok" for page in extra))
         # Preserve the actual first review evidence even if the recheck returns different excerpts.
         brief["research_audit"]["initial_review_source_checks"] = checks

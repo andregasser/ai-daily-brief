@@ -97,6 +97,16 @@ def source_urls(block):
             for source in block.get(field, []) if isinstance(source, dict) and source.get("url")}
 
 
+def can_compact(brief, issues):
+    """Keep all evidence for unstructured findings or unknown draft locations."""
+    locations = text_locations(brief)
+    return bool(issues) and all(
+        isinstance(issue, dict) and issue.get("paths")
+        and all(pointer(path) in locations for path in issue["paths"])
+        for issue in issues
+    )
+
+
 def single_forecast_scope(brief, paths):
     """Paths already resolve to editable text. Require a criterion and one matching forecast."""
     indices = {path.split("/")[2] for path in paths if path.startswith("/predictions/")}
