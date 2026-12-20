@@ -68,7 +68,7 @@ class EvidenceSelectionTests(unittest.TestCase):
         self.assertEqual(calls["research"], pages)
         self.assertEqual(calls["draft"], pages[:1])
         self.assertEqual(calls["review"], pages[:4])
-        self.assertEqual(calls["repair"], pages)
+        self.assertEqual(calls["repair"], pages[:-1])
         self.assertEqual(calls["review_repaired"], pages[:3] + pages[4:6])
         self.assertEqual(len(audit["retrieval"]), len(pages))
         self.assertEqual(audit["retrieval"][-1]["error"], "HTTP 403")

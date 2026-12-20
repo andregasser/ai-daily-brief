@@ -264,6 +264,66 @@ class PipelineTests(unittest.TestCase):
         subprocess.run([sys.executable, str(self.path / "automation/validate_daily.py"), "2026-09-30"], check=True, capture_output=True)
         self.assertEqual(json.loads((self.path / "data/latest.json").read_text())["date"], "2026-09-30")
 
+    @patch("automation.generate_daily.prefetch")
+    def test_review_discoveries_need_local_evidence_before_citation(self, fetch):
+        self.prepare_inputs()
+        blocked = "https://apnews.com/article/" + "a" * 32
+        discovered = "https://example.org/analysis"
+        checks = [{"url": url, "excerpt": "Independent check", "assessment": "Check scope"}
+                  for url in (blocked, discovered, discovered + "/")]
+        path = self.path / "evidence.json"
+        generate_daily.write(path, json.loads(path.read_text()) +
+                             [{"url": blocked, "status": "error", "error": "HTTP 403"}])
+        fetch.return_value = [{"url": discovered, "status": "ok", "text": "Retrieved analysis"}]
+
+        class Client:
+            def call(_, stage, instructions, inputs, **kwargs):
+                if stage == "research":
+                    return {"publish": True, "stories": [{"id": "s", "sources": [{"url": URL}]}]}
+                if stage == "draft":
+                    return brief()
+                if stage == "review":
+                    return {"approved": False, "issues": ["Add corroboration"], "source_checks": checks}
+                if stage == "repair":
+                    self.assertEqual(set(inputs["allowed_citation_urls"]), {URL, discovered})
+                    self.assertNotIn(checks[0], inputs["independent_source_checks"])
+                    self.assertTrue(all(p["status"] == "ok" for p in inputs["evidence"]))
+                    return {"changes": [{"op": "add", "path": "/sections/0/stories/0/sources/1",
+                                         "value": {"label": "Analysis", "url": discovered}}]}
+                self.assertIn(fetch.return_value[0], inputs["evidence"])
+                return {"approved": True, "issues": [], "previous_issues_resolved": True, "checks": ["OK"]}
+
+        generate_daily.generate("2026-09-30", self.path, Client())
+        fetch.assert_called_once_with([{"url": discovered}], [])
+        audit = json.loads((self.path / "daily-brief.json").read_text())["research_audit"]
+        self.assertEqual([p["status"] for p in audit["retrieval"]], ["ok", "error", "ok"])
+        self.assertEqual(audit["initial_review_source_checks"], checks)
+        urls = json.loads((self.path / "provenance.json").read_text())["retrieved_urls"]
+        self.assertEqual(set(urls), {URL, discovered})
+
+    @patch("automation.generate_daily.prefetch")
+    def test_failed_review_discovery_cannot_be_added_by_repair(self, fetch):
+        self.prepare_inputs()
+        blocked = "https://example.org/unavailable"
+        fetch.return_value = [{"url": blocked, "status": "error", "error": "HTTP 403"}]
+
+        class Client:
+            def call(_, stage, instructions, inputs, **kwargs):
+                if stage == "research":
+                    return {"publish": True}
+                if stage == "draft":
+                    return brief()
+                if stage == "review":
+                    return {"approved": False, "issues": ["Add citation"], "source_checks": [{"url": blocked}]}
+                self.assertEqual(stage, "repair")
+                self.assertNotIn(blocked, inputs["allowed_citation_urls"])
+                return {"changes": [{"op": "replace", "path": "/sections/0/stories/0/sources/0/url",
+                                     "value": blocked}]}
+
+        with self.assertRaisesRegex(ValueError, "Unretrieved citation URLs"):
+            generate_daily.generate("2026-09-30", self.path, Client())
+        self.assertFalse((self.path / "daily-brief.json").exists())
+
     def test_repair_retains_supplementary_review_evidence(self):
         self.prepare_inputs()
         gap = "Five excerpts were truncated. No further retrieval was performed."

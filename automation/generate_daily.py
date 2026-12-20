@@ -287,6 +287,8 @@ never request decorative graphics to fill a slot. Reject misleading scales or un
 You have at most THREE web calls to independently retrieve missing material source passages. Batch URLs
 and questions, prioritizing precise figures, availability and legal claims not covered by supplied excerpts.
 Record source_checks with exact supporting excerpts, their original URLs and what they substantiate.
+Include every suggested new citation in source_checks. If a source cannot be retrieved locally,
+allow a correction that removes or narrows the unsupported claim instead of requiring its URL.
 Distinguish checks of supplied excerpts from independent retrieval in each assessment.
 Coverage gaps describe the original research stage only. Check later evidence separately.
 Do not treat a local HTTP fetch failure as proof the separate web search failed to retrieve the page.
@@ -336,6 +338,26 @@ def apply_repairs(brief, patch):
     return result
 
 
+def review_evidence(checks, evidence, output):
+    """Review discoveries need the same bounded retrieval as research discoveries."""
+    attempted = {canonical_url(url) for page in evidence
+                 for url in (page["url"], page.get("final_url", page["url"]))}
+    pending = []
+    for check in checks:
+        url = check["url"]
+        key = canonical_url(url)
+        if key not in attempted:
+            pending.append({"url": url})
+            attempted.add(key)
+    if not pending:
+        return []
+    pages = prefetch(pending, [])
+    write(output / "review-evidence.json", pages)
+    count = sum(page["status"] == "ok" for page in pages)
+    print(f"Review sources: retrieved {count}/{len(pending)} new pages", flush=True)
+    return pages
+
+
 def repair_draft(client, instructions, inputs, brief, issues):
     prompt = instructions + """\nREPAIR MODE overrides the complete-draft output instruction above.
 Return only JSON {"changes":[{"op":"replace","path":"/field/0/subfield","value":...}]}.
@@ -361,9 +383,25 @@ Coverage is already in draft.research_audit.source_coverage for editorial repair
         patch = client.call("repair", repair_context.PROMPT, focused, seconds=240)
         repair_context.validate_patch(patch, focused["editable_paths"])
     else:
-        print("Repair using full context", flush=True)
+        pages = [page for page in inputs["evidence"] if page["status"] == "ok" and page.get("text")]
+        allowed = {url for page in pages for url in (page["url"], page.get("final_url", page["url"]))}
+        allowed_keys = {canonical_url(url) for url in allowed}
+        full["evidence"] = pages
+        full["allowed_citation_urls"] = sorted(allowed)
+        if "independent_source_checks" in full:
+            full["independent_source_checks"] = [
+                check for check in full["independent_source_checks"] if canonical_url(check["url"]) in allowed_keys]
+        prompt += """
+CITATION RULE: Use only exact URLs from allowed_citation_urls in sources and support.
+Review suggestions, failed retrieval logs and URLs in prose do not grant citation permission.
+If a proposed source is unavailable, narrow or remove the unsupported claim. Never substitute
+an unrelated URL. Keep the retrieval log intact and describe any remaining limitation."""
+        print(f"Repair using full context with {len(pages)} retrieved pages", flush=True)
         patch = client.call("repair", prompt, full, seconds=240)
-    return apply_repairs(brief, patch)
+    corrected = apply_repairs(brief, patch)
+    if not focused:
+        align_retrieved_sources(corrected, allowed)
+    return corrected
 
 
 def generate(run_date, output, client):
@@ -483,17 +521,26 @@ Copy every source URL verbatim from the supplied dossier or evidence."""
         if repaired:
             raise ValueError("Review rejected repaired draft; previous edition retained")
         checks = review.get("source_checks", [])
+        extra = review_evidence(checks, evidence, output)
+        # Keep the original research evidence separate from later review retrievals.
+        evidence = [*evidence, *extra]
+        known_urls.update(url for page in extra if page["status"] == "ok"
+                          for url in (page["url"], page.get("final_url", page["url"])))
         repair_inputs = {k: v for k, v in draft_inputs.items() if k != "coverage"}
+        repair_inputs["evidence"] = evidence
         repair_inputs["independent_source_checks"] = checks
         original = brief
         first_issues = review["issues"]
         brief = repair_draft(client, instructions, repair_inputs, brief, first_issues)
         # Preserve the actual first review evidence even if the recheck returns different excerpts.
         brief["research_audit"]["initial_review_source_checks"] = checks
+        brief["research_audit"]["retrieval"] = [
+            {k: v for k, v in page.items() if k != "text"} for page in evidence]
         validate_draft(brief, run_date, known_urls)
         recheck = REVIEW + """\nRE-REVIEW: No new retrieval. Use draft.research_audit.initial_review_source_checks
 for supplementary evidence provided to the writer during repair. These may include checks of supplied
-excerpts as well as independent retrieval. Verify the repaired claims against those records and the
+excerpts as well as independent retrieval. Only successful retrieval records allow citations.
+A failed source check can justify removing a claim, never adding that URL. Verify repairs against the
 original evidence. Check all previous issues and any new material problems caused by the corrections.
 Report discrepancies in issues. Do not repeat unchanged source_checks.
 Include previous_issues_resolved (boolean) in the JSON. Set it true only if ALL previous issues
