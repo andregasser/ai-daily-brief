@@ -49,7 +49,8 @@ class SecondRepairTests(unittest.TestCase):
     def call(self, stage, instructions, inputs, **kwargs):
         self.assertNotIn(stage, self.calls)
         self.calls[stage] = inputs
-        if stage in ("repair_second", "review_final"):
+        if stage in ("review_repaired", "repair_second", "review_final"):
+            self.assertNotIn("at most ONE web tool call", instructions)
             self.assertFalse(kwargs["search"])
         return self.responses[stage]
 

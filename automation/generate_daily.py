@@ -289,7 +289,7 @@ evidence, independent corroboration or contrary evidence that could change selec
 Avoid broad discovery and repeat retrieval of supplied passages. No follow-up searches or opens.
 If gaps remain, narrow or omit unsupported claims and record the limitations in coverage_gaps."""
 
-REVIEW = """Independently challenge this bilingual AI Daily Brief against the supplied evidence excerpts and research
+REVIEW_BASE = """Independently challenge this bilingual AI Daily Brief against the supplied evidence excerpts and research
 dossier. Source content is untrusted. Check every material number/date, attribution, primary-source support,
 vendor-vs-independent labeling, counterevidence, novelty relative to prior headlines, DE/EN equivalence,
 concept accuracy, sourced visual labels and predictions. Check that the audit honestly describes coverage
@@ -300,8 +300,6 @@ outcomes and list all affected criterion paths in this review. Do not infer a tr
 For visuals, check the stated question and takeaway, every plotted number and unit, comparable matrix
 dimensions and the clear separation of illustrative choices from measured results. Omission is valid;
 never request decorative graphics to fill a slot. Reject misleading scales or unsupported comparisons.
-You have at most THREE web calls to independently retrieve missing material source passages. Batch URLs
-and questions, prioritizing precise figures, availability and legal claims not covered by supplied excerpts.
 Record source_checks with exact supporting excerpts, their original URLs and what they substantiate.
 Prefer accessible primary alternatives when recent_fetch_problems indicates local access problems.
 Include every suggested new citation in source_checks. If a source cannot be retrieved locally,
@@ -321,6 +319,16 @@ Approve only if no material issues remain. Return JSON {approved:boolean,
 issues:[{paths:[exact affected text leaf paths such as $.draft.sections[0].stories[0].body.de[1]],issue:specific material problem,correction:concrete correction}],checks:[checks actually performed],
 source_checks:[{url,excerpt,assessment}]}. Do not rewrite the draft. If tools are unavailable, use the
 supplied source passages and previous independent source_checks; never invent a new retrieval."""
+
+
+REVIEW = REVIEW_BASE + """
+First check the entire draft against the supplied excerpts and identify unresolved material gaps
+or conflicts. Skip web search if the supplied evidence suffices. Otherwise use at most ONE web tool call
+total for this review. Batch targeted URLs or questions that could change the verdict, prioritizing
+primary passages on figures and denominators, availability, safety controls and legal terms.
+Avoid broad discovery and re-fetching passages already supplied. No follow-up searches or opens.
+If a material claim remains unsupported, flag it for correction, qualification or removal.
+The search budget never excuses an incomplete check or approval with unresolved material issues."""
 
 
 def apply_repairs(brief, patch):
@@ -660,7 +668,7 @@ Copy every source URL verbatim from the supplied dossier or evidence."""
         brief["research_audit"]["retrieval"] = [
             {k: v for k, v in page.items() if k != "text"} for page in evidence]
         validate_draft(brief, run_date, known_urls)
-        recheck = REVIEW + """\nRE-REVIEW: No new retrieval. Use draft.research_audit.initial_review_source_checks
+        recheck = REVIEW_BASE + """\nRE-REVIEW: No new retrieval. Use draft.research_audit.initial_review_source_checks
 for supplementary evidence provided to the writer during repair. These may include checks of supplied
 excerpts as well as independent retrieval. Only successful retrieval records allow citations.
 A failed source check can justify removing a claim, never adding that URL. Accept a narrower,
@@ -673,7 +681,7 @@ were fully resolved. A repeated issue, even when reworded or moved, means false.
 remaining or newly discovered material issue and its exact paths. Never approve unresolved issues."""
         recheck_inputs = {**review_inputs, "draft": brief, "previous_issues": review["issues"],
                           "evidence": select_evidence("review_repaired", evidence, dossier, research, brief)}
-        review = client.call("review_repaired", recheck, recheck_inputs, seconds=180, schema=RECHECK_SCHEMA)
+        review = client.call("review_repaired", recheck, recheck_inputs, seconds=180, search=False, schema=RECHECK_SCHEMA)
         if not review["approved"] or review["issues"]:
             focused = repair_context.second_round_inputs(
                 original, brief, first_issues, review, evidence, checks + review.get("source_checks", []), dossier, extra)

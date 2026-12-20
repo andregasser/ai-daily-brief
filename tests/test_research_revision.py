@@ -49,7 +49,9 @@ class ResearchRevisionTests(unittest.TestCase):
         self.assertFalse(revision.kwargs["search"])
         self.assertFalse(draft.kwargs.get("search", False))
         self.assertTrue(review.kwargs["search"])
-        self.assertIn("at most THREE web calls", review.args[1])
+        self.assertIn("at most ONE web tool call", review.args[1])
+        self.assertIn("Skip web search if the supplied evidence suffices", review.args[1])
+        self.assertNotIn("at most THREE", review.args[1])
         packet = calls[1].args[2]
         self.assertNotIn("previous_dossier", packet)
         self.assertNotIn("context", packet)
