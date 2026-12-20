@@ -213,8 +213,10 @@ sources:[{label,url,role}], caveats}], why, counterevidence, builder_action}], r
 concept:{title, explanation, sources:[{label,url}]}, continuity_reviews:[{kind,id,assessment,sources:[{label,url}]}],
 watch_hits:[string], coverage_gaps:[string], emerging_signal:string, weekly_assessment:string}.
 This is an internal handoff, not the finished article. Target 1200 words; never exceed 1800 words
-or 18000 characters including JSON and URLs. Return compact JSON without indentation. For each story,
-keep at most three material facts with the sources needed to establish them; put related caveats together
+or 18000 characters including JSON and URLs. Return compact JSON without indentation.
+For percentages, record the measured denominator, subset and exclusions when known.
+If the excerpt omits them, flag the uncertainty and avoid broader interpretations.
+For each story, keep at most three material facts with the sources needed to establish them; put related caveats together
 and avoid repeating a caveat across fields. Keep why, changed and builder_action to one short sentence each.
 Keep each continuity assessment to one sentence and cite new evidence only when relevant; an unchanged
 item still needs its supplied ID and an honest assessment. Do not omit due items to meet the budget.
@@ -237,9 +239,10 @@ never request decorative graphics to fill a slot. Reject misleading scales or un
 You have at most THREE web calls to independently retrieve missing material source passages. Batch URLs
 and questions, prioritizing precise figures, availability and legal claims not covered by supplied excerpts.
 Record source_checks with exact supporting excerpts, their original URLs and what they substantiate.
-An earlier source_checks record is evidence from an independent web check, not a claim of full-page review.
+Distinguish checks of supplied excerpts from independent retrieval in each assessment.
+Coverage gaps describe the original research stage only. Check later evidence separately.
 Do not treat a local HTTP fetch failure as proof the separate web search failed to retrieve the page.
-Use supplied coverage for feed failures; page fetch outcomes and feed fetch outcomes are distinct.
+Use draft.research_audit.source_coverage for feed failures; page fetch outcomes and feed fetch outcomes are distinct.
 Prior continuity status is historical, not newly verified; lack of evidence is inconclusive, not falsification.
 omitted_context counts records OMITTED from the compact packet, not records included or reviewed.
 Only block for material factual, evidence, translation or publication-contract defects. Optional enrichment,
@@ -292,7 +295,9 @@ Return only changed values, never the full draft. Preserve all unaffected fields
 Object add/replace sets a property, including a missing property. Array add inserts at an existing index
 or appends at index equal to array length; array replace/remove requires an existing index.
 Do not emit temporary edits, cancellations or whitespace typos in paths. Escape / as ~1 and ~ as ~0.
-Fix all supplied issues, keeping both languages consistent and every claim grounded in the dossier."""
+Fix all supplied issues in both languages. Independent source checks supplied with review issues
+may supplement the original dossier. Update dependent claims, caveats and audit entries consistently.
+Coverage is already in draft.research_audit.source_coverage for editorial repairs."""
     patch = client.call("repair", prompt, {**inputs, "draft": brief, "issues": issues}, seconds=240)
     return apply_repairs(brief, patch)
 
@@ -389,7 +394,9 @@ Copy every source URL verbatim from the supplied dossier or evidence."""
     # Review the metadata that will actually be published. Do not replace the
     # reviewed continuity observations with unreviewed dossier text afterwards.
     brief["research_audit"].update(date=run_date, source_coverage=research["coverage"],
-        coverage_gaps=dossier.get("coverage_gaps", []), continuity_reviews=dossier.get("continuity_reviews", []),
+        coverage_gaps=[f"Initial research only (before independent review): {gap}"
+                       for gap in dossier.get("coverage_gaps", [])],
+        continuity_reviews=dossier.get("continuity_reviews", []),
         selection={"selected_stories": sum(len(section['stories']) for section in brief['sections']), "rejections": dossier.get('rejected', [])},
         counterevidence=[{'story_id': story['id'], 'assessment': story.get('counterevidence', '')} for story in dossier.get('stories', [])],
         watch_hits=dossier.get('watch_hits', []),
@@ -398,18 +405,27 @@ Copy every source URL verbatim from the supplied dossier or evidence."""
                            'basis': spec['caption'], 'sources': spec['sources']} for spec in brief['visuals']],
         retrieval=[{k: v for k, v in item.items() if k != "text"} for item in evidence],
         omitted_context=context.get("omitted_context", {}), model="Codex (ChatGPT, CLI default)")
-    review_inputs = {"draft": brief, "dossier": dossier, "evidence": evidence, "context": context, "coverage": research["coverage"]}
+    # Python owns review provenance, including when resuming a saved draft.
+    brief["research_audit"].pop("initial_review_source_checks", None)
+    review_inputs = {"draft": brief, "dossier": dossier, "evidence": evidence, "context": context}
     review = client.call("review", REVIEW, review_inputs, seconds=360, search=True, schema=REVIEW_SCHEMA)
     if not review["approved"] or review["issues"]:
         if repaired:
             raise ValueError("Review rejected repaired draft; previous edition retained")
-        brief = repair_draft(client, instructions, {**draft_inputs, "independent_source_checks": review.get("source_checks", [])}, brief, review["issues"])
+        checks = review.get("source_checks", [])
+        repair_inputs = {k: v for k, v in draft_inputs.items() if k != "coverage"}
+        repair_inputs["independent_source_checks"] = checks
+        brief = repair_draft(client, instructions, repair_inputs, brief, review["issues"])
+        # Preserve the actual first review evidence even if the recheck returns different excerpts.
+        brief["research_audit"]["initial_review_source_checks"] = checks
         validate_draft(brief, run_date, known_urls)
-        recheck = REVIEW + """\nRE-REVIEW: The previous independent review already performed the listed web checks.
-Check that every previous issue is resolved and that corrections introduced no new material problem.
-Use the previous review's source checks and findings for unchanged claims; do not repeat discovery or
-claim new retrieval. Assess the corrected draft rather than the unchanged research dossier."""
-        review = client.call("review_repaired", recheck, {**review_inputs, "draft": brief, "previous_review": review}, seconds=180, schema=REVIEW_SCHEMA)
+        recheck = REVIEW + """\nRE-REVIEW: No new retrieval. Use draft.research_audit.initial_review_source_checks
+for supplementary evidence provided to the writer during repair. These may include checks of supplied
+excerpts as well as independent retrieval. Verify the repaired claims against those records and the
+original evidence. Check all previous issues and any new material problems caused by the corrections.
+Report discrepancies in issues. Do not repeat unchanged source_checks."""
+        recheck_inputs = {**review_inputs, "draft": brief, "previous_issues": review["issues"]}
+        review = client.call("review_repaired", recheck, recheck_inputs, seconds=180, schema=REVIEW_SCHEMA)
     if not review["approved"] or review["issues"]:
         raise ValueError("Material review issues remain; previous edition retained")
     audit = brief["research_audit"]

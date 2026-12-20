@@ -264,6 +264,45 @@ class PipelineTests(unittest.TestCase):
         subprocess.run([sys.executable, str(self.path / "automation/validate_daily.py"), "2026-09-30"], check=True, capture_output=True)
         self.assertEqual(json.loads((self.path / "data/latest.json").read_text())["date"], "2026-09-30")
 
+    def test_repair_retains_supplementary_review_evidence(self):
+        self.prepare_inputs()
+        gap = "Five excerpts were truncated. No further retrieval was performed."
+        checks = [{"url": URL, "excerpt": "51% of attempted questions",
+                   "assessment": "Independent retrieval clarified the denominator."}]
+        issues = ["Limit the percentage to attempted questions"]
+        calls = []
+
+        class Client:
+            def call(_, stage, instructions, inputs, **kwargs):
+                calls.append(stage)
+                if stage == "research":
+                    return {"publish": True, "coverage_gaps": [gap]}
+                if stage == "draft":
+                    return brief()
+                audit = inputs["draft"]["research_audit"]
+                self.assertNotIn("coverage", inputs)
+                self.assertIn("source_coverage", audit)
+                self.assertIn("before independent review", audit["coverage_gaps"][0])
+                if stage == "review":
+                    return {"approved": False, "issues": issues, "checks": ["Methodology"],
+                            "source_checks": checks}
+                if stage == "repair":
+                    self.assertEqual(inputs["independent_source_checks"], checks)
+                    return {"changes": [{"op": "replace", "path": "/research_audit/claims/0/claim",
+                                         "value": "51% of attempted questions"}]}
+                self.assertFalse(kwargs.get("search"))
+                self.assertEqual(inputs["previous_issues"], issues)
+                self.assertEqual(audit["initial_review_source_checks"], checks)
+                self.assertEqual(audit["claims"][0]["claim"], checks[0]["excerpt"])
+                return {"approved": True, "issues": [], "checks": ["Corrected"], "source_checks": []}
+
+        generate_daily.generate("2026-09-30", self.path, Client())
+        self.assertEqual(calls, ["research", "draft", "review", "repair", "review_repaired"])
+        audit = json.loads((self.path / "daily-brief.json").read_text())["research_audit"]
+        self.assertEqual(audit["initial_review_source_checks"], checks)
+        self.assertIn(gap, audit["coverage_gaps"][0])
+        self.assertEqual(audit["red_team_report"]["source_checks"], [])
+
     def test_published_continuity_keeps_reviewed_corrections(self):
         self.prepare_inputs()
         class Client:
