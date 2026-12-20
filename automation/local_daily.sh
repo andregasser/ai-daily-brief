@@ -12,6 +12,7 @@ unset OPENAI_API_KEY CODEX_API_KEY
 export TZ="${BRIEF_TZ:-Europe/Zurich}"
 date_key=$(date +%F)
 state="${BRIEF_STATE_DIR:-$root/.ai-daily}"
+export BRIEF_METRICS_DIR="$state/metrics"
 output="$state/$date_key"
 mkdir -p "$output"
 exec 9>"$state/daily.lock"

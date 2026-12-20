@@ -58,3 +58,15 @@ Prüfe mit `timedatectl` die Zeitzone des Hosts. Für einen Ubuntu-Host mit Euro
 ```
 
 Die Logdatei auf dem Host bleibt nach dem Entfernen des Containers bestehen. Sie muss bei Bedarf separat rotiert werden. Zum Abschalten die Cronzeile entfernen. Der bisherige API-Zeitplan auf GitHub bleibt aktiv, bis er dort deaktiviert oder ersetzt wird.
+
+## Tokenverbrauch prüfen
+
+Nach jeder Codex-Phase zeigt die Konsole Laufzeit, Eingabe, Cache, Ausgabe, Reasoning und abgeschlossene Websuchaktionen. Am Ende der Generierung folgt die Summe des aktuellen Versuchs. Das Monitoring benötigt keinen zusätzlichen Modellaufruf.
+
+Die Tagesdatei enthält unter `runs` alle gemessenen Versuche einschließlich Vorschauen und Fehlversuchen. Der Schlüssel entspricht dem Namen des jeweiligen Laufverzeichnisses. `totals` auf oberster Ebene summiert die gemeldeten Werte des Tages. Bei einer Wiederaufnahme zählen nur neu ausgeführte Phasen.
+
+```bash
+cat "/srv/data/ai-daily-brief/runs/metrics/$(TZ=Europe/Zurich date +%F).json"
+```
+
+Im einzelnen Lauf liegt eine Kopie unter `.ai-daily/diagnostics/token-usage.json`. Der Generierungsstatus sagt nichts über das spätere Rendering oder die Veröffentlichung aus. Cache-Tokens sind in der Eingabe und Reasoning-Tokens in der Ausgabe enthalten. Die Summe ist Eingabe plus Ausgabe. Bei fehlenden Angaben steht `null` bzw. `?`. Bei `complete: false` sind die gemeldeten Summen unvollständig. Das ist keine Abrechnung des ChatGPT-Kontingents. Laufende und frühere Versuche ohne Monitoring werden nicht nachträglich erfasst.
