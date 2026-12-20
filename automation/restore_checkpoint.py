@@ -46,7 +46,7 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, default=Path(".ai-daily"))
     args = parser.parse_args()
     restored = restore(args.source, args.output, args.run_date)
-    print("Restored completed editorial phases" if restored else "No reusable checkpoint; preparing fresh evidence")
+    print("Restored completed editorial phases" if restored else "No reusable checkpoint")
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as handle:
             handle.write(f"restored={str(restored).lower()}\n")

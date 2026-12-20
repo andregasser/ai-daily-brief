@@ -20,10 +20,18 @@ def run(name: str, command: list[str], timeout: float, output: Path) -> int:
     target = output / f"{name}.timing.json"
     target.write_text(json.dumps(record) + "\n")
     print(f"Starting {name}; wall-clock limit {timeout:g}s", flush=True)
-    with (output / f"{name}.log").open("w") as log:
+    path = output / f"{name}.log"
+    with path.open("w") as log, path.open("rb") as progress:
         process = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
         try:
-            code = process.wait(timeout=timeout)
+            while True:
+                try:
+                    code = process.wait(timeout=min(1, max(0, started + timeout - time.monotonic())))
+                    break
+                except subprocess.TimeoutExpired:
+                    if time.monotonic() >= started + timeout:
+                        raise
+                    print(progress.read().decode(errors="replace"), end="", flush=True)
             record["status"] = "success" if code == 0 else "failed"
         except subprocess.TimeoutExpired:
             record["status"] = "timeout"
@@ -37,8 +45,7 @@ def run(name: str, command: list[str], timeout: float, output: Path) -> int:
         finally:
             record.update(elapsed_seconds=round(time.monotonic() - started, 3), exit_code=process.returncode)
             target.write_text(json.dumps(record, indent=2) + "\n")
-    # Only our fixed commands use this wrapper. API code never logs credentials.
-    print((output / f"{name}.log").read_text(), end="", flush=True)
+        print(progress.read().decode(errors="replace"), end="", flush=True)
     print(json.dumps(record), flush=True)
     return code
 
@@ -48,12 +55,12 @@ def summary(output: Path) -> str:
     for path in sorted(output.glob("*.timing.json")):
         data = json.loads(path.read_text())
         rows.append(f"| {data['stage']} | {data['status']} | {data.get('elapsed_seconds', 'interrupted')} |")
-    events = output / "api-events.jsonl"
+    events = output / "codex-events.jsonl"
     if events.exists():
         for line in events.read_text().splitlines():
             record = json.loads(line)
             if record["status"] in {"completed", "failed"}:
-                rows.append(f"| API: {record['stage']} | {record['status']} | {record.get('elapsed_seconds', '?')} |")
+                rows.append(f"| Codex: {record['stage']} | {record['status']} | {record.get('elapsed_seconds', '?')} |")
     return "\n".join(rows) + "\n"
 
 

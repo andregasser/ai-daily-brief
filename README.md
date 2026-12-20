@@ -72,32 +72,41 @@ The site intentionally separates presentation from generated briefing content so
 
 ## Automated publishing
 
-`.github/workflows/ai-daily-brief-runner.yml` starts the daily run at 07:00 Europe/Zurich, with CET/CEST handling. GitHub scheduling and runner queues may delay the start. The ordinary end-to-end target is 5–10 minutes; this is a target to measure, not an SLA.
+For a dedicated Ubuntu host, see the [Docker Compose and cron setup](deploy/README.md).
 
-The fixed stages are:
+Editorial work runs locally using [Codex CLI with ChatGPT sign-in](https://learn.chatgpt.com/docs/auth). GitHub receives generated files only. There is no API-key fallback. Codex usage counts against the account's plan limits. Keep the login on a trusted machine and never commit or upload its credentials.
 
-1. `prepare_daily_context.py`: parallel feed collection, 50 candidates interleaved by source, up to 24 public page excerpts with twelve workers, and a historical packet capped at 18,000 characters. The coverage window starts at the previous edition. The stage has a 90-second wall-clock limit; blocked sources are recorded.
-2. `generate_daily.py`: direct Responses API calls using **GPT-6.1 Sol / medium** for research (150 seconds, up to three web-tool calls), bilingual writing (up to 240 seconds, no tools), and independent review (90 seconds, up to three targeted web-tool calls). These limits draw from the same 450-second budget; they are not additive runtime allowances. A shared allowance caps web calls at six. Up to 24 newly cited pages are fetched in parallel after research, and both writer and reviewer receive the resulting source text and actual coverage records. The reviewer records excerpts from its own targeted checks; a re-review uses those records without additional tools. At most one repair and re-review are allowed within a shared 450-second editorial deadline. API output-token caps and no automatic transport retries prevent open-ended sessions. No model-generated code is executed.
-3. `render_daily.py --approved`: validate the schema, citations and review; render HTML and language-specific SVG diagrams; update metadata, concepts, evidence and predictions while preserving history. Continuity reviews append observations, without silently overwriting old status/criteria. Source observation counts come from the actual collector.
-4. `validate_daily.py` and the existing DE/EN browser checks gate publication in a separate job. Only successful runs from `main` commit generated content. A manually dispatched branch run validates a preview without publishing it.
+### Local setup
 
-Changes to the pipeline on `main` also trigger one run, making fixes immediately measurable; generated-content commits do not retrigger generation.
+Use Bash, flock, Git, Python 3.11+ and a recent Codex CLI (flags tested with 0.179.0). From the project root, run the following commands under the account that will run the scheduler.
 
-Repository setup still requires only the Actions secret `OPENAI_API_KEY`. It is supplied only to the API step. The old Codex Action, sandbox configuration and compressed payload runner are no longer used for generation. Their historical files remain in the repository.
+```bash
+python3 -m venv .ai-daily/venv
+source .ai-daily/venv/bin/activate
+python3 -m pip install -r automation/requirements.txt
+codex login  # select ChatGPT if not signed in yet
+codex login status
+python3 -m unittest discover -s tests
+automation/local_daily.sh
+```
 
-Every run uploads `daily-brief-diagnostics-<run-id>` with per-stage timings/logs, public evidence excerpts, partial model outputs, final response statuses and token usage, even when a stage fails. API credentials and request headers are not stored. The GitHub job summary lists measured stage durations. Diagnostics are retained for seven days. Failures preserve the last published edition; an existing valid edition is skipped rather than regenerated.
+The last command uses live feeds and Codex quota. It creates an isolated copy of the local project files, prints its path and leaves the result there for inspection. No push occurs. Keep the run referenced by `.ai-daily/latest` when cleaning up old diagnostics. An existing valid edition for the Zurich date is skipped.
 
-The internal research dossier targets 1,200 words and requests at most 1,800 words or 18,000 characters in compact JSON. Material facts, caveats and due continuity checks remain required; the writer receives original evidence separately. Diagnostics record time to first text and the number of characters received before a failure, so a slow response can be distinguished from an oversized handoff.
+Each phase runs in a fresh, read-only [codex exec](https://learn.chatgpt.com/docs/non-interactive-mode) session. The CLI selects its default OpenAI model. Only research and independent review enable live search. Search counts are prompt guidance, not enforced quotas. Python retrieves newly cited pages and rejects unavailable evidence. One repair and a fresh review are allowed. The editorial budget is 30 minutes. Missing ChatGPT authentication, CLI errors, malformed output and failed checks stop publication.
 
-A recent failed run can also restore completed research when writing has not started yet. Response completion, matching JSON and edition dates are checked; a new review is always required. Alternate AP article slugs with the same 32-character article ID are replaced by the exact retrieved AP URL before provenance validation. Other hosts and article IDs remain subject to rejection.
+### Daily submission
 
-API stages return compact JSON. Writing targets 35,000 characters for the complete bilingual document (requested maximum 45,000), with 1,500–1,800 reader-facing words per language including the concept. Claim-level evidence is generated by the writer; shared audit metadata is copied by Python from research and measured inputs before review. Output targets reduce repetition and serialization overhead while preserving evidence and the substantial concept section.
+First deploy the generator and both workflows to main. The old scheduled API workflow stays active until replaced. Remove the obsolete OPENAI_API_KEY repository secret after migration. The local account needs Git push access to origin and GitHub Actions needs permission to push tested editions to main. Restrict write access to trusted publishers.
 
-After a successful publisher run on `main`, `deploy-published-brief.yml` explicitly requests a GitHub Pages build of the latest `main` revision. This is necessary because commits pushed with the workflow's `GITHUB_TOKEN` do not automatically trigger branch-based Pages builds. The separate deployment workflow can also be run manually without regenerating an edition.
+Run `automation/local_daily.sh --submit` to generate from the current origin/main and push a single candidate commit to `brief/YYYY-MM-DD`. GitHub checks its parent and paths, validates the edition and runs Chromium tests before fast-forwarding main. A separate workflow requests the Pages build. If tests fail, inspect the candidate and rerun the failed job. If main advances, regenerate on the new base after resolving the old candidate branch. The script never force-pushes.
 
-For manual runs and pipeline-fix pushes on `main`, a failed run from the last 30 minutes can supply completed research and draft checkpoints for the same edition date, provided the configuration and editorial prompts have not changed. Stored JSON must match completed API responses. The new run revalidates everything and performs a fresh independent review; it never reuses approval. Scheduled runs always prepare fresh evidence. Repairs return only changed JSON fields rather than repeating the entire bilingual edition.
+For daily operation on a machine with cron supporting CRON_TZ, adapt this example to the installation paths. Ensure the scheduler can access the same ChatGPT login and Git credentials. The host must be awake at the scheduled time.
 
-For offline checks, install `automation/requirements.txt` and run `python3 -m unittest discover -s tests -p 'test*.py'`. To inspect preparation without calling the model, run `python3 automation/run_step.py prepare --timeout 90 -- python3 automation/prepare_daily_context.py YYYY-MM-DD`. Model output must pass the separate review before `render_daily.py --approved` accepts it. Browser test setup is described below.
+```cron
+CRON_TZ=Europe/Zurich
+PATH=/absolute/path/to/ai-daily-brief/.ai-daily/venv/bin:/absolute/path/to/codex-bin:/usr/local/bin:/usr/bin:/bin
+0 7 * * * cd /absolute/path/to/ai-daily-brief && automation/local_daily.sh --submit >> .ai-daily/scheduler.log 2>&1
+```
 
 ## Visual editorial system
 

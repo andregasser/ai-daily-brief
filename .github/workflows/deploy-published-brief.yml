@@ -4,7 +4,7 @@ on:
   workflow_run:
     workflows: ['Publish AI Daily Brief']
     types: [completed]
-    branches: [main]
+    branches: ['brief/*']
   workflow_dispatch:
 
 permissions:
@@ -18,7 +18,7 @@ jobs:
   request-build:
     if: >-
       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
-      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
+      (github.event.workflow_run.conclusion == 'success' && startsWith(github.event.workflow_run.head_branch, 'brief/'))
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:

@@ -1,3 +1,5 @@
 node_modules/
 .ai-daily/
 __pycache__/
+
+/deploy/.env

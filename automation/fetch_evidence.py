@@ -7,6 +7,7 @@ import ipaddress
 import re
 import socket
 import time
+from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
@@ -79,6 +80,15 @@ def fetch_page(item: dict) -> dict:
             if len(text) < 150:
                 raise ValueError("No useful source text")
             result.update(status="ok", final_url=response.url, text=text[:EXCERPT_CHARS], truncated=len(text) > EXCERPT_CHARS)
+    except HTTPError as exc:
+        result["error"] = f"HTTP {exc.code}"
+        exc.close()
+    except ValueError as exc:
+        reason = str(exc)
+        result["error"] = reason if reason in {
+            "Source exceeds byte limit", "No useful source text",
+            "Non-text source; use targeted web verification"
+        } else "ValueError"
     except Exception as exc:
         result["error"] = type(exc).__name__  # No arbitrary response bodies in diagnostics.
     result["elapsed_seconds"] = round(time.monotonic() - started, 3)

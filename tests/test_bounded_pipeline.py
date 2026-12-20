@@ -1,17 +1,14 @@
 from __future__ import annotations
 
 import copy
-import io
 import json
 from pathlib import Path
 import shutil
 import subprocess
 import sys
 import tempfile
-import time
 import unittest
 from unittest.mock import patch
-from urllib.error import HTTPError
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -40,75 +37,83 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(timing["status"], "timeout")
         self.assertLess(timing["elapsed_seconds"], 2)
 
-    def stream(self, result=None, status="completed"):
-        response = {"id": "resp_test", "status": status, "usage": {"input_tokens": 10, "output_tokens": 5},
-                    "output": [{"type": "message", "content": [{"type": "output_text", "text": json.dumps(result or {"ok": True})}]}]}
-        events = [{"type": "response.output_text.delta", "delta": '{"ok":'}, {"type": "response." + status, "response": response}]
-        return io.BytesIO(b"".join(b"data: " + json.dumps(x).encode() + b"\n\n" for x in events))
+    @patch("automation.generate_daily.subprocess.run")
+    def test_only_chatgpt_login_allowed(self, run):
+        for status in ("Logged in using an API key", "Not logged in"):
+            run.return_value = subprocess.CompletedProcess([], 0, "", status)
+            with self.assertRaisesRegex(RuntimeError, "ChatGPT login"):
+                generate_daily.Codex(self.path)
+        self.assertEqual(run.call_count, 2)
 
-    def test_api_has_hard_limits_and_no_execution_tools(self):
-        requests = []
-        def transport(request, **kwargs):
-            requests.append(json.loads(request.data))
-            return self.stream()
-        client = generate_daily.Responses(self.path, "SENTINEL_SECRET", transport)
-        self.assertEqual(client.call("research", "Return JSON", {}, seconds=2, tokens=100, search=True), {"ok": True})
-        self.assertEqual(requests[0]["max_tool_calls"], 3)
-        self.assertEqual(requests[0]["tools"], [{"type": "web_search", "search_context_size": "low"}])
-        self.assertFalse(requests[0]["store"])
-        self.assertNotIn("text", requests[0])
-        client.call("draft", "Return JSON", {}, seconds=2, tokens=100)
-        self.assertEqual(requests[1]["text"]["format"], {"type": "json_object"})
-        self.assertNotIn("tools", requests[1])
-        client.call("review", "Return JSON", {}, seconds=2, tokens=100, search=True)
-        client.call("review_repaired", "Return JSON", {}, seconds=2, tokens=100, search=True)
-        self.assertEqual(requests[2]["max_tool_calls"], 3)
-        self.assertNotIn("tools", requests[3])
-        self.assertEqual(sum(request.get("max_tool_calls", 0) for request in requests), 6)
-        self.assertNotIn("SENTINEL_SECRET", "".join(p.read_text() for p in self.path.rglob("*") if p.is_file()))
+    @patch.dict("os.environ", {"OPENAI_API_KEY": "secret", "CODEX_API_KEY": "secret"})
+    @patch("automation.generate_daily.subprocess.run")
+    def test_codex_isolated_sessions(self, run):
+        def execute(args, **kwargs):
+            self.assertNotIn("OPENAI_API_KEY", kwargs["env"])
+            self.assertNotIn("CODEX_API_KEY", kwargs["env"])
+            if args[1] == "login":
+                return subprocess.CompletedProcess(args, 0, "", "Logged in using ChatGPT")
+            self.assertIn("read-only", args)
+            self.assertIn("--ephemeral", args)
+            self.assertIn('forced_login_method="chatgpt"', args)
+            self.assertNotIn("private prompt", args)
+            self.assertIn("private prompt", kwargs["input"])
+            Path(args[args.index("--output-last-message")+1]).write_text('{"ok":true}')
+            return subprocess.CompletedProcess(args, 0)
+        run.side_effect = execute
+        client = generate_daily.Codex(self.path)
+        for stage in ("research", "draft"):
+            self.assertEqual(client.call(stage, "private prompt", {}, seconds=5,
+                                         search=stage == "research"), {"ok": True})
+        self.assertIn('web_search="live"', run.call_args_list[1].args[0])
+        self.assertIn('web_search="disabled"', run.call_args_list[2].args[0])
+        with self.assertRaises(generate_daily.ValidationError):
+            client.call("review", "private prompt", {}, seconds=5, schema=generate_daily.REVIEW_SCHEMA)
+        self.assertFalse((self.path / "review.json").exists())
 
-    def test_incomplete_or_interrupted_response_cannot_publish(self):
-        client = generate_daily.Responses(self.path, "secret", lambda *a, **k: self.stream(status="incomplete"))
-        with self.assertRaisesRegex(RuntimeError, "not completed"):
-            client.call("draft", "JSON", {}, seconds=2, tokens=10)
-        self.assertTrue((self.path / "draft.partial.txt").exists())
+    @patch("automation.generate_daily.subprocess.run")
+    def test_codex_failure_no_retry_or_partial_draft(self, run):
+        run.side_effect = [subprocess.CompletedProcess([], 0, "Logged in using ChatGPT", ""),
+                           subprocess.CompletedProcess([], 1), subprocess.TimeoutExpired([], 1)]
+        client = generate_daily.Codex(self.path)
+        for error in (RuntimeError, TimeoutError):
+            with self.assertRaises(error):
+                client.call("draft", "JSON", {}, seconds=1)
+        self.assertEqual(run.call_count, 3)
         self.assertFalse((self.path / "draft.json").exists())
-        events = [json.loads(line) for line in client.events.read_text().splitlines()]
-        self.assertEqual(sum(event["status"] == "first_text" for event in events), 1)
-        self.assertEqual(events[-1]["partial_chars"], len('{"ok":'))
 
-    def test_review_accepts_actionable_structured_issues(self):
-        result = {"approved": False, "issues": [{"paths": ["/predictions/0"], "issue": "Missing outcome", "correction": "State a testable outcome"}],
-                  "checks": ["Prediction criteria"], "source_checks": []}
-        client = generate_daily.Responses(self.path, "secret", lambda *a, **k: self.stream(result))
-        review = client.call("review", "JSON", {}, seconds=2, tokens=100, search=True, schema=generate_daily.REVIEW_SCHEMA)
-        self.assertFalse(review["approved"])
-        self.assertEqual(review["issues"][0]["paths"], ["/predictions/0"])
+    @patch("automation.generate_daily.prefetch", return_value=[])
+    def test_discovered_url_requires_successful_fetch(self, fetch):
+        self.prepare_inputs()
+        class Client:
+            def call(_, *args, **kwargs):
+                return {"publish": True, "sources": [{"url": "https://example.org/unverified"}]}
+        with self.assertRaisesRegex(ValueError, "did not retrieve"):
+            generate_daily.generate("2026-09-30", self.path, Client())
+        fetch.assert_called_once()
 
-    def test_http_error_does_not_retry_or_leak_response(self):
+    @patch("automation.generate_daily.prefetch")
+    def test_revise_unavailable_citations_once(self, fetch):
+        self.prepare_inputs()
+        missing = "https://example.org/unavailable"
+        fetch.return_value = [{"status": "error", "url": missing, "error": "HTTP 403"}]
         calls = []
-        def fail(*args, **kwargs):
-            calls.append(1)
-            raise HTTPError("https://api.openai.com", 429, "SENTINEL_SECRET", {}, None)
-        client = generate_daily.Responses(self.path, "SENTINEL_SECRET", fail)
-        with self.assertRaisesRegex(RuntimeError, "HTTP 429"):
-            client.call("draft", "JSON", {}, seconds=2, tokens=10)
-        self.assertEqual(len(calls), 1)
-        self.assertNotIn("SENTINEL_SECRET", client.events.read_text())
-
-    def test_http_error_keeps_actionable_details_and_redacts_credentials(self):
-        def fail(*args, **kwargs):
-            body = {"error": {"type": "invalid_request_error", "param": "text.format",
-                              "message": "Unsupported format SENTINEL_SECRET sk-other-secret Bearer private",
-                              "debug": "SENTINEL_SECRET"}}
-            raise HTTPError("https://api.openai.com", 400, "Bad request", {}, io.BytesIO(json.dumps(body).encode()))
-        client = generate_daily.Responses(self.path, "SENTINEL_SECRET", fail)
-        with self.assertRaisesRegex(RuntimeError, "Unsupported format") as raised:
-            client.call("research", "JSON", {}, seconds=2, tokens=10)
-        records = client.events.read_text()
-        self.assertEqual(json.loads(records.splitlines()[-1])["api_error"]["param"], "text.format")
-        for secret in ("SENTINEL_SECRET", "sk-other-secret", "Bearer private", '"debug"'):
-            self.assertNotIn(secret, records + str(raised.exception))
+        class Client:
+            def call(_, stage, instructions, inputs, **kwargs):
+                calls.append(stage)
+                if stage == "research":
+                    return {"publish": True, "sources": [{"url": missing}]}
+                if stage == "research_revision":
+                    self.assertFalse(kwargs["search"])
+                    self.assertEqual([item["url"] for item in inputs["evidence"]], [URL])
+                    return {"publish": True, "stories": [
+                        {"id": str(i), "facts": [{"sources": [{"url": URL}]}]} for i in range(4)]}
+                if stage == "draft":
+                    return brief()
+                return {"approved": True, "issues": [], "checks": ["Evidence"]}
+        generate_daily.generate("2026-09-30", self.path, Client())
+        self.assertEqual(calls, ["research", "research_revision", "draft", "review"])
+        self.assertNotIn(missing, json.loads((self.path / "provenance.json").read_text())["retrieved_urls"])
 
     def test_unknown_citations_and_missing_visuals_are_rejected(self):
         doc = brief()
@@ -272,18 +277,6 @@ class PipelineTests(unittest.TestCase):
         generate_daily.generate("2026-09-30", self.path, Client())
         final = json.loads((self.path / "daily-brief.json").read_text())
         self.assertEqual(final["research_audit"]["continuity_reviews"], [])
-
-    def test_api_deadline_stops_a_stalled_stream(self):
-        class Stalled(io.BytesIO):
-            def __next__(self):
-                time.sleep(3)
-                return b"\n"
-        client = generate_daily.Responses(self.path, "secret", lambda *a, **k: Stalled())
-        started = time.monotonic()
-        with self.assertRaises(TimeoutError):
-            client.call("draft", "JSON", {}, seconds=.04, tokens=10)
-        self.assertLess(time.monotonic() - started, 1)
-        self.assertIn('"status": "failed"', client.events.read_text())
 
     def prepare_inputs(self):
         for name, data in {"research-input": {"run_date": "2026-09-30", "coverage": {}},
