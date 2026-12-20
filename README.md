@@ -134,3 +134,13 @@ With Playwright and Chromium available, run `node tests/typography.cjs` against 
 The September 24 edition includes an original SVG lead illustration, a common-scale SPACE bypass chart (0/108, 0/54, 11/54, with the post-fix caveat kept outside the scale), and an illustrated network-authority chain reused on its concept detail page. Sources and provenance accompany each visual. New editions should use the same visual classes with their own evidence and date-specific art.
 
 Edition menu and archive links open `#edition` so the cover remains visible. `#brief` remains the deliberate shortcut to the quick overview; editions with a title illustration offer a return link there. Cover metadata bypasses browser cache so newly added art appears on reload. Run `node tests/cover-navigation.cjs` to check image loading and both entry paths at desktop and mobile widths. `node tests/archive.cjs` verifies the separate archive route, all edition links, language preservation, legacy anchors, empty-state handling and retry after loading errors.
+
+## Commit messages
+
+All new commits, including automated publications, must follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/).
+
+Use `<type>[optional scope][!]: <description>`. Use `feat` for new features and `fix` for bug fixes. Other common types include `docs`, `test`, `refactor`, `perf`, `ci` and `chore`. Mark breaking changes with `!` before the colon or a `BREAKING CHANGE:` footer. Separate the optional body and footers with blank lines.
+
+- `feat(metrics): report token usage per editorial stage`
+- `fix(research): reject citations without retrieved evidence`
+- `chore(brief): publish AI Daily Brief 2026-12-20`

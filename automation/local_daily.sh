@@ -71,7 +71,7 @@ fi
 if [[ $mode == --submit ]]; then
   git add briefings weekly data assets/illustrations
   git diff --cached --check
-  git -c user.name="AI Daily Brief" -c user.email="ai-daily-brief@users.noreply.github.com" commit -m "Publish AI Daily Brief $date_key"
+  git -c user.name="AI Daily Brief" -c user.email="ai-daily-brief@users.noreply.github.com" commit -m "chore(brief): publish AI Daily Brief $date_key"
   git push origin "HEAD:refs/heads/brief/$date_key"
 elif [[ $mode == --local ]]; then
   ln -s "$date_key/${work##*/}" "$output/latest.${work##*/}"
