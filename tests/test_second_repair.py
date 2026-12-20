@@ -76,6 +76,17 @@ class SecondRepairTests(unittest.TestCase):
         self.assertEqual(self.calls["review_final"]["draft"]["research_audit"]["counterevidence"][0],
                          {"story_id": "launch", "assessment": "Conflicting shortcut instructions"})
 
+    def test_new_builder_action_issue_gets_scoped_second_round_and_final_review(self):
+        self.responses["research"]["stories"] = [
+            {"id": "launch", "sources": [{"url": URL}], "builder_action": "Deploy now"}]
+        path = "/research_audit/builder_actions/0/action"
+        self.new["paths"] = [path]
+        self.responses["repair_second"] = replace(path, "Verify eligibility first")
+        generate_daily.generate(self.date, self.output, self)
+        self.assertEqual(self.calls["repair_second"]["editable_paths"], [path])
+        self.assertEqual(self.calls["review_final"]["draft"]["research_audit"]["builder_actions"],
+                         [{"story_id": "launch", "action": "Verify eligibility first"}])
+
     def test_new_forecast_issue_gets_one_targeted_round_then_full_review(self):
         generate_daily.generate(self.date, self.output, self)
         self.assertEqual(list(self.calls), list(self.responses))

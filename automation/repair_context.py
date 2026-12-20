@@ -7,6 +7,11 @@ except ImportError:
     from prepare_daily_context import canonical_url
 
 
+# These entries reference the research dossier by ID, not the draft's story order.
+STORY_AUDIT_FIELDS = {"counterevidence": "assessment", "builder_actions": "action"}
+STORY_AUDIT_PREFIXES = tuple(f"/research_audit/{field}/" for field in STORY_AUDIT_FIELDS)
+
+
 PROMPT = """Repair the specified text in the bilingual AI Daily Brief. Return only JSON
 {"changes":[{"op":"replace","path":"/exact/pointer","value":"corrected text"}]}.
 Use 1–40 distinct paths from editable_paths. The keys of draft_blocks are absolute JSON
@@ -57,11 +62,12 @@ def text_locations(brief):
         for suffix in ["claim", *(f"contradictions/{j}" for j in range(len(claim["contradictions"])))]:
             path = f"{root}/{suffix}"
             locations[path] = (root, claim, (path,))
-    for i, entry in enumerate(brief["research_audit"].get("counterevidence", [])):
-        root = f"/research_audit/counterevidence/{i}"
-        path = root + "/assessment"
-        if isinstance(entry.get("assessment"), str):
-            locations[path] = (root, entry, (path,))
+    for field, leaf in STORY_AUDIT_FIELDS.items():
+        for i, entry in enumerate(brief["research_audit"].get(field, [])):
+            root = f"/research_audit/{field}/{i}"
+            path = f"{root}/{leaf}"
+            if isinstance(entry, dict) and isinstance(entry.get(leaf), str):
+                locations[path] = (root, entry, (path,))
     for i, prediction in enumerate(brief["predictions"]):
         root = f"/predictions/{i}"
         path = root + "/prediction"
@@ -105,17 +111,18 @@ def focused_inputs(brief, issues, evidence, checks, dossier=None):
                 print(f"Targeted repair unavailable: unsupported or unresolved path {str(path)[:150]!r}", flush=True)
                 return None
             root, block, paths = location
-            if root.startswith("/research_audit/counterevidence/"):
+            if root.startswith(STORY_AUDIT_PREFIXES):
                 story_id = block.get("story_id")
                 matches = [s for s in (dossier or {}).get("stories", []) if s.get("id") == story_id]
                 if not story_id or len(matches) != 1:
-                    print("Targeted repair unavailable: ambiguous counterevidence story ID", flush=True)
+                    print(f"Targeted repair unavailable: missing or ambiguous story ID for {root}", flush=True)
                     return None
                 story = matches[0]
                 links = source_urls(story)
                 for fact in story.get("facts", []):
                     links.update(source_urls(fact))
                 if not links:
+                    print(f"Targeted repair unavailable: no story sources for {root}", flush=True)
                     return None
                 issue_urls.update(links)
             if root == "/what_next" or pointer(path).endswith("/prediction"):
@@ -187,7 +194,7 @@ def second_round_inputs(original, brief, previous, review, evidence, checks, dos
         return None
 
     # A newly fetched review page may have been cited only in the claim audit.
-    if any(path.startswith("/research_audit/counterevidence/") for path in focused["editable_paths"]):
+    if any(path.startswith(STORY_AUDIT_PREFIXES) for path in focused["editable_paths"]):
         for page in review_pages:
             if page["status"] != "ok" or not page.get("text") or page in focused["evidence"]:
                 continue

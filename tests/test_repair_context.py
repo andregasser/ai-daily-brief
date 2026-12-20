@@ -102,6 +102,41 @@ class RepairContextTests(unittest.TestCase):
             self.assertIsNone(repair_context.focused_inputs(
                 self.doc, [issue], self.inputs["evidence"], [], {"stories": stories}))
 
+    def test_builder_action_uses_story_id_and_limits_edits_to_flagged_action(self):
+        self.doc["research_audit"]["builder_actions"] = [
+            {"story_id": key, "action": "Check availability"} for key in ("b", "c", "a")]
+        self.inputs["dossier"]["stories"] = [
+            {"id": "a", "facts": [{"sources": [{"url": URL}]}]},
+            {"id": "b", "sources": [{"url": "https://other.org"}]},
+            {"id": "c", "sources": [{"url": "https://other.org"}]}]
+        issues = [{"paths": ["$.draft.research_audit.builder_actions[2].action"]}]
+        path = "/research_audit/builder_actions/2/action"
+        client = Mock()
+        client.call.return_value = {"changes": [
+            {"op": "replace", "path": path, "value": "Check regional eligibility"}]}
+        fixed = generate_daily.repair_draft(client, "Full draft", self.inputs, self.doc, issues)
+        client.call.assert_called_once()
+        packet = client.call.call_args.args[2]
+        self.assertEqual(packet["editable_paths"], [path])
+        self.assertEqual(packet["evidence"], self.inputs["evidence"][:1])
+        self.assertNotIn("Unrelated", json.dumps(packet))
+        self.assertEqual(fixed["research_audit"]["builder_actions"][2],
+                         {"story_id": "a", "action": "Check regional eligibility"})
+
+    def test_builder_action_fails_closed_without_unique_retrieved_evidence(self):
+        self.doc["research_audit"]["builder_actions"] = [{"story_id": "a", "action": "Check"}]
+        issue = {"paths": ["/research_audit/builder_actions/0/action"]}
+        story = {"id": "a", "sources": [{"url": URL}]}
+        for stories in ([], [story, story], [{"id": "a"}],
+                        [{"id": "a", "sources": [{"url": "https://missing.org"}]}]):
+            self.assertIsNone(repair_context.focused_inputs(
+                self.doc, [issue], self.inputs["evidence"], [], {"stories": stories}))
+        for path in ("builder_actions[0].story_id", "builder_actions[1].action",
+                     "coverage_gaps[0]", "retrieval[0].status"):
+            self.assertIsNone(repair_context.focused_inputs(
+                self.doc, [{"paths": ["$.draft.research_audit." + path]}],
+                self.inputs["evidence"], [], {"stories": [story]}))
+
     def test_reject_edits_outside_allowlist(self):
         path = "/concept/title/de"
         valid = {"op": "replace", "path": path, "value": "Titel"}
