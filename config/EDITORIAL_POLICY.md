@@ -155,8 +155,22 @@ Every edition is built from one canonical research set and then rendered in Germ
 ### Fixed editorial pillars — required in every edition
 1. **Business & Strategie / Business & Strategy** — separate article group.
 2. **Modelle, Agents & Engineering / Models, Agents & Engineering** — separate article group.
-3. **🔬 Konzept des Tages / Concept of the Day** — substantial learning section: intuition, technical depth, concrete architecture/code/product example and practical relevance.
+3. **🔬 Konzept des Tages / Concept of the Day** — a practical lesson readers can use independently of the news.
 4. **Was als Nächstes wichtig wird / What comes next** — 3–5 specific forward-looking, preferably testable developments or open questions. Never just repeat headlines.
+
+### Audience and readability
+
+Readers know everyday IT, use AI at work, develop software or operate systems.
+Assume no knowledge of research papers, advanced mathematics or model internals.
+Start from a recognisable task. Explain an unfamiliar term when it first matters.
+Prefer one thought per sentence, active verbs and concrete actions. Aim for
+12–20 words in ordinary sentences. Keep important limits, dates and evidence.
+
+The independent review must record what it checked in each language, in the
+lesson and in the graphics. Consider the cover, overview, stories, analysis,
+outlook and weekly review. A reader should know what happened, why it matters
+and what they can do. Report material obstacles to understanding with exact
+paths. Only approve a clear edition. Sentence length alone is a writing aid.
 
 ### Headlines and reader value
 
@@ -237,12 +251,34 @@ for material outcomes and show cumulative totals on Sundays.
 The purpose is calibration, not vanity. Failed predictions are valuable data and must remain visible in the internal record.
 
 ## 8. Concept Knowledge Base
-Every Concept of the Day is registered in `data/concepts.json` with stable ID, titles, date first covered, summary, related storylines/tags and source links. Link to prior concepts from new editions when useful. Avoid repeating a concept unless there is a materially new angle.
+Use `config/concept_catalog.json` to plan an evergreen lesson independently
+of the headlines. Rotate areas by least recent use, starting with foundations.
+Use the first uncovered topic in each area. Check the entire library by stable
+ID, normalized bilingual titles and catalogue aliases. Never replace an old
+entry with a renamed repeat. Review semantic overlap with recent lessons.
+If the first reference is unavailable, try the next area. When the shortlist
+is exhausted, require a fresh, sourced everyday lesson in the assigned area.
+
+Target a three-minute read of about 180–300 words in each language. Name the
+familiar term in the title and define it in a sentence for the library.
+Use four sections in this order.
+
+1. Start with an everyday problem and the idea that helps solve it.
+2. Explain what happens in a few steps, defining terms as needed.
+3. Show one input, action and visible result. Identify illustrative examples.
+4. Offer a small check to try today, what to observe and one limitation.
+
+Reject specialist methods that only make sense inside one paper. Cite the
+lesson reference. Store the topic area, original date, sources and links to
+earlier lessons in that area. Preserve legacy concept pages and URLs.
 
 Keep the date-based archive separate from the Concept Library. Each concept opens a dedicated explanation page rather than an archived daily edition.
 
 ## 9. Visual editorial & media policy
-The AI Daily Brief should look like a technical intelligence report, not a rendered chat transcript or a stock-photo news site. The selection question is: **Which information can a reader understand faster visually than in two paragraphs?** A visual that cannot answer that question is omitted.
+Use one plain-language question per graphic and give a short answer a reader
+can understand without relying on colour. Show units, distinct alternatives
+and a limit on the interpretation. Include the alternatives and selected
+result in the text equivalent of a decision diagram. The selection question is: **Which information can a reader understand faster visually than in two paragraphs?** A visual that cannot answer that question is omitted.
 
 ### Allowed visual classes
 Every visual must declare exactly one of these classes in its markup and research audit:
@@ -295,7 +331,7 @@ For the next edition, **2026-09-25**, and subsequent editions:
 - Use the shared graphite/navy dark theme in `assets/editorial.css`: ice-blue links, mint actions, violet knowledge panels and restrained warm evidence accents. Keep the cover open, with generous typography and a subtle rule rather than a bright boxed hero. All companion pages share this system. Keep diagrams and their labels readable against their authored canvas; avoid edition-specific light/pastel themes. Fonts are served locally.
 - All daily chapters, including the quick overview and Emerging Signal, use the same emoji/title/rule header. Do not display chapter numbers or an edition contents menu. Keep existing chapter anchor IDs compatible with previously shared links.
 - Place the Emerging Signal and Concept of the Day chapter headings above their panels. Feature panels share 24 px desktop / 20 px mobile inner padding. Chapter spacing is 48 px desktop / 36 px mobile, with 8 px between title and rule and 24 px before the following content; an optional section introduction sits between the rule and content.
-- Concept topics use `h3`; their real subsections (Intuition, Technical depth, Concrete example and Practical relevance) use `h4`, rather than inline bold prefixes. Callout labels and evidence badges retain their separate visual roles.
+- Concept topics use `h3`; their real subsections (what it is, how it works, an example and a practical check) use `h4`, rather than inline bold prefixes. Callout labels and evidence badges retain their separate visual roles.
 - Do not display story priority badges such as “Focus” or “On the radar”: selecting a story already establishes its relevance. Preserve evidence and provenance labels; internal ranking and audit metadata remain available.
 - Prefer concise, self-contained story titles. When a long title contains a second clause, a smaller deck may carry that clause, including its limitations. Never truncate a title, hide a caveat or drop wording to achieve a line limit. The daily normalizer can split an existing long title at a spaced dash while preserving emphasis and links.
 - Keep chapter headings separate from chapter contents: use `h2.chapter` for the heading and `h3` for story titles. If grouping content in `section.chapter`, supply a direct `.section-kicker` label; the renderer converts it into the chapter heading without flattening the section.

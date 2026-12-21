@@ -1,0 +1,404 @@
+{
+  "fundamentals": {
+    "label": {
+      "de": "KI-Grundlagen",
+      "en": "AI fundamentals"
+    },
+    "topics": [
+      {
+        "id": "tokens",
+        "name": "Tokens",
+        "question": "Why do two texts of the same length use different token counts?",
+        "url": "https://huggingface.co/docs/transformers/tokenizer_summary",
+        "aliases": [
+          "token",
+          "tokenization",
+          "Tokenisierung"
+        ]
+      },
+      {
+        "id": "context-window",
+        "name": "Context window",
+        "question": "Why does a long chat run out of room when I add a document?",
+        "url": "https://docs.ollama.com/context-length",
+        "aliases": [
+          "Kontextfenster",
+          "context length"
+        ]
+      },
+      {
+        "id": "temperature",
+        "name": "Temperature",
+        "question": "How do I make repeated answers less variable?",
+        "url": "https://huggingface.co/docs/transformers/main_classes/text_generation"
+      },
+      {
+        "id": "embeddings",
+        "name": "Embeddings",
+        "question": "How can a search find related support tickets without exact keywords?",
+        "url": "https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html"
+      },
+      {
+        "id": "few-shot-prompting",
+        "name": "Few-shot prompting",
+        "question": "How can a couple of examples teach the format of a reply?",
+        "url": "https://developers.openai.com/api/docs/guides/prompt-engineering/"
+      },
+      {
+        "id": "hallucinations",
+        "name": "Hallucinations",
+        "question": "Why can a confident answer contain a made-up reference?",
+        "url": "https://openai.com/index/why-language-models-hallucinate/"
+      }
+    ]
+  },
+  "applications": {
+    "label": {
+      "de": "KI-Anwendungen",
+      "en": "AI applications"
+    },
+    "topics": [
+      {
+        "id": "rag",
+        "name": "Retrieval-augmented generation (RAG)",
+        "question": "How can a chatbot answer from our internal handbook?",
+        "url": "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview",
+        "aliases": [
+          "retrieval augmented generation"
+        ]
+      },
+      {
+        "id": "chunking",
+        "name": "Document chunking",
+        "question": "Where should I split a manual so a search keeps related steps together?",
+        "url": "https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-chunk-documents"
+      },
+      {
+        "id": "hybrid-search",
+        "name": "Hybrid search",
+        "question": "How can product codes and natural-language questions use the same search?",
+        "url": "https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview"
+      },
+      {
+        "id": "reranking",
+        "name": "Reranking",
+        "question": "Why run a second ranking pass on the best search results?",
+        "url": "https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html"
+      },
+      {
+        "id": "structured-outputs",
+        "name": "Structured outputs",
+        "question": "How can my app reliably read a ticket category from a model reply?",
+        "url": "https://docs.ollama.com/capabilities/structured-outputs"
+      },
+      {
+        "id": "streaming",
+        "name": "Response streaming",
+        "question": "How does a chat show the start of a response before it finishes?",
+        "url": "https://docs.ollama.com/capabilities/streaming"
+      }
+    ]
+  },
+  "agents": {
+    "label": {
+      "de": "KI-Agenten",
+      "en": "AI agents"
+    },
+    "topics": [
+      {
+        "id": "tool-calling",
+        "name": "Function calling",
+        "question": "Who actually runs the calendar lookup requested by an assistant?",
+        "url": "https://developers.openai.com/api/docs/guides/function-calling/"
+      },
+      {
+        "id": "mcp",
+        "name": "Model Context Protocol (MCP)",
+        "question": "How can two assistants connect to the same issue tracker?",
+        "url": "https://modelcontextprotocol.io/docs/learn/architecture",
+        "aliases": [
+          "model context protocol"
+        ]
+      },
+      {
+        "id": "agent-skills",
+        "name": "Agent skills",
+        "question": "How can I teach an assistant a reusable release checklist?",
+        "url": "https://agentskills.io/what-are-skills"
+      },
+      {
+        "id": "subagents",
+        "name": "Subagents",
+        "question": "When should I delegate a separate documentation check?",
+        "url": "https://code.claude.com/docs/en/sub-agents"
+      },
+      {
+        "id": "agent-memory",
+        "name": "Agent memory",
+        "question": "Which preferences can an assistant remember across chats?",
+        "url": "https://docs.langchain.com/oss/python/langchain/long-term-memory"
+      },
+      {
+        "id": "human-in-the-loop",
+        "name": "Human approval",
+        "question": "How do I pause an automated workflow for a person to approve a change?",
+        "url": "https://docs.langchain.com/oss/python/langchain/human-in-the-loop",
+        "aliases": [
+          "HITL"
+        ]
+      }
+    ]
+  },
+  "operations": {
+    "label": {
+      "de": "Lokaler Betrieb",
+      "en": "Local deployment"
+    },
+    "topics": [
+      {
+        "id": "local-inference",
+        "name": "Local inference with Ollama",
+        "question": "How do I run a first chat model on my own computer?",
+        "url": "https://docs.ollama.com/quickstart",
+        "aliases": [
+          "lokale Inferenz"
+        ]
+      },
+      {
+        "id": "gpu-memory",
+        "name": "GPU memory",
+        "question": "Why might my local model use both graphics memory and system memory?",
+        "url": "https://docs.ollama.com/faq",
+        "aliases": [
+          "VRAM",
+          "GPU-Speicher"
+        ]
+      },
+      {
+        "id": "quantization",
+        "name": "Quantization",
+        "question": "How can a smaller representation help a model fit on my machine?",
+        "url": "https://huggingface.co/docs/transformers/quantization/overview",
+        "aliases": [
+          "Quantisierung"
+        ]
+      },
+      {
+        "id": "container-limits",
+        "name": "Container resource limits",
+        "question": "How can I stop a local AI service from using all the server memory?",
+        "url": "https://raw.githubusercontent.com/docker/docs/main/content/manuals/engine/containers/resource_constraints.md"
+      },
+      {
+        "id": "model-storage",
+        "name": "Persistent model storage",
+        "question": "How do I avoid downloading model files again after replacing a container?",
+        "url": "https://raw.githubusercontent.com/docker/docs/main/content/manuals/engine/storage/volumes.md"
+      },
+      {
+        "id": "health-checks",
+        "name": "Health checks",
+        "question": "How do I keep a client from calling a model service too early?",
+        "url": "https://raw.githubusercontent.com/docker/docs/main/content/manuals/compose/how-tos/startup-order.md"
+      }
+    ]
+  },
+  "development": {
+    "label": {
+      "de": "Softwareentwicklung",
+      "en": "Software development"
+    },
+    "topics": [
+      {
+        "id": "project-instructions",
+        "name": "Project instructions",
+        "question": "How do I tell a coding assistant which test command this repository uses?",
+        "url": "https://developers.openai.com/codex/guides/agents-md/"
+      },
+      {
+        "id": "ai-code-review",
+        "name": "AI code review",
+        "question": "What should I verify myself after an automated pull request review?",
+        "url": "https://docs.github.com/en/copilot/concepts/agents/code-review"
+      },
+      {
+        "id": "context-engineering",
+        "name": "Context engineering",
+        "question": "Which files should a coding assistant see for a bug fix?",
+        "url": "https://code.claude.com/docs/en/best-practices"
+      },
+      {
+        "id": "spec-driven-development",
+        "name": "Spec-driven development",
+        "question": "How can I give a coding agent acceptance criteria before implementation?",
+        "url": "https://github.github.com/spec-kit/"
+      },
+      {
+        "id": "git-worktrees",
+        "name": "Git worktrees",
+        "question": "How can two coding sessions work on different branches side by side?",
+        "url": "https://git-scm.com/docs/git-worktree"
+      },
+      {
+        "id": "test-driven-development",
+        "name": "Test-driven development",
+        "question": "How can a failing test guide an assistant fixing a bug?",
+        "url": "https://code.claude.com/docs/en/best-practices"
+      }
+    ]
+  },
+  "efficiency": {
+    "label": {
+      "de": "Kosten und Tempo",
+      "en": "Cost and performance"
+    },
+    "topics": [
+      {
+        "id": "prompt-caching",
+        "name": "Prompt caching",
+        "question": "What work can be reused when only the daily input changes?",
+        "url": "https://developers.openai.com/api/docs/guides/prompt-caching/",
+        "aliases": [
+          "prompt cache",
+          "prompt zwischenspeicher"
+        ]
+      },
+      {
+        "id": "batch-processing",
+        "name": "Batch processing",
+        "question": "Which classification jobs can run overnight instead of immediately?",
+        "url": "https://developers.openai.com/api/docs/guides/batch/",
+        "aliases": [
+          "batching",
+          "Stapelverarbeitung"
+        ]
+      },
+      {
+        "id": "rate-limits",
+        "name": "Rate limits",
+        "question": "Why do some requests fail when many users send messages at once?",
+        "url": "https://developers.openai.com/api/docs/guides/rate-limits/",
+        "aliases": [
+          "rate limiting"
+        ]
+      },
+      {
+        "id": "exponential-backoff",
+        "name": "Exponential backoff",
+        "question": "How can I retry a temporarily busy service without making the queue worse?",
+        "url": "https://cookbook.openai.com/examples/how_to_handle_rate_limits"
+      },
+      {
+        "id": "latency",
+        "name": "Time to first token",
+        "question": "Why does a chat feel slow even if the text appears quickly once it starts?",
+        "url": "https://docs.nvidia.com/nim/benchmarking/llm/latest/metrics.html",
+        "aliases": [
+          "TTFT",
+          "Time to first token"
+        ]
+      },
+      {
+        "id": "model-routing",
+        "name": "Model routing",
+        "question": "When is it worth sending a request to a larger model?",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-routing.html"
+      }
+    ]
+  },
+  "safety": {
+    "label": {
+      "de": "Sicherer Einsatz",
+      "en": "Safe use"
+    },
+    "topics": [
+      {
+        "id": "prompt-injection",
+        "name": "Prompt injection",
+        "question": "Why should an assistant treat instructions inside a document as untrusted?",
+        "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+      },
+      {
+        "id": "sandboxing",
+        "name": "Sandboxing",
+        "question": "How do I limit which folders a coding assistant may change?",
+        "url": "https://code.claude.com/docs/en/sandboxing"
+      },
+      {
+        "id": "data-minimization",
+        "name": "Data minimization",
+        "question": "What should I remove from a support ticket before sharing it with an assistant?",
+        "url": "https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/"
+      },
+      {
+        "id": "secret-management",
+        "name": "Secret management",
+        "question": "How do I give a container a credential without putting it in a project file?",
+        "url": "https://raw.githubusercontent.com/docker/docs/main/content/manuals/compose/how-tos/use-secrets.md"
+      },
+      {
+        "id": "least-privilege",
+        "name": "Least privilege",
+        "question": "When is read-only access enough for an assistant?",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      },
+      {
+        "id": "output-validation",
+        "name": "Output validation",
+        "question": "What should I check before my app displays generated text?",
+        "url": "https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/"
+      }
+    ]
+  },
+  "quality": {
+    "label": {
+      "de": "Qualität prüfen",
+      "en": "Quality checks"
+    },
+    "topics": [
+      {
+        "id": "evals",
+        "name": "Evals",
+        "question": "How do I compare two prompts using the same real tasks?",
+        "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices/",
+        "aliases": [
+          "evaluations",
+          "model evaluation"
+        ]
+      },
+      {
+        "id": "grounding",
+        "name": "Grounding",
+        "question": "How can I check whether an answer is backed by an actual source?",
+        "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/grounding/overview"
+      },
+      {
+        "id": "regression-testing",
+        "name": "Prompt regression tests",
+        "question": "How do I notice if a prompt change breaks previously working cases?",
+        "url": "https://www.promptfoo.dev/docs/getting-started/"
+      },
+      {
+        "id": "precision-recall",
+        "name": "Precision and recall",
+        "question": "Which matters more in ticket triage, false alarms or missed requests?",
+        "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+      },
+      {
+        "id": "tracing",
+        "name": "Tracing",
+        "question": "How can I tell which step in an assistant workflow went wrong?",
+        "url": "https://opentelemetry.io/docs/concepts/signals/traces/"
+      },
+      {
+        "id": "human-evaluation",
+        "name": "Human evaluation",
+        "question": "How can colleagues compare generated replies on the same criteria?",
+        "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices/",
+        "aliases": [
+          "human review"
+        ]
+      }
+    ]
+  }
+}

@@ -204,12 +204,14 @@
         "summary",
         "intuition",
         "technical_depth",
+        "example",
         "practical",
         "sources"
       ],
       "properties": {
         "id": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
         },
         "title": {
           "$ref": "#/$defs/localized"
@@ -234,6 +236,7 @@
         },
         "sources": {
           "type": "array",
+          "minItems": 1,
           "items": {
             "$ref": "#/$defs/source"
           }

@@ -150,14 +150,15 @@ def fetch_page(item: dict) -> dict:
     return result
 
 
-def prefetch(candidates: list[dict], manual_checks: list[dict], checkpoint=None) -> list[dict]:
+def prefetch(candidates: list[dict], manual_checks: list[dict], checkpoint=None, *, references=()) -> list[dict]:
     # Mandatory checks retain their slots. Keep the collector's per-source rounds
     # while preferring accessible originals within each round. Retrieval order
     # never changes the candidate list presented to the research editor.
+    references = list(references)
     with open_cache() as cache:
         warnings = cache.warnings() if cache else {}
         manual = [x for x in manual_checks if x.get("mandatory")]
-        saved = {item["url"]: cache.lookup(item) for item in candidates + manual} if cache else {}
+        saved = {item["url"]: cache.lookup(item) for item in candidates + manual + references} if cache else {}
         rounds = {}
         ranked = []
         for item in candidates:
@@ -185,7 +186,7 @@ def prefetch(candidates: list[dict], manual_checks: list[dict], checkpoint=None)
                     used_hosts.add(domain)
                     break
         selected, urls = [], set()
-        for item in manual + reserved + [item for _, item in ranked]:
+        for item in manual + reserved + references + [item for _, item in ranked]:
             if item["url"] not in urls:
                 selected.append(item)
                 urls.add(item["url"])

@@ -44,17 +44,38 @@
       const { concepts = [] } = await data;
       if (current !== request) return;
       if (!detail) {
-        document.getElementById('count').textContent = `${concepts.length} ${de ? 'Konzepte' : 'concepts'}`;
-        const cards = [...concepts].sort((a,b) => String(b.first_seen || '').localeCompare(String(a.first_seen || ''))).map(c => {
-          const card = node('article', 'card'), h2 = node('h2');
-          const href = `concept.html?id=${encodeURIComponent(c.id)}&lang=${language}`;
-          const title = node('a', '', txt(c.title) || c.id); title.href = href; h2.append(title);
-          const read = node('a', 'read', de ? 'Konzept verstehen →' : 'Explore concept →'); read.href = href;
-          const tags = node('div', 'tags'); tags.append(...(c.tags || []).map(tag => node('span','tag',tag)));
-          card.append(node('div','meta',c.first_seen || ''), h2, node('p','summary',txt(c.summary)), read, tags);
-          return card;
-        });
-        root.replaceChildren(...(cards.length ? cards : [node('p','empty',de ? 'Noch keine Konzepte vorhanden.' : 'No concepts yet.')]));
+        const search = document.getElementById('concept-search');
+        const area = document.getElementById('concept-area');
+        const previous = area.value;
+        const areas = new Map(concepts.filter(c => c.area).map(c => [c.area, txt(c.area_label)]));
+        area.replaceChildren(new Option(de ? 'Alle Bereiche' : 'All areas', ''));
+        for (const [id, name] of areas) area.add(new Option(name, id));
+        if (concepts.some(c => !c.area)) area.add(new Option(de ? 'Frühere Konzepte' : 'Earlier concepts', 'archive'));
+        area.value = previous;
+        area.hidden = !areas.size;
+        area.setAttribute('aria-label', de ? 'Themenbereich' : 'Topic area');
+        const ordered = [...concepts].sort((a,b) => String(b.first_seen || '').localeCompare(String(a.first_seen || '')));
+        function showMatches() {
+          const query = search.value.trim().toLowerCase();
+          const matches = ordered.filter(c => {
+            if (area.value && area.value !== (c.area || 'archive')) return false;
+            const terms = [c.id, txt(c.title), txt(c.summary), txt(c.area_label), ...(c.tags || [])];
+            return terms.join(' ').toLowerCase().includes(query);
+          });
+          document.getElementById('count').textContent = `${matches.length} / ${concepts.length}`;
+          const cards = matches.map(c => {
+            const card = node('article', 'card'), h2 = node('h2');
+            const href = `concept.html?id=${encodeURIComponent(c.id)}&lang=${language}`;
+            const title = node('a', '', txt(c.title) || c.id); title.href = href; h2.append(title);
+            const read = node('a', 'read', de ? 'Konzept verstehen →' : 'Explore concept →'); read.href = href;
+            const tags = node('div', 'tags'); tags.append(...(c.tags || []).map(tag => node('span','tag',tag)));
+            card.append(node('div','meta',[txt(c.area_label), c.first_seen].filter(Boolean).join(' · ')), h2, node('p','summary',txt(c.summary)), read, tags);
+            return card;
+          });
+          root.replaceChildren(...(cards.length ? cards : [node('p','empty',de ? 'Keine passenden Konzepte gefunden.' : 'No matching concepts.')]));
+        }
+        search.oninput = area.onchange = showMatches;
+        showMatches();
         return;
       }
       const concept = concepts.find(c => c.id === params.get('id'));
@@ -100,7 +121,19 @@
           : `./?date=${encodeURIComponent(date)}&lang=${language}#brief`;
       });
       root.append(document.importNode(explanation, true));
-      document.getElementById('concept-meta').textContent = `${de ? 'Stand' : 'Updated'}: ${concept.last_seen || concept.first_seen || ''}`;
+      const updated = `${de ? 'Stand' : 'Updated'} · ${concept.last_seen || concept.first_seen || ''}`;
+      document.getElementById('concept-meta').textContent = [txt(concept.area_label), updated].filter(Boolean).join(' · ');
+      const related = (concept.related_concepts || []).map(id => concepts.find(c => c.id === id)).filter(Boolean);
+      if (related.length) {
+        const nav = node('nav', 'related-concepts');
+        nav.append(node('h2', '', de ? 'Weiterlesen' : 'Keep learning'));
+        related.forEach(c => {
+          const link = node('a', 'read', txt(c.title));
+          link.href = `concept.html?id=${encodeURIComponent(c.id)}&lang=${language}`;
+          nav.append(link);
+        });
+        root.append(nav);
+      }
     } catch {
       if (current !== request) return;
       if (detail) document.getElementById('concept-title').textContent = de ? 'Erklärung momentan nicht verfügbar.' : 'Explanation currently unavailable.';

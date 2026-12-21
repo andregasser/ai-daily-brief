@@ -69,6 +69,28 @@ excerpts, bilingual explanation and approval. The renderer recomputes totals
 from the ledger. Material changes appear under “How our forecasts held up”
 with sources. Sunday editions include totals even without changes.
 
+### Everyday AI and IT
+
+Write for people who build software, run IT systems or use AI at work.
+Explain technical terms where they first matter. Each independent review
+records readability observations for German, English, the lesson and the
+visuals. Material comprehension problems must be corrected before publication.
+
+The [lesson catalogue](config/concept_catalog.json) starts with eight areas
+and 48 practical questions. Add a topic to an area's ordered list with a
+unique lowercase slug, name, everyday question, optional aliases and a
+retrievable reference URL. The planner rotates areas and checks the complete
+library for earlier IDs and titles. Up to two of the initial 24 page slots
+supply lesson references, preserving mandatory and independent news checks.
+Only the selected reference goes to the writer as lesson evidence. If both
+references fail or the catalogue runs out, research must supply a new,
+sourced, everyday topic in the least recently covered area.
+
+Each lesson explains a familiar problem, how it works, an example and a
+check the reader can try. The library lets readers search the archive, filter
+new lessons by area and follow earlier lessons. Older editions retain their
+original text. The detailed rules live in the [editorial policy](config/EDITORIAL_POLICY.md).
+
 ## Publishing contract
 
 For each new edition:

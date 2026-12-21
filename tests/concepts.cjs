@@ -15,6 +15,20 @@ const { concepts } = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/co
       await page.waitForSelector('#concepts[aria-busy="false"] .card');
       assert.equal(await page.locator('.card').count(), concepts.length);
       assert.ok(await page.locator('.card h2 a').evaluateAll(links => links.every(a => new URL(a.href).pathname.endsWith('/concept.html') && new URL(a.href).searchParams.has('id'))));
+      const search = page.locator('#concept-search');
+      await search.fill('no-match-938479');
+      assert.equal(await page.locator('.card').count(), 0);
+      await search.fill(concepts[0].id);
+      assert.ok(await page.locator('.card h2 a').allTextContents().then(titles => titles.includes(concepts[0].title[lang])));
+      await search.fill('');
+      const topic = concepts.find(c => c.area);
+      if (topic) {
+        const area = page.locator('#concept-area');
+        await area.selectOption(topic.area);
+        assert.equal(await page.locator('.card').count(), concepts.filter(c => c.area === topic.area).length);
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false);
+        await area.selectOption('');
+      }
       await page.locator('.card h2 a').first().click();
       await page.waitForSelector('#concept-content[aria-busy="false"] .concept');
       assert.ok(new URL(page.url()).pathname.endsWith('/concept.html'));
@@ -51,6 +65,10 @@ const { concepts } = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/co
           assert.equal(result.title, concept.title[lang], context);
           assert.equal(result.overflow, false, context);
           assert.ok(result.visuals, context);
+          if (concept.area) {
+            assert.equal(await page.locator('#concept-content .concept > h2').count(), 4, context);
+            assert.ok((await page.locator('#concept-meta').textContent()).includes(concept.area_label[lang]), context);
+          }
         }
       }
       console.log(`All ${concepts.length} concepts in ${lang}: dedicated route, content, sources, diagrams and desktop/mobile layout OK`);

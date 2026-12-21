@@ -23,17 +23,18 @@ def refresh(run_date, root=ROOT):
     for lang in ('de', 'en'):
         path = root / f'briefings/{run_date}-{lang}.html'
         html = path.read_text()
+        legacy = '<figcaption><strong class="visual-question">' not in html
         html = re.sub(r'<figure class="editorial-visual\b[^>]*>.*?</figure>', '', html, flags=re.S)
         index = 0
         def story(match):
             nonlocal index
             index += 1
-            graphics = ''.join(render_visuals.figure(v, lang) for v in specs if v['target'] == f'story-{index}')
+            graphics = ''.join(render_visuals.figure(v, lang, legacy=legacy) for v in specs if v['target'] == f'story-{index}')
             return match[0].replace('</article>', graphics + '</article>')
         html = re.sub(r'<article class="story">.*?</article>', story, html, flags=re.S)
         if any(v['target'].startswith('story-') and int(v['target'][6:]) > index for v in specs):
             raise ValueError('Visual target story does not exist')
-        graphics = ''.join(render_visuals.figure(v, lang) for v in specs if v['target'] == 'concept')
+        graphics = ''.join(render_visuals.figure(v, lang, legacy=legacy) for v in specs if v['target'] == 'concept')
         html = re.sub(r'(<section class="concept">.*?)(</section>)', lambda m: m[1] + graphics + m[2], html, flags=re.S)
         path.write_text(html)
     path = root / 'data/covers.json'

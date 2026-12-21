@@ -86,6 +86,15 @@ def main() -> int:
             raise AssertionError("Independent editorial review is missing or has unresolved issues")
         if research.get("publish_decision") != "publish" or not research.get("claims"):
             raise AssertionError("Missing publication decision or claim-level evidence")
+        if research.get("lesson"):
+            if review.get("readability", {}).get("clear") is not True:
+                raise AssertionError("Missing readability approval")
+            entries = [item for item in load_json("data/concepts.json")["concepts"]
+                       if item.get("first_seen") == run_date]
+            lesson = research["lesson"]
+            if (len(entries) != 1 or entries[0].get("area") != lesson["area"]
+                    or (lesson.get("id") and entries[0]["id"] != lesson["id"])):
+                raise AssertionError("Concept library and lesson assignment disagree")
         illustration = covers.get(run_date, {}).get("illustration", {})
         for lang in ("de", "en"):
             src = illustration.get("src", {})

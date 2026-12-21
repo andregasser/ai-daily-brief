@@ -13,8 +13,9 @@ from pathlib import Path
 from typing import Any
 
 try:
-    from . import render_visuals, update_intelligence
+    from . import concept_plan, render_visuals, update_intelligence
 except ImportError:
+    import concept_plan
     import render_visuals
     import update_intelligence
 
@@ -60,15 +61,15 @@ LABELS = {
     "de": {
         "overview": "In 60 Sekunden", "lead": "Einordnung", "changed": "Was ist neu?",
         "why": "Warum relevant?", "engineering": "Praxistest", "hype": "Signal vs. Hype",
-        "sources": "Quellen", "concept": "🔬 Konzept des Tages", "intuition": "Intuition",
-        "technical": "Technische Tiefe", "example": "Konkretes Beispiel", "practical": "Praktische Relevanz",
+        "sources": "Quellen", "concept": "🔬 Konzept des Tages", "intuition": "Worum geht es?",
+        "technical": "Wie funktioniert das?", "example": "Ein Beispiel aus dem Alltag", "practical": "Selbst ausprobieren",
         "next": "Was als Nächstes wichtig wird", "confidence": "Confidence", "falsifiable": "Falsifizierbar",
     },
     "en": {
         "overview": "In 60 Seconds", "lead": "Analysis", "changed": "What changed?",
         "why": "Why it matters", "engineering": "Practical check", "hype": "Signal vs. Hype",
-        "sources": "Sources", "concept": "🔬 Concept of the Day", "intuition": "Intuition",
-        "technical": "Technical depth", "example": "Concrete example", "practical": "Practical relevance",
+        "sources": "Sources", "concept": "🔬 Concept of the Day", "intuition": "What is it?",
+        "technical": "How does it work?", "example": "An everyday example", "practical": "Try it yourself",
         "next": "What comes next", "confidence": "Confidence", "falsifiable": "Falsifiable",
     },
 }
@@ -147,20 +148,20 @@ def concept_html(concept: dict[str, Any], lang: str) -> str:
     ]
     intuition = optional_loc(concept.get("intuition"), lang)
     if intuition:
-        pieces.append(f'  <p><strong>{LABELS[lang]["intuition"]}:</strong> {esc(intuition)}</p>')
+        pieces.append(f'  <h3>{LABELS[lang]["intuition"]}</h3>\n  <p>{esc(intuition)}</p>')
     technical = concept.get("technical_depth", {}).get(lang, []) if isinstance(concept.get("technical_depth"), dict) else []
     if technical:
         pieces.append(f'  <h3>{LABELS[lang]["technical"]}</h3>')
         pieces.append(paragraphs(technical))
     example = optional_loc(concept.get("example"), lang)
     if example:
-        pieces.append(f'  <p><strong>{LABELS[lang]["example"]}:</strong> {esc(example)}</p>')
+        pieces.append(f'  <h3>{LABELS[lang]["example"]}</h3>\n  <p>{esc(example)}</p>')
     code = concept.get("code")
     if isinstance(code, str) and code.strip():
         pieces.append(f"  <pre><code>{esc(code.strip())}</code></pre>")
     practical = optional_loc(concept.get("practical"), lang)
     if practical:
-        pieces.append(f'  <p><strong>{LABELS[lang]["practical"]}:</strong> {esc(practical)}</p>')
+        pieces.append(f'  <h3>{LABELS[lang]["practical"]}</h3>\n  <p>{esc(practical)}</p>')
     pieces.extend(render_visuals.figure(v, lang) for v in concept.get("_visuals", []))
     pieces.append("  " + source_links(concept.get("sources"), lang))
     pieces.append("</section>")
@@ -302,13 +303,17 @@ def update_metadata(brief: dict[str, Any]) -> None:
     records = concepts_doc.setdefault("concepts", [])
     concept_id = concept.get("id") or slug(concept["title"]["en"])
     previous = next((item for item in records if item.get("id") == concept_id), {})
-    records[:] = [item for item in records if item.get("id") != concept_id]
+    # The dated fragments contain one lesson. Replacing today's preview must
+    # not leave a second card that would open the wrong explanation.
+    records[:] = [item for item in records if item.get("id") != concept_id
+                  and not (item.get("first_seen") == run_date and item.get("briefing", {}).get("de") == de_path)]
     records.append({
         "id": concept_id, "first_seen": previous.get("first_seen", run_date), "last_seen": run_date,
         "title": concept["title"], "summary": concept.get("summary") or concept.get("intuition"),
         "tags": concept.get("tags", []), "storylines": concept.get("storylines", []),
         "sources": [source["url"] for source in concept.get("sources", []) if isinstance(source, dict) and source.get("url")],
         "related_concepts": concept.get("related_concepts", []),
+        **concept_plan.metadata(brief["research_audit"].get("lesson"), records),
         "briefing": {"de": de_path, "en": en_path},
     })
     write_json(concepts_path, concepts_doc)
@@ -336,10 +341,14 @@ def main() -> int:
             except ImportError:
                 from generate_daily import validate_draft
             provenance = load(args.input.parent / "provenance.json")
-            validate_draft(brief, args.expected_date, set(provenance["retrieved_urls"]))
+            lesson = provenance.get("lesson")
+            validate_draft(brief, args.expected_date, set(provenance["retrieved_urls"]), lesson)
             report = brief["research_audit"].get("red_team_report", {})
             if report.get("approved") is not True or report.get("issues") != []:
                 raise ValueError("Independent review did not approve publication")
+            if lesson and (brief["research_audit"].get("lesson") != lesson
+                           or report.get("readability", {}).get("clear") is not True):
+                raise ValueError("Missing lesson assignment or readability approval")
             predictions = update_intelligence.prepare_predictions(brief, ROOT)
             brief["research_audit"]["prediction_scorecard"] = predictions["scorecard"]
         render_visuals.materialize(brief, ROOT)

@@ -28,9 +28,11 @@ from pathlib import Path
 from typing import Any
 
 try:
+    from . import concept_plan
     from .evidence_cache import retrieval_warnings
     from .fetch_evidence import prefetch
 except ImportError:
+    import concept_plan
     from evidence_cache import retrieval_warnings
     from fetch_evidence import prefetch
 
@@ -459,7 +461,12 @@ def build(run_date: str, output_dir: Path) -> None:
         temporary = target.with_suffix(".tmp")
         temporary.write_text(json.dumps(pages, ensure_ascii=False) + "\n")
         temporary.replace(target)
-    evidence = prefetch(candidates, research["manual_checks"], checkpoint=checkpoint)
+    options, fallback = concept_plan.shortlist(ROOT)
+    references = [{"url": item["url"], "name": item["name"]} for item in options]
+    evidence = prefetch(candidates, research["manual_checks"], checkpoint=checkpoint, references=references)
+    research["lesson"] = concept_plan.assignment(options, fallback, evidence)
+    research["lesson_references"] = [item["url"] for item in references]
+    print("Concept of the day:", research["lesson"].get("name", "New topic in " + fallback["area"]))
     (output_dir / "evidence.json").write_text(json.dumps(evidence, ensure_ascii=False) + "\n", encoding="utf-8")
     research["recent_fetch_problems"] = retrieval_warnings()
     research["watch_themes"] = re.findall(r"^    title: (.+)$", (ROOT / "config/research_watches.yaml").read_text(), re.MULTILINE)

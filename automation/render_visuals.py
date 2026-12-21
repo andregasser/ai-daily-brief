@@ -53,13 +53,38 @@ def validate_visuals(specs):
             raise ValueError('Selected decision outcome does not exist')
 
 
-def description(spec, lang):
+def validate_readability(specs):
+    """Reject ambiguous new graphics without changing the legacy SVG refresh path."""
+    for spec in specs:
+        for lang in ("de", "en"):
+            question = spec["question"][lang].strip()
+            answer = spec["takeaway"][lang].strip()
+            if not question or not answer or question.casefold().rstrip("?.") == answer.casefold().rstrip("?."):
+                raise ValueError(f"Graphic {spec['id']} needs a distinct {lang} question and answer")
+            if spec["kind"] == "bars" and not spec["unit"][lang].strip():
+                raise ValueError(f"Missing {lang} chart unit")
+            if spec["kind"] == "matrix":
+                labels = spec["columns"]
+            else:
+                items = spec["items"] if spec["kind"] == "bars" else spec["outcomes"]
+                labels = [item["label"] for item in items]
+            names = {label[lang].strip().casefold() for label in labels}
+            if "" in names or len(names) != len(labels):
+                raise ValueError(f"Graphic {spec['id']} needs distinct {lang} alternatives")
+
+
+def description(spec, lang, *, legacy=False):
     if spec['kind'] == 'bars':
         detail = spec['unit'][lang] + ': ' + '; '.join(x['label'][lang] + ' ' + number(x['value'], lang) for x in spec['items'])
     elif spec['kind'] == 'matrix':
         detail = '; '.join(row['label'][lang] + ': ' + ', '.join(col[lang] + ' — ' + cell[lang] for col, cell in zip(spec['columns'], row['cells'])) for row in spec['rows'])
-    else:
+    elif legacy:
         detail = spec['input'][lang] + ' ' + spec['question_label'][lang] + ' ' + spec['outcomes'][spec['selected']]['label'][lang] + '. ' + spec['result'][lang]
+    else:
+        options = '; '.join(o['label'][lang] + ' — ' + o['detail'][lang] for o in spec['outcomes'])
+        selected = spec['outcomes'][spec['selected']]['label'][lang]
+        prefix = 'Im Beispiel gewählt' if lang == 'de' else 'Selected in this example'
+        detail = f"{spec['input'][lang]} {spec['question_label'][lang]} {options}. {prefix}: {selected}. {spec['result'][lang]}"
     return detail + '. ' + spec['takeaway'][lang]
 
 
@@ -156,14 +181,19 @@ def materialize(brief, root: Path):
             brief.setdefault('cover', {})['illustration'] = {
                 'visual_class': 'data-visualization' if spec['kind'] == 'bars' else 'explanatory-diagram',
                 'src': spec['src'], 'alt': {lang: spec['title'][lang] + '. ' + description(spec, lang) for lang in ('de', 'en')},
+                'question': spec['question'], 'takeaway': spec['takeaway'],
                 'caption': spec['caption'], 'sources': [{'label': s['label'], 'href': s['url']} for s in spec['sources']],
             }
 
 
-def figure(spec, lang):
+def figure(spec, lang, *, legacy=False):
     sources = ' · '.join(f'<a href="{escape(s["url"], quote=True)}">{escape(s["label"])}</a>' for s in spec['sources'])
     kind = 'data-visualization' if spec['kind'] == 'bars' else 'explanatory-diagram'
     credit = 'AI Daily Brief · Eigene Grafik' if lang == 'de' else 'AI Daily Brief · Original graphic'
+    caption = escape(spec["caption"][lang])
+    if not legacy:
+        caption = (f'<strong class="visual-question">{escape(spec["question"][lang])}</strong> '
+                   f'{escape(spec["takeaway"][lang])} {caption}')
     return (f'<figure class="editorial-visual visual-editorial-data visual-{kind}" data-visual-id="{escape(spec["id"], quote=True)}">'
-            f'<img src="{escape(spec["src"][lang], quote=True)}" alt="{escape(description(spec, lang), quote=True)}" loading="lazy">'
-            f'<figcaption>{escape(spec["caption"][lang])}<span class="visual-sources">{credit} · {sources}</span></figcaption></figure>')
+            f'<img src="{escape(spec["src"][lang], quote=True)}" alt="{escape(description(spec, lang, legacy=legacy), quote=True)}" loading="lazy">'
+            f'<figcaption>{caption}<span class="visual-sources">{credit} · {sources}</span></figcaption></figure>')

@@ -475,7 +475,12 @@ function renderEditionCover(article, meta, language, covers) {
     img.alt = illustration.alt?.[language] || '';
     img.width = 620; img.height = 500;
     const caption = editorialNode('figcaption');
-    caption.append(editorialNode('strong', '', illustration.caption?.[language] || ''));
+    const question = illustration.question?.[language];
+    if (question) {
+      caption.append(editorialNode('strong', '', question));
+      caption.append(editorialNode('span', 'visual-takeaway', illustration.takeaway?.[language] || ''));
+    }
+    caption.append(editorialNode(question ? 'span' : 'strong', '', illustration.caption?.[language] || ''));
     caption.append(editorialNode('span', '', de ? 'AI Daily Brief · Eigene Grafik' : 'AI Daily Brief · Original graphic'));
     const sources = editorialNode('span', 'illustration-sources', de ? 'Grundlage: ' : 'Based on: ');
     (illustration.sources || []).forEach((source, i) => {

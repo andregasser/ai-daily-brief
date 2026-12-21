@@ -36,3 +36,7 @@
 .concept-page #concept-content{max-width:900px;padding-top:24px}
 .concept-page .concept h2{font-size:26px;margin-top:32px}
 @media(max-width:720px){.library-page .wrap{padding:22px 20px 50px}.library-page .grid{grid-template-columns:1fr}.library-page .top{flex-wrap:wrap;margin-bottom:24px;gap:12px}.library-page .top-right{gap:20px}.library-page .hero{margin-top:20px;padding:24px 0}.library-page .hero p{font-size:16px}.library-page .toolbar{align-items:flex-start}.library-page .card{padding:23px}}
+.concept-filters{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px}
+.concept-filters input,.concept-filters select{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:8px;font:inherit;min-width:0;max-width:100%;padding:10px 12px}
+.concept-filters input{flex:1 1 200px}
+.related-concepts{display:grid;margin-top:32px;border-top:1px solid var(--line);overflow-wrap:anywhere}
