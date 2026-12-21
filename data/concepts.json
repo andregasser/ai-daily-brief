@@ -1144,6 +1144,40 @@
         "de": "briefings/2026-12-21-de.html",
         "en": "briefings/2026-12-21-en.html"
       }
+    },
+    {
+      "id": "tokens",
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "title": {
+        "de": "Tokens – warum brauchen gleich lange Texte unterschiedlich viele Einheiten?",
+        "en": "Tokens – why do equally long texts use different numbers of them?"
+      },
+      "summary": {
+        "de": "Tokens sind die einzelnen Einheiten, in die ein Sprachmodell einen Text zerlegen lässt, etwa ganze Wörter, Wortteile oder einzelne Zeichen.",
+        "en": "Tokens are the individual units a language model uses to represent text, such as whole words, parts of words or individual characters."
+      },
+      "tags": [
+        "tokens",
+        "tokenization",
+        "fundamentals"
+      ],
+      "storylines": [
+        "agent-economics"
+      ],
+      "sources": [
+        "https://huggingface.co/docs/transformers/tokenizer_summary"
+      ],
+      "related_concepts": [],
+      "area": "fundamentals",
+      "area_label": {
+        "de": "KI-Grundlagen",
+        "en": "AI fundamentals"
+      },
+      "briefing": {
+        "de": "briefings/2026-12-22-de.html",
+        "en": "briefings/2026-12-22-en.html"
+      }
     }
   ]
 }

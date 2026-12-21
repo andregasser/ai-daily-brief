@@ -1,0 +1,49 @@
+[
+  {
+    "id": "lfm3-m5-output",
+    "target": "story-3",
+    "kind": "bars",
+    "title": {
+      "de": "LFM3-1.7B auf dem Apple M5 Max",
+      "en": "LFM3-1.7B on Apple M5 Max"
+    },
+    "question": {
+      "de": "Wie viel Text erzeugte dasselbe Modell pro Sekunde mit und ohne Hilfsmodell?",
+      "en": "How much text did the same model generate per second with and without a companion?"
+    },
+    "caption": {
+      "de": "Liquid AI testete mit eigener Software jeweils eine Anfrage auf demselben kompakten 4-Bit-Modell. Fünf Texttests flossen zu gleichen Teilen ins Ergebnis ein. Die Werte zeigen nur die Ausgaberate und erfassen die gesamte Wartezeit in der App nicht.",
+      "en": "Liquid AI used its own software to process one request at a time on the same compact 4-bit model. Five text tests carried equal weight. The figures cover output speed and exclude total application wait time."
+    },
+    "takeaway": {
+      "de": "Mit DFlash2 erzeugte LFM3-1.7B im Herstellertest auf dem M5 Max rund 3,4-mal so viele Tokens pro Sekunde.",
+      "en": "With DFlash2, LFM3-1.7B generated about 3.4 times as many tokens per second in the vendor’s M5 Max test."
+    },
+    "unit": {
+      "de": "Tokens pro Sekunde",
+      "en": "Tokens per second"
+    },
+    "items": [
+      {
+        "label": {
+          "de": "Ohne DFlash2",
+          "en": "Without DFlash2"
+        },
+        "value": 400
+      },
+      {
+        "label": {
+          "de": "Mit DFlash2",
+          "en": "With DFlash2"
+        },
+        "value": 1353
+      }
+    ],
+    "sources": [
+      {
+        "label": "Liquid AI",
+        "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2"
+      }
+    ]
+  }
+]

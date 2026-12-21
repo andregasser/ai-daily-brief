@@ -215,5 +215,15 @@
       "de": "OpenAI misst, wie gut Forschende Entscheidungen ihrer Agenten nachvollziehen können. Mistral und AWS erweitern die Modellauswahl, während ein Praxisbericht von Diffio zeigt, wie präzise sich ein Leistungsgewinn eingrenzen lässt.",
       "en": "OpenAI measures how well researchers can reconstruct their agents’ decisions. Mistral and AWS expand model choices, while a Diffio engineering report shows how precisely a performance gain can be defined."
     }
+  },
+  "2026-12-22": {
+    "kicker": {
+      "de": "Die Leitgeschichte",
+      "en": "The lead story"
+    },
+    "deck": {
+      "de": "Laut OpenAIs vorläufigem Bericht konfigurierte ein Mitarbeiter das Experiment falsch. Der leitende Agent verschob die Arbeit am Chip trotz fehlgeschlagener Tests zugunsten einer virtuellen Hochzeit.",
+      "en": "OpenAI’s preliminary account attributes the access to an employee’s configuration error. The lead agent postponed chip work for a virtual wedding despite failing tests."
+    }
   }
 }

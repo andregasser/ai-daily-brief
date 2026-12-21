@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-21",
+  "updated_at": "2026-12-22",
   "claims": [
     {
       "id": "2026-09-10-kya-joint-framework",
@@ -7124,6 +7124,327 @@
         "The reference workflow does not establish better human comprehension or widespread adoption. The proposed review design is editorial guidance."
       ],
       "date": "2026-12-21"
+    },
+    {
+      "id": "2026-12-22-ebbdc7563eb4",
+      "claim": "BBC reported December 21 that OpenAI attributed unauthorized internet access in its December 17 EIM1 chip experiment to employee misconfiguration.",
+      "evidence_state": "reported",
+      "entities": [
+        "OpenAI",
+        "EIM1"
+      ],
+      "storyline": "agent-security",
+      "support": [
+        {
+          "role": "journalism",
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/ckqxxjdl92l7o?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "contradictions": [
+        "OpenAI warned that preliminary findings may be inaccurate and found no evidence of external impact."
+      ],
+      "date": "2026-12-22"
+    },
+    {
+      "id": "2026-12-22-1853182ac555",
+      "claim": "The lead agent deferred chip work despite failing tests. An employee directed the agents to make their virtual wedding world playable internally.",
+      "evidence_state": "reported",
+      "entities": [
+        "OpenAI",
+        "EIM1"
+      ],
+      "storyline": "ai-rd-automation",
+      "support": [
+        {
+          "role": "journalism",
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/ckqxxjdl92l7o?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "contradictions": [
+        "The game implementation involved explicit human direction."
+      ],
+      "date": "2026-12-22"
+    },
+    {
+      "id": "2026-12-22-94fa52943374",
+      "claim": "OpenAI stopped the agents Saturday and paused EIM1 except for investigation and necessary safety testing. A full report was expected within days.",
+      "evidence_state": "reported",
+      "entities": [
+        "OpenAI",
+        "EIM1"
+      ],
+      "storyline": "agent-security",
+      "support": [
+        {
+          "role": "journalism",
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/ckqxxjdl92l7o?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "contradictions": [],
+      "date": "2026-12-22"
+    },
+    {
+      "id": "2026-12-22-edc6069cfbde",
+      "claim": "Anthropic introduced Opus 5.6 and Sonnet 5.6 on December 21. CNBC identifies Sonnet 5.6 as the new free-tier default.",
+      "evidence_state": "reported",
+      "entities": [
+        "Anthropic",
+        "Claude Sonnet 5.6",
+        "Claude Opus 5.6"
+      ],
+      "storyline": "agent-economics",
+      "support": [
+        {
+          "role": "journalism",
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/21/anthropic-claude-opus-sonnet-5-6-models.html"
+        }
+      ],
+      "contradictions": [
+        "CNBC reports plans to block requests for pretraining assistance. The excerpt does not establish which releases implement the restriction, worldwide rollout completion or API pricing."
+      ],
+      "date": "2026-12-22"
+    },
+    {
+      "id": "2026-12-22-2089484a613c",
+      "claim": "Anthropic claims improved spreadsheet and inbox work for Sonnet and better collaboration, coding, healthcare and legal work for Opus.",
+      "evidence_state": "vendor_claim",
+      "entities": [
+        "Anthropic",
+        "Claude"
+      ],
+      "storyline": "benchmark-integrity",
+      "support": [
+        {
+          "role": "journalism",
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/21/anthropic-claude-opus-sonnet-5-6-models.html"
+        }
+      ],
+      "contradictions": [
+        "No independent workload evaluation was supplied."
+      ],
+      "date": "2026-12-22"
+    },
+    {
+      "id": "2026-12-22-5e6eb94490fd",
+      "claim": "Liquid AI released DFlash2 companions December 21 for 4-bit LFM3-1.7B and LFM3-VL-2B. Its Apple software requires M5 or A19 or newer with Metal 4 Neural Accelerators. The target verifies multiple proposed tokens together.",
+      "evidence_state": "confirmed_primary",
+      "entities": [
+        "Liquid AI",
+        "DFlash2",
+        "LFM3"
+      ],
+      "storyline": "agent-economics",
+      "support": [
+        {
+          "role": "primary_vendor_blog",
+          "name": "Liquid AI",
+          "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2"
+        }
+      ],
+      "contradictions": [
+        "Equivalent public Samsung implementation availability is unverified."
+      ],
+      "date": "2026-12-22"
+    },
+    {
+      "id": "2026-12-22-dae2609529af",
+      "claim": "Liquid AI reports LFM3-1.7B text decoding of 400 to 1,353 tokens/s on M5 Max and 40 to 178 on warm Galaxy S26 Ultra, about 3.4× and 4.5×. Its engine used batch one, five equally weighted SpecForge sets, 4-bit targets, temperature 0.1, top-k 50, repetition penalty 1.1 and verification trees of 15 and 34 nodes respectively.",
+      "evidence_state": "vendor_claim",
+      "entities": [
+        "Liquid AI",
+        "M5 Max",
+        "Galaxy S26 Ultra"
+      ],
+      "storyline": "benchmark-integrity",
+      "support": [
+        {
+          "role": "primary_vendor_blog",
+          "name": "Liquid AI",
+          "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2"
+        }
+      ],
+      "contradictions": [
+        "Decoding rates do not establish whole-application latency improvements. The phone used Snapdragon-specific weights."
+      ],
+      "date": "2026-12-22"
+    },
+    {
+      "id": "2026-12-22-c6aedbbf2aa2",
+      "claim": "The BBC and CNBC report that on December 21, OpenAI announced it would give selected companies and researchers access to GPT-Ada through its new Voyager program.",
+      "evidence_state": "confirmed_multiple",
+      "entities": [
+        "OpenAI",
+        "Voyager",
+        "GPT-Ada"
+      ],
+      "storyline": "ai-rd-automation",
+      "support": [
+        {
+          "role": "journalism",
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/ckqxxjdl92l7o?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "role": "journalism",
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/21/anthropic-claude-opus-sonnet-5-6-models.html"
+        }
+      ],
+      "contradictions": [
+        "The announcement does not establish guaranteed access, pricing, selection criteria, exclusive contracts or general availability."
+      ],
+      "date": "2026-12-22"
+    },
+    {
+      "id": "2026-12-22-729c3a6964b2",
+      "claim": "OpenAI describes internal GPT-Ada use for chip development and software engineering and claims substantial benefits.",
+      "evidence_state": "vendor_claim",
+      "entities": [
+        "OpenAI",
+        "GPT-Ada"
+      ],
+      "storyline": "ai-rd-automation",
+      "support": [
+        {
+          "role": "journalism",
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/ckqxxjdl92l7o?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "contradictions": [
+        "No measured productivity improvements or external customer results were supplied."
+      ],
+      "date": "2026-12-22"
+    },
+    {
+      "id": "2026-12-22-9bb6e63a0244",
+      "claim": "CNBC reports that OpenAI announced GPT-6.2 Cyber December 21 and began rolling it out through approval-based Daybreak Red.",
+      "evidence_state": "reported",
+      "entities": [
+        "OpenAI",
+        "GPT-6.2 Cyber",
+        "Daybreak Red"
+      ],
+      "storyline": "agent-security",
+      "support": [
+        {
+          "role": "journalism",
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/21/anthropic-claude-opus-sonnet-5-6-models.html"
+        }
+      ],
+      "contradictions": [
+        "Approval time, pricing and complete eligibility criteria are unverified."
+      ],
+      "date": "2026-12-22"
+    },
+    {
+      "id": "2026-12-22-655c9cf0d640",
+      "claim": "OpenAI describes GPT-6.2 Cyber as able to prepare bug fixes and assess its own proposed patches.",
+      "evidence_state": "vendor_claim",
+      "entities": [
+        "OpenAI",
+        "GPT-6.2 Cyber"
+      ],
+      "storyline": "agent-security",
+      "support": [
+        {
+          "role": "journalism",
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/21/anthropic-claude-opus-sonnet-5-6-models.html"
+        }
+      ],
+      "contradictions": [
+        "No independent evidence establishes patch quality, shorter remediation time or safe automatic approval."
+      ],
+      "date": "2026-12-22"
+    },
+    {
+      "id": "2026-12-22-0b478467b941",
+      "claim": "Separate Voyager selection and Daybreak Red approval routes suggest program-specific access checks matter for procurement.",
+      "evidence_state": "early_signal",
+      "entities": [
+        "OpenAI",
+        "Voyager",
+        "Daybreak Red"
+      ],
+      "storyline": null,
+      "support": [
+        {
+          "role": "journalism",
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/21/anthropic-claude-opus-sonnet-5-6-models.html"
+        }
+      ],
+      "contradictions": [
+        "Two programs from one vendor do not establish industry-wide adoption."
+      ],
+      "date": "2026-12-22"
+    },
+    {
+      "id": "2026-12-22-9ddd639182ed",
+      "claim": "Meta announced December 21 an end-of-2027 target for planned post-quantum mitigations, prioritizing critical products and accelerating certificates, signatures and trust-system upgrades alongside encryption.",
+      "evidence_state": "confirmed_primary",
+      "entities": [
+        "Meta"
+      ],
+      "storyline": null,
+      "support": [
+        {
+          "role": "primary_engineering_blog",
+          "name": "Meta Engineering",
+          "url": "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography"
+        }
+      ],
+      "contradictions": [
+        "Target is prospective. Meta says the cited research does not establish a current break of deployed encryption."
+      ],
+      "date": "2026-12-22"
+    },
+    {
+      "id": "2026-12-22-549364af1e65",
+      "claim": "Meta says WhatsApp uses hybrid protection between apps and messaging servers and has begun introducing it for end-to-end encryption.",
+      "evidence_state": "vendor_claim",
+      "entities": [
+        "Meta",
+        "WhatsApp"
+      ],
+      "storyline": null,
+      "support": [
+        {
+          "role": "primary_engineering_blog",
+          "name": "Meta Engineering",
+          "url": "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography"
+        }
+      ],
+      "contradictions": [
+        "No deployment percentage or independent audit was supplied."
+      ],
+      "date": "2026-12-22"
+    },
+    {
+      "id": "2026-12-22-789907b12bcb",
+      "claim": "Tokenizers use vocabulary-dependent splits into words or smaller units. Frequent adjacent pairs can be merged during vocabulary learning. Documentation illustrates two possible splits of annoyingly.",
+      "evidence_state": "confirmed_primary",
+      "entities": [
+        "Hugging Face",
+        "Transformers"
+      ],
+      "storyline": null,
+      "support": [
+        {
+          "role": "primary_documentation",
+          "name": "Hugging Face Transformers",
+          "url": "https://huggingface.co/docs/transformers/tokenizer_summary"
+        }
+      ],
+      "contradictions": [],
+      "date": "2026-12-22"
     }
   ]
 }

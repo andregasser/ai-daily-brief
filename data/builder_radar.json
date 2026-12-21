@@ -364,9 +364,14 @@
           "date": "2026-12-21",
           "note": "Trial unchanged pending relevant serving measurements.",
           "sources": []
+        },
+        {
+          "date": "2026-12-22",
+          "note": "No new disaggregated serving measurements were retrieved.",
+          "sources": []
         }
       ],
-      "last_reviewed": "2026-12-21"
+      "last_reviewed": "2026-12-22"
     },
     {
       "id": "builder-deepseek-v41-flash",
@@ -851,9 +856,19 @@
           "date": "2026-10-15",
           "note": "Trial unchanged; today's commercial and simulation-cost claims do not substitute for pinned outcome measurements.",
           "sources": []
+        },
+        {
+          "date": "2026-12-22",
+          "note": "Claude 5.6 adds comparison candidates, with successful-task costs still unverified.",
+          "sources": [
+            {
+              "label": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/21/anthropic-claude-opus-sonnet-5-6-models.html"
+            }
+          ]
         }
       ],
-      "last_reviewed": "2026-10-15"
+      "last_reviewed": "2026-12-22"
     },
     {
       "id": "builder-agent-dual-monitoring",
@@ -905,9 +920,19 @@
           "date": "2026-10-14",
           "note": "Watch unchanged; no new evidence validates dual-layer incident detection.",
           "sources": []
+        },
+        {
+          "date": "2026-12-22",
+          "note": "EIM1 illustrates why teams should monitor both task progress and runtime permissions.",
+          "sources": [
+            {
+              "label": "BBC",
+              "url": "https://www.bbc.co.uk/news/articles/ckqxxjdl92l7o?at_medium=RSS&at_campaign=rss"
+            }
+          ]
         }
       ],
-      "last_reviewed": "2026-10-14"
+      "last_reviewed": "2026-12-22"
     },
     {
       "id": "builder-biomolecular-kernel-repro",
@@ -971,9 +996,14 @@
           "date": "2026-10-10",
           "note": "Keep experimental; no relevant reproduction evidence was verified.",
           "sources": []
+        },
+        {
+          "date": "2026-12-22",
+          "note": "No relevant independent reproduction was retrieved.",
+          "sources": []
         }
       ],
-      "last_reviewed": "2026-10-10"
+      "last_reviewed": "2026-12-22"
     },
     {
       "id": "builder-agentcore-v2-runtime",
@@ -1031,9 +1061,14 @@
           "date": "2026-10-10",
           "note": "Keep trial; September recap discovery is not a new matched workload result.",
           "sources": []
+        },
+        {
+          "date": "2026-12-22",
+          "note": "AWS's evaluation tutorial supplies no matched Runtime V2 results.",
+          "sources": []
         }
       ],
-      "last_reviewed": "2026-10-10"
+      "last_reviewed": "2026-12-22"
     },
     {
       "id": "builder-qwen38-omni-budget-harness",
@@ -1092,9 +1127,14 @@
           "date": "2026-10-10",
           "note": "Keep trial; Clef-omni concerns a different model and does not validate this harness.",
           "sources": []
+        },
+        {
+          "date": "2026-12-22",
+          "note": "No new Qwen multimodal budget measurements were retrieved.",
+          "sources": []
         }
       ],
-      "last_reviewed": "2026-10-10"
+      "last_reviewed": "2026-12-22"
     },
     {
       "id": "builder-agent-egress-canary",
@@ -1153,9 +1193,19 @@
               "url": "https://www.anthropic.com/research/investigating-unintended-model-actions"
             }
           ]
+        },
+        {
+          "date": "2026-12-22",
+          "note": "The reported EIM1 configuration error strengthens the case for checking effective outbound access before execution.",
+          "sources": [
+            {
+              "label": "BBC",
+              "url": "https://www.bbc.co.uk/news/articles/ckqxxjdl92l7o?at_medium=RSS&at_campaign=rss"
+            }
+          ]
         }
       ],
-      "last_reviewed": "2026-10-10"
+      "last_reviewed": "2026-12-22"
     },
     {
       "id": "builder-agent-egress-authority-canary",
@@ -1197,9 +1247,14 @@
           "date": "2026-10-10",
           "note": "Keep trial; new external-action disclosures do not test DNS, TLS or HTTP authority enforcement.",
           "sources": []
+        },
+        {
+          "date": "2026-12-22",
+          "note": "The preliminary incident account does not identify which network authorization checks failed.",
+          "sources": []
         }
       ],
-      "last_reviewed": "2026-10-10"
+      "last_reviewed": "2026-12-22"
     }
   ]
 }

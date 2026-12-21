@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 541.4" role="img" aria-labelledby="title desc">
+<title id="title">LFM3-1.7B auf dem Apple M5 Max</title><desc id="desc">Wie viel Text erzeugte dasselbe Modell pro Sekunde mit und ohne Hilfsmodell? Tokens pro Sekunde: Ohne DFlash2 400; Mit DFlash2 1353. Mit DFlash2 erzeugte LFM3-1.7B im Herstellertest auf dem M5 Max rund 3,4-mal so viele Tokens pro Sekunde. Liquid AI testete mit eigener Software jeweils eine Anfrage auf demselben kompakten 4-Bit-Modell. Fünf Texttests flossen zu gleichen Teilen ins Ergebnis ein. Die Werte zeigen nur die Ausgaberate und erfassen die gesamte Wartezeit in der App nicht.</desc>
+<rect width="480" height="541.4" fill="#fffdf8"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="32" font-size="13" fill="#16786d" font-weight="700" text-anchor="start">DATENVERGLEICH</text>
+<text x="28" y="68" font-size="27" fill="#233548" font-weight="700" text-anchor="start">LFM3-1.7B auf dem Apple M5 Max</text>
+<text x="28" y="119.45" font-size="17" fill="#64748b" font-weight="400" text-anchor="start">Tokens pro Sekunde</text>
+<path d="M28 157.4 L28 336.4" stroke="#dce3e9" stroke-width="1" fill="none"/>
+<text x="28" y="361.4" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle">0</text>
+<path d="M125.5 157.4 L125.5 336.4" stroke="#dce3e9" stroke-width="1" fill="none"/>
+<text x="125.5" y="361.4" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle">338,2</text>
+<path d="M223 157.4 L223 336.4" stroke="#dce3e9" stroke-width="1" fill="none"/>
+<text x="223" y="361.4" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle">676,5</text>
+<path d="M320.5 157.4 L320.5 336.4" stroke="#dce3e9" stroke-width="1" fill="none"/>
+<text x="320.5" y="361.4" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle">1015</text>
+<path d="M418 157.4 L418 336.4" stroke="#dce3e9" stroke-width="1" fill="none"/>
+<text x="418" y="361.4" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle">1353</text>
+<text x="28" y="177.4" font-size="21" fill="#233548" font-weight="600" text-anchor="start">Ohne DFlash2</text>
+<rect class="data-bar" data-value="400" x="28" y="210.75" width="115.299" height="19" rx="2" fill="#8b9bb0"/>
+<text x="450" y="177.4" font-size="24" fill="#8b9bb0" font-weight="700" text-anchor="end">400</text>
+<text x="28" y="269.4" font-size="21" fill="#233548" font-weight="600" text-anchor="start">Mit DFlash2</text>
+<rect class="data-bar" data-value="1353" x="28" y="302.75" width="390" height="19" rx="2" fill="#16786d"/>
+<text x="450" y="269.4" font-size="24" fill="#16786d" font-weight="700" text-anchor="end">1353</text>
+<path d="M28 401.4 L452 401.4" stroke="#16786d" stroke-width="2" fill="none"/>
+<text x="28" y="434.4" font-size="20" fill="#233548" font-weight="600" text-anchor="start">Mit DFlash2 erzeugte LFM3-1.7B im</text>
+<text x="28" y="461.4" font-size="20" fill="#233548" font-weight="600" text-anchor="start">Herstellertest auf dem M5 Max rund</text>
+<text x="28" y="488.4" font-size="20" fill="#233548" font-weight="600" text-anchor="start">3,4-mal so viele Tokens pro Sekunde.</text>
+</g></svg>

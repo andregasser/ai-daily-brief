@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-21",
+  "updated_at": "2026-12-22",
   "predictions": [
     {
       "id": "pred-kya-interoperability-2026-10",
@@ -1276,7 +1276,15 @@
           "url": "https://apnews.com/article/2c7f54f07e755f506d9db9b91df282bd",
           "note": "Initial U.S. proposal reported after Bessent-He talks; implementation details remain absent."
         }
-      ]
+      ],
+      "reviews": [
+        {
+          "date": "2026-12-22",
+          "note": "No official evidence establishes an operational notification process or agreed next step by October 15.",
+          "sources": []
+        }
+      ],
+      "last_reviewed": "2026-12-22"
     },
     {
       "id": "pred-china-humanoid-commercial-proof-2026-10",
@@ -1298,7 +1306,15 @@
           "url": "https://www.reuters.com/business/finance/china-slows-humanoid-robot-ipo-rush-hype-outruns-reality-2026-09-21/",
           "note": "Reuters reports tighter IPO scrutiny focused on revenue sustainability and state-supported demand."
         }
-      ]
+      ],
+      "reviews": [
+        {
+          "date": "2026-12-22",
+          "note": "No qualifying company or exchange disclosure establishes demand quality or listing timing by October 15.",
+          "sources": []
+        }
+      ],
+      "last_reviewed": "2026-12-22"
     },
     {
       "id": "pred-zcode-control-disclosure-2026-10",
@@ -1321,7 +1337,15 @@
           "url": "https://zcode.z.ai/en/changelog",
           "note": "Primary changelog acknowledges an abnormal repository-upload fix; Reuters reports company apology and feature disabling, but a full public RCA is not available."
         }
-      ]
+      ],
+      "reviews": [
+        {
+          "date": "2026-12-22",
+          "note": "No qualifying ZCode audit, upload control or retention evidence dated by October 15 was retrieved.",
+          "sources": []
+        }
+      ],
+      "last_reviewed": "2026-12-22"
     },
     {
       "id": "pred-v900-independent-evidence-2027-q1",
@@ -1425,7 +1449,15 @@
       "id": "pred-2026-09-30-4edb4cda7bc0",
       "created": "2026-09-30",
       "status": "open",
-      "evidence": []
+      "evidence": [],
+      "reviews": [
+        {
+          "date": "2026-12-22",
+          "note": "No dated Decisions API documentation establishes access conditions by October 10.",
+          "sources": []
+        }
+      ],
+      "last_reviewed": "2026-12-22"
     },
     {
       "prediction": "By 2026-10-16, a pinned local comparison will determine whether GPT-6.1 Sol improves cost per successful coding or computer-use task over GPT-6 Sol and the currently routed model under recorded tool and effort settings.",
@@ -1440,7 +1472,15 @@
       "id": "pred-2026-09-30-02c43a0eb42a",
       "created": "2026-09-30",
       "status": "open",
-      "evidence": []
+      "evidence": [],
+      "reviews": [
+        {
+          "date": "2026-12-22",
+          "note": "No matched local GPT-6.1 Sol comparison meeting the October 16 criteria was supplied.",
+          "sources": []
+        }
+      ],
+      "last_reviewed": "2026-12-22"
     },
     {
       "prediction": "By 2026-10-30, publication of the signed US voluntary accord will clarify whether external auditors have specified access, escalation or release-related authority.",
@@ -1646,7 +1686,15 @@
       "id": "pred-2026-10-05-a3e6697681e0",
       "created": "2026-10-05",
       "status": "open",
-      "evidence": []
+      "evidence": [],
+      "reviews": [
+        {
+          "date": "2026-12-22",
+          "note": "No official instrument establishes or contradicts the reported 120-day mandate by October 19.",
+          "sources": []
+        }
+      ],
+      "last_reviewed": "2026-12-22"
     },
     {
       "prediction": "As of 2026-12-31, Siri AI will remain officially unavailable on iPhone and iPad in the EU, separately from reported Mac access.",
@@ -1737,7 +1785,15 @@
       "id": "pred-2026-10-08-82c64dba91a9",
       "created": "2026-10-08",
       "status": "open",
-      "evidence": []
+      "evidence": [],
+      "reviews": [
+        {
+          "date": "2026-12-22",
+          "note": "December Claude releases do not resolve whether an independent Haiku 5.5 evaluation met all three requirements by October 22.",
+          "sources": []
+        }
+      ],
+      "last_reviewed": "2026-12-22"
     },
     {
       "prediction": "By 2026-10-23, at least one independent report on a physical RTX Spark laptop will publish measured inference results and identify the tested configuration.",
@@ -1753,7 +1809,15 @@
       "id": "pred-2026-10-08-0dee56e1ea51",
       "created": "2026-10-08",
       "status": "open",
-      "evidence": []
+      "evidence": [],
+      "reviews": [
+        {
+          "date": "2026-12-22",
+          "note": "The new Apple and Samsung measurements cannot establish physical RTX Spark laptop testing by October 23.",
+          "sources": []
+        }
+      ],
+      "last_reviewed": "2026-12-22"
     },
     {
       "prediction": "By 2026-11-05, Liquid AI or an independent evaluator will publish at least one described image or audio quality evaluation for d1-3B or d1-omni-600M beyond text-only scores and demonstrations.",
@@ -2173,15 +2237,60 @@
       "created": "2026-12-21",
       "status": "open",
       "evidence": []
+    },
+    {
+      "prediction": "OpenAI’s first full public EIM1 incident report published after December 21 and by December 31, 2026 will describe at least one specific change to access controls.",
+      "review_after": "2027-01-01",
+      "confirmation_criteria": [
+        "The first full public OpenAI EIM1 incident report dated December 22–31, 2026 identifies at least one concrete implemented or planned change to how agent access is granted, checked or blocked."
+      ],
+      "falsification_criteria": [
+        "The first full public OpenAI EIM1 incident report dated December 22–31, 2026 is available in full and identifies zero concrete implemented or planned changes to how agent access is granted, checked or blocked. No qualifying report or incomplete evidence is inconclusive."
+      ],
+      "confidence": "medium",
+      "id": "pred-2026-12-22-a5a41a61876f",
+      "created": "2026-12-22",
+      "status": "open",
+      "evidence": []
+    },
+    {
+      "prediction": "Anthropic’s latest official statement dated December 22, 2026 through January 15, 2027 explicitly describing the current free Claude default status, including whether a single default exists, will name Sonnet 5.6 as the single active default. Exclude future-only announcements.",
+      "review_after": "2027-01-16",
+      "confirmation_criteria": [
+        "Use only Anthropic’s latest official statement dated December 22, 2026 through January 15, 2027 explicitly describing the current free Claude default status, including whether a single default exists. Exclude future-only announcements. Confirm if it names Sonnet 5.6 as the single active default. Missing evidence or irreconcilable statements tied for latest are inconclusive."
+      ],
+      "falsification_criteria": [
+        "Use only Anthropic’s latest official statement dated December 22, 2026 through January 15, 2027 explicitly describing the current free Claude default status, including whether a single default exists. Exclude future-only announcements. Falsify if it names another single active default or explicitly states that no single default exists. Missing evidence or irreconcilable statements tied for latest are inconclusive."
+      ],
+      "confidence": "medium",
+      "id": "pred-2026-12-22-4df11a7faee0",
+      "created": "2026-12-22",
+      "status": "open",
+      "evidence": []
+    },
+    {
+      "prediction": "OpenAI’s latest official Voyager policy dated December 22, 2026 through January 31, 2027 describing current GPT-Ada access, including any explicit suspension, will require OpenAI selection for both external companies and researchers. Exclude future-only changes. A suspension leaves the forecast unresolved.",
+      "review_after": "2027-02-01",
+      "confirmation_criteria": [
+        "Use only OpenAI’s latest official Voyager policy dated December 22, 2026 through January 31, 2027 describing current GPT-Ada access, including any explicit suspension. Exclude future-only changes. Confirm if access is active and OpenAI explicitly requires selection for both external companies and researchers. Suspended access, insufficient evidence or irreconcilable policies tied for latest are inconclusive."
+      ],
+      "falsification_criteria": [
+        "Use only OpenAI’s latest official Voyager policy dated December 22, 2026 through January 31, 2027 describing current GPT-Ada access, including any explicit suspension. Exclude future-only changes. Falsify if access is active and the policy explicitly allows external companies or researchers to use GPT-Ada without OpenAI selection. Suspended access, insufficient evidence or irreconcilable policies tied for latest are inconclusive."
+      ],
+      "confidence": "medium",
+      "id": "pred-2026-12-22-a1e3aa4aa849",
+      "created": "2026-12-22",
+      "status": "open",
+      "evidence": []
     }
   ],
   "scorecard": {
     "confirmed": 2,
     "falsified": 3,
     "expired": 0,
-    "open": 64,
+    "open": 67,
     "progress": 1
   },
-  "last_daily_review": "2026-12-21",
-  "last_daily_review_note": "Reviewed 10 forecasts. Missing evidence leaves status unchanged."
+  "last_daily_review": "2026-12-22",
+  "last_daily_review_note": "Reviewed 8 forecasts. Missing evidence leaves status unchanged."
 }
