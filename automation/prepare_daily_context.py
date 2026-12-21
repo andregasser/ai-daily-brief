@@ -259,6 +259,8 @@ def load_json(name: str, default: Any) -> Any:
 
 
 def localized_brief_text(path: str, limit: int = 5_000) -> str:
+    if not path:
+        return ""
     try:
         return strip_html((ROOT / path).read_text(encoding="utf-8"), limit)
     except FileNotFoundError:
@@ -301,37 +303,51 @@ def compact_context(run_date: str) -> dict[str, Any]:
             "support": [{"role": source.get("role"), "name": source.get("name"), "url": source.get("url")} for source in item.get("support", [])[:3]],
             "contradictions": item.get("contradictions", [])[:2],
         }
-        for item in claims if item.get("date", "") >= cutoff or item.get("contradictions")
-    ][-24:]
+        for item in claims if item.get("date", "") <= run_date
+        and (item.get("date", "") >= cutoff or item.get("contradictions"))
+    ]
+    recent_claims.sort(key=lambda item: item.get("date") or "", reverse=True)
+
+    def seen_date(item):
+        return item.get("last_seen") or item.get("first_seen") or ""
+
+    concepts = sorted((item for item in concepts if seen_date(item) <= run_date), key=seen_date, reverse=True)
 
     due_predictions = []
     for item in predictions:
         review_after = item.get("review_after")
-        if item.get("status") not in {"open", "progress"} and not due_on_or_before(review_after, run_date):
+        if (item.get("status") not in {"open", "progress"} or not item.get("id")
+                or (item.get("created") or "") > run_date):
             continue
         if review_after and review_after > (date.fromisoformat(run_date) + timedelta(days=14)).isoformat():
             continue
         due_predictions.append({
-            "id": item.get("id"), "status": item.get("status"), "confidence": item.get("confidence"),
+            "id": item["id"], "status": item["status"], "last_reviewed": item.get("last_reviewed"),
             "prediction": item.get("prediction"), "review_after": review_after,
-            "confirmation_criteria": item.get("confirmation_criteria", [])[:3],
-            "falsification_criteria": item.get("falsification_criteria", [])[:3],
-            "latest_evidence": item.get("evidence", [])[-2:],
+            "confirmation_criteria": item.get("confirmation_criteria", []),
+            "falsification_criteria": item.get("falsification_criteria", []),
         })
+
+    # Give overdue items priority and rotate the queue after every reviewed observation.
+    due_predictions.sort(key=lambda item: (
+        not due_on_or_before(item["review_after"], run_date),
+        item["last_reviewed"] or "", item["review_after"] or "", item["id"]))
 
     radar_context = []
     for item in radar:
-        if item.get("state") in {"retired", "avoid"}:
+        if item.get("state") in {"retired", "avoid"} or not item.get("id"):
             continue
         if not (due_on_or_before(item.get("next_review"), run_date) or item.get("last_updated", "") >= cutoff):
             continue
         radar_context.append({
-            "id": item.get("id"), "state": item.get("state"), "title": item.get("title"),
+            "id": item["id"], "state": item.get("state"), "title": item.get("title"),
+            "last_reviewed": item.get("last_reviewed"),
             "last_updated": item.get("last_updated"), "next_review": item.get("next_review"),
             "why_now": str(item.get("why_now", ""))[:500], "test_plan": str(item.get("test_plan", ""))[:600],
             "success_criteria": item.get("success_criteria", [])[:3], "sources": item.get("sources", [])[:3],
         })
 
+    radar_context.sort(key=lambda item: (item["last_reviewed"] or "", item["next_review"] or ""))
     return {
         "schema_version": 1,
         "run_date": run_date,
@@ -339,7 +355,12 @@ def compact_context(run_date: str) -> dict[str, Any]:
         "recent_archive": archive[:3],
         "previous_edition": {"en": localized_brief_text(latest.get("en", ""), 1800)},
         "active_storylines": sorted(active_storylines, key=lambda item: item.get("last_updated") or "", reverse=True)[:10],
-        "recent_or_contested_claims": recent_claims,
+        "recent_or_contested_claims": recent_claims[:24],
+        "eligible_counts": {"predictions_due_or_near_due": len(due_predictions),
+                            "builder_radar_due_or_recent": len(radar_context),
+                            "recent_or_contested_claims": len(recent_claims),
+                            "recent_concepts": len(concepts),
+                            "active_storylines": len(active_storylines), "trend_summary": len(trends)},
         "predictions_due_or_near_due": due_predictions[:10],
         "builder_radar_due_or_recent": radar_context[:10],
         "active_theses": [{k: item.get(k) for k in ("id", "status", "confidence", "thesis", "falsifiers", "last_reviewed", "review_after")} for item in theses if item.get("status") == "active"],
@@ -347,7 +368,7 @@ def compact_context(run_date: str) -> dict[str, Any]:
             {"id": item.get("id"), "title": item.get("title"), "state": item.get("state"), "score": item.get("score"), "last_event": item.get("last_event"), "recent_evidence": item.get("evidence", [])[-3:], "counterevidence": item.get("counterevidence", [])[-2:]}
             for item in sorted(trends, key=lambda value: value.get("score", 0), reverse=True)[:10]
         ],
-        "recent_concepts": [{"id": item.get("id"), "title": item.get("title"), "last_seen": item.get("last_seen")} for item in concepts[-15:]],
+        "recent_concepts": [{"id": item.get("id"), "title": item.get("title"), "last_seen": item.get("last_seen")} for item in concepts[:15]],
         "state_update_contract": "Edit persistent data files only when today's verified evidence changes them. Read a full file only immediately before a targeted update.",
     }
 
@@ -358,7 +379,8 @@ def editorial_packet(run_date: str) -> dict[str, Any]:
     fields = {
         "active_storylines": (6, ("id", "title", "current_state")),
         "recent_or_contested_claims": (8, ("id", "claim", "evidence_state", "storyline")),
-        "predictions_due_or_near_due": (10, ("id", "prediction", "status", "review_after")),
+        "predictions_due_or_near_due": (10, ("id", "prediction", "status", "review_after",
+                                              "confirmation_criteria", "falsification_criteria")),
         "builder_radar_due_or_recent": (8, ("id", "title", "state", "next_review")),
         "active_theses": (4, ("id", "thesis", "confidence", "review_after")),
         "trend_summary": (6, ("id", "title", "state", "score")),
@@ -367,10 +389,10 @@ def editorial_packet(run_date: str) -> dict[str, Any]:
     packet = {k: context[k] for k in ("run_date", "latest", "previous_edition")}
     packet["recent_headlines"] = [x.get("headline", {}).get("en") for x in context["recent_archive"]]
     for key, (limit, keys) in fields.items():
-        packet[key] = [{k: (value[:280] if isinstance(value, str) else value) for k in keys if (value := item.get(k)) is not None} for item in context[key][:limit]]
-    # Structural limits plus an actual serialized budget. Keep omitted IDs visible
-    # in the audit so a partial review is never described as complete coverage.
-    packet["omitted_context"] = {k: len(context[k]) - len(packet[k]) for k in fields}
+        packet[key] = [{k: (value[:280] if isinstance(value, str) and k not in {"id", "prediction"} else value)
+                        for k in keys if (value := item.get(k)) is not None} for item in context[key][:limit]]
+    # Count omissions before both caps. Never truncate an outcome rule to fit.
+    packet["omitted_context"] = {k: context["eligible_counts"].get(k, len(context[k])) - len(packet[k]) for k in fields}
     while len(json.dumps(packet, ensure_ascii=False)) > 18_000:
         key = max(fields, key=lambda k: len(json.dumps(packet[k])))
         if not packet[key]:

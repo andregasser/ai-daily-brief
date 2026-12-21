@@ -2179,9 +2179,9 @@
     "confirmed": 2,
     "falsified": 3,
     "expired": 0,
-    "open": 16,
+    "open": 64,
     "progress": 1
   },
-  "last_daily_review": "2026-09-24",
-  "last_daily_review_note": "Sep24 review completed. DeepSeek V4.1 evidence prediction reached its deadline and is falsified because primary documentation exists but the required comparable independent end-to-end evaluation did not surface. Frontier-pacing remains progress after the UN Security Council session; three new testable follow-ups were added."
+  "last_daily_review": "2026-12-21",
+  "last_daily_review_note": "Reviewed 10 forecasts. Missing evidence leaves status unchanged."
 }

@@ -135,7 +135,9 @@
                 "evidence",
                 "title",
                 "body",
+                "changed",
                 "why",
+                "engineering",
                 "signal_hype",
                 "sources"
               ],

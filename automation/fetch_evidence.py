@@ -20,6 +20,53 @@ except ImportError:
 MAX_PAGE_BYTES = 3_000_000
 MAX_PAGES = 24
 EXCERPT_CHARS = 5000
+PASSAGE_MARKERS = (
+    r"attempted questions|denominator|sample size|confidence interval|Stichprobe|Konfidenzintervall|Nenner",
+    r"limitations?\b|excluding|excluded|caveats?|eligibility|restrictions|Einschränkung|ausgeschlossen",
+    r"methodology|methods\b|participants|respondents|Methodik|Methoden|Teilnehmende|Befragte",
+    r"results\b|findings\b|pricing|availability|Ergebnisse|Verfügbarkeit|Preisgestaltung",
+)
+
+
+def article_excerpt(text: str) -> str:
+    """Keep the lead and up to two later passages, in order, with explicit gaps."""
+    if len(text) <= EXCERPT_CHARS:
+        return text
+    gap = " […] "
+    width = 950
+    starts = []
+    for pattern in PASSAGE_MARKERS:
+        for match in re.compile(pattern, re.IGNORECASE).finditer(text, 3100):
+            start = min(len(text) - width, max(3100, match.start() - 440))
+            if all(abs(start - old) >= width for old in starts):
+                starts.append(start)
+                break
+        if len(starts) == 2:
+            break
+    if not starts:
+        return text[:EXCERPT_CHARS]
+    # Spend unused space on the introduction. Merge overlaps so a paragraph
+    # is never repeated or presented as the continuation of an unrelated one.
+    end = EXCERPT_CHARS - len(starts) * (width + len(gap))
+    spans = [(0, end)]
+    for start in sorted(starts):
+        if start <= spans[-1][1]:
+            spans[-1] = (spans[-1][0], max(spans[-1][1], start + width))
+        else:
+            spans.append((start, start + width))
+    parts = []
+    for start, end in spans:
+        # Avoid cutting through a word or number where possible.
+        if start:
+            boundary = text.find(" ", start, start + 60)
+            if boundary >= 0:
+                start = boundary + 1
+        if end < len(text):
+            boundary = text.rfind(" ", end - 60, end)
+            if boundary >= 0:
+                end = boundary
+        parts.append(text[start:end])
+    return gap.join(parts)
 
 
 def public_url(url: str) -> str:
@@ -87,7 +134,7 @@ def fetch_page(item: dict) -> dict:
             if len(text) < 150:
                 raise ValueError("No useful source text")
             result.update(status="ok", fetched_at=datetime.now(timezone.utc).isoformat(),
-                          final_url=response.url, text=text[:EXCERPT_CHARS], truncated=len(text) > EXCERPT_CHARS)
+                          final_url=response.url, text=article_excerpt(text), truncated=len(text) > EXCERPT_CHARS)
     except HTTPError as exc:
         result["error"] = f"HTTP {exc.code}"
         exc.close()
@@ -123,8 +170,22 @@ def prefetch(candidates: list[dict], manual_checks: list[dict], checkpoint=None)
             rank = rounds.get(group, 0)
             rounds[group] = rank + 1
             ranked.append(((paused, unreliable, rank, item.get("role") != "primary"), item))
+        ranked.sort(key=lambda pair: pair[0])
+        # Reserve up to a quarter of feed slots for different independent
+        # publishers. Unused slots return to the normal ranking.
+        available = MAX_PAGES - len({item["url"] for item in manual})
+        reserved = []
+        used_hosts = {host(item["url"]) for item in manual}
+        for role in ("journalism", "contrarian", "journalism")[:max(0, available // 4)]:
+            for (paused, unreliable, _, _), item in ranked:
+                domain = host(item["url"])
+                if (not paused and not unreliable and domain not in used_hosts
+                        and role in (item.get("roles") or [item.get("role")])):
+                    reserved.append(item)
+                    used_hosts.add(domain)
+                    break
         selected, urls = [], set()
-        for item in manual + [item for _, item in sorted(ranked, key=lambda pair: pair[0])]:
+        for item in manual + reserved + [item for _, item in ranked]:
             if item["url"] not in urls:
                 selected.append(item)
                 urls.add(item["url"])

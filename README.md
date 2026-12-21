@@ -53,6 +53,22 @@ Every run can combine several explicit passes:
 9. **Concept Knowledge Base** — turn Concepts of the Day into a reusable AI-engineering library.
 10. **Weekly Intelligence Review** — on Sundays, synthesize what changed our assessment rather than summarizing seven daily editions.
 
+## Editorial standards
+
+The cover leads with one verifiable event. The headline names who did what,
+and the deck adds a detail or limitation. Other developments belong in the
+60-second overview. The writer and independent reviewer check both languages,
+including Swiss spelling, numeric scope, concise paragraphs and a practical
+check for each story. The lead proposes a small reproducible experiment.
+
+The 18,000-character context prioritizes the newest claims and concepts.
+It rotates unresolved forecasts due within 14 days or earlier, keeping their
+original criteria intact. The audit counts omissions before all limits.
+A change to a forecast requires a due review date, retrieved sources, review
+excerpts, bilingual explanation and approval. The renderer recomputes totals
+from the ledger. Material changes appear under “How our forecasts held up”
+with sources. Sunday editions include totals even without changes.
+
 ## Publishing contract
 
 For each new edition:
@@ -94,7 +110,7 @@ The last command uses live feeds and Codex quota. It creates an isolated copy of
 
 Each phase runs in a fresh, read-only [codex exec](https://learn.chatgpt.com/docs/non-interactive-mode) session. The CLI selects its default OpenAI model. Only research and independent review enable live search. Research shortlists events from supplied material and skips search when excerpts suffice. It may batch material evidence gaps into one web call. Independent review checks the entire draft against supplied excerpts first. It skips search when those suffice and may batch unresolved material gaps or conflicts into one separate web call. Unsupported material claims still block approval. Both rechecks run with search disabled. These limits are prompt guidance. Check the actual counts in each stage’s `web_searches` metric. Python retrieves newly cited pages and rejects unavailable evidence. A schema repair or an editorial repair uses the first repair slot. The editorial budget is 30 minutes. Missing ChatGPT authentication, CLI errors, malformed output and failed checks stop publication.
 
-The daily runner shares a SQLite cache across preparation, research and review. Article downloads are limited to 3,000,000 bytes and excerpts to 5,000 characters. Successful excerpts are reused by URL until local midnight. RSS feeds are fetched afresh. After a 403 the URL pauses for 30 minutes. A 429 pauses new requests to the host for 30 minutes. Two failures or one rate limit within six hours flag a host for lower retrieval priority and alert the research and review prompts. Successful retrieval clears earlier failures for that URL. Mandatory checks keep priority. Within each source round, available primary sources are preferred.
+The daily runner shares a SQLite cache across preparation, research and review. Article downloads are limited to 3,000,000 bytes and excerpts to 5,000 characters. Successful excerpts are reused by URL until local midnight. RSS feeds are fetched afresh. After a 403 the URL pauses for 30 minutes. A 429 pauses new requests to the host for 30 minutes. Two failures or one rate limit within six hours flag a host for lower retrieval priority and alert the research and review prompts. Successful retrieval clears earlier failures for that URL. Mandatory checks keep priority. Up to a quarter of remaining feed slots (maximum three) prioritize independent journalism and counterevidence from distinct accessible hosts. Other slots favor available primary sources in each round. Long pages retain their opening and up to two passages about methods, limitations or results. A […] marks gaps within the same 5,000-character limit.
 
 When unavailable citations affect only one or two stories and each retains retrieved evidence, `research_revision` receives those stories and their remaining excerpts. Python accepts only replacements with the same IDs, categories and fields, sourced facts and citations drawn from each story’s remaining URLs. It preserves the other stories and appends new coverage gaps. Broader failures, incomplete mappings or loss of a story’s sole source use the full dossier from the start. The console explains why a full revision was selected. Both paths share one offline revision attempt. An invalid response stops generation.
 

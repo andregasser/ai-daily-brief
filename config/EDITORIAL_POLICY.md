@@ -2,7 +2,7 @@
 
 This file defines the canonical process for every daily edition. `config/sources.yaml` defines the configurable source catalog and mandatory coverage floor. `config/source_roles.yaml`, `config/research_watches.yaml`, `config/intelligence.yaml` and `config/evals.yaml` define the advanced intelligence system.
 
-## Automated execution contract (2026-09-30)
+## Automated execution contract (2026-12-21)
 
 The quality requirements below remain authoritative. Their execution is split
 across fixed stages, not delegated wholesale to a coding agent. This section
@@ -10,11 +10,15 @@ supersedes older procedural wording that asks the model to inspect every file,
 run broad searches without a limit, update the repository or run tests itself.
 
 - Python checks all configured feeds in parallel and prefetches at most 24 public
-  evidence/mandatory landing pages. Failed and truncated sources are recorded.
+  pages. Mandatory checks come first. Up to three of the remaining slots
+  are reserved for accessible journalism and counterevidence from different
+  hosts. Long excerpts combine the lead with up to two relevant passages
+  on methods, exclusions or results within 5,000 characters. The marker
+  `[…]` separates passages. Record failures, truncation and missing context.
   The discovery window starts at the previous edition, with a two-day fallback.
-- The research API stage reviews up to 50 diverse candidates, the compact
-  continuity packet and evidence excerpts. It has at most six web-tool calls for
-  open-web discovery, primary verification and counterevidence. It selects 4–7
+- Codex reviews up to 50 candidates, the compact continuity packet and
+  evidence excerpts. Research and independent review may each request one
+  batched web search for unresolved material gaps. Research selects 4–7
   supported stories from at most 12 events. Coverage gaps must be disclosed;
   incomplete feed or excerpt coverage must never be reported as a complete sweep.
   The internal dossier targets 1,200 words, with an upper bound of 1,800 words
@@ -22,20 +26,19 @@ run broad searches without a limit, update the repository or run tests itself.
   facts, caveats and due continuity assessments; the writer also receives the
   original evidence. Compact JSON avoids spending the research budget on prose
   repetition and indentation.
-- The writing API stage produces bilingual JSON and structured diagram specs.
+- The writing stage produces bilingual JSON and structured diagram specs.
   It cannot browse, edit files, execute code or run tests. The independent review
   stage checks claims, translation, caveats, visuals and continuity against the
-  evidence. At most one repair is permitted, followed by another review.
-- GPT-6.1 Sol with medium reasoning is used. The editorial calls share a
-  450-second wall-clock budget and individual output/search limits. The target
-  for the complete ordinary daily run is 5–10 minutes, not a guaranteed SLA.
+  evidence. Recheck repairs offline. A second targeted repair requires
+  resolution of all previous issues and a new, precisely scoped finding.
+- The local Codex CLI uses ChatGPT sign-in and its default model. Editorial
+  work shares a 1,800-second budget. Only research and the first review can
+  search the web.
 - Python renders the approved edition, original bilingual diagrams, metadata,
-  claims and predictions. Continuity reviews append observations while retaining
-  historical criteria/status; they do not automatically recalibrate old scores.
-  Source observations are measured, not filled with invented contribution counts.
-- Rendering, validation and browser tests are fixed workflow commands. Production
-  publication requires every stage to succeed. Failure retains the last valid
-  edition; timing, partial outputs and API usage are saved as workflow artifacts.
+  claims and forecasts. Preserve historical observations and original criteria.
+- Production publication requires successful validation and browser tests.
+  On failure retain the previous edition. The local run directory stores
+  diagnostics and token counts.
 - Sunday synthesis uses the available week's audit evidence and explicitly
   discloses missing days. It does not launch a second unbounded research run.
 
@@ -155,12 +158,25 @@ Every edition is built from one canonical research set and then rendered in Germ
 3. **🔬 Konzept des Tages / Concept of the Day** — substantial learning section: intuition, technical depth, concrete architecture/code/product example and practical relevance.
 4. **Was als Nächstes wichtig wird / What comes next** — 3–5 specific forward-looking, preferably testable developments or open questions. Never just repeat headlines.
 
-Also required: strong editorial headline and synthesis; **In 60 Sekunden / In 60 Seconds** with the three strongest signals; context and **Warum relevant? / Why it matters** for important stories; Engineering Takeaways where useful; **Signal vs. Hype**; useful primary/original links.
+### Headlines and reader value
+
+The first story leads the edition. Its headline names the actor or product,
+action and verifiable result in roughly 8–16 words. It must work on its own
+in the archive. Keep scope, attribution and denominators accurate. Use the
+deck for a concrete detail or limitation of that same story. The analysis
+adds a consequence. Use the 60-second overview for three or four distinct
+developments in up to about 130 words per language.
+
+Write natural Swiss German and English with equivalent facts. Target 1,200–1,550
+words per language, including the concept. Give each story a distinct title,
+short paragraphs, a dated development, a decision affected, a practical check
+and the strongest caveat. Include an experiment with a comparison, metric and
+decision rule for the lead. Distinguish proposals from measured results.
+The independent review checks these requirements in both languages.
 
 ### Required intelligence enhancements
 For material stories, add when applicable:
 - Evidence label.
-- **Was ist neu? / What changed?** for continuing stories.
 - **Builder Action**: `Jetzt testen / Test now`, `Beobachten / Watch`, or `Abwarten / Wait`.
 - Quantitative context.
 - Contrarian evidence.
@@ -209,7 +225,14 @@ Use stable IDs and dated updates. Memory informs research and analysis but does 
 ## 7. Prediction Scorecard
 Every concrete **What comes next** prediction and every six-month thesis must be reviewable. Store shorter predictions in `data/predictions.json` with status `open`, `progress`, `confirmed`, `falsified`, or `expired`, plus evidence, review date and falsification/confirmation criteria.
 
-Review due/open predictions on every run when related evidence appears. At least monthly, update an internal scorecard showing confirmed, falsified and expired predictions. Do not rewrite history: preserve the original prediction text, date and confidence.
+Review up to ten open or progressing predictions due within 14 days or already
+due. Prioritize overdue items, then those least recently reviewed. Keep full
+criteria and count omissions. Preserve each original text, date and confidence.
+Only change status on or after the review date when the original criteria
+and timing are supported by retrieved evidence checked in independent review.
+Missing or inconclusive evidence leaves status unchanged. Recompute totals
+from all records at every approved render. Publish a sourced bilingual update
+for material outcomes and show cumulative totals on Sundays.
 
 The purpose is calibration, not vanity. Failed predictions are valuable data and must remain visible in the internal record.
 

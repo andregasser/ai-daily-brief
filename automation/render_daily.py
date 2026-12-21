@@ -58,15 +58,15 @@ def slug(value: str) -> str:
 
 LABELS = {
     "de": {
-        "overview": "In 60 Sekunden", "lead": "Editorial Lead — Analyse", "changed": "Was ist neu?",
-        "why": "Warum relevant?", "engineering": "Engineering Takeaway", "hype": "Signal vs. Hype",
+        "overview": "In 60 Sekunden", "lead": "Einordnung", "changed": "Was ist neu?",
+        "why": "Warum relevant?", "engineering": "Praxistest", "hype": "Signal vs. Hype",
         "sources": "Quellen", "concept": "🔬 Konzept des Tages", "intuition": "Intuition",
         "technical": "Technische Tiefe", "example": "Konkretes Beispiel", "practical": "Praktische Relevanz",
         "next": "Was als Nächstes wichtig wird", "confidence": "Confidence", "falsifiable": "Falsifizierbar",
     },
     "en": {
-        "overview": "In 60 Seconds", "lead": "Editorial Lead — Analysis", "changed": "What changed?",
-        "why": "Why it matters", "engineering": "Engineering takeaway", "hype": "Signal vs. Hype",
+        "overview": "In 60 Seconds", "lead": "Analysis", "changed": "What changed?",
+        "why": "Why it matters", "engineering": "Practical check", "hype": "Signal vs. Hype",
         "sources": "Sources", "concept": "🔬 Concept of the Day", "intuition": "Intuition",
         "technical": "Technical depth", "example": "Concrete example", "practical": "Practical relevance",
         "next": "What comes next", "confidence": "Confidence", "falsifiable": "Falsifiable",
@@ -167,6 +167,31 @@ def concept_html(concept: dict[str, Any], lang: str) -> str:
     return "\n".join(piece for piece in pieces if piece.strip())
 
 
+def forecast_history(brief, lang):
+    audit = brief["research_audit"]
+    updates = [r for r in audit.get("continuity_reviews", []) if r.get("kind") == "prediction" and r.get("outcome")]
+    counts = audit.get("prediction_scorecard")
+    if not counts or (not updates and date.fromisoformat(brief["date"]).weekday() != 6):
+        return ""
+    if lang == "de":
+        title = "Was aus unseren Prognosen wurde"
+        labels = {"confirmed": "Bestätigt", "falsified": "Widerlegt", "progress": "Fortschritt"}
+        totals = ("Bisher insgesamt {confirmed} bestätigt, {falsified} widerlegt, {open} offen, "
+                  "{progress} mit Fortschritt und {expired} abgelaufen.")
+    else:
+        title = "How our forecasts held up"
+        labels = {"confirmed": "Confirmed", "falsified": "Falsified", "progress": "Progress"}
+        totals = ("All forecasts to date include {confirmed} confirmed, {falsified} falsified, "
+                  "{open} open, {progress} in progress and {expired} expired.")
+    parts = ['<section class="chapter">', f'<div class="section-kicker">{title}</div>',
+             '<article class="story">', f'<p>{totals.format(**counts)}</p>']
+    for review in updates:
+        summary = loc(review["summary"], lang, "prediction review")
+        parts.append(f'<p><strong>{labels[review["outcome"]]}</strong> · {esc(summary)}</p>')
+        parts.append(source_links(review["sources"], lang))
+    return "\n".join([*parts, "</article>", "</section>"])
+
+
 def render(brief: dict[str, Any], lang: str) -> str:
     run_date = brief["date"]
     executive = brief.get("executive_summary")
@@ -192,6 +217,7 @@ def render(brief: dict[str, Any], lang: str) -> str:
         *(chapter_html(section, lang) for section in sections),
         callout_html(brief.get("emerging_signal"), lang),
         concept_html(brief["concept"], lang),
+        forecast_history(brief, lang),
         '<section class="chapter">',
         f'  <div class="section-kicker">{LABELS[lang]["next"]}</div>',
         '  <article class="story"><ul>',
@@ -264,7 +290,7 @@ def update_metadata(brief: dict[str, Any]) -> None:
     cover = brief.get("cover") or {}
     covers[run_date] = {
         "kicker": cover.get("kicker") or {"de": "Die Leitgeschichte", "en": "The lead story"},
-        "deck": cover.get("deck") or brief["dek"],
+        "deck": brief["dek"],
     }
     if isinstance(cover.get("illustration"), dict):
         covers[run_date]["illustration"] = cover["illustration"]
@@ -314,6 +340,8 @@ def main() -> int:
             report = brief["research_audit"].get("red_team_report", {})
             if report.get("approved") is not True or report.get("issues") != []:
                 raise ValueError("Independent review did not approve publication")
+            predictions = update_intelligence.prepare_predictions(brief, ROOT)
+            brief["research_audit"]["prediction_scorecard"] = predictions["scorecard"]
         render_visuals.materialize(brief, ROOT)
         stories = [story for section in brief["sections"] for story in section["stories"]]
         for visual in brief.get("visuals", []):
@@ -332,7 +360,7 @@ def main() -> int:
                 weekly_output.write_text(render_weekly(weekly, lang), encoding="utf-8")
         update_metadata(brief)
         if args.approved:
-            update_intelligence.update(brief, ROOT)
+            update_intelligence.update(brief, ROOT, predictions)
         print(f"Rendered bilingual AI Daily Brief for {brief['date']}")
         return 0
     except (ValueError, KeyError, TypeError) as exc:

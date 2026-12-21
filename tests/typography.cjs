@@ -151,6 +151,21 @@ const widths = process.env.BRIEF_WIDTHS?.split(',').map(Number) || [1440, 768, 3
       return first === fragment.innerHTML && !!fragment.querySelector('.signal-grid p strong') && !!fragment.querySelector('.signal-grid p a') && !!fragment.querySelector('h2.chapter em');
     });
     assert.ok(preserved);
+    // A sourced retrospective is a chapter of its own, separate from the outlook.
+    const forecastHistory = await page.evaluate(() => {
+      const fragment = document.createElement('article');
+      fragment.innerHTML = '<section class="chapter"><div class="section-kicker">Was aus unseren Prognosen wurde</div>' +
+        '<article class="story"><p><strong>Confirmed</strong> · Released on time.</p><a href="#result">Source</a></article></section>' +
+        '<section class="chapter"><div class="section-kicker">What comes next</div><article class="story"><ul><li>Next release</li></ul></article></section>';
+      normalizeEditorialMarkup(fragment);
+      const first = fragment.innerHTML;
+      normalizeEditorialMarkup(fragment);
+      const heading = fragment.querySelector('h2.chapter');
+      return first === fragment.innerHTML && heading.textContent.includes('How our forecasts held up') &&
+        heading.parentElement.querySelector('a[href="#result"]') !== null &&
+        !heading.parentElement.textContent.includes('Next release');
+    });
+    assert.ok(forecastHistory);
     // Historical formats and long titles must retain copy/links when processed again.
     const headingNormalization = await page.evaluate(() => {
       const fragment = document.createElement('article');

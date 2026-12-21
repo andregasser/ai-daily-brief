@@ -6,6 +6,11 @@ import os
 from pathlib import Path
 import shutil
 
+try:
+    from .update_intelligence import prediction_review_pairs
+except ImportError:
+    from update_intelligence import prediction_review_pairs
+
 FILES = ("research-input.json", "editorial-context.json", "evidence.json", "research.json", "research.response.json")
 
 
@@ -22,6 +27,8 @@ def restore(source, output, run_date):
                 return False
         if 'draft' in phases and values["draft.json"]["date"] != run_date:
             return False
+        prediction_review_pairs(values["research.json"],
+                                values["editorial-context.json"].get("predictions_due_or_near_due", []))
         for phase in phases:
             response = values[phase + ".response.json"]
             if response["status"] != "completed":

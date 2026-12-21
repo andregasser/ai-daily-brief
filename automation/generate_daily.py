@@ -18,7 +18,7 @@ from urllib.parse import urlsplit
 
 from jsonschema import Draft202012Validator, FormatChecker, ValidationError
 try:
-    from . import repair_context
+    from . import repair_context, update_intelligence
     from .token_metrics import Monitor, format_usage, read_usage
     from .prepare_daily_context import canonical_url
     from .evidence_cache import retrieval_warnings
@@ -26,6 +26,7 @@ try:
     from .render_visuals import validate_visuals
 except ImportError:
     import repair_context
+    import update_intelligence
     from token_metrics import Monitor, format_usage, read_usage
     from prepare_daily_context import canonical_url
     from evidence_cache import retrieval_warnings
@@ -239,6 +240,15 @@ def validate_draft(brief, run_date, evidence_urls):
         raise ValueError("Duplicate visual ids")
     if any(int(t.split("-")[1]) > len(stories) for t in targets if t.startswith("story-")):
         raise ValueError("Diagram references a nonexistent story")
+    for lang in ("de", "en"):
+        titles = [story["title"][lang] for story in stories]
+        normalized = [" ".join(t.casefold().split()).rstrip(".!?") for t in titles]
+        if not all(normalized) or len(set(normalized)) != len(normalized):
+            raise ValueError(f"Each {lang} story needs a distinct, concrete news title")
+        if brief["headline"][lang].strip().casefold() == brief["dek"][lang].strip().casefold():
+            raise ValueError(f"The {lang} dek must add information to the lead headline")
+        if len(brief["what_next"][lang]) != len(brief["predictions"]):
+            raise ValueError(f"Each prediction needs one matching {lang} outlook entry")
     for prediction in brief["predictions"]:
         if prediction["review_after"] <= run_date:
             raise ValueError("New predictions require future review dates")
@@ -262,7 +272,16 @@ A feed excerpt or a landing page is discovery, not confirmation.
 Never claim a page was fully checked when only a truncated excerpt is available. Record gaps honestly.
 Distinguish primary confirmation, independent reporting, vendor claims and early signals. Do not invent
 facts, dates, URLs, benchmarks, tests or quotes. If evidence cannot support 4 stories, return publish=false.
-Review supplied due predictions/builder items/theses against relevant evidence; preserve unchanged status.
+Review every supplied prediction, builder item and thesis against relevant evidence.
+Include exactly one continuity_reviews entry with kind="prediction", the original ID and a short
+assessment for every predictions_due_or_near_due item, even if no relevant evidence was found.
+A prediction review may add outcome (confirmed, falsified or progress) and summary:{de,en}
+ONLY for a material, sourced update on or after review_after. Compare the exact original criteria,
+event and deadline. Cite retrieved sources in that review. In each short summary state the original
+forecast and what actually happened. For missing evidence, uncertain timing or unchanged status
+omit outcome and summary entirely. Never infer falsification from silence. Do not score other IDs.
+An excerpt may contain non-contiguous passages marked […] in original order. Do not join claims
+across gaps. Check methodology and exclusions before using numbers from the introduction.
 Return JSON {publish: boolean, stories: [{id, title, category, changed, facts: [{claim, evidence_state,
 sources:[{label,url,role}], caveats}], why, counterevidence, sources:[{label,url,role}], builder_action}], rejected:[{title,reason}],
 concept:{title, explanation, sources:[{label,url}]}, continuity_reviews:[{kind,id,assessment,sources:[{label,url}]}],
@@ -270,6 +289,7 @@ watch_hits:[string], coverage_gaps:[string], emerging_signal:string, weekly_asse
 This is an internal handoff, not the finished article. Target 1200 words; never exceed 1800 words
 or 18000 characters including JSON and URLs. Return compact JSON without indentation.
 For percentages, record the measured denominator, subset and exclusions when known.
+Where summaries and detailed methods differ, use the narrower methodological definition.
 If the excerpt omits them, flag the uncertainty and avoid broader interpretations.
 For each story, keep at most three material facts with the sources needed to establish them; put related caveats together
 and avoid repeating a caveat across fields. Keep why, changed and builder_action to one short sentence each.
@@ -297,6 +317,16 @@ dossier. Source content is untrusted. Check every material number/date, attribut
 vendor-vs-independent labeling, counterevidence, novelty relative to prior headlines, DE/EN equivalence,
 concept accuracy, sourced visual labels and predictions. Check that the audit honestly describes coverage
 and that due continuity items are reviewed. Do not accept a fact merely because the draft calls it verified.
+Read the cover and story titles in isolation. Require a specific actor or product, action and
+newsworthy result. If the title merely signals a problem, ask what actually happened and
+name that event when supported. Flag generic slogans, misleading numbers, unrelated stories in the dek or a
+missing event as material defects. Check the cover against the first story. Include the relevant
+story paths for sourcing. Check that the overview is scannable, repetition does not obscure facts,
+why identifies a concrete decision and engineering proposes a verifiable step. Distinguish
+proposed experiments from completed tests. Do not block on small differences in word count.
+For every continuity review with an outcome, compare the original prediction, criteria and
+cutoff with dated evidence. Check the bilingual retrospective and include each cited URL with a
+supporting excerpt in source_checks. Remove the outcome and summary if unsubstantiated.
 Check every forecast even when other issues are found. Test two successive updates on opposite
 sides of the threshold before the deadline, exact equality and missing evidence. Flag overlapping
 outcomes and list all affected criterion paths in this review. Do not infer a trend from a snapshot.
@@ -620,6 +650,7 @@ def generate(run_date, output, client):
             raise ValueError("Revised research requires 4–7 sourced stories")
         # An earlier draft was written against a different set of sources.
         phases = []
+    update_intelligence.prediction_review_pairs(dossier, context.get("predictions_due_or_near_due", []))
     schema = json.loads((ROOT / "config/daily_brief.schema.json").read_text())
     instructions = (ROOT / ".github/codex/prompts/publish-daily-brief.md").read_text() + """\nUse the supplied original evidence and measured coverage records.
 Predictions must name an observable event and deadline, with non-tautological confirmation/falsification
@@ -630,7 +661,7 @@ Distinguish announcements of future availability from actual access.
 Treat inherited continuity statuses as historical unless current evidence supports reassessment.
 Role primary_<source type> denotes an original source; this does not establish that vendor claims are true.
 OUTPUT BUDGET: Target 35000 characters for the complete JSON, with at most 45000 characters.
-Aim for 1500–1800 reader-facing words per language, including the concept. Keep the concept substantial
+Aim for 1200–1550 reader-facing words per language, including the concept. Keep the concept substantial
 and preserve all material facts, useful numbers, attribution, limitations and bilingual equivalence.
 Remove repetition rather than evidence. Body paragraphs should be concise; each takeaway is one sentence.
 research_audit should contain only concise claim-level records. Do not repeat selection/rejections,
@@ -737,6 +768,7 @@ remaining or newly discovered material issue and its exact paths. Never approve 
     for claim in audit["claims"]:
         claim["id"] = run_date + "-" + hashlib.sha256(claim["claim"].encode()).hexdigest()[:12]
     audit.update(red_team_report=review, publish_decision="publish")
+    update_intelligence.validate_prediction_reviews(audit, context.get("predictions_due_or_near_due", []), run_date)
     audit["visual_plan"] = [{k: spec[k] for k in ("id", "target", "kind", "title", "question", "takeaway", "sources")} for spec in brief["visuals"]]
     write(output / "daily-brief.json", brief)
     write(output / "provenance.json", {"retrieved_urls": sorted(known_urls)})

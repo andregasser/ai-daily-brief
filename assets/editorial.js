@@ -144,6 +144,7 @@ function normalizeHeadingHierarchy(article, retag) {
     [/^emerging signal$/i, 'Emerging Signal', '💡', 'emerging'],
     [/^(?:konzept des tages|concept of the day)$/i, de ? 'Konzept des Tages' : 'Concept of the Day', '🧠', 'concept'],
     [/^(?:was als nächstes wichtig wird|what (?:comes|matters) next|what to watch next)$/i, de ? 'Was als Nächstes wichtig wird' : 'What comes next', '🔭', 'outlook'],
+    [/^(?:was aus unseren prognosen wurde|how our forecasts held up)$/i, de ? 'Was aus unseren Prognosen wurde' : 'How our forecasts held up', '📊', 'forecast-history'],
     [/^watch today$/i, de ? 'Heute im Blick' : 'Watch today', '🔭', 'watch-today'],
     [/^builder radar$/i, 'Builder Radar', '🛠️', 'builder'],
     [/^research digest$/i, 'Research Digest', '🔬', 'research'],
