@@ -137,9 +137,7 @@ const widths = process.env.BRIEF_WIDTHS?.split(',').map(Number) || [1440, 768, 3
           assert.ok(result.callouts, context);
           assert.equal(result.archiveLabel, language === 'de' ? 'Archiv' : 'Archive', context);
           if (date >= '2026-09-23') {
-            if (result.newsletter) assert.equal(result.coverTitle.split('·').length, 3, context);
-            else assert.equal(result.coverTitle, result.digest ? 'AI Daily Brief' : result.sourceTitle, context);
-
+            assert.equal(result.coverTitle, result.newsletter || result.digest ? 'AI Daily Brief' : result.sourceTitle, context);
           }
           if (date === '2026-09-24' && language === 'de' && [1440, 320].includes(width)) {
             await page.screenshot({ path: `/tmp/ai-brief-type-cover-${width}.png` });

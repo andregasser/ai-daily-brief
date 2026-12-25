@@ -127,7 +127,7 @@ async function loadBrief() {
     $('#cover-deck').textContent = language === 'de' ? 'Die Ausgabe konnte nicht geladen werden. Bitte versuche es erneut oder wähle eine Ausgabe im Archiv.' : 'The edition could not be loaded. Try again or choose an edition from the archive.';
     $('#back-to-cover').hidden = true;
     document.querySelector('.lead-illustration')?.remove();
-    document.querySelector('.edition-cover').classList.remove('with-illustration', 'digest-cover');
+    document.querySelector('.edition-cover').classList.remove('with-illustration', 'digest-cover', 'newsletter-cover');
     $('#cover-kicker').textContent = 'AI DAILY BRIEF';
     $('#hero-date').textContent = requestedDate || '—';
     $('#brief-date').textContent = requestedDate || '—';

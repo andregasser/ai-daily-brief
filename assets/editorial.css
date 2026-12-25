@@ -72,7 +72,8 @@ main{max-width:var(--max);margin:auto;padding:0 24px}
 .signal-grid>div>p strong{font-weight:700}
 .chapter{display:flex;gap:12px;align-items:flex-start;color:var(--text);font:700 var(--chapter-title-size)/1.3 var(--display)!important;letter-spacing:-.01em;border-bottom:1px solid var(--line);padding:0 0 8px;margin-top:var(--chapter-space)!important;margin-bottom:0!important;text-wrap:pretty}
 .chapter-title{flex:1;min-width:0}
-#brief-content .executive>.chapter{margin-top:0!important}
+#brief-content .executive>.chapter,
+#brief-content [data-edition="newsletter"]>.chapter{margin-top:0!important}
 #brief-content .brief-topic-title{font:700 var(--topic-title-size)/1.3 var(--display)!important;letter-spacing:-.01em;margin:0 0 16px!important;text-wrap:pretty}
 #brief-content .brief-subtitle{font:700 var(--subtitle-size)/1.4 var(--body)!important;letter-spacing:-.02em;margin:24px 0 8px!important;text-wrap:pretty}
 #brief-content .brief-card-title{font:700 var(--card-title-size)/1.4 var(--display)!important;letter-spacing:-.01em;text-wrap:pretty}
@@ -315,6 +316,12 @@ footer>a:last-child{color:var(--muted);text-decoration:none}
   #brief-content.digest-content .signal-grid>div{grid-template-columns:22px minmax(0,1fr);gap:6px}
   #brief-content.digest-content .signal-grid>div::before{grid-row:1}
   .digest-content .signal-grid p{grid-column:1/-1}
+}
+
+/* Keep the newsletter heading accessible and #edition navigable without a title block. */
+.edition-cover.newsletter-cover{padding:0}
+.newsletter-cover .cover-copy{
+  position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
 }
 
 /* Linked stories share one column, including the first item. */

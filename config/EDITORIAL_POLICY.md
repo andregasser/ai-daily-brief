@@ -175,8 +175,8 @@ Every edition is built from one canonical research set and then rendered in Germ
 
 ### Reading order
 
-- Name three distinct developments in the translated headline separated by
-  middle dots. Open directly with linked news. Give each event one item.
+- Name three distinct developments in the archive and browser tab headline,
+  separated by middle dots. Open the newsletter directly with linked news. Give each event one item.
 - Use 4–16 verified stories including quick links with no target count.
   Six strong items can make a complete quiet edition. Stop when reader value
   runs out. Below four, retain the last edition. Keep this order and use
@@ -351,7 +351,7 @@ Every third-party visual must include a visible organization/author credit linke
 - Verify DE/EN at desktop and 320 px: title illustration loads, navigation opens the edition via `#edition`, all linked items remain readable, and the concept detail page retains the explanation, diagrams and sources.
 
 ### Rendering contract
-- Use Space Grotesk for headings and Inter for reading copy. Keep a compact masthead, three-topic headline, smaller quick-link titles and clear spacing between stories. Preserve historical typography on archived pages.
+- Use Space Grotesk for headings and Inter for reading copy. Keep a compact masthead with date and reading time, smaller quick-link titles and clear spacing between stories. Preserve historical typography on archived pages.
 - Use the shared graphite/navy dark theme in `assets/editorial.css`: ice-blue links, mint actions, violet knowledge panels and restrained warm evidence accents. Keep the cover open, with generous typography and a subtle rule rather than a bright boxed hero. All companion pages share this system. Keep diagrams and their labels readable against their authored canvas; avoid edition-specific light/pastel themes. Fonts are served locally.
 - All daily chapters use the same emoji/title/rule header. Do not display chapter numbers or an edition contents menu. Keep existing chapter anchor IDs compatible with previously shared links.
 - Place the Emerging Signal and Concept of the Day chapter headings above their panels. Feature panels share 24 px desktop / 20 px mobile inner padding. Chapter spacing is 48 px desktop / 36 px mobile, with 8 px between title and rule and 24 px before the following content; an optional section introduction sits between the rule and content.

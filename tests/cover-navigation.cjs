@@ -21,7 +21,10 @@ const hasIllustration = !!covers[date]?.illustration;
         await page.goto(`${base}?date=${date}&lang=${lang}#brief`);
         await page.waitForSelector('#brief-content[aria-busy="false"] .story');
         if (newsletter) {
-          assert.equal((await page.locator('#cover-title').textContent()).split('·').length, 3);
+          assert.equal(await page.getByRole('heading', {level:1}).textContent(), 'AI Daily Brief');
+          assert.ok(await page.locator('#edition').evaluate(el => el.offsetHeight <= 1));
+          assert.ok(await page.locator('#hero-date').isVisible());
+          assert.match(await page.locator('#edition-label').textContent(), /Lesezeit|min read/);
           assert.equal(await page.locator('.cover-action').isVisible(), false);
           assert.equal(await page.locator('.executive, .news-lead, .section-intro').count(), 0);
           const security = page.locator('.news-security');

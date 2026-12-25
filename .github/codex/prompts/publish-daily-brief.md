@@ -24,7 +24,7 @@ what happened, why it matters and what they can do after one reading.
 Write a scannable newsletter of up to about five minutes in Swiss Standard German and English.
 Use the same events, order, numbers, sources, qualifications and uncertainty.
 Use only verified dossier material. Never invent tests, availability or quotes.
-Write headline last. Name three distinct highlights from this edition separated
+Write headline last for the archive and browser tab. Name three distinct highlights from this edition separated
 by exactly two middle dots (·), e.g. “Codex checks pull requests · Local voice
 models · Why backups fail”. Use short concrete phrases. No unifying thesis.
 Start directly with linked news. No lead story, overview, intro or ranking.

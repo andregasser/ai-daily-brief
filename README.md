@@ -55,7 +55,7 @@ Every run can combine several explicit passes:
 
 ## Editorial standards
 
-Daily editions open with three short topics in the title. Each development
+Daily editions open with the first relevant section below the date and reading time. Each development
 appears once, with its title linked to the best verified source. The seven
 optional sections cover releases, AI Security, tools and open source, engineering,
 accessible research, interesting reads and quick links. Select 4–16 verified
@@ -218,8 +218,8 @@ The dark theme uses Space Grotesk headings, Inter reading copy, graphite/navy
 surfaces and ice-blue links. A compact masthead shows the date and estimated
 reading time (200 words per minute). The first section carries
 `data-edition="newsletter"`. Story numbering spans all visible sections.
-Each `#story-N` heading links to the first cited source. The masthead,
-archive and browser tab use the same translated `headline`.
+Each `#story-N` heading links to the first cited source. The archive and
+browser tab use the translated three-topic `headline` as metadata.
 
 `assets/editorial.js` places any cover graphic with the first item.
 Historical editions retain their opening covers, links, decks and

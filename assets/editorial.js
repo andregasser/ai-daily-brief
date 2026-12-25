@@ -461,7 +461,7 @@ function renderEditionCover(article, meta, language, covers) {
   title.classList.add('long-title');
   const newsletter = article.querySelector('[data-edition="newsletter"]');
   const digest = newsletter || article.querySelector('[data-edition="digest"]');
-  title.textContent = digest && !newsletter ? 'AI Daily Brief' : heading;
+  title.textContent = digest ? 'AI Daily Brief' : heading;
   document.getElementById('cover-kicker').textContent = cover?.kicker?.[language] || (de ? 'Die Leitgeschichte / ' : 'The lead story / ') + meta.date;
   const text = intro?.querySelector('p')?.textContent || '';
   const excerpt = text.length > 230 ? text.slice(0, 230).replace(/\s+\S*$/, '') + ' …' : text;
@@ -471,6 +471,7 @@ function renderEditionCover(article, meta, language, covers) {
 
   const coverElement = document.querySelector('.edition-cover');
   coverElement.classList.toggle('digest-cover', !!digest);
+  coverElement.classList.toggle('newsletter-cover', !!newsletter);
   if (digest) {
     const words = article.textContent.trim().split(/\s+/).length;
     const minutes = Math.max(1, Math.ceil(words / 200));
