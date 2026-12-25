@@ -14,7 +14,7 @@ def brief():
     en = "In this synthetic test the system separates research, writing and technical validation. The measurement applies only to these test data and says nothing about real models."
     stories = []
     for index in range(4):
-        paragraphs = 3 if index == 0 else 2 if index < 3 else 1
+        paragraphs = 1
         stories.append({"evidence": "confirmed_primary", "title": localized(f"Testgeschichte {index + 1}", f"Fixture story {index + 1}"),
                         "body": {lang: [f"{index+1}.{n} {text}" for n in range(paragraphs)]
                                  for lang, text in (("de", de), ("en", en))}, "sources": [source]})
@@ -31,11 +31,10 @@ def brief():
     claims = [{"id": f"fixture-{i}", "claim": f"Synthetic fixture claim number {i} is supported by the fixture.",
                "evidence_state": "confirmed_primary", "support": [{"role": "primary", "name": source["label"], "url": URL}],
                "entities": [], "storyline": None, "contradictions": []} for i in range(4)]
-    result = {"date": "2026-09-30", "updated_at": "2026-09-30T07:00:00+02:00", "headline": localized("Synthetischer Pipeline-Test", "Synthetic pipeline test"),
-              "executive_summary": [{"title": localized(f"Signal {i}"), "body": localized(f"{i}. {de}", f"{i}. {en}")} for i in range(3)],
-              "sections": [{"stories": stories[:3]}, {"stories": stories[3:]}],
+    result = {"date": "2026-09-30", "updated_at": "2026-09-30T07:00:00+02:00", "headline": localized("Recherche · Redaktion · Messung", "Research · Writing · Measurement"),
+              "sections": [{"kind": "news", "stories": stories[:3]}, {"kind": "quick", "stories": stories[3:]}],
               "concept": {"id": "fixture-pipeline", "title": localized("Geprüfte Veröffentlichung", "Verified publishing"),
-                          "summary": localized(de, en), "intuition": localized(de, en), "technical_depth": {"de": [de], "en": [en]},
+                          "summary": localized(de, en), "intuition": localized(de, en), "technical_depth": {"de": [de, de], "en": [en, en]},
                           "example": localized(de, en), "practical": localized(de, en), "sources": [source]},
               "what_next": {"de": [de] * 3, "en": [en] * 3}, "tags": ["Fixture", "Pipeline", "Test"],
               "visuals": visuals, "predictions": [{"prediction": f"Synthetic test prediction {i} will be assessed.", "review_after": "2026-10-07",

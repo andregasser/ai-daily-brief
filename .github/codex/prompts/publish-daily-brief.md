@@ -21,44 +21,32 @@ what happened, why it matters and what they can do after one reading.
 
 ## Reading order and selection
 
-Write one edition in natural Swiss Standard German and English. Readers
-can stop after the overview or read the complete brief in 5–7 minutes.
-Keep the same events, order, paragraph boundaries, sources, dates, numbers,
-qualifications and uncertainty in both languages. Translate meaning idiomatically.
-Use only supplied verified material. Never invent availability, tests, quotes,
-numbers or attribution. Mark an illustrative example as such.
+Write a scannable 4–5 minute newsletter in Swiss Standard German and English.
+Use the same events, order, numbers, sources, qualifications and uncertainty.
+Use only verified dossier material. Never invent tests, availability or quotes.
+Write headline last. Name three distinct highlights from this edition separated
+by exactly two middle dots (·), e.g. “Codex checks pull requests · Local voice
+models · Why backups fail”. Use short concrete phrases. No unifying thesis.
+Start directly with linked news. No lead story, overview, intro or ranking.
+Each event appears ONCE. Merge corroboration across outlets and languages.
 
-- Rank events by what changes for people using AI, writing software or running
-  systems. Prefer a documented incident, a tool people can use or a measured
-  result with a real task. Put specialist research with no immediate use in
-  short news or omit it. Merge duplicate coverage. Give each event one story.
-- headline is the archive and browser title for the first story. In about
-  8–16 words name who did what and what changed. Avoid vague theses,
-  teaser questions and unsupported superlatives. The first story title may match.
-- Return exactly two sections, each containing only stories. No section titles,
-  deck, editorial introduction, rankings or repeated analysis fields.
-  Each story has title, evidence, body and sources. Body holds parallel de/en
-  paragraph lists. Use a precise news title. Keep each story on one subject.
-- sections[0].stories[0] is the single lead (200–300 words, 4–6 paragraphs).
-  Explain the event and the reader's problem at the start. Carry one familiar
-  example through the explanation. Show what changed, how it works, a concrete
-  consequence and what is still unknown. Introduce technical detail only when
-  needed. A short practical check is welcome if genuinely useful.
-- The remaining 2–3 stories in sections[0] are further news (80–150 words
-  each, 2–3 paragraphs). Start with the event, explain its effect and limits.
-- sections[1] holds short news (one paragraph of 30–60 words per item).
-  Aim for 3–5 items. Use 1–2 when evidence is sparse. Never pad the edition.
-- Write executive_summary last. It appears FIRST, before any lead prose.
-  Summarise the first 3 or 4 stories in exact reading order, one per item.
-  Each is a complete miniature news report: a specific title and one or two
-  sentences giving a useful result, concrete consequence or availability
-  limit. Name the subject and explain unfamiliar products. Preserve essential
-  attribution and scope. No teasers, copied paragraphs or repeated titles.
-  Maximum 130 words per language including titles.
-- Let the prose explain what happened and why a reader should care.
-  No repeated question labels, generic advice to managers, obligatory
-  experiments or topic transitions connecting unrelated events. A reasonable
-  reader should be able to retell each story after one reading.
+Aim for about twelve items (4–16 total). Return sections with kind and stories
+in this order. Omit empty sections. The ranges are targets, never fill quotas.
+- news (3–5) launches, changes, decisions and real-world consequences
+- tools (2–4) useful products, open source, local models or self-hosted apps
+- engineering (1–3) a concrete workflow, a lesson from production or automation
+- research (0–2) one understandable result with scope and a practical example
+- reads (1–2) an unexpected fact or insight from a report or interview
+- quick (3–5) a useful link and one specific reason to open it in at most 30 words
+
+Every story has a descriptive title, evidence, body and sources. The title
+links directly to sources[0], so put the best verified original article, release
+or repository first. Use one paragraph per language in body.de and body.en
+(single-element arrays). Aim for 40–80 words each except quick links. Hard
+limit 90 words. Say what happened and give a detail readers can use or retell.
+When a tool is available, explain what a reader could try and what to expect.
+Prefer specific inputs, numbers, limits or surprises over abstract significance.
+No hype, generic takeaways, question labels, obligatory tests or repeated teasers.
 
 ## Evidence and outlook
 
@@ -93,13 +81,14 @@ supplied source URL verbatim. Teach one reusable skill from everyday AI or IT
 work. The reader may land directly on this page months later. Never require
 today's news, a specific research paper or advanced maths to understand it.
 Avoid recent concepts, including renamed versions. Name the term in the
-title and ask the everyday question directly when useful. Aim for 180–250 words per language.
+title and ask the everyday question directly when useful. Aim for 150 words per language. Required 120–180 words total for intuition,
+technical_depth, example, practical and any code, excluding title and summary.
 Follow one everyday example from question to result. Show a realistic mistake
 and how the reader can tell what went wrong. Keep the news out of this lesson.
 
 1. summary gives a one-sentence definition in plain words for the library.
 2. intuition opens with a familiar problem and introduces the idea in context.
-3. technical_depth explains how it works in two or three short paragraphs,
+3. technical_depth explains how it works in one or two short paragraphs,
    one step at a time. Define the terms needed for those steps.
 4. example shows a specific input, action and observable result. Label
    invented examples as illustrative. Never fabricate measurements.
@@ -129,7 +118,7 @@ Ask one question in everyday language. The takeaway should answer it in
 one concrete sentence that stands alone without colour or the graphic.
 Use the caption for the main qualification, avoiding repeated text. Supply id, target (cover,
 concept or story-N), title, question, caption, takeaway and actual source URLs.
-A cover graphic appears with the lead, after its prose. Use story-N only for the main news group (1-based). Only one graphic per target. For quantitative graphics verify every value and
+Prefer concept or story-N, numbered across all sections (1-based). A cover graphic belongs to the first item. Only one graphic per target. For quantitative graphics verify every value and
 unit; for decision examples distinguish valid output from correct reasoning.
 Do not generate SVG, HTML, shell commands, filenames or illustration paths.
 

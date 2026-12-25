@@ -13,9 +13,10 @@ from pathlib import Path
 from typing import Any
 
 try:
-    from . import concept_plan, render_visuals, update_intelligence
+    from . import concept_plan, newsletter, render_visuals, update_intelligence
 except ImportError:
     import concept_plan
+    import newsletter
     import render_visuals
     import update_intelligence
 
@@ -59,16 +60,12 @@ def slug(value: str) -> str:
 
 LABELS = {
     "de": {
-        "overview": "In 60 Sekunden", "lead": "Die Geschichte des Tages",
-        "news": "Weitere Nachrichten", "short": "Kurz gemeldet",
-        "sources": "Quellen", "concept": "🔬 Konzept des Tages", "intuition": "Worum geht es?",
+        "sources": "Quellen", "concept": "🧠 Konzept des Tages", "intuition": "Worum geht es?",
         "technical": "Wie funktioniert das?", "example": "Ein Beispiel aus dem Alltag", "practical": "Selbst ausprobieren",
         "next": "Was wir beobachten",
     },
     "en": {
-        "overview": "In 60 Seconds", "lead": "Story of the day",
-        "news": "More news", "short": "In brief",
-        "sources": "Sources", "concept": "🔬 Concept of the Day", "intuition": "What is it?",
+        "sources": "Sources", "concept": "🧠 Concept of the Day", "intuition": "What is it?",
         "technical": "How does it work?", "example": "An everyday example", "practical": "Try it yourself",
         "next": "What we’re watching",
     },
@@ -108,7 +105,7 @@ def paragraphs(values: Any) -> str:
 def story_html(story: dict[str, Any], lang: str) -> str:
     return "\n".join([
         '  <article class="story">',
-        f'    <h3>{esc(loc(story["title"], lang, "story.title"))}</h3>',
+        f'    <h3><a href="{esc(story["sources"][0]["url"])}">{esc(loc(story["title"], lang, "story.title"))}</a></h3>',
         paragraphs(story["body"][lang]),
         *(render_visuals.figure(v, lang) for v in story.get("_visuals", [])),
         "    " + source_links(story["sources"], lang, story["evidence"]),
@@ -117,9 +114,11 @@ def story_html(story: dict[str, Any], lang: str) -> str:
 
 
 def news_section(kind: str, stories: list, lang: str, start: int) -> str:
+    marker = ' data-edition="newsletter"' if start == 1 else ""
+    icon, label = newsletter.SECTIONS[kind][1 if lang == "de" else 2].split(" ", 1)
     return "\n".join([
-        f'<section class="chapter news-{kind}">',
-        f'  <h2>{LABELS[lang][kind]}</h2>',
+        f'<section class="chapter news-{kind}"{marker}>',
+        f'  <h2><span class="editorial-icon" aria-hidden="true">{icon}</span>{esc(label)}</h2>',
         *(f'  <div id="story-{index}" class="news-item">\n{story_html(story, lang)}\n  </div>'
           for index, story in enumerate(stories, start)),
         "</section>",
@@ -180,27 +179,13 @@ def forecast_history(brief, lang):
 
 
 def render(brief: dict[str, Any], lang: str) -> str:
-    main, shorts = (section["stories"] for section in brief["sections"])
     labels = LABELS[lang]
-    cards = []
-    for index, item in enumerate(brief["executive_summary"], 1):
-        title = esc(loc(item["title"], lang, "executive.title"))
-        body = esc(loc(item["body"], lang, "executive.body"))
-        cards.append(f'<div><h3 class="signal-title"><a href="#story-{index}">{title}</a></h3>'
-                     f'<p>{body}</p></div>')
-    output = [
-        '<section class="executive" data-edition="digest">',
-        f'  <h2>{labels["overview"]}</h2>',
-        '  <div class="signal-grid">',
-        *cards,
-        '  </div>',
-        '</section>',
-        news_section("lead", main[:1], lang, 1),
-        news_section("news", main[1:], lang, 2),
-        news_section("short", shorts, lang, len(main) + 1),
-        concept_html(brief["concept"], lang),
-        forecast_history(brief, lang),
-    ]
+    output = []
+    start = 1
+    for section in brief["sections"]:
+        output.append(news_section(section["kind"], section["stories"], lang, start))
+        start += len(section["stories"])
+    output.extend([concept_html(brief["concept"], lang), forecast_history(brief, lang)])
     if brief["what_next"][lang]:
         output.extend([
             '<section class="chapter digest-outlook">',
@@ -257,7 +242,7 @@ def update_metadata(brief: dict[str, Any]) -> None:
     de_path = f"briefings/{run_date}-de.html"
     en_path = f"briefings/{run_date}-en.html"
     updated_at = brief.get("updated_at") or datetime.now().astimezone().isoformat(timespec="seconds")
-    write_json(ROOT / "data/latest.json", {"date": run_date, "de": de_path, "en": en_path, "updated_at": updated_at, "layout": "digest", "headline": brief["headline"]})
+    write_json(ROOT / "data/latest.json", {"date": run_date, "de": de_path, "en": en_path, "updated_at": updated_at, "layout": "newsletter", "headline": brief["headline"]})
 
     archive_path = ROOT / "data/archive.json"
     archive = load(archive_path)
@@ -272,7 +257,7 @@ def update_metadata(brief: dict[str, Any]) -> None:
     covers_path = ROOT / "data/covers.json"
     covers = load(covers_path)
     cover = brief.get("cover") or {}
-    covers[run_date] = {"layout": "digest"}
+    covers[run_date] = {"layout": "newsletter"}
     if isinstance(cover.get("illustration"), dict):
         covers[run_date]["illustration"] = cover["illustration"]
     write_json(covers_path, covers)

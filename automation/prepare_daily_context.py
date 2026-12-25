@@ -28,13 +28,13 @@ from pathlib import Path
 from typing import Any
 
 try:
-    from . import concept_plan
+    from . import concept_plan, curation
     from .evidence_cache import retrieval_warnings
-    from .fetch_evidence import prefetch
+    from .fetch_evidence import prefetch, PublicRedirect, public_url
 except ImportError:
-    import concept_plan
+    import concept_plan, curation
     from evidence_cache import retrieval_warnings
-    from fetch_evidence import prefetch
+    from fetch_evidence import prefetch, PublicRedirect, public_url
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -214,12 +214,69 @@ def canonical_url(value: str) -> str:
         return value
 
 
+def trending_projects(payload):
+    """GitHub Trending is an undated discovery list, never proof of a release."""
+    for row in payload.decode("utf-8", errors="replace").split('<article class="Box-row">')[1:31]:
+        heading = re.search(r'<h2\b[^>]*>(.*?)</h2>', row, re.S)
+        link = heading and re.search(r'href="(/[\w.-]+/[\w.-]+)"', heading[1])
+        if link:
+            description = re.search(r'<p\b[^>]*>(.*?)</p>', row, re.S)
+            yield link[1][1:], "https://github.com" + link[1], description[1] if description else ""
+
+
+class NewsletterLinks(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links = []
+        self.href = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            self.href = dict(attrs).get("href")
+            self.label = []
+
+    def handle_data(self, text):
+        if self.href:
+            self.label.append(text)
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self.href:
+            title = " ".join(" ".join(self.label).split())
+            target = urllib.parse.urlsplit(self.href)
+            if (target.scheme == "https" and target.hostname and len(title) >= 12
+                    and not target.hostname.endswith(("tldr.tech", "therundown.ai"))
+                    and not re.search(r"unsubscribe|sponsor|advertis|sign up|subscribe", title, re.I)):
+                self.links.append((title[:260], canonical_url(self.href)))
+            self.href = None
+
+
+def linked_articles(issue):
+    request = urllib.request.Request(public_url(issue["url"]), headers={"User-Agent": USER_AGENT})
+    with urllib.request.build_opener(PublicRedirect()).open(request, timeout=8) as response:
+        parser = NewsletterLinks()
+        parser.feed(response.read(1_500_000).decode("utf-8", errors="replace"))
+    # The newsletter's date describes the issue, not the linked publication.
+    return [dict(issue, title=title, url=url, published_at=None, summary="", discovered_via=issue["url"])
+            for title, url in parser.links[:18]]
+
+
 def fetch_feed(source: dict[str, Any], cutoff: datetime) -> dict[str, Any]:
     result: dict[str, Any] = {"source": source["name"], "url": source.get("feed"), "status": "ok", "items": []}
     request = urllib.request.Request(source["feed"], headers={"User-Agent": USER_AGENT, "Accept": "application/atom+xml, application/rss+xml, application/xml, text/xml"})
+    trending = source["name"] == "GitHub Trending"
+    if trending:
+        request.add_header("Accept", "text/html")
     try:
         with urllib.request.urlopen(request, timeout=18, context=ssl.create_default_context()) as response:
             payload = response.read(3_000_000)
+        if trending:
+            result["items"] = [dict(source=source["name"], source_url=source["url"],
+                                    role=source["role"], roles=source["roles"], tier=source["tier"],
+                                    title=name, url=url, summary=strip_html(text), published_at=None)
+                               for name, url, text in trending_projects(payload)]
+            if not result["items"]:
+                raise ValueError("No repositories found on GitHub Trending")
+            return result
         root = ET.fromstring(payload)
         entries = [node for node in root.iter() if node.tag.rsplit("}", 1)[-1].lower() in {"item", "entry"}]
         for node in entries[:40]:
@@ -232,6 +289,12 @@ def fetch_feed(source: dict[str, Any], cutoff: datetime) -> dict[str, Any]:
             summary = child_text(node, ("summary", "description", "content", "encoded"))
             if not title or not link:
                 continue
+            if source["feed"].endswith("/releases.atom"):
+                title = source["name"].removesuffix(" Releases") + " " + title
+            if source["name"] == "Product Hunt":
+                target = re.search(r'href="(https://www.producthunt.com/r/p/[^"]+)"', summary)
+                if target:
+                    link = target[1]
             result["items"].append({
                 "source": source["name"],
                 "source_url": source["url"],
@@ -243,14 +306,16 @@ def fetch_feed(source: dict[str, Any], cutoff: datetime) -> dict[str, Any]:
                 "published_at": published.isoformat() if published else None,
                 "summary": strip_html(summary),
             })
-    except (urllib.error.URLError, TimeoutError, ET.ParseError, OSError) as exc:
+        if result["items"] and source["name"] in {"TLDR AI", "The Rundown AI"}:
+            issue = max(result["items"], key=lambda x: x["published_at"] or "")
+            try:
+                result["items"].extend(linked_articles(issue))
+            except (OSError, ValueError, urllib.error.URLError) as exc:
+                result["link_error"] = type(exc).__name__
+    except (urllib.error.URLError, TimeoutError, ET.ParseError, OSError, ValueError) as exc:
         result["status"] = "error"
         result["error"] = f"{type(exc).__name__}: {str(exc)[:180]}"
     return result
-
-
-def normalized_title(value: str) -> str:
-    return re.sub(r"[^a-z0-9]+", " ", value.lower()).strip()
 
 
 def load_json(name: str, default: Any) -> Any:
@@ -414,32 +479,26 @@ def build(run_date: str, output_dir: Path) -> None:
     with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
         feed_results = list(pool.map(lambda source: fetch_feed(source, cutoff), feed_sources))
 
-    candidates: list[dict[str, Any]] = []
-    seen_urls: set[str] = set()
-    seen_titles: set[str] = set()
-    for result in feed_results:
-        for item in result["items"][:MAX_PER_SOURCE]:
-            title_key = normalized_title(item["title"])
-            if item["url"] in seen_urls or title_key in seen_titles:
-                continue
-            seen_urls.add(item["url"])
-            seen_titles.add(title_key)
-            candidates.append(item)
-
-    # Round-robin across sources, latest first within each source. Source roles
-    # guide verification, never automatic editorial ranking.
-    by_source: dict[str, list[dict]] = {}
-    for item in sorted(candidates, key=lambda x: x.get("published_at") or "", reverse=True):
-        by_source.setdefault(item["source"], []).append(item)
-    candidates = [items[index] for index in range(MAX_PER_SOURCE) for items in by_source.values() if index < len(items)][:MAX_CANDIDATES]
+    recent = [title for edition in load_json("data/archive.json", [])[:3]
+              for title in edition.get("headline", {}).values()]
+    candidates, selection = curation.shortlist(
+        (item for result in feed_results for item in result["items"]), recent, MAX_CANDIDATES, MAX_PER_SOURCE)
+    log_path = output_dir / "selection.json"
+    log_path.write_text(json.dumps(selection, ensure_ascii=False, indent=2) + "\n")
     failures = [{"source": result["source"], "feed": result["url"], "error": result.get("error")} for result in feed_results if result["status"] != "ok"]
+    observations = []
+    for result in feed_results:
+        observation = {"source": result["source"], "status": result["status"], "items_seen": len(result["items"])}
+        if "link_error" in result:
+            observation["link_error"] = result["link_error"]
+        observations.append(observation)
     research = {
         "schema_version": 1,
         "run_date": run_date,
         "window_start": cutoff.isoformat(),
         "limits": {"max_candidates": MAX_CANDIDATES, "max_per_source": MAX_PER_SOURCE, "summary_chars": MAX_SUMMARY_CHARS},
         "coverage": {"catalog_sources": len(sources), "feed_sources": len(feed_sources), "successful_feeds": len(feed_sources) - len(failures), "failed_feeds": failures,
-                     "observations": [{"source": r["source"], "status": r["status"], "items_seen": len(r["items"])} for r in feed_results]},
+                     "observations": observations},
         "candidates": candidates,
         "manual_checks": [
             {k: source.get(k) for k in ("name", "url", "role", "roles", "mandatory", "purpose", "note")}
@@ -463,7 +522,13 @@ def build(run_date: str, output_dir: Path) -> None:
         temporary.replace(target)
     options, fallback = concept_plan.shortlist(ROOT)
     references = [{"url": item["url"], "name": item["name"]} for item in options]
-    evidence = prefetch(candidates, research["manual_checks"], checkpoint=checkpoint, references=references)
+    evidence = prefetch(candidates, research["manual_checks"], checkpoint=checkpoint, references=references, backfill=True)
+    outcomes = {page["url"]: page for page in evidence}
+    for entry in selection:
+        if entry["decision"] == "shortlisted" or entry["url"] in outcomes:
+            page = outcomes.get(entry["url"], {})
+            entry["retrieval"] = page.get("error") or page.get("status", "outside retrieval budget")
+    log_path.write_text(json.dumps(selection, ensure_ascii=False, indent=2) + "\n")
     research["lesson"] = concept_plan.assignment(options, fallback, evidence)
     research["lesson_references"] = [item["url"] for item in references]
     print("Concept of the day:", research["lesson"].get("name", "New topic in " + fallback["area"]))

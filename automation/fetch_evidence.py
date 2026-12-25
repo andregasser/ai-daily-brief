@@ -18,7 +18,8 @@ except ImportError:
     from evidence_cache import host, open_cache
 
 MAX_PAGE_BYTES = 3_000_000
-MAX_PAGES = 24
+MAX_PAGES = 36
+MAX_BACKFILL = 6
 EXCERPT_CHARS = 5000
 PASSAGE_MARKERS = (
     r"attempted questions|denominator|sample size|confidence interval|Stichprobe|Konfidenzintervall|Nenner",
@@ -150,15 +151,13 @@ def fetch_page(item: dict) -> dict:
     return result
 
 
-def prefetch(candidates: list[dict], manual_checks: list[dict], checkpoint=None, *, references=()) -> list[dict]:
-    # Mandatory checks retain their slots. Keep the collector's per-source rounds
-    # while preferring accessible originals within each round. Retrieval order
-    # never changes the candidate list presented to the research editor.
+def prefetch(candidates: list[dict], manual_checks: list[dict], checkpoint=None, *, references=(), backfill=False) -> list[dict]:
+    # Preserve source variety and prefer highly ranked events within each round.
     references = list(references)
     with open_cache() as cache:
         warnings = cache.warnings() if cache else {}
         manual = [x for x in manual_checks if x.get("mandatory")]
-        saved = {item["url"]: cache.lookup(item) for item in candidates + manual + references} if cache else {}
+        saved = {item["url"]: cache.lookup(item) for item in candidates} if cache else {}
         rounds = {}
         ranked = []
         for item in candidates:
@@ -167,10 +166,14 @@ def prefetch(candidates: list[dict], manual_checks: list[dict], checkpoint=None,
             paused = bool(hit and hit.get("cooldown"))
             unreliable = hit is None and host(item["url"]) in warnings
             # A paused article must not displace an accessible one from the same publisher.
-            group = (source, paused, unreliable)
+            # Google News RSS redirects rarely yield article text. Leave them for
+            # the editor to resolve through the limited web search.
+            proxy = host(item["url"]) == "news.google.com"
+            group = (source, paused, unreliable, proxy)
             rank = rounds.get(group, 0)
             rounds[group] = rank + 1
-            ranked.append(((paused, unreliable, rank, item.get("role") != "primary"), item))
+            ranked.append(((paused, unreliable, proxy, rank, -item.get("score", 0),
+                            item.get("role") != "primary"), item))
         ranked.sort(key=lambda pair: pair[0])
         # Reserve up to a quarter of feed slots for different independent
         # publishers. Unused slots return to the normal ranking.
@@ -178,26 +181,37 @@ def prefetch(candidates: list[dict], manual_checks: list[dict], checkpoint=None,
         reserved = []
         used_hosts = {host(item["url"]) for item in manual}
         for role in ("journalism", "contrarian", "journalism")[:max(0, available // 4)]:
-            for (paused, unreliable, _, _), item in ranked:
+            for (paused, unreliable, proxy, *_), item in ranked:
                 domain = host(item["url"])
-                if (not paused and not unreliable and domain not in used_hosts
+                if (not paused and not unreliable and not proxy and domain not in used_hosts
                         and role in (item.get("roles") or [item.get("role")])):
                     reserved.append(item)
                     used_hosts.add(domain)
                     break
+        # Hold two additional discovery slots for a hands-on tool or workflow.
+        discovery_limit = len(reserved) + 2
+        for (paused, unreliable, proxy, *_), item in ranked:
+            if len(reserved) >= discovery_limit or available <= len(references) + len(reserved):
+                break
+            domain = host(item["url"])
+            if (not (paused or unreliable or proxy) and domain not in used_hosts
+                    and item.get("score", 0) >= 50 and "builder_radar" in item.get("roles", [])):
+                reserved.append(item)
+                used_hosts.add(domain)
         selected, urls = [], set()
         for item in manual + reserved + references + [item for _, item in ranked]:
             if item["url"] not in urls:
                 selected.append(item)
                 urls.add(item["url"])
-                if len(selected) == MAX_PAGES:
-                    break
 
         results = {}
-        with ThreadPoolExecutor(max_workers=12) as pool:
+
+        def batch(pool, items, *, refresh=False):
             futures = {}
-            for index, item in enumerate(selected):
+            for index, item in enumerate(items, len(results)):
                 hit = saved.get(item["url"])
+                if cache and (refresh or item["url"] not in saved):
+                    hit = cache.lookup(item)
                 if hit is not None:
                     results[index] = hit
                 else:
@@ -211,8 +225,27 @@ def prefetch(candidates: list[dict], manual_checks: list[dict], checkpoint=None,
                     cache.record(page)
                 if checkpoint:
                     checkpoint([results[i] for i in sorted(results)])
+
+        with ThreadPoolExecutor(max_workers=12) as pool:
+            batch(pool, selected[:MAX_PAGES])
+            if backfill:
+                failed = [p["url"] for p in results.values() if p["status"] != "ok"]
+                # Prefer a different report on the same event, then the next ranked item.
+                alternatives = [alt for item in candidates if item["url"] in failed
+                                for alt in item.get("also_reported", [])]
+                extras = []
+                attempted = {page["url"] for page in results.values()}
+                needed = sum(item["url"] in failed for item in candidates)
+                for item in alternatives + selected[MAX_PAGES:]:
+                    if len(extras) >= min(needed, MAX_BACKFILL):
+                        break
+                    if item["url"] not in attempted:
+                        extras.append(item)
+                        attempted.add(item["url"])
+                if extras:
+                    batch(pool, extras, refresh=True)
         if cache:
             hits = sum(bool(p.get("cached")) for p in results.values())
             skipped = sum(bool(p.get("cooldown")) for p in results.values())
-            print(f"Evidence: {len(futures)} fetched, {hits} cached, {skipped} on cooldown", flush=True)
+            print(f"Evidence: {len(results)-hits-skipped} fetched, {hits} cached, {skipped} on cooldown", flush=True)
         return [results[i] for i in sorted(results)]

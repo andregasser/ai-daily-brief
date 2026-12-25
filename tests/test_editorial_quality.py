@@ -30,23 +30,25 @@ class EditorialTests(unittest.TestCase):
 
     def test_reading_budgets_and_formats(self):
         for lang in ("de", "en"):
-            for field in ("overview", "outlook", "short", "lead"):
+            for field in ("headline", "outlook", "short", "length", "concept"):
                 with self.subTest(lang=lang, field=field):
                     doc = brief()
-                    if field == "overview":
-                        doc["executive_summary"][0]["body"][lang] = "Word " * 130
+                    if field == "headline":
+                        doc["headline"][lang] = "Only one topic"
+                    if field == "concept":
+                        doc["concept"]["example"][lang] = "Word " * 160
                     if field == "outlook":
                         doc["what_next"][lang][0] = "Word " * 31
                     if field == "short":
                         doc["sections"][1]["stories"][0]["body"][lang].append("Extra paragraph")
-                    if field == "lead":
-                        doc["sections"][0]["stories"][0]["body"][lang].pop()
+                    if field == "length":
+                        doc["sections"][0]["stories"][0]["body"][lang] = ["Word " * 91]
                     with self.assertRaises(ValueError):
                         generate_daily.validate_draft(doc, doc["date"], {URL})
 
-    def test_story_cannot_copy_an_overview_paragraph(self):
+    def test_story_cannot_copy_another_paragraph(self):
         doc = brief()
-        doc["sections"][0]["stories"][0]["body"]["de"][0] = doc["executive_summary"][0]["body"]["de"]
+        doc["sections"][0]["stories"][0]["body"]["de"][0] = doc["sections"][0]["stories"][1]["body"]["de"][0]
         with self.assertRaisesRegex(ValueError, "repeats"):
             generate_daily.validate_draft(doc, doc["date"], {URL})
 
@@ -85,7 +87,7 @@ class EditorialTests(unittest.TestCase):
         with patch.object(fetch_evidence, "open_cache", return_value=nullcontext(None)), \
                 patch.object(fetch_evidence, "fetch_page", side_effect=lambda x: dict(x, status="ok")):
             pages = fetch_evidence.prefetch(candidates, manual)
-        self.assertEqual(len({p["url"] for p in pages}), 24)
+        self.assertEqual(len({p["url"] for p in pages}), fetch_evidence.MAX_PAGES)
         self.assertEqual([p["url"] for p in pages[:12]], [p["url"] for p in manual])
         self.assertEqual({p["source"] for p in pages[12:15]}, {"news", "analysis", "report"})
 

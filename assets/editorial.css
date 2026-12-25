@@ -303,10 +303,10 @@ footer>a:last-child{color:var(--muted);text-decoration:none}
 #brief-content.digest-content .news-item{max-width:76ch;overflow-wrap:anywhere}
 #brief-content .news-lead .story>h3{font-size:clamp(30px,3.3vw,38px)!important;line-height:1.18!important}
 #brief-content .news-lead .story>p:first-of-type{font-size:clamp(18px,2vw,20px);line-height:1.65}
-#brief-content .news-short .story{padding:18px 0!important}
-#brief-content .news-short .story>h3{font-size:var(--card-title-size)!important;margin-bottom:6px!important}
-#brief-content .news-short .story>p{margin:0;line-height:1.65}
-#brief-content .news-short .sources{margin-top:8px}
+#brief-content :is(.news-short,.news-quick) .story{padding:18px 0!important}
+#brief-content :is(.news-short,.news-quick) .story>h3{font-size:var(--card-title-size)!important;margin-bottom:6px!important}
+#brief-content :is(.news-short,.news-quick) .story>p{margin:0;line-height:1.65}
+#brief-content :is(.news-short,.news-quick) .sources{margin-top:8px}
 .digest-content .digest-outlook ul{padding-left:1.2em;max-width:76ch}
 .digest-content .digest-outlook li{margin-block:14px}
 .digest-content .digest-outlook li::marker{color:var(--accent)}
@@ -316,3 +316,13 @@ footer>a:last-child{color:var(--muted);text-decoration:none}
   #brief-content.digest-content .signal-grid>div::before{grid-row:1}
   .digest-content .signal-grid p{grid-column:1/-1}
 }
+
+/* Linked stories share one column, including the first item. */
+#brief-content:has([data-edition="newsletter"]) .news-item .story {
+  margin:0; padding:20px 0; border-bottom:1px solid var(--line);
+}
+.news-item .story>h3 a { color:var(--text); text-decoration:none }
+.news-item .story>h3 a::after { content:" ↗"; color:var(--accent); font-size:.8em }
+.news-item .story>h3 a:is(:hover,:focus-visible) { text-decoration:underline; text-underline-offset:.15em }
+#brief-content .news-quick .news-item .story { padding:12px 0!important }
+#brief-content .news-quick .story>p { margin-block:4px; line-height:1.5 }

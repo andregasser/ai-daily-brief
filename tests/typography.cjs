@@ -25,6 +25,7 @@ const widths = process.env.BRIEF_WIDTHS?.split(',').map(Number) || [1440, 768, 3
           await page.evaluate(() => document.fonts.ready);
           const result = await page.evaluate(source => {
             const original = new DOMParser().parseFromString(source, 'text/html');
+            const newsletter = original.querySelector('[data-edition="newsletter"]');
             const rendered = document.querySelector('#brief-content');
             const text = value => value.replace(/\s+/g, ' ').trim();
             const removeConfidenceLabels = node => {
@@ -65,6 +66,7 @@ const widths = process.env.BRIEF_WIDTHS?.split(',').map(Number) || [1440, 768, 3
               })),
               titleFont: getComputedStyle(current[0].querySelector('h3')).fontFamily,
               coverTitle: document.querySelector('#cover-title').textContent,
+              newsletter: !!newsletter,
               digest: !!original.querySelector('[data-edition="digest"]'),
               sourceTitle: original.querySelector('.briefing-intro h1, .briefing-intro h2')?.textContent,
               hasStoryPriority: !!rendered.querySelector('.story .priority, .story-priority'),
@@ -73,7 +75,7 @@ const widths = process.env.BRIEF_WIDTHS?.split(',').map(Number) || [1440, 768, 3
               headingRoles: ['section', 'topic', 'subtitle', 'card', 'label'].map(role => ({
                 role,
                 headings: [...rendered.querySelectorAll(`.brief-${role === 'subtitle' ? 'subtitle' : role + '-title'}`)].map(h => ({
-                  scope: h.closest('.news-lead') ? 'lead' : h.closest('.news-short') ? 'short' : '',
+                  scope: h.closest('.news-lead') ? 'lead' : h.closest('.news-short, .news-quick') ? 'short' : '',
                   tag: h.tagName, size: parseFloat(getComputedStyle(h).fontSize),
                   font: getComputedStyle(h).fontFamily, weight: getComputedStyle(h).fontWeight
                 }))
@@ -95,8 +97,8 @@ const widths = process.env.BRIEF_WIDTHS?.split(',').map(Number) || [1440, 768, 3
                 const left = story.getBoundingClientRect().left + parseFloat(style.paddingLeft) + parseFloat(style.borderLeftWidth);
                 return Math.abs(el.getBoundingClientRect().left - left) < 1;
               })),
-              summaryFirst: rendered.firstElementChild?.classList.contains('executive'),
-              summaryHeadingSize: parseFloat(getComputedStyle(rendered.querySelector('.executive h2')).fontSize),
+              summaryFirst: newsletter ? rendered.firstElementChild?.matches('[data-edition="newsletter"]') : rendered.firstElementChild?.classList.contains('executive'),
+              summaryHeadingSize: parseFloat(getComputedStyle(rendered.querySelector(newsletter ? '[data-edition="newsletter"] h2' : '.executive h2')).fontSize),
               archiveLabel: document.querySelector('.topbar a[href*="archive.html"]').textContent,
               coverRows: [...document.querySelectorAll('.cover-story-row strong')].map(el => el.textContent),
               signalTitles: [...rendered.querySelectorAll('.executive .signal-title')].slice(0, 3).map(el => el.textContent)
@@ -135,7 +137,8 @@ const widths = process.env.BRIEF_WIDTHS?.split(',').map(Number) || [1440, 768, 3
           assert.ok(result.callouts, context);
           assert.equal(result.archiveLabel, language === 'de' ? 'Archiv' : 'Archive', context);
           if (date >= '2026-09-23') {
-            assert.equal(result.coverTitle, result.digest ? 'AI Daily Brief' : result.sourceTitle, context);
+            if (result.newsletter) assert.equal(result.coverTitle.split('·').length, 3, context);
+            else assert.equal(result.coverTitle, result.digest ? 'AI Daily Brief' : result.sourceTitle, context);
 
           }
           if (date === '2026-09-24' && language === 'de' && [1440, 320].includes(width)) {

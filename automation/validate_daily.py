@@ -10,6 +10,12 @@ from datetime import date
 from pathlib import Path
 
 
+try:
+    from . import newsletter
+except ImportError:
+    import newsletter
+
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -62,13 +68,41 @@ def validate_digest(html: str, path: str) -> None:
         raise AssertionError(f"Expected one practical lesson: {path}")
 
 
-def validate_html(relative_path: str, language: str) -> None:
+def validate_newsletter(html: str, path: str):
+    sections = re.findall(r'<section class="chapter news-(\w+)"( data-edition="newsletter")?>(.*?)</section>', html, re.S)
+    if (not html.startswith('<section class="chapter news-') or not sections or not sections[0][1]
+            or html.count('data-edition="newsletter"') != 1 or 'class="executive"' in html):
+        raise AssertionError(f"Expected newsletter to open directly with news: {path}")
+    counts, number = [], 0
+    for kind, _, section in sections:
+        stories = re.findall(r'<div id="story-(\d+)" class="news-item">\s*'
+                             r'<article class="story">(.*?)</article>', section, re.S)
+        counts.append((kind, len(stories)))
+        for anchor, story in stories:
+            number += 1
+            title = re.search(r'<h3><a href="(https?://[^"]+)">[^<]+</a></h3>', story)
+            source = re.search(r'<div class="sources">.*?<a href="([^"]+)"', story)
+            if (anchor != str(number) or not title or not source or title[1] != source[1]
+                    or not re.search(r'<p>[^<]+</p>', story)):
+                raise AssertionError(f"Incomplete or unsourced item {number}: {path}")
+    newsletter.check_order(counts)
+    concept = '<section class="concept">'
+    if (html.count(concept) != 1 or html.index(concept) < html.rindex('class="chapter news-')
+            or number != html.count('<article class="story">')):
+        raise AssertionError(f"Expected news followed by a practical lesson: {path}")
+    return counts
+
+
+def validate_html(relative_path: str, language: str):
     path = ROOT / relative_path
     if not path.is_file():
         raise AssertionError(f"Missing briefing: {relative_path}")
 
     html = path.read_text(encoding="utf-8")
-    if 'data-edition="digest"' in html:
+    counts = None
+    if 'data-edition="newsletter"' in html:
+        counts = validate_newsletter(html, relative_path)
+    elif 'data-edition="digest"' in html:
         validate_digest(html, relative_path)
     elif len(html) < 8_000:
         raise AssertionError(f"Briefing is unexpectedly short: {relative_path}")
@@ -83,6 +117,7 @@ def validate_html(relative_path: str, language: str) -> None:
     }
     if not any(marker.lower() in html.lower() for marker in language_markers[language]):
         raise AssertionError(f"Expected {language.upper()} editorial markers in {relative_path}")
+    return counts
 
 
 def main() -> int:
@@ -94,8 +129,8 @@ def main() -> int:
 
     de_path = f"briefings/{run_date}-de.html"
     en_path = f"briefings/{run_date}-en.html"
-    validate_html(de_path, "de")
-    validate_html(en_path, "en")
+    if validate_html(de_path, "de") != validate_html(en_path, "en"):
+        raise AssertionError("The translated newsletter sections do not match")
 
     latest = load_json("data/latest.json")
     if not contains_path(latest, de_path) or not contains_path(latest, en_path):

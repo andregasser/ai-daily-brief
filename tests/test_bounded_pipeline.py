@@ -202,11 +202,11 @@ class PipelineTests(unittest.TestCase):
     def test_small_repairs_preserve_original_and_still_require_validation(self):
         doc = brief()
         fixed = generate_daily.apply_repairs(doc, {"changes": [
-            {"op": "replace", "path": "/headline/de", "value": "Korrigierter Titel"},
+            {"op": "replace", "path": "/headline/de", "value": "Korrigierter Titel · Redaktion · Test"},
             {"op": "add", "path": "/temporary", "value": True},
             {"op": "remove", "path": "/temporary"},
         ]})
-        self.assertEqual(fixed["headline"]["de"], "Korrigierter Titel")
+        self.assertEqual(fixed["headline"]["de"], "Korrigierter Titel · Redaktion · Test")
         self.assertNotEqual(doc["headline"]["de"], fixed["headline"]["de"])
         self.assertEqual(doc["sections"], fixed["sections"])
         generate_daily.validate_draft(fixed, fixed["date"], {URL})
@@ -234,7 +234,7 @@ class PipelineTests(unittest.TestCase):
                 calls.append(stage)
                 if stage == "research": return {"publish": True, "stories": [], "continuity_reviews": []}
                 if stage == "draft": return brief()
-                if stage == "repair": return {"changes": [{"op": "replace", "path": "/headline/de", "value": "Korrigiert"}]}
+                if stage == "repair": return {"changes": [{"op": "replace", "path": "/headline/de", "value": "Korrigiert · Redaktion · Test"}]}
                 return {"approved": False, "issues": ["Unsupported factual claim"], "checks": ["Evidence"]}
         with self.assertRaisesRegex(ValueError, "Material review issues"):
             generate_daily.generate("2026-09-30", self.path, Client())
@@ -258,6 +258,9 @@ class PipelineTests(unittest.TestCase):
         output = json.loads((self.path / "daily-brief.json").read_text())
         self.assertTrue(output["research_audit"]["red_team_report"]["approved"])
         self.assertEqual(len(output["research_audit"]["visual_plan"]), 3)
+        selected = output["research_audit"]["selection"]["items"]
+        self.assertEqual([item["kind"] for item in selected], ["news", "news", "news", "quick"])
+        self.assertEqual(selected[-1]["url"], URL)
         for folder in ("automation", "config", "data"):
             shutil.copytree(ROOT / folder, self.path / folder, ignore=shutil.ignore_patterns("__pycache__"))
         subprocess.run([sys.executable, str(self.path / "automation/render_daily.py"), str(self.path / "daily-brief.json"), "--date", "2026-09-30", "--approved"], check=True, capture_output=True)

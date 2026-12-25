@@ -32,32 +32,32 @@ class DailyPipelineTests(unittest.TestCase):
     def test_renderer_produces_bilingual_editorial_contract(self) -> None:
         doc = brief()
         renderer.validate_brief(doc, doc["date"])
-        for lang, labels in (("de", ["In 60 Sekunden", "Die Geschichte des Tages", "Weitere Nachrichten",
-                                    "Kurz gemeldet", "Konzept des Tages", "Was wir beobachten"]),
-                             ("en", ["In 60 Seconds", "Story of the day", "More news",
-                                    "In brief", "Concept of the Day", "What we’re watching"])):
+        for lang, labels in (("de", ["News &amp; Releases",
+                                    "Quick Links", "Konzept des Tages", "Was wir beobachten"]),
+                             ("en", ["News &amp; Releases",
+                                    "Quick Links", "Concept of the Day", "What we’re watching"])):
             output = renderer.render(doc, lang)
-            validate_daily.validate_digest(output, lang)
+            validate_daily.validate_newsletter(output, lang)
             positions = [output.index(label) for label in labels]
             self.assertEqual(positions, sorted(positions))
-            self.assertTrue(output.startswith('<section class="executive"'))
+            self.assertNotIn('class="executive"', output)
             self.assertEqual(output.count('<article class="story">'), 4)
             self.assertGreaterEqual(output.count('href="https://'), 5)
             self.assertNotIn("confirmation_criteria", output)
-            for index in range(1, 4):
-                self.assertIn(f'href="#story-{index}"', output)
+            self.assertEqual(output.count('<h3><a href="https://'), 4)
+            for index in range(1, 5):
                 self.assertEqual(output.count(f'id="story-{index}"'), 1)
 
-    def test_digest_rejects_broken_navigation_and_unsourced_stories(self):
+    def test_newsletter_rejects_broken_navigation_and_unsourced_stories(self):
         output = renderer.render(brief(), "de")
         for before, after in [
-            ('href="#story-2"', 'href="#story-3"'),
+            ('<h3><a href="https://', '<h3><a href="https://different.'),
             ('id="story-3"', 'id="story-2"'),
             ('class="sources"', 'class="empty"'),
             ('<section class="concept">', '<section>'),
         ]:
             with self.subTest(before=before), self.assertRaises(AssertionError):
-                validate_daily.validate_digest(output.replace(before, after, 1), "de")
+                validate_daily.validate_newsletter(output.replace(before, after, 1), "de")
 
 
 if __name__ == "__main__":

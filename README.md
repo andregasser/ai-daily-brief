@@ -55,13 +55,15 @@ Every run can combine several explicit passes:
 
 ## Editorial standards
 
-Daily editions open with a linked 60-second overview. Its three or four
-items report distinct developments in reading order, in at most 130 words
-per language. A single uninterrupted lead precedes two or three other
-stories and up to five short items. Put the news, practical effect, attribution
-and caveats in the prose. Include a test only when it helps the reader.
-The practical lesson stands alone. Close with up to three short developments
-to watch when the evidence warrants them. Scoring rules stay in the ledger.
+Daily editions open with three short topics in the title. Each development
+appears once, with its title linked to the best verified source. The six
+optional sections cover releases, tools and open source, engineering,
+accessible research, interesting reads and quick links. Aim for about twelve
+items in four to five minutes. Use one paragraph of 40–80 words per story,
+up to 30 words for quick links. Keep concrete examples, attribution and
+limitations together. Each edition also teaches a standalone practical
+concept in 120–180 words. Sourced forecast updates and an optional outlook
+follow the lesson.
 
 The [editorial policy](config/EDITORIAL_POLICY.md#5-editorial-format) explains
 selection, length targets, readability review and the bilingual contract.
@@ -87,7 +89,7 @@ The [lesson catalogue](config/concept_catalog.json) starts with eight areas
 and 48 practical questions. Add a topic to an area's ordered list with a
 unique lowercase slug, name, everyday question, optional aliases and a
 retrievable reference URL. The planner rotates areas and checks the complete
-library for earlier IDs and titles. Up to two of the initial 24 page slots
+library for earlier IDs and titles. Up to two of the initial 36 page slots
 supply lesson references, preserving mandatory and independent news checks.
 Only the selected reference goes to the writer as lesson evidence. If both
 references fail or the catalogue runs out, research must supply a new,
@@ -139,15 +141,28 @@ The last command uses live feeds and Codex quota. It creates an isolated copy of
 
 Each phase runs in a fresh, read-only [codex exec](https://learn.chatgpt.com/docs/non-interactive-mode) session. The CLI selects its default OpenAI model. Only research and independent review enable live search. Research shortlists events from supplied material and skips search when excerpts suffice. It may batch material evidence gaps into one web call. Independent review checks the entire draft against supplied excerpts first. It skips search when those suffice and may batch unresolved material gaps or conflicts into one separate web call. Unsupported material claims still block approval. Both rechecks run with search disabled. These limits are prompt guidance. Check the actual counts in each stage’s `web_searches` metric. Python retrieves newly cited pages and rejects unavailable evidence. A schema repair or an editorial repair uses the first repair slot. The editorial budget is 30 minutes. Missing ChatGPT authentication, CLI errors, malformed output and failed checks stop publication.
 
-The daily runner shares a SQLite cache across preparation, research and review. Article downloads are limited to 3,000,000 bytes and excerpts to 5,000 characters. Successful excerpts are reused by URL until local midnight. RSS feeds are fetched afresh. After a 403 the URL pauses for 30 minutes. A 429 pauses new requests to the host for 30 minutes. Two failures or one rate limit within six hours flag a host for lower retrieval priority and alert the research and review prompts. Successful retrieval clears earlier failures for that URL. Mandatory checks keep priority. Up to a quarter of remaining feed slots (maximum three) prioritize independent journalism and counterevidence from distinct accessible hosts. Other slots favor available primary sources in each round. Long pages retain their opening and up to two passages about methods, limitations or results. A […] marks gaps within the same 5,000-character limit.
+The daily runner shares a SQLite cache across preparation, research and review. Article downloads are limited to 3,000,000 bytes and excerpts to 5,000 characters. Successful excerpts are reused by URL until local midnight. RSS feeds are fetched afresh. After a 403 the URL pauses for 30 minutes. A 429 pauses new requests to the host for 30 minutes. Two failures or one rate limit within six hours flag a host for lower retrieval priority and alert the research and review prompts. Successful retrieval clears earlier failures for that URL. Mandatory checks keep priority. Up to a quarter of remaining feed slots (maximum three) prioritize independent journalism and counterevidence from distinct accessible hosts. Up to two further slots prioritise practical discoveries from distinct hosts. Remaining slots follow source rounds, scores and availability. Long pages retain their opening and up to two passages about methods, limitations or results. A […] marks gaps within the same 5,000-character limit.
 
 When unavailable citations affect only one or two stories and each retains retrieved evidence, `research_revision` receives those stories and their remaining excerpts. Python accepts only replacements with the same IDs, categories and fields, sourced facts and citations drawn from each story’s remaining URLs. It preserves the other stories and appends new coverage gaps. Broader failures, incomplete mappings or loss of a story’s sole source use the full dossier from the start. The console explains why a full revision was selected. Both paths share one offline revision attempt. An invalid response stops generation.
 
-Research sees all retrieved excerpts. The writer receives excerpts referenced by the final dossier, including counterevidence, concept sources and continuity checks. Review also includes draft citations and retrieved journalism and contrarian sources identified in the feed and manual check inputs. After repairs the selection is rebuilt to include changed citations and available first-review sources. Incomplete story mappings fall back to all evidence. The audit retains every retrieval outcome and citation validation uses the complete set of successfully retrieved URLs.
+**Selection diagnostics.** Check the run’s `.ai-daily/selection.json` for
+each feed item's six point contributions, score, source round, duplicate
+group, shortlist decision and retrieval outcome when attempted. This file
+stays local. The research dossier records editorial choices and rejection
+reasons. The publication audit retains the actual claims and sources.
+The initial batch allows 36 pages including mandatory and lesson checks.
+If articles fail, up to six additional slots try alternate reports on the same
+event first, then other ranked candidates. New discovery sources include GitHub
+Trending, product release feeds, Docker AI, Product Hunt and links extracted
+from TLDR AI and The Rundown AI. A listing alone cannot establish a launch.
+
+The first research pass excludes lesson references and limits article text
+to 90,000 characters total plus 500 characters per mandatory landing page.
+Full stored excerpts remain available for later checks. The writer receives excerpts referenced by the final dossier, including counterevidence, concept sources and continuity checks. Review also includes draft citations and retrieved journalism and contrarian sources identified in the feed and manual check inputs. After repairs the selection is rebuilt to include changed citations and available first-review sources. Incomplete story mappings fall back to all evidence. The audit retains every retrieval outcome and citation validation uses the complete set of successfully retrieved URLs.
 
 Before editorial repair, Python fetches previously unseen URLs from the first review’s source checks within the existing page limit. Failed retrievals remain in the audit and cannot authorize citations. Python chooses one of three contexts before the first repair call. The choice never adds a model call or another retry.
 
-**Targeted repair.** For editorial text issues with exact paths and matching evidence, the repair step sends only affected bilingual blocks, related audit claims and relevant sources. It accepts text replacements at the flagged locations and their translation counterparts. Separate findings about the same summary entry share the evidence linked by the review. Counterevidence assessments and builder actions use the audit entry’s story ID to select a unique research story and its retrieved story and fact sources. Only the flagged text is editable. Newly retrieved review evidence may require changes to source lists, so it skips this text-only mode.
+**Targeted repair.** For editorial text issues with exact paths and matching evidence, the repair step sends only affected bilingual blocks, related audit claims and relevant sources. It accepts text replacements at the flagged locations and their translation counterparts. Separate findings about the same draft block share the evidence linked by the review. Counterevidence assessments and builder actions use the audit entry’s story ID to select a unique research story and its retrieved story and fact sources. Only the flagged text is editable. Newly retrieved review evidence may require changes to source lists, so it skips this text-only mode.
 
 **Compact repair.** For known text locations that need wider context, such as a forecast without directly linked evidence, Python keeps the full editorial draft, schema, dossier and context. It sends only excerpts cited by the draft or dossier, protected journalism and contrarian sources, and successfully retrieved review checks. This includes new pages and redirect targets. The citation list is limited to the selected pages and Python rejects citations outside that set.
 
@@ -181,13 +196,12 @@ Daily editions include zero to three graphics, with no compulsory cover or conce
 The dark theme uses Space Grotesk headings, Inter reading copy, graphite/navy
 surfaces and ice-blue links. A compact masthead shows the date and estimated
 reading time (200 words per minute). The first section carries
-`data-edition="digest"`. Its links point directly to the corresponding
-`#story-N` anchors. The first section of the draft holds the lead followed
-by further news. The second holds the short items. Story numbering spans both.
-The archive and browser tab use the translated `headline`.
+`data-edition="newsletter"`. Story numbering spans all visible sections.
+Each `#story-N` heading links to the first cited source. The masthead,
+archive and browser tab use the same translated `headline`.
 
-`assets/editorial.js` puts any illustration from `data/covers.json` with
-the lead. Historical editions retain their opening covers, links, decks and
+`assets/editorial.js` places any cover graphic with the first item.
+Historical editions retain their opening covers, links, decks and
 callouts. Archive links open the chosen language at `#edition`.
 
 Concept cards link to `concept.html?id=<concept-id>&lang=de|en`. `assets/concepts.js` resolves the selected record from `data/concepts.json`, loads its language-specific `briefing` path and renders only the `.concept` explanation (or historical `.concept-story` section) on the dedicated page. Paragraphs, diagrams, code and source links are preserved; daily briefing chrome and unrelated news are excluded. Future concepts need a unique ID, translated title/summary and `briefing.de` / `briefing.en` paths to fragments containing one `.concept` section. Explicit URL language takes precedence over saved preferences. Unknown IDs and load failures show recoverable states.
@@ -198,7 +212,7 @@ With Playwright and Chromium available, run `node tests/typography.cjs` against 
 
 The September 24 edition includes an original SVG lead illustration, a common-scale SPACE bypass chart (0/108, 0/54, 11/54, with the post-fix caveat kept outside the scale), and an illustrated network-authority chain reused on its concept detail page. Sources and provenance accompany each visual. New editions should use the same visual classes with their own evidence and date-specific art.
 
-Edition menu and archive links open `#edition` at the masthead. `#brief` opens the quick overview. Historical editions with a title illustration retain their return link. Cover metadata bypasses browser cache so newly added art appears on reload. Run `node tests/cover-navigation.cjs` to check image loading and both entry paths at desktop and mobile widths. `node tests/archive.cjs` verifies the separate archive route, all edition links, language preservation, legacy anchors, empty-state handling and retry after loading errors.
+Edition menu and archive links open `#edition` at the masthead. `#brief` opens the first section. Historical editions with a title illustration retain their return link. Cover metadata bypasses browser cache so newly added art appears on reload. Run `node tests/cover-navigation.cjs` to check image loading and both entry paths at desktop and mobile widths. `node tests/archive.cjs` verifies the separate archive route, all edition links, language preservation, legacy anchors, empty-state handling and retry after loading errors.
 
 ## Commit messages
 

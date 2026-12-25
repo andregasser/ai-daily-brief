@@ -2,27 +2,29 @@
 
 This file defines the canonical process for every daily edition. `config/sources.yaml` defines the configurable source catalog and mandatory coverage floor. `config/source_roles.yaml`, `config/research_watches.yaml`, `config/intelligence.yaml` and `config/evals.yaml` define the advanced intelligence system.
 
-## Automated execution contract (2026-12-21)
+## Automated execution contract (2026-12-25)
 
 The quality requirements below remain authoritative. Their execution is split
 across fixed stages, not delegated wholesale to a coding agent. This section
 supersedes older procedural wording that asks the model to inspect every file,
 run broad searches without a limit, update the repository or run tests itself.
 
-- Python checks all configured feeds in parallel and prefetches at most 24 public
-  pages. Mandatory checks come first. Up to three of the remaining slots
-  are reserved for accessible journalism and counterevidence from different
-  hosts. Long excerpts combine the lead with up to two relevant passages
+- Python scores feed entries before limiting discovery to 50 candidates.
+  Check up to 36 pages initially, including mandatory checks, up to three
+  independent or contrarian sources, up to two practical discoveries and the
+  lesson references. Replace failed articles with up to six further requests,
+  preferring alternate coverage before the next ranked event. Long excerpts
+  combine the opening with up to two relevant passages
   on methods, exclusions or results within 5,000 characters. The marker
   `[…]` separates passages. Record failures, truncation and missing context.
   The discovery window starts at the previous edition, with a two-day fallback.
 - Codex reviews up to 50 candidates, the compact continuity packet and
   evidence excerpts. Research and independent review may each request one
-  batched web search for unresolved material gaps. Research selects 4–9
-  supported stories from at most 12 events. Coverage gaps must be disclosed;
-  incomplete feed or excerpt coverage must never be reported as a complete sweep.
-  The internal dossier targets 1,200 words, with an upper bound of 1,800 words
-  and 18,000 characters including JSON and source URLs. It retains material
+  batched web search for unresolved material gaps. Research selects 4–16
+  supported stories including quick links. Disclose coverage gaps.
+  Incomplete feed or excerpt coverage must never be reported as a complete sweep.
+  The internal dossier targets 1,600 words within 26,000 characters including
+  JSON and source URLs. It retains material
   facts, caveats and due continuity assessments; the writer also receives the
   original evidence. Compact JSON avoids spending the research budget on prose
   repetition and indentation.
@@ -135,7 +137,15 @@ Update `data/source_metrics.json` on every run. Track at least `items_seen`, `ca
 Derived metrics may include publication yield, unique signal rate, verification value, contrarian value, builder value, research value and noise/duplicate rate. Compare sources mainly within compatible roles. Metrics may influence checking cadence and catalog maintenance, but **must never grant automatic ranking bonus to a story**. Promotions/demotions require enough observations and a short reason in the commit.
 
 ## 4. Ranking and editorial selection
-Rank stories using engineering relevance, strategic impact, novelty, evidence quality and durability versus hype. Editorial importance belongs to the story, not the source that surfaced it. Prefer a small number of deeply explained high-signal stories over exhaustive aggregation.
+Score everyday AI/IT relevance (25%), novelty (20%), practical value (20%),
+surprise (15%), impact (10%) and source quality (10%). Feed text, dates,
+recent titles and source tiers give a preliminary estimate. Group similar
+titles and retain alternate sources. Take the strongest candidate per
+publisher before considering additional items. The editor reassesses each
+event using actual evidence. No score waives the verification rules.
+Seek a useful project or technique that a reader could try today.
+Record discovery decisions locally in `selection.json` and editorial
+rejections with reasons in the research dossier.
 
 Also evaluate whether a story materially changes architecture, developer workflow, deployment options, unit economics, security posture, market structure, regulation or strategic control of the AI stack. A model/version launch with no meaningful change should normally not receive prominent coverage.
 
@@ -154,15 +164,16 @@ Every edition is built from one canonical research set and then rendered in Germ
 
 ### Reading order
 
-- Begin with three or four self-contained news items in at most 130 words
-  per language. Give each a named subject, a specific development and a useful
-  consequence, number or limitation. Link to the corresponding stories in order.
-- One lead (200–300 words) follows a familiar problem through a single example.
-  State the news early, explain the mechanism and show where the result stops.
-- Follow with two or three further stories (80–150 words each), then three to
-  five short items (30–60 words each). Allow one or two short items on quiet
-  days. Use a single paragraph per short item. Combine coverage of one event.
-  Never combine unrelated news or pad an edition to meet a target.
+- Name three distinct developments in the translated headline separated by
+  middle dots. Open directly with linked news. Give each event one item.
+- Aim for about twelve items. Use these sections in order when warranted.
+  News and releases (3–5), tools and open source (2–4), engineering in
+  practice (1–3), accessible research (0–2), worthwhile reads (1–2)
+  and quick links (3–5). Allow fewer items on quiet days. Omit empty sections.
+- Link the title to the best verified original publication. Write one
+  self-contained paragraph of 40–80 words, with a hard limit of 90 words.
+  Quick links have at most 30 words. Show a real change, a useful example
+  or a surprising result. Keep caveats and attribution close to the claim.
 - Teach one practical concept independently of the news. Use an everyday task,
   a worked example, an observable mistake and a check the reader can try.
 - Preserve sourced forecast updates and Sunday totals. Add zero to three
@@ -178,15 +189,15 @@ Prefer one thought per sentence, active verbs and concrete actions. Aim for
 12–20 words in ordinary sentences. Keep important limits, dates and evidence.
 
 The independent review must record what it checked in each language, in the
-lesson and in the graphics. Consider the overview, lead, stories,
+lesson and in the graphics. Consider the headline, stories,
 outlook and weekly review. A reader should know what happened, why it matters
 and what they can do. Report material obstacles to understanding with exact
 paths. Only approve a clear edition. Sentence length alone is a writing aid.
 
 ### Headlines and reader value
 
-Write a verifiable archive headline naming the actor, action and result.
-Use Swiss Standard German and natural English. Target 850–1,200 words per
+Name the actor, action and result in each news title where possible.
+Use Swiss Standard German and natural English. Target 700–900 words per
 language. Lead with developments that affect a familiar AI or IT task.
 Place niche research in brief unless the result changes such a task.
 Weave the actual development, relevance, limitation and attribution into
@@ -245,7 +256,7 @@ entry with a renamed repeat. Review semantic overlap with recent lessons.
 If the first reference is unavailable, try the next area. When the shortlist
 is exhausted, require a fresh, sourced everyday lesson in the assigned area.
 
-Target a three-minute read of about 180–300 words in each language. Name the
+Use 120–180 words per language excluding the title and library summary. Name the
 familiar term in the title and define it in a sentence for the library.
 Use four sections in this order.
 
@@ -279,7 +290,7 @@ No decorative fifth class exists. Generic AI illustrations, robot hands, glowing
 ### Edition budget and hierarchy
 Use **zero to three information-bearing visuals per daily edition**. There is no minimum and no mandatory cover or concept graphic. Every visual must answer a concrete question and state a sourced takeaway. Omit topic lists, decorated text boxes and graphics that merely repeat the article.
 
-- Give the editorial lead one dominant visual only when it explains the lead thesis.
+- Add an opening visual only if it helps explain the first item.
 - Business & Strategy usually receives at most one timeline, comparison or chart.
 - Models, Agents & Engineering may receive one or two architecture, evidence or data visuals.
 - Emerging Signals may surface the internal trend heatmap when it is informative.
@@ -299,29 +310,26 @@ Media preference order: suitable official media; clearly reusable/licensed techn
 
 Every third-party visual must include a visible organization/author credit linked to the original source plus license/reuse status where relevant. Publication-created charts and diagrams must be labeled `AI Daily Brief · Original graphic` and cite the underlying source or dataset. Every image requires meaningful alt text; diagrams need an adjacent text summary or semantic labels. Visual meaning must not rely on color alone.
 
-### Approved presentation — starting with the 2026-09-25 edition
-The approved default is the modern illustrated layout in `index.html`, `assets/editorial.css`, `assets/editorial.js` and `assets/library.css`: prominent Space Grotesk headings, Inter reading copy, graphite/navy reading surfaces, ice-blue navigation and mint actions, violet knowledge accents, an open typographic cover, compact summary cards and consistently aligned prose. Keep **In 60 Sekunden / In 60 Seconds** prominent and before the lead. New daily editions supply content fragments; do not regenerate the site shell or restore older light/pastel, neon or serif-led presentation.
-
-For the next edition, **2026-09-25**, and subsequent editions:
+### Newsletter presentation
 
 - Generate both language fragments using the rendering contract below. Shared styles automatically apply the approved layout to each new edition.
 - Select an edition-specific quantitative comparison, aligned comparison matrix or worked decision example only when it adds information. Every specification supplies a question, takeaway and sources. Bar charts share a unit and zero baseline; matrices compare the same dimensions; decision examples show alternatives and identify the illustrated route. A cover can highlight a concrete finding from the edition. No slot requires an illustration.
-- Store original vector assets in `assets/illustrations/`. Register the date in `data/covers.json` with `layout: "digest"`, and, when a cover graphic is selected, `illustration: {src, alt: {de, en}, caption: {de, en}, sources: [{label, href}]}`. Use repo-relative paths, meaningful alternative text and original source links. The September 24 entry is a schema/style reference, not artwork to reuse for an unrelated story.
-- Place any cover illustration at the end of the lead. Keep legacy cover titles, decks and analysis callouts on historical editions.
+- Store original vector assets in `assets/illustrations/`. Register the date in `data/covers.json` with `layout: "newsletter"`, and, when a cover graphic is selected, `illustration: {src, alt: {de, en}, caption: {de, en}, sources: [{label, href}]}`. Use repo-relative paths, meaningful alternative text and original source links. The September 24 entry is a schema/style reference, not artwork to reuse for an unrelated story.
+- Place any cover illustration at the end of the first item. Keep legacy cover titles, decks and analysis callouts on historical editions.
 - Include the cover metadata and illustration assets in the publication, together with the briefings and research audit. Record the visual plan and provenance in the edition audit. The publishing runner stages `assets/illustrations` alongside `briefings`, `weekly` and `data`.
 - Keep “Archiv / Archive” for dated briefs. Register concepts with stable IDs and `briefing.de` / `briefing.en` paths; link concepts to `concept.html?id=<id>&lang=<language>`, not to an old edition. Place the complete explanation and its graphics inside `.concept` so the dedicated page includes them.
-- Verify DE/EN at desktop and 320 px: title illustration loads, navigation opens the edition via `#edition`, summary and article remain readable, and the concept detail page retains the explanation, diagrams and sources.
+- Verify DE/EN at desktop and 320 px: title illustration loads, navigation opens the edition via `#edition`, all linked items remain readable, and the concept detail page retains the explanation, diagrams and sources.
 
 ### Rendering contract
-- Use Space Grotesk for headings and Inter for reading copy. Keep a compact masthead, linked overview, prominent lead, smaller short-news titles and clear spacing between stories. Preserve historical typography on archived pages.
+- Use Space Grotesk for headings and Inter for reading copy. Keep a compact masthead, three-topic headline, smaller quick-link titles and clear spacing between stories. Preserve historical typography on archived pages.
 - Use the shared graphite/navy dark theme in `assets/editorial.css`: ice-blue links, mint actions, violet knowledge panels and restrained warm evidence accents. Keep the cover open, with generous typography and a subtle rule rather than a bright boxed hero. All companion pages share this system. Keep diagrams and their labels readable against their authored canvas; avoid edition-specific light/pastel themes. Fonts are served locally.
-- All daily chapters, including the quick overview and Emerging Signal, use the same emoji/title/rule header. Do not display chapter numbers or an edition contents menu. Keep existing chapter anchor IDs compatible with previously shared links.
+- All daily chapters use the same emoji/title/rule header. Do not display chapter numbers or an edition contents menu. Keep existing chapter anchor IDs compatible with previously shared links.
 - Place the Emerging Signal and Concept of the Day chapter headings above their panels. Feature panels share 24 px desktop / 20 px mobile inner padding. Chapter spacing is 48 px desktop / 36 px mobile, with 8 px between title and rule and 24 px before the following content; an optional section introduction sits between the rule and content.
 - Concept topics use `h3`; their real subsections (what it is, how it works, an example and a practical check) use `h4`, rather than inline bold prefixes. Callout labels and evidence badges retain their separate visual roles.
 - Do not display story priority badges such as “Focus” or “On the radar”: selecting a story already establishes its relevance. Preserve evidence and provenance labels; internal ranking and audit metadata remain available.
 - Prefer concise, self-contained story titles. When a long title contains a second clause, a smaller deck may carry that clause, including its limitations. Never truncate a title, hide a caveat or drop wording to achieve a line limit. The daily normalizer can split an existing long title at a spaced dash while preserving emphasis and links.
 - Keep chapter headings separate from chapter contents: use `h2.chapter` for the heading and `h3` for story titles. If grouping content in `section.chapter`, supply a direct `h2` or `.section-kicker` label; the renderer converts it into the chapter heading without flattening the section.
-- Separate signal-card titles from explanation text: use `h3.signal-title` and `p`, with optional `strong.signal-label` metadata. Do not put body text in a heading or rely on line breaks for typographic hierarchy.
+- For legacy editions, separate signal-card titles from explanation text: use `h3.signal-title` and `p`, with optional `strong.signal-label` metadata. Do not put body text in a heading or rely on line breaks for typographic hierarchy.
 - Display fonts belong to headings; paragraphs, evidence explanations and callouts use the body font. Verify DE and EN at desktop and 320 px, including that story paragraphs, source links and chapter anchors survive rendering.
 - Use `<figure class="editorial-visual visual-{class}">` with a `figcaption` containing the visual class, provenance and source.
 - Prefer semantic HTML/CSS/SVG generated in-repository for exact diagrams and charts; do not rasterize text-heavy graphics.
@@ -332,7 +340,7 @@ For the next edition, **2026-09-25**, and subsequent editions:
 The per-edition research audit records `visual_plan`, including selected class, story, purpose, source/provenance and rejection reason for tempting but non-informative imagery.
 
 ## 10. Daily Research Audit
-For every edition store an internal structured audit at `data/research/YYYY-MM-DD.json`. At minimum retain:
+Retain feed-level diagnostics in the local run directory. Store the editorial audit at `data/research/YYYY-MM-DD.json`. Together these records cover the following.
 - discovered candidates and source attribution,
 - event clusters/deduplication,
 - rejected stories with reason,

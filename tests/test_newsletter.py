@@ -1,0 +1,124 @@
+"""Exercise curation, sourcing and the full bilingual newsletter without Codex or network."""
+import copy
+from contextlib import nullcontext
+import unittest
+from unittest.mock import patch
+
+from jsonschema import ValidationError
+from automation import curation, fetch_evidence, generate_daily, newsletter, prepare_daily_context
+from automation import render_daily, validate_daily
+from pipeline_fixture import URL, brief
+
+
+def item(name, title, source="Example"):
+    return dict(url=f"https://example.org/{name}", title=title, source=source,
+                tier=1, published_at="2026-12-25", summary="")
+
+
+class CurationTests(unittest.TestCase):
+    def test_weights_and_prior_coverage(self):
+        news = item("release", "First free Docker tool for local AI models")
+        scores = curation.score(news, [])
+        self.assertEqual(scores, dict(relevance=25, novelty=20, practical=20,
+                                      surprise=15, impact=10, quality=10))
+        _, log = curation.shortlist([news], ["Another · " + news["title"] + " · Third"], 1, 1)
+        self.assertEqual(log[0]["points"]["novelty"], 0)
+
+    def test_evaluate_before_limiting_and_keep_variety(self):
+        items = [item(str(i), f"Routine build {i}") for i in range(10)]
+        items.extend([item("app", "Try this open source LLM tool"),
+                      item("other", "Court bans AI recording", "Another")])
+        chosen, log = curation.shortlist(items, [], 2, 6)
+        self.assertEqual({x["url"] for x in chosen}, {x["url"] for x in items[-2:]})
+        self.assertEqual(len(log), len(items))
+        self.assertTrue(all("decision" in record for record in log))
+
+    def test_cluster_across_languages_and_keep_versions_apart(self):
+        items = [item("a", "Dutch court orders Meta to stop selling its AI smart glasses immediately"),
+                 item("b", "Datenschutz geht vor: Niederlande verbieten Metas KI-Kamerabrille"),
+                 item("c", "Sale of Meta smart glasses banned in Netherlands"),
+                 item("d", "Local AI tool version 2.1"),
+                 item("e", "Local AI tool version 2.2")]
+        chosen, log = curation.shortlist(items, [], 5, 5)
+        self.assertEqual(len(chosen), 3)
+        self.assertEqual(sum(x["decision"] == "same event" for x in log), 2)
+        self.assertEqual(sum(len(x.get("also_reported", [])) for x in chosen), 2)
+
+    def test_discovery_extracts_originals(self):
+        parser = prepare_daily_context.NewsletterLinks()
+        parser.feed('<a href="https://tldr.tech/ai">Subscribe to this newsletter</a>'
+                    '<a href="https://example.org/release?utm_source=roundup"><b>Try this</b> AI tool</a>')
+        self.assertEqual(parser.links, [("Try this AI tool", "https://example.org/release")])
+        trending = b'<article class="Box-row"><h2><a href="/acme/tool">acme/tool</a></h2><p>Local AI</p></article>'
+        self.assertEqual(list(prepare_daily_context.trending_projects(trending)),
+                         [("acme/tool", "https://github.com/acme/tool", "Local AI")])
+
+    @patch.object(fetch_evidence, "MAX_PAGES", 2)
+    @patch.object(fetch_evidence, "open_cache", return_value=nullcontext(None))
+    def test_failed_story_uses_alternate_before_next_candidate(self, _):
+        items = [item(k, k) for k in ("first", "second", "third")]
+        alternate = item("alternate", "Same event elsewhere")
+        items[0]["also_reported"] = [alternate]
+        def fetch(candidate):
+            return dict(candidate, status="ok" if candidate is alternate else "error")
+        with patch.object(fetch_evidence, "fetch_page", side_effect=fetch):
+            pages = fetch_evidence.prefetch(items, [], backfill=True)
+        self.assertEqual([x["url"] for x in pages],
+                         [items[0]["url"], items[1]["url"], alternate["url"], items[2]["url"]])
+
+    def test_initial_prompt_bounded_without_changing_stored_text(self):
+        evidence = [dict(url=f"{URL}/{i}", status="ok", text="a" * 5000) for i in range(32)]
+        research = dict(lesson_references=[evidence[-1]["url"]],
+                        manual_checks=[dict(url=evidence[0]["url"], mandatory=True)])
+        news = generate_daily.research_excerpts(evidence, research)
+        self.assertEqual(len(news), 31)
+        self.assertEqual(len(news[0]["text"]), 500)
+        self.assertLessEqual(sum(len(p["text"]) for p in news), 90500)
+        self.assertTrue(all(p["truncated"] for p in news))
+        self.assertTrue(all(len(p["text"]) == 5000 for p in evidence))
+
+
+class NewsletterTests(unittest.TestCase):
+    def test_twelve_items_in_six_sections_and_global_visual_numbering(self):
+        doc = brief()
+        template = doc["sections"][0]["stories"][0]
+        doc["sections"] = []
+        for kind, count in zip(newsletter.SECTIONS, (3, 2, 2, 1, 1, 3)):
+            stories = []
+            for i in range(count):
+                story = copy.deepcopy(template)
+                for lang in ("de", "en"):
+                    story["title"][lang] = f"{kind} {i} {lang}"
+                    story["body"][lang][0] += f" {kind} {i}"
+                stories.append(story)
+            doc["sections"].append(dict(kind=kind, stories=stories))
+        doc["visuals"][1]["target"] = "story-12"
+        generate_daily.validate_draft(doc, doc["date"], {URL})
+        for lang in ("de", "en"):
+            output = render_daily.render(doc, lang)
+            counts = validate_daily.validate_newsletter(output, lang)
+            self.assertEqual([k for k, _ in counts], list(newsletter.SECTIONS))
+            self.assertEqual(output.count('<h3><a href="https://'), 12)
+            self.assertNotIn("news-lead", output)
+        doc["visuals"][1]["target"] = "story-13"
+        with self.assertRaisesRegex(ValueError, "existing story"):
+            generate_daily.validate_draft(doc, doc["date"], {URL})
+
+    def test_optional_sections_may_start_with_tools(self):
+        doc = brief()
+        doc["sections"][0]["kind"] = "tools"
+        generate_daily.validate_draft(doc, doc["date"], {URL})
+        for kind in ("tools", "news"):
+            doc["sections"][1]["kind"] = kind
+            with self.assertRaisesRegex(ValueError, "once"):
+                generate_daily.validate_draft(doc, doc["date"], {URL})
+
+    def test_old_summary_and_oversized_quick_links_are_rejected(self):
+        doc = brief()
+        doc["executive_summary"] = []
+        with self.assertRaises(ValidationError):
+            generate_daily.validate_draft(doc, doc["date"], {URL})
+        del doc["executive_summary"]
+        doc["sections"][1]["stories"][0]["body"]["de"] = ["Word " * 31]
+        with self.assertRaisesRegex(ValueError, "at most 30"):
+            generate_daily.validate_draft(doc, doc["date"], {URL})

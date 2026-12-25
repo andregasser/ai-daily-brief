@@ -6,6 +6,7 @@ const path = require('node:path');
 const base = process.env.BRIEF_URL || 'http://127.0.0.1:8766/';
 const date = process.env.BRIEF_DATE || '2026-09-24';
 const covers = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/covers.json'), 'utf8'));
+const newsletter = covers[date]?.layout === 'newsletter';
 const digest = covers[date]?.layout === 'digest';
 const hasIllustration = !!covers[date]?.illustration;
 (async () => {
@@ -19,7 +20,16 @@ const hasIllustration = !!covers[date]?.illustration;
       for (const lang of ['de','en']) {
         await page.goto(`${base}?date=${date}&lang=${lang}#brief`);
         await page.waitForSelector('#brief-content[aria-busy="false"] .story');
-        if (digest) {
+        if (newsletter) {
+          assert.equal((await page.locator('#cover-title').textContent()).split('·').length, 3);
+          assert.equal(await page.locator('.cover-action').isVisible(), false);
+          assert.equal(await page.locator('.executive, .news-lead, .section-intro').count(), 0);
+          const stories = page.locator('.news-item .story');
+          assert.ok(await stories.count() >= 4);
+          assert.ok(await stories.evaluateAll(items => items.every(item =>
+            item.querySelector('h3 a')?.href === item.querySelector('.sources a').href)));
+          assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+        } else if (digest) {
           assert.equal(await page.locator('#cover-title').textContent(), 'AI Daily Brief');
           assert.equal(await page.locator('.cover-action').isVisible(), false);
           assert.equal(await page.locator('.digest-content .section-intro, .briefing-intro, .editorial-callout').count(), 0);
@@ -50,7 +60,7 @@ const hasIllustration = !!covers[date]?.illustration;
           assert.equal(await page.locator('#back-to-cover').isVisible(), false);
           await page.locator('.topbar a[href="#edition"]').click();
         }
-        if (!digest) {
+        if (!digest && !newsletter) {
           await page.locator('.cover-action').click();
           assert.equal(new URL(page.url()).hash, '#brief');
         }

@@ -19,8 +19,9 @@ Pointer prefixes for the original draft. Replace individual strings, never paren
 For forecast criteria, use the same observation, cutoff and tie rule for both outcomes. Multiple
 updates must not allow both outcomes. Missing evidence stays inconclusive. Preserve the forecast
 unless its prediction text is explicitly editable. Keep each what_next item at most 30 words.
-Keep scoring rules inside predictions. Preserve overview order and the 130-word total per language.
-Do not copy summary paragraphs into stories or add formulaic labels.
+Keep scoring rules inside predictions. Preserve the three headline topics separated by ·.
+Keep one paragraph per story (40–80 words, quick links at most 30) and 120–180 words
+per language in the lesson excluding the library summary. Do not add formulaic labels.
 For forecast_logic_only findings, reconcile the event, population and first/latest/any rule
 using only the supplied forecast and its criteria. Preserve the deadline and factual premises.
 Do not introduce new facts or treat a hypothetical outcome as an observed event.
@@ -56,8 +57,6 @@ def text_locations(brief):
                     locations[path] = (root or f"/{field}", block if root else pair, paths)
 
     localized("", brief, ("headline", "what_next"))
-    for i, item in enumerate(brief["executive_summary"]):
-        localized(f"/executive_summary/{i}", item, ("title", "body"))
     for i, section in enumerate(brief["sections"]):
         for j, story in enumerate(section["stories"]):
             localized(f"/sections/{i}/stories/{j}", story,
@@ -184,8 +183,7 @@ def focused_inputs(brief, issues, evidence, checks, dossier=None):
         else:
             ungrounded.append(roots)
 
-    # A title can share evidence with a separately flagged body of the same summary.
-    # Never infer links between different summary entries by their position.
+    # A separately flagged title can share the evidence of the same block.
     for roots in ungrounded:
         if all(root.startswith("/predictions/") for root in roots):
             continue  # Logic edits use the forecast itself and both sets of criteria.

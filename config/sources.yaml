@@ -1,4 +1,4 @@
-version: 5
+version: 6
 
 # Mandatory sources are a daily coverage floor, never a whitelist.
 # No mandatory source receives editorial priority merely because it is on this list.
@@ -239,6 +239,18 @@ catalog:
         url: "https://www.lesswrong.com/"
         strengths: [safety, research, early_signals]
         note: "Community/analysis source; verify material claims independently."
+      - name: The Rundown AI
+        feed: "https://www.therundown.ai/feed"
+        url: "https://www.therundown.ai/"
+        tier: 3
+      - name: Product Hunt
+        feed: "https://www.producthunt.com/feed"
+        url: "https://www.producthunt.com/"
+        tier: 3
+      - name: GitHub Trending
+        feed: "https://github.com/trending"
+        url: "https://github.com/trending"
+        tier: 3
       - name: TLDR AI
         feed: "https://tldr.tech/api/rss/ai"
         url: "https://tldr.tech/ai"
@@ -287,6 +299,34 @@ catalog:
       - name: Azure Blog
         feed: "https://azure.microsoft.com/en-us/blog/feed/"
         url: "https://azure.microsoft.com/en-us/blog/"
+        tier: 1
+      - name: Codex Releases
+        feed: "https://github.com/openai/codex/releases.atom"
+        url: "https://github.com/openai/codex/releases"
+        tier: 1
+      - name: Claude Code Releases
+        feed: "https://github.com/anthropics/claude-code/releases.atom"
+        url: "https://github.com/anthropics/claude-code/releases"
+        tier: 1
+      - name: Gemini CLI Releases
+        feed: "https://github.com/google-gemini/gemini-cli/releases.atom"
+        url: "https://github.com/google-gemini/gemini-cli/releases"
+        tier: 1
+      - name: Ollama Releases
+        feed: "https://github.com/ollama/ollama/releases.atom"
+        url: "https://github.com/ollama/ollama/releases"
+        tier: 1
+      - name: Open WebUI Releases
+        feed: "https://github.com/open-webui/open-webui/releases.atom"
+        url: "https://github.com/open-webui/open-webui/releases"
+        tier: 1
+      - name: llama.cpp Releases
+        feed: "https://github.com/ggml-org/llama.cpp/releases.atom"
+        url: "https://github.com/ggml-org/llama.cpp/releases"
+        tier: 1
+      - name: Docker AI
+        feed: "https://www.docker.com/blog/category/ai/feed/"
+        url: "https://www.docker.com/blog/category/ai/"
         tier: 1
       - name: GitHub Blog AI and ML
         feed: "https://github.blog/ai-and-ml/feed/"

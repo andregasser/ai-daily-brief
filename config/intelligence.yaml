@@ -40,7 +40,7 @@ red_team_pass:
     - detect contradictions and omitted counterevidence
     - detect duplicate or unchanged stories from previous edition
     - check DE/EN factual equivalence
-    - read the overview alone and verify the order and meaning of each news item
+    - verify the three headline topics and read each linked item in isolation
     - flag unclear explanations, repeated passages and unrelated events mixed in one story
   block_publish_on_material_unresolved_issue: true
   store_report_in_research_audit: true

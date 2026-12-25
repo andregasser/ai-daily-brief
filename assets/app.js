@@ -100,7 +100,7 @@ async function loadBrief() {
     const [html, covers] = await Promise.all([response.text(), editionCovers]);
     if (request !== briefRequest) return;
     article.innerHTML = html;
-    article.classList.toggle('digest-content', !!article.querySelector('[data-edition="digest"]'));
+    article.classList.toggle('digest-content', !!article.querySelector('[data-edition="digest"], [data-edition="newsletter"]'));
     normalizeEditorialMarkup(article);
     $('#brief-date').textContent = meta.date;
     $('#brief-date').dateTime = meta.date;

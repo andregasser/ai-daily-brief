@@ -231,6 +231,7 @@ function normalizeHeadingHierarchy(article, retag) {
   article.querySelectorAll('.changed > strong, .why > strong, .engineering > strong, .builder-action > strong, .thesis > strong, .signal-hype > strong').forEach(h => h.classList.add('brief-label-title'));
   // A long, two-part title can use a deck while retaining its entire wording.
   article.querySelectorAll('.brief-topic-title:not([data-original-title])').forEach(h => {
+    if (h.matches('.news-item h3') && h.querySelector('a')) return;
     const text = h.textContent;
     if (text.length <= 85) return;
     const split = [...text.matchAll(/\s+[—–]\s+/g)].find(m => m.index >= 20 && m.index <= 70 && text.length - m.index >= 20);
@@ -458,8 +459,9 @@ function renderEditionCover(article, meta, language, covers) {
   const intro = article.querySelector('.briefing-intro');
   const heading = intro?.querySelector('h2')?.textContent || meta.headline?.[language] || 'AI Daily Brief';
   title.classList.add('long-title');
-  const digest = article.querySelector('[data-edition="digest"]');
-  title.textContent = digest ? 'AI Daily Brief' : heading;
+  const newsletter = article.querySelector('[data-edition="newsletter"]');
+  const digest = newsletter || article.querySelector('[data-edition="digest"]');
+  title.textContent = digest && !newsletter ? 'AI Daily Brief' : heading;
   document.getElementById('cover-kicker').textContent = cover?.kicker?.[language] || (de ? 'Die Leitgeschichte / ' : 'The lead story / ') + meta.date;
   const text = intro?.querySelector('p')?.textContent || '';
   const excerpt = text.length > 230 ? text.slice(0, 230).replace(/\s+\S*$/, '') + ' …' : text;
@@ -500,7 +502,7 @@ function renderEditionCover(article, meta, language, covers) {
     });
     caption.append(sources);
     figure.append(img, caption);
-    const host = digest ? article.querySelector('.news-lead .story') : coverElement;
+    const host = digest ? article.querySelector('.news-item .story') : coverElement;
     host.querySelector('.lead-illustration')?.remove();
     host.append(figure);
   }
