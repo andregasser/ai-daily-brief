@@ -23,13 +23,29 @@ def canonical_url(value: str) -> str:
 
 AI = re.compile(r"\b(ai|ki|llms?|gpt\w*|chatgpt|claude|codex|gemini|copilot|deepseek|llama|ollama|"
                 r"code review|pull requests?|review bot|openai|anthropic|hugging face|mistral|rag|mcp|transformers?|inference|künstliche\w* intelligenz|"
-                r"smart glasses|kamerabrillen?|machine learning|language models?|sprachmodell\w*|agents?|agenten|generative|diffusion)\b")
+                r"vllm|grok|qwen|coding assistant|computer use|smart glasses|kamerabrillen?|machine learning|language models?|sprachmodell\w*|agents?|agenten|generative|diffusion)\b")
 PRACTICE = re.compile(r"\b(docker|self.host\w*|local\w*|lokal\w*|cli|sdk|api|git(hub)?|code review|"
                       r"open.source|deploy\w*|workflows?|automat\w*|plugins?|run|install\w*|how to|"
                       r"download|tools?|coding|debug\w*|tutorial|hands.on|try|guide)\b")
-SURPRISE = re.compile(r"\b(first|unexpected|surpris\w*|instead|despite|fails?|without|ban\w*|court|"
-                      r"trotz|verb(ot|ietet)\w*|erstmals|gericht|ohne|überrasch\w*|scheitert)\b")
-IMPACT = re.compile(r"\b(cost\w*|preis\w*|pric\w*|cheaper|faster|kosten\w*|privacy|datenschutz|"
+# Topic clues are for discovery only. Require a specific change before rewarding
+# superlatives. Compact local models often have no literal "AI" in their title.
+LOCAL_MODEL = re.compile(r"\b(?:\d+(?:[.,]\d+)?[bm]\b.{0,60}\b(?:reasoning|parameters?|inference|v?ram|\d+(?:[.,]\d+)?\s*gb)|"
+                         r"quantiz\w*|quantisier\w*|gguf|open.weights?|local (?:models?|llms?|ai)|lokale\w* (?:ki|modell\w*))\b")
+CODING = re.compile(r"\b(?:codex|claude code|github copilot|coding.agents?|code.assistants?|"
+                    r"coding.assistent\w*|agentic coding|cursor (?:ide|editor)|devin)\b")
+CAPABILITY = re.compile(r"\b(?:releases?|unveils?|launch\w*|introduc\w*|new (?:models?|features?)|"
+                        r"now (?:runs?|supports?|can)|veröffentlicht|stellt vor|neue\w* modelle?|kann jetzt)\b")
+DEMO = re.compile(r"\b(?:demos?|prototyp\w*|experiments?|selbstversuch|show hn|computer use|"
+                  r"(?:generat\w*|erzeug\w*|creates?) .{0,45}(?:3d|videos?|music|musik|animations?)|"
+                  r"(?:from|aus) (?:source code|programmcode|a single (?:photo|image)))\b")
+SURPRISE = re.compile(r"\b(?:unexpected\w*|surpris\w*|despite|fails?|refuses?|misbehav\w*|outperforms?|"
+                      r"beats|bypasses|reverses|trotz|überrasch\w*|scheitert|übertrifft|umgeht|"
+                      r"(?:open.source.)?alternative (?:to|zu\w*)|(?:\d+[.,]?\d*\s*[×x]|half the) (?:faster|cheaper|speed|cost|schneller|günstiger))\b")
+INFRA = re.compile(r"\b(?:gpu[s]?|vram|inference|inferenz|ai chips?|ki.chips?|model.routing|"
+                   r"modell.routing|datacenters?|data centers?|rechenzentr\w*|latency|latenz|benchmark\w*)\b")
+NICHE = re.compile(r"\b(?:case study|internal workflow|in.house|for financial services|for legal teams|"
+                   r"customer story|fallstudie|firmenintern\w*|für finanzteams|für rechtsabteilungen)\b")
+IMPACT = re.compile(r"\b(cost\w*|spart|einspart|günstiger\w*|preis\w*|pric\w*|cheaper|faster|kosten\w*|privacy|datenschutz|"
                     r"security|outage|ausfall|court|gericht|license|lizenz\w*|access|zugang|free|"
                     r"acquisition|acquires?|merger|investment|funding round|legislation|regulations?|antitrust|"
                     r"übernahme|übernimmt|fusion|investition\w*|finanzierungsrunde|gesetz\w*|regulierung\w*|kartell\w*|"
@@ -43,7 +59,7 @@ ALIASES = {word: group for group, words in {
     "personal": "personalized personalised personalisiert personalisierte",
     "release": "launch launches releases released veröffentlicht startet stellt",
 }.items() for word in words.split()}
-STOP = set("the and for with how from its new this that now und der die das mit auf für von den ein eine des aus bei vor geht".split())
+STOP = set("the and for with how from its new this that now und der die das mit auf für von den ein eine des aus bei vor geht ist zur zum".split())
 
 
 def terms(title):
@@ -110,6 +126,13 @@ def security_event(item):
         (item.get("title", "") + " " + item.get("summary", "")).casefold()))
 
 
+# Order and minimum score for one priority page per discovery type.
+DISCOVERY_MINIMUM = {
+    "tool": 50, "coding": 50, "local model": 50,
+    "experiment": 50, "workflow": 50, "field report": 60,
+}
+
+
 def signals(item):
     title = item["title"].casefold()
     summary = item.get("summary", "").casefold()
@@ -117,6 +140,12 @@ def signals(item):
     if release:
         summary = re.split(r"website:|assisted-by:|attestations:|signed-off-by:", summary)[0]
     text = title + " " + summary
+    # A bug credited to a chatbot alone does not establish an AI incident.
+    text = re.sub(r"\b(?:spotted|found|discovered) by (?:claude|chatgpt|codex)\b", "", text)
+    paper = host(item["url"]) == "arxiv.org" or item.get("source") == "HF Daily Papers"
+    if paper:
+        # "Exploit" is often a mathematical verb in abstracts.
+        text = re.sub(r"\b(?:to|we) exploit\b", "", text)
     if security_signal(text):
         return "security"
     if item.get("benchmark_kind"):
@@ -127,15 +156,23 @@ def signals(item):
         if CORPORATE.search(text):
             return "announcement"
     # A technique mentioned in an abstract is not necessarily available to try.
-    if host(item["url"]) == "arxiv.org" or item.get("source") == "HF Daily Papers":
+    if paper:
         return ""
-    if release or AI.search(text):
+    if LOCAL_MODEL.search(text):
+        return "local model"
+    if release or AI.search(text) or CODING.search(text):
+        if DEMO.search(title) or (SURPRISE.search(title) and re.search(r"\b(?:agents?|agenten|model|modell)\b", title)):
+            return "experiment"
         builder = "builder_radar" in item.get("roles", [])
         if FIELD_REPORT.search(text) or (builder and re.search(
                 r"\b(we (?:built|use|ran|tried)|our (?:agent|team|system)|in.house|customers|self.improving)\b", text)):
             return "field report"
+        if CODING.search(title) and (WORKFLOW.search(text) or re.match(r"(how|wie) ", title)):
+            return "coding"
         if WORKFLOW.search(text):
             return "workflow"
+        if item.get("source") == "GitHub Trending":
+            return "tool"
         if TOOL.search(text) and (builder or re.search(
                 r"\b(tool\w*|run|install|docker|self.host\w*|cli|download|app|library|server)\b", text)):
             return "tool"
@@ -148,22 +185,49 @@ def score(item, previous=(), *, signal=None, covered=False):
     if signal is None:
         signal = signals(item)
     routine = signal in {"maintenance", "announcement"}
-    practical = signal in {"field report", "workflow", "tool"}
-    topical = signal in {"security", "benchmark"} or practical or "/releases/tag/" in item["url"] or AI.search(title)
-    relevant = topical or AI.search(text)
-    useful = practical or PRACTICE.search(text)
-    proxy = host(item["url"]) == "news.google.com"
+    hands_on = signal in {"tool", "workflow", "local model"}
+    topical = bool(AI.search(title) or CODING.search(title) or signal or "/releases/tag/" in item["url"])
+    relevant = bool(topical or AI.search(text) or INFRA.search(text))
+    # Rate transferable skills above a single sector or internal rollout.
+    niche = NICHE.search(title) or (signal == "field report" and not CODING.search(title))
+    research = host(item["url"]) == "arxiv.org" or item.get("source") == "HF Daily Papers"
+    if signal == "security":
+        relevance = 25 if SECURITY_AI.search(title) or "primary" in item.get("roles", []) else 15
+    elif routine or niche:
+        relevance = 10
+    elif not relevant:
+        relevance = 5
+    elif research:
+        relevance = 15
+    elif hands_on or signal == "experiment" or CODING.search(title) or (topical and CAPABILITY.search(title)):
+        relevance = 25
+    elif topical or INFRA.search(text):
+        relevance = 20
+    else:
+        relevance = 14
+
     covered = covered or any(same_event(terms(title), t) for t in previous)
-    # Each factor has a fixed point ceiling. A source's role is not a quality score.
-    return {
-        "relevance": 10 if routine else 25 if topical and useful else 20 if topical else 14 if relevant else 5,
-        "novelty": 0 if routine or covered
-                   else 20 if item.get("published_at") else 10,
-        "practical": 0 if routine else 20 if practical else 10 if useful and relevant else 0,
-        "surprise": 15 if SURPRISE.search(title) else 0,
-        "impact": 10 if signal == "security" or IMPACT.search(title) else 5 if IMPACT.search(text) else 0,
-        "quality": 0 if proxy else {1: 10, 2: 7, 3: 4}.get(item.get("tier"), 2),
+    active = relevant and not routine
+    practical = hands_on or signal == "field report" or bool(CODING.search(title))
+    unexpected = (SURPRISE.search(title) or (not research and DEMO.search(title)) or
+                  (signal == "local model" and re.search(r"\d+\s*gb\b", title)) or
+                  (re.search(r"\b(?:first|erstmals)\b", title) and practical))
+    impact = signal == "security" or IMPACT.search(title)
+    points = {
+        "relevance": relevance,
+        "novelty": 0 if routine or covered else 20 if item.get("published_at") else 10,
+        "surprise": 25 if unexpected else 10 if SURPRISE.search(text) else 0,
+        "practical": 15 if practical else 8 if PRACTICE.search(text) else 0,
+        "impact": 15 if impact else 7 if IMPACT.search(text) else 0,
     }
+    if not active:
+        points.update(surprise=0, practical=0, impact=0)
+    return points
+
+
+def ranking_score(points, earlier):
+    """Soft diversity preference, also used when choosing which pages to fetch."""
+    return points - 4 * earlier
 
 
 def story_record(kind, story, claims, candidates):
@@ -224,6 +288,8 @@ def shortlist(items, headlines, limit, per_source):
         points = score(item, covered=bool(prior), signal=signal)
         entry = dict(url=item["url"], title=item["title"], source=item["source"],
                      signal=signal, points=points, score=sum(points.values()))
+        if item.get("published_at"):
+            entry["published_at"] = item["published_at"]
         log.append(entry)
         if "security" in item.get("roles", []) and signal != "security":
             entry["decision"] = "no clear AI security connection"
@@ -238,7 +304,7 @@ def shortlist(items, headlines, limit, per_source):
         if signal == "security":
             # A patch or confirmed incident can follow an earlier warning at the same URL.
             item = dict(item, discovery="security")
-        elif signal in {"tool", "workflow", "field report"} and not prior:
+        elif signal in DISCOVERY_MINIMUM and not prior:
             item = dict(item, discovery=signal)
         if (prior and signal != "security") or signal in {"maintenance", "announcement"}:
             item = dict(item, low_priority=True)
@@ -274,26 +340,27 @@ def shortlist(items, headlines, limit, per_source):
             entry["decision"] = "source limit"
             continue
         entry["source_round"] = counts[publisher] + 1
+        entry["ranking_score"] = ranking_score(entry["score"], counts[publisher])
         candidate = dict(item, score=entry["score"])
         groups.append((tokens, candidate))
         counts[publisher] += 1
 
-    # Sample one story per publisher in each priority group.
     entries = {entry["url"]: entry for entry in log if "source_round" in entry}
 
     def priority(pair):
         entry = entries[pair[1]["url"]]
         # A minor release should not displace a stronger second story from another outlet.
-        return (pair[1].get("low_priority", False), entry["source_round"], -entry["score"])
+        return (pair[1].get("low_priority", False), -entry["ranking_score"], entry["source_round"])
 
     groups.sort(key=priority)
     # Protect a small number of security leads even on crowded release days.
-    # Sorting is stable so publishers still rotate within this allocation.
+    # Keep comparable events in reader-value order inside each allocation.
     leads = [item for _, item in groups if item.get("discovery") == "security"]
     leads.sort(key=security_event, reverse=True)
     protected_items = leads[:6] + artificial_analysis.picks(item for _, item in groups if item.get("discovery") != "security")
     protected = {item["url"]: index for index, item in enumerate(protected_items)}
     groups.sort(key=lambda pair: protected.get(pair[1]["url"], len(protected)))
     for index, (_, item) in enumerate(groups):
-        entries[item["url"]]["decision"] = "shortlisted" if index < limit else "shortlist limit"
+        entries[item["url"]].update(rank=index + 1,
+                                    decision="shortlisted" if index < limit else "shortlist limit")
     return [item for _, item in groups[:limit]], log

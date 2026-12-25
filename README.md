@@ -70,7 +70,8 @@ Choose the section by the main consequence for the reader. All eight are optiona
 | Lesenswert | Worth Reading | Perspectives from interviews, essays and reports |
 | Quick Links | Quick Links | Standalone resources that need only a short explanation |
 
-Select 4–16 verified events by reader value without a target count. Lead with a consequence that
+Select 3–16 verified events by reader value. Three strong stories are enough on
+a quiet day. Fewer than three keep the previous edition online. Lead with a consequence that
 changes a familiar task or a result worth sharing. Use a title of at most
 16 words and one paragraph, usually 35–65 words, at most 90. Quick links
 have up to 30 words. Keep concrete examples, attribution and limitations together.
@@ -171,7 +172,7 @@ The last command uses live feeds and Codex quota. It creates an isolated copy of
 
 Each phase runs in a fresh, read-only [codex exec](https://learn.chatgpt.com/docs/non-interactive-mode) session. The CLI selects its default OpenAI model. Only research and independent review enable live search. Research shortlists events from supplied material and skips search when excerpts suffice. It may batch material evidence gaps into one web call. Independent review checks the entire draft against supplied excerpts first. It skips search when those suffice and may batch unresolved material gaps or conflicts into one separate web call. Unsupported material claims still block approval. Both rechecks run with search disabled. These limits are prompt guidance. Check the actual counts in each stage’s `web_searches` metric. Python retrieves newly cited pages and rejects unavailable evidence. A schema repair or an editorial repair uses the first repair slot. The editorial budget is 30 minutes. Missing ChatGPT authentication, CLI errors, malformed output and failed checks stop publication.
 
-The daily runner shares a SQLite cache across preparation, research and review. Article downloads are limited to 3,000,000 bytes and excerpts to 5,000 characters. Successful excerpts are reused by URL until local midnight. RSS feeds are fetched afresh. After a 403 the URL pauses for 30 minutes. A 429 pauses new requests to the host for 30 minutes. Two failures or one rate limit within six hours flag a host for lower retrieval priority and alert the research and review prompts. Successful retrieval clears earlier failures for that URL. Mandatory checks keep priority. Up to a quarter of remaining feed slots (maximum three) prioritize independent journalism and counterevidence from distinct accessible hosts. Up to six of the 50 candidates and four distinct hosts within the 36 initial page requests are prioritised for AI security, counting security reporting already selected. Unused capacity returns to other topics. Up to three further slots prioritise a tool, a first-hand engineering report and a workflow from distinct hosts. Remaining slots follow source rounds, scores and availability. Long pages retain their opening and up to two passages about methods, limitations, results or security fixes and exposure. Artificial Analysis excerpts can retain up to three passages on methodology, cost and speed. A […] marks gaps within the same 5,000-character limit.
+The daily runner shares a SQLite cache across preparation, research and review. Article downloads are limited to 3,000,000 bytes and excerpts to 5,000 characters. Successful excerpts are reused by URL until local midnight. RSS feeds are fetched afresh. After a 403 the URL pauses for 30 minutes. A 429 pauses new requests to the host for 30 minutes. Two failures or one rate limit within six hours flag a host for lower retrieval priority and alert the research and review prompts. Successful retrieval clears earlier failures for that URL. Mandatory checks keep priority. Up to a quarter of remaining feed slots (maximum three) prioritize independent journalism and counterevidence from distinct accessible hosts. Up to six of the 100 local candidates and four distinct hosts within the 36 initial page requests are prioritised for AI security, counting security reporting already selected. Unused capacity returns to other topics. Up to six further slots prioritise tools, coding agents, local models, experiments, workflows and transferable field reports. Remaining slots follow score and availability with a small preference for source variety. Long pages retain their opening and up to two passages about methods, limitations, results or security fixes and exposure. Artificial Analysis excerpts can retain up to three passages on methodology, cost and speed. A […] marks gaps within the same 5,000-character limit.
 
 When unavailable citations affect only one or two stories and each retains retrieved evidence, `research_revision` receives those stories and their remaining excerpts. Python accepts only replacements with the same IDs, categories and fields, sourced facts and citations drawn from each story’s remaining URLs. It preserves the other stories and appends new coverage gaps. Broader failures, incomplete mappings or loss of a story’s sole source use the full dossier from the start. The console explains why a full revision was selected. Both paths share one offline revision attempt. An invalid response stops generation.
 
@@ -185,11 +186,30 @@ confirmed incident can be checked against the original report. Only matching his
 the new development. The independent review checks that follow-ups explain
 the difference. No additional Codex calls are required.
 
-**Selection diagnostics.** Check the run’s `.ai-daily/selection.json` for
-each feed item's six point contributions, score, source round, duplicate
-group, shortlist decision and retrieval outcome when attempted. This file
-stays local. The research dossier records editorial choices and rejection
-reasons. The publication audit retains the actual claims and sources.
+**Topic selection.** Score the titles and summaries locally for reader relevance
+(25%), novelty (20%), surprise (25%), practical value (15%) and impact (15%).
+Each additional item from one publisher costs four ranking points. Up to six
+can qualify. Credible supporting evidence is mandatory. Prioritise new AI
+capabilities, coding agents, open tools, self-hosting, local models, security
+and unexpected results over specialised internal rollouts. See the
+[editorial criteria](config/EDITORIAL_POLICY.md#4-ranking-and-editorial-selection).
+
+Python shortlists up to 100 events for page retrieval. Codex receives up to 50
+candidates, including events with retrieved alternate coverage. The remaining
+places go to the strongest leads for possible verification. Each research pick
+must explain a concrete reason to share, try, reconsider a technical limit,
+save time or money, revisit an expectation or respond to a security risk.
+The independent review checks the final story against the evidence.
+
+**Selection diagnostics.** Two files stay in the run’s local `.ai-daily` folder.
+
+- `selection.json` records each lead, five score components, source round,
+  adjusted score, rank, duplicate grouping, budget decisions and retrieval status.
+- `selection-review.json` lists the research picks and reasons, editorial
+  rejections, coverage gaps and the ten highest ranked leads outside the research
+  packet. After approval, `approved` lists the final items with their rationale
+  when a source uniquely matches a research pick.
+
 The initial batch allows 36 pages including mandatory and lesson checks.
 If articles fail, up to six additional slots try alternate reports on the same
 event first, then other ranked candidates. New discovery sources include GitHub

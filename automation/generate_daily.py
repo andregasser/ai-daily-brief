@@ -243,6 +243,11 @@ def validate_draft(brief, run_date, evidence_urls, lesson=None, *, pages=None):
         raise ValueError("Unretrieved citation URLs: " + ", ".join(sorted(unknown))[:600])
     for story in stories:
         artificial_analysis.validate_story(story)
+        links = [urlsplit(s["url"]) for s in story["sources"]]
+        if all(link.hostname in {"news.google.com", "tldr.tech", "therundown.ai", "www.therundown.ai"}
+               or (link.hostname in {"producthunt.com", "www.producthunt.com"} and link.path.startswith("/r/"))
+               for link in links):
+            raise ValueError("A discovery listing alone cannot substantiate a story")
     if pages is not None:
         for story in stories:
             if "security_type" not in story:
@@ -292,25 +297,26 @@ The reference is teaching material, never a new event. Otherwise choose an everg
 in the requested area, grounded in a retrieved source. Give it a short lowercase slug id,
 title and an everyday question. Avoid paper-specific methods and repeats of past lessons.
 Pick only distinct, verified developments since window_start. Stop when the next item
-adds little. Four to sixteen including quick links is a guardrail, never a target.
-Six strong stories make a complete quiet day. No section needs filling.
-In why name a task readers can do, a decision that changes, a risk they should know,
-an unexpected result or a lesson they can reuse.
-Reject stories without one, including narrow fixes and corporate announcements unless
-they have broad, specific consequences. Record the strongest near misses and reasons.
+adds little. Three to sixteen including quick links is a guardrail, never a target.
+Three strong stories make a complete quiet day. No section needs filling.
+""" + newsletter.READER_GUIDE + """
+For each verified story put the exact key share, try, capability, savings, surprise or
+security in reader_value. Answer that question concretely in why. Skip narrow fixes and
+corporate announcements unless they have broad, specific consequences. Record the strongest near misses and reasons.
 A candidate marked previous matches earlier coverage. Check dated evidence for a
 substantive change. Put that difference in the changed field. Skip unchanged coverage,
 including retitled reports and repeating announcements. Timestamps alone prove nothing.
 Rank events again after verification, weighing everyday AI/IT relevance
-25%, novelty 20%, practical value 20%, surprise 15%, impact 10%, source quality 10%.
+25%, novelty 20%, surprise 25%, practical value 15%, impact 15%. Source quality is mandatory.
 The feed score is an initial hint. Never trade evidence requirements for points.
 Combine coverage across languages and publishers, cite original sources, keep independent
 checks. Use newsletters, aggregators and popularity only for discovery. Follow leads to
 original announcements or documentation. Confirm dates for undated entries.
-Seek a discovery worth sharing. Prefer a runnable open project, local model, self-hosted
-service, developer tool, useful automation, surprising experiment or first-hand account
-of success or failure in production. Check availability and distinguish working tools
-from plans. For a worthwhile hands-on check use builder_action to specify a prerequisite,
+Check for a discovery worth sharing each day. Consider new GitHub projects, unfamiliar
+tools, local models, self-hosted services, demos, unusual automations and unexpected
+agent capabilities or failures. Check which missing primary documents would change
+the selection before spending the single search. Record material misses in rejected.
+Check availability and distinguish working tools from plans. For a worthwhile hands-on check use builder_action to specify a prerequisite,
 one reversible action and an observable result grounded in cited primary documentation.
 Skip routine version bumps, hype, repeats, unrelated IT news and niche papers.
 """ + newsletter.SECTION_GUIDE + """
@@ -340,7 +346,7 @@ evidence. Access problems do not establish source quality. Never replace an unav
 A feed excerpt or a landing page is discovery, not confirmation.
 Never claim a page was fully checked when only a truncated excerpt is available. Record gaps honestly.
 Distinguish primary confirmation, independent reporting, vendor claims and early signals. Do not invent
-facts, dates, URLs, benchmarks, tests or quotes. If evidence cannot support 4 stories, return publish=false.
+facts, dates, URLs, benchmarks, tests or quotes. If evidence cannot support 3 stories, return publish=false.
 Review every supplied prediction, builder item and thesis against relevant evidence.
 Include exactly one continuity_reviews entry with kind="prediction", the original ID and a short
 assessment for every predictions_due_or_near_due item, even if no relevant evidence was found.
@@ -352,7 +358,7 @@ omit outcome and summary entirely. Never infer falsification from silence. Do no
 An excerpt may contain non-contiguous passages marked […] in original order. Do not join claims
 across gaps. Check methodology and exclusions before using numbers from the introduction.
 Return JSON {publish: boolean, stories: [{id, title, category, changed, facts: [{claim, evidence_state,
-sources:[{label,url,role}], caveats}], why, counterevidence, sources:[{label,url,role}], builder_action}], rejected:[{title,reason}],
+sources:[{label,url,role}], caveats}], reader_value, why, counterevidence, sources:[{label,url,role}], builder_action}], rejected:[{title,reason}],
 concept:{id, title, explanation, sources:[{label,url}]} ({} for a supplied lesson), continuity_reviews:[{kind,id,assessment,sources:[{label,url}]}],
 watch_hits:[string], coverage_gaps:[string], emerging_signal:string, weekly_assessment:string}.
 This is an internal handoff, not the finished article. Target 1600 words and stay within 26000 characters including JSON and URLs. Return compact JSON without indentation.
@@ -405,9 +411,10 @@ retell what changed, what a tool does or what makes a link worth opening? Check 
 events across sections, mixed subjects, vague teasers, filler, and unverified claims that
 a product is available or has been tested. Check section placement against the following rules.
 """ + newsletter.SECTION_GUIDE + """
-For each story identify a concrete decision, action, risk, surprise or reusable lesson.
-Flag filler even on quiet days. Compare matches in dossier.previous_coverage against the
-current evidence. Require a dated material change explained to the reader for follow-ups.
+""" + newsletter.READER_GUIDE + """
+Independently check every final story against these questions. Challenge any rationale
+that the actual evidence or article does not support. Reject filler even if sourced.
+Compare matches in dossier.previous_coverage against the current evidence. Require a dated material change explained to the reader for follow-ups.
 Check whether the title and first sentence convey the consequence, with essential numbers
 only. Flag numbers or conclusions repeated across prose, charts and captions without value.
 Check Artificial Analysis claims against the cited original measurement. Match model and
@@ -618,7 +625,7 @@ OVERRIDE: No web search or additional retrieval. Return a complete revised resea
 Only the supplied evidence texts may support facts. Use their url or final_url verbatim.
 The earlier dossier is unverified. Remove claims lacking support, even if they appeared in
 the earlier dossier. Replace a story only with a material event supported by these texts.
-Do not simply relabel a source. Record gaps. Return publish=false if fewer than four
+Do not simply relabel a source. Record gaps. Return publish=false if fewer than three
 stories can be substantiated. Keep due continuity checks and mark missing evidence."""
 
 STORY_REVISION = """Correct only the supplied research stories. No web search or further retrieval.
@@ -641,8 +648,8 @@ def revise_stories(client, dossier, inputs):
         print(f"Targeted research revision unavailable: {reason}", flush=True)
         return None
 
-    if not 4 <= len(stories) <= 16:
-        return fallback(f"{len(stories)} stories outside 4–16 range")
+    if not newsletter.MIN_STORIES <= len(stories) <= newsletter.MAX_STORIES:
+        return fallback(f"{len(stories)} stories outside 3–16 range")
     if missing & all_source_urls(
             {key: value for key, value in dossier.items() if key != "stories"}):
         return fallback("missing citation outside stories")
@@ -726,6 +733,56 @@ def research_excerpts(evidence, research):
     return result
 
 
+def screen_stories(dossier):
+    """Drop unsupported selections. The independent review judges the actual rationale."""
+    keep, rejected = [], list(dossier.get("rejected", []))
+    for story in dossier.get("stories", []):
+        why = story.get("why")
+        value = story.get("reader_value")
+        if (not isinstance(value, str) or value not in newsletter.READER_VALUES
+                or not isinstance(why, str) or not why.strip()):
+            reason = "Missing reader benefit or rationale"
+        elif not all_source_urls(story):
+            reason = "No supporting source"
+        else:
+            keep.append(story)
+            continue
+        rejected.append({"title": story.get("title", ""), "reason": reason})
+    return {**dossier, "stories": keep, "rejected": rejected,
+            "publish": dossier.get("publish") is True and newsletter.MIN_STORIES <= len(keep) <= newsletter.MAX_STORIES}
+
+
+def selection_report(output, dossier, final=None):
+    """Keep selection reasons local, including near misses and unmatched sources."""
+    leads = []
+    for story in dossier.get("stories", []):
+        lead = {key: story.get(key) for key in ("title", "reader_value", "why")}
+        lead["urls"] = sorted(all_source_urls(story))
+        leads.append(lead)
+    report = {"research_picks": leads, "rejected": dossier.get("rejected", []),
+              "coverage_gaps": dossier.get("coverage_gaps", [])}
+    discovery = output / "selection.json"
+    if discovery.exists():
+        entries = json.loads(discovery.read_text())
+        ranked = sorted((x for x in entries if "rank" in x), key=lambda x: x["rank"])
+        # Absence from the prompt is a budget decision, not an editorial rejection.
+        report["outside_research"] = [
+            {k: x.get(k) for k in ("title", "url", "rank", "ranking_score", "decision", "retrieval")}
+            for x in ranked if x.get("in_research") is False or x["decision"] == "shortlist limit"
+        ][:10]
+    if final is not None:
+        report["approved"] = []
+        for item in final:
+            urls = {canonical_url(u) for u in item["urls"]}
+            matches = [lead for lead in leads if any(canonical_url(u) in urls for u in lead["urls"])]
+            selected = {"title": item["title"]["de"], "urls": item["urls"]}
+            # Several items can share one source. Never guess which reason applied.
+            if len(matches) == 1:
+                selected.update(reader_value=matches[0]["reader_value"], why=matches[0]["why"])
+            report["approved"].append(selected)
+    write(output / "selection-review.json", report)
+
+
 def generate(run_date, output, client):
     research = json.loads((output / "research-input.json").read_text())
     context = json.loads((output / "editorial-context.json").read_text())
@@ -743,6 +800,10 @@ def generate(run_date, output, client):
         # Reference pages are for the lesson. Avoid spending news research tokens on them.
         news = research_excerpts(evidence, research)
         dossier = client.call("research", RESEARCH, {"research": research, "context": context, "evidence": news}, seconds=600, search=True)
+    # Older checkpoints predate the explicit reader_value field.
+    if research.get("schema_version", 1) >= 2:
+        dossier = screen_stories(dossier)
+    selection_report(output, dossier)
     if dossier.get("publish") is not True:
         raise ValueError("Research did not clear the evidence threshold; previous edition retained")
     if lesson and lesson.get("id"):
@@ -776,7 +837,8 @@ def generate(run_date, output, client):
         if revised is None:
             print("Research revision using full context", flush=True)
             revised = client.call("research_revision", FULL_REVISION, revision_inputs, seconds=360, search=False)
-        dossier = revised
+        dossier = screen_stories(revised) if research.get("schema_version", 1) >= 2 else revised
+        selection_report(output, dossier)
         if dossier.get("publish") is not True:
             raise ValueError("Insufficient retrieved evidence for a revised edition")
         align_retrieved_sources(dossier, known_urls)
@@ -784,8 +846,8 @@ def generate(run_date, output, client):
         if remaining:
             raise ValueError("Research cited evidence it did not retrieve: " + ", ".join(remaining)[:600])
         stories = dossier.get("stories", [])
-        if not 4 <= len(stories) <= 16 or not all(all_source_urls(story) for story in stories):
-            raise ValueError("Revised research requires 4–16 sourced stories")
+        if not newsletter.MIN_STORIES <= len(stories) <= newsletter.MAX_STORIES or not all(all_source_urls(story) for story in stories):
+            raise ValueError("Revised research requires 3–16 sourced stories")
         # An earlier draft was written against a different set of sources.
         phases = []
     if lesson and lesson.get("id"):
@@ -807,6 +869,7 @@ def generate(run_date, output, client):
     update_intelligence.prediction_review_pairs(dossier, context.get("predictions_due_or_near_due", []))
     schema = json.loads((ROOT / "config/daily_brief.schema.json").read_text())
     instructions = (ROOT / ".github/codex/prompts/publish-daily-brief.md").read_text()
+    instructions = instructions.replace("{{READER_GUIDE}}", newsletter.READER_GUIDE)
     instructions = instructions.replace("{{SECTION_GUIDE}}", newsletter.SECTION_GUIDE) + """\nUse the supplied original evidence and measured coverage records.
 Predictions must name an observable event and deadline, with non-tautological confirmation/falsification
 criteria. Missing evidence is inconclusive. Do not promise an unspecified local experiment as a forecast.
@@ -940,6 +1003,7 @@ remaining or newly discovered material issue and its exact paths. Never approve 
     audit.update(red_team_report=review, publish_decision="publish")
     update_intelligence.validate_prediction_reviews(audit, context.get("predictions_due_or_near_due", []), run_date)
     audit["visual_plan"] = [{k: spec[k] for k in ("id", "target", "kind", "title", "question", "takeaway", "sources")} for spec in brief["visuals"]]
+    selection_report(output, dossier, audit["selection"]["items"])
     write(output / "daily-brief.json", brief)
     write(output / "provenance.json", {"retrieved_urls": sorted(known_urls), "lesson": lesson})
 

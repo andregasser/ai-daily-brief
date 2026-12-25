@@ -4,6 +4,11 @@ version: 1
 # Each daily run scans these themes across papers, primary labs, engineering sources and open web.
 # Publish only when evidence clears the normal editorial quality bar.
 watches:
+  - id: practical-discoveries
+    title: New GitHub projects, local models, demos, unusual automation and surprising agent behaviour
+    queries: ["self-hosted AI", "local inference", "coding agent demos", "agent failures"]
+    signals: [working_release, reproducible_demo, unexpected_result, hardware_requirements]
+
   - id: independent-model-benchmarks
     title: Artificial Analysis model comparisons, Intelligence Index changes, cost and latency
     queries: ["Artificial Analysis", "Intelligence Index", "cost per task", "time to first token"]

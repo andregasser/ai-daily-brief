@@ -9,12 +9,12 @@ across fixed stages, not delegated wholesale to a coding agent. This section
 supersedes older procedural wording that asks the model to inspect every file,
 run broad searches without a limit, update the repository or run tests itself.
 
-- Python scores feed entries before limiting discovery to 50 candidates.
+- Python scores feed entries before limiting local discovery to 100 candidates.
   Check up to 36 pages initially, including mandatory checks, up to three
-  independent or contrarian sources, up to four security sources, up to three
+  independent or contrarian sources, up to four security sources, up to six
   practical discoveries and the lesson references. Give up to two benchmark
   pages priority within that budget. Protect up to six AI security leads
-  within the 50 candidates. Return unused capacity to other
+  within the 100 candidates. Return unused capacity to other
   topics. Replace failed articles with up to six further requests,
   preferring alternate coverage before the next ranked event. Long excerpts
   combine the opening with up to two relevant passages
@@ -25,7 +25,7 @@ run broad searches without a limit, update the repository or run tests itself.
   The discovery window starts at the previous edition, with a two-day fallback.
 - Codex reviews up to 50 candidates, the compact continuity packet and
   evidence excerpts. Research and independent review may each request one
-  batched web search for unresolved material gaps. Research selects 4–16
+  batched web search for unresolved material gaps. Research selects 3–16
   supported stories including quick links. Disclose coverage gaps.
   Incomplete feed or excerpt coverage must never be reported as a complete sweep.
   The internal dossier targets 1,600 words within 26,000 characters including
@@ -142,24 +142,35 @@ Update `data/source_metrics.json` on every run. Track at least `items_seen`, `ca
 Derived metrics may include publication yield, unique signal rate, verification value, contrarian value, builder value, research value and noise/duplicate rate. Compare sources mainly within compatible roles. Metrics may influence checking cadence and catalog maintenance, but **must never grant automatic ranking bonus to a story**. Promotions/demotions require enough observations and a short reason in the commit.
 
 ## 4. Ranking and editorial selection
-Score everyday AI/IT relevance (25%), novelty (20%), practical value (20%),
-surprise (15%), impact (10%) and source quality (10%). Feed text, dates,
-recent titles and source tiers give a preliminary estimate. Group similar
-titles and retain alternate sources. Take the strongest candidate per
-publisher before considering additional items. The editor reassesses each
-event using actual evidence. No score waives the verification rules.
-Ask what a reader can do, decide, avoid, learn or find surprising. Require a
-specific answer in the researcher's `why`. Prefer runnable open-source tools,
-self-hosted applications, reproducible workflows and first-hand production
-lessons, including failures. Routine fixes and staffing news need a concrete
-effect on a widely used task. Give each section's strongest item first place.
+Give highest priority to model capabilities, coding agents, AI security, tools,
+open source, local AI, self-hosting, automation and surprising demos. Look for
+useful benchmarks, price changes, infrastructure, chips and strategic decisions.
+Research must connect to a practical example. A specialist rollout or internal
+case study needs a result readers can apply elsewhere.
+
+Score relevance to these interests (25%), novelty (20%), surprise (25%),
+practical value (15%) and impact (15%). Require trustworthy retrieved evidence
+for every story. Treat popularity, newsletter listings and feed text as leads.
+Group similar events and retain alternate sources. Allow six candidates per
+publisher. Deduct four ranking points per earlier candidate from the same
+publisher to favour variety among closely matched items. Keep the raw score.
+
+Check new GitHub projects, coding workflows, runnable local models, unexpected
+agent behaviour, demos and unusual automations daily. Use the existing page
+and search budgets. Verify availability and compare with known alternatives.
+Record one reader_value and a concrete why for each research pick. Could a
+reader share specific news with a colleague, try something, understand a new
+technical capability, save time or money, learn something surprising or respond
+to a security risk? Drop items without a credible answer. Check again in the
+independent review. Never fill a section for the sake of variety.
 
 Check the preceding 14 calendar days of daily audits. Compare individual
 headlines in both languages, original feed titles and normalized source links.
 A new article date or a rewritten headline alone gives no novelty credit.
 Keep possible follow-ups for verification. Show the new dated fact up front.
 Record discovery decisions locally in `selection.json` and editorial
-rejections with reasons in the research dossier.
+rejections with reasons in the research dossier. Keep the selection summary
+in the local `selection-review.json` file.
 
 Also evaluate whether a story materially changes architecture, developer workflow, deployment options, unit economics, security posture, market structure, regulation or strategic control of the AI stack. A model/version launch with no meaningful change should normally not receive prominent coverage.
 
@@ -180,9 +191,9 @@ Every edition is built from one canonical research set and then rendered in Germ
 
 - Name three distinct developments in the archive and browser tab headline,
   separated by middle dots. Open the newsletter directly with linked news. Give each event one item.
-- Use 4–16 verified stories including quick links with no target count.
-  Six strong items can make a complete quiet edition. Stop when reader value
-  runs out. Below four, retain the last edition. Keep this order and use
+- Use 3–16 verified stories including quick links with no target count.
+  Three strong items make a complete quiet edition. Stop when reader value
+  runs out. Below three, retain the last edition. Keep this order and use
   only worthwhile sections. Omit empty sections without a placeholder.
   Use the order and limits in [the shared section guide](../automation/newsletter.py).
   Research, writing and independent review use the same criteria.

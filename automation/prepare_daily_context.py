@@ -44,7 +44,8 @@ except ImportError:
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUT = ROOT / ".ai-daily"
 USER_AGENT = "AI-Daily-Brief/1.0 (+https://andregasser.github.io/ai-daily-brief/)"
-MAX_CANDIDATES = 50
+MAX_CANDIDATES = 100
+MAX_RESEARCH_CANDIDATES = 50
 MAX_PER_SOURCE = 6
 MAX_SUMMARY_CHARS = 450
 
@@ -492,6 +493,19 @@ def recent_stories(run_date):
                     yield dict(date=day, urls=urls, title={"en": claim["claim"][:180]})
 
 
+def research_candidates(candidates, evidence):
+    """Keep the editor packet bounded. Include leads whose alternate was fetched."""
+    retrieved = {page["url"] for page in evidence if page["status"] == "ok"}
+
+    def has_text(item):
+        return item["url"] in retrieved or any(
+            alt["url"] in retrieved for alt in item.get("also_reported", []))
+
+    chosen = sorted(candidates, key=has_text, reverse=True)[:MAX_RESEARCH_CANDIDATES]
+    urls = {item["url"] for item in chosen}
+    return [item for item in candidates if item["url"] in urls]
+
+
 def build(run_date: str, output_dir: Path) -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
     sources = source_catalog()
@@ -518,13 +532,14 @@ def build(run_date: str, output_dir: Path) -> None:
     benchmarks = artificial_analysis.comparison_pages(candidates, models)
     research = {
         "benchmark_references": benchmarks,
-        "schema_version": 1,
+        "schema_version": 2,
         "run_date": run_date,
         "window_start": cutoff.isoformat(),
-        "limits": {"max_candidates": MAX_CANDIDATES, "max_per_source": MAX_PER_SOURCE, "summary_chars": MAX_SUMMARY_CHARS},
+        "limits": {"max_candidates": MAX_CANDIDATES, "max_research_candidates": MAX_RESEARCH_CANDIDATES,
+                   "max_per_source": MAX_PER_SOURCE, "summary_chars": MAX_SUMMARY_CHARS},
         "coverage": {"catalog_sources": len(sources), "feed_sources": len(feed_sources), "successful_feeds": len(feed_sources) - len(failures), "failed_feeds": failures,
                      "observations": observations},
-        "candidates": candidates,
+        "candidates": candidates[:MAX_RESEARCH_CANDIDATES],
         "manual_checks": [
             {k: source.get(k) for k in ("name", "url", "role", "roles", "mandatory", "purpose", "note")}
             for source in sources if not source.get("feed")
@@ -549,8 +564,12 @@ def build(run_date: str, output_dir: Path) -> None:
     references = [{"url": item["url"], "name": item["name"]} for item in options]
     evidence = prefetch(candidates, research["manual_checks"], checkpoint=checkpoint,
                         references=references, backfill=True, benchmark_references=benchmarks)
+    research["candidates"] = research_candidates(candidates, evidence)
+    sent = {item["url"] for item in research["candidates"]}
     outcomes = {page["url"]: page for page in evidence}
     for entry in selection:
+        if entry["decision"] == "shortlisted":
+            entry["in_research"] = entry["url"] in sent
         if entry["decision"] == "shortlisted" or entry["url"] in outcomes:
             page = outcomes.get(entry["url"], {})
             entry["retrieval"] = page.get("error") or page.get("status", "outside retrieval budget")
@@ -572,7 +591,8 @@ def build(run_date: str, output_dir: Path) -> None:
         research["weekly_evidence"] = audits
     (output_dir / "research-input.json").write_text(json.dumps(research, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (output_dir / "editorial-context.json").write_text(json.dumps(editorial_packet(run_date), ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Prepared {len(candidates)} deduplicated candidates from {len(feed_sources) - len(failures)}/{len(feed_sources)} feeds")
+    print(f"Prepared {len(candidates)} candidates locally, {len(sent)} for research "
+          f"from {len(feed_sources) - len(failures)}/{len(feed_sources)} feeds")
 
 
 def main() -> int:

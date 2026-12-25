@@ -1,4 +1,4 @@
-version: 6
+version: 7
 
 # Mandatory sources are a daily coverage floor, never a whitelist.
 # No mandatory source receives editorial priority merely because it is on this list.
@@ -518,10 +518,10 @@ selection:
   scoring:
     relevance: 0.25
     novelty: 0.20
-    practical: 0.20
-    surprise: 0.15
-    impact: 0.10
-    quality: 0.10
+    surprise: 0.25
+    practical: 0.15
+    impact: 0.15
+  require_credible_evidence: true
   rules:
     - "Evaluate stories by significance and evidence, not by which source surfaced them."
     - "Ben's Bites, AI Weekly and catalog sources receive no ranking bonus and no editorial priority."

@@ -30,7 +30,11 @@ models · Why backups fail”. Use short concrete phrases. No unifying thesis.
 Start directly with linked news. No lead story, overview, intro or ranking.
 Each event appears ONCE. Merge corroboration across outlets and languages.
 
-Select 4–16 verified items including quick links. Six excellent items are enough.
+Select 3–16 verified items including quick links. Three excellent items suffice.
+Cut weak stories even when they cleared research. Use reader_value and why to
+explain the specific benefit in the story itself, without adding labels.
+
+{{READER_GUIDE}}
 Use the main point of each story to choose its section, even if an earlier dossier
 used a different category. Use only the following section keys.
 

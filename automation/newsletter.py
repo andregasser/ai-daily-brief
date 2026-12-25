@@ -43,6 +43,28 @@ from completed ones. Use original filings, decisions or announcements where avai
 """
 
 
+MIN_STORIES, MAX_STORIES = 3, 16
+READER_VALUES = {
+    "share": "What specific news would you send to a colleague, and why?",
+    "try": "What can someone try today?",
+    "capability": "Which technical limit moved, and by how much?",
+    "savings": "What time or money could a reader save, under which conditions?",
+    "surprise": "What result contradicts a reasonable expectation?",
+    "security": "What concrete risk warrants action or a change in awareness?",
+}
+READER_GUIDE = """Prioritise new model capabilities, coding agents (including Codex and Claude Code),
+runnable open source, local AI, self-hosting, security, new tools, automation and surprising
+demos. Next consider actionable benchmarks, cost, chips, infrastructure and strategic moves.
+Research needs a practical example. Skip niche vertical products and internal rollouts
+unless the result transfers to a familiar task. No quotas. Require a specific answer to
+at least one question per story, including quick links.
+""" + "\n".join(f"- {key}: {question}" for key, question in READER_VALUES.items()) + """
+A product name, adjective, popularity or generic advice to try it is insufficient.
+Verify claims on retrieved original or credible independent sources. Aggregators and
+changelogs can point to evidence. Their listings alone cannot establish the result.
+"""
+
+
 SECURITY_LABELS = {
     "vulnerability": {"de": "Schwachstelle", "en": "Vulnerability"},
     "attack": {"de": "Beobachteter Angriff", "en": "Observed attack"},
@@ -78,8 +100,8 @@ def check_order(counts):
     for kind, count in counts:
         if not 1 <= count <= SECTIONS[kind].limit:
             raise ValueError(f"Expected 1–{SECTIONS[kind].limit} stories in {kind}")
-    if not 4 <= sum(count for _, count in counts) <= 16:
-        raise ValueError("Expected 4–16 verified stories")
+    if not MIN_STORIES <= sum(count for _, count in counts) <= MAX_STORIES:
+        raise ValueError("Expected 3–16 verified stories")
 
 
 def validate_activity(brief):

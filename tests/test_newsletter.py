@@ -20,8 +20,8 @@ class CurationTests(unittest.TestCase):
         news = item("release", "First free Docker tool for local AI models")
         scores = curation.score(news, [])
         self.assertEqual(curation.score(news, [curation.terms("Ollama opens chats")]), scores)
-        self.assertEqual(scores, dict(relevance=25, novelty=20, practical=20,
-                                      surprise=15, impact=10, quality=10))
+        self.assertEqual(scores, dict(relevance=25, novelty=20, practical=15,
+                                      surprise=25, impact=15))
         _, log = curation.shortlist([news], ["Another · " + news["title"] + " · Third"], 1, 1)
         self.assertEqual(log[0]["points"]["novelty"], 0)
 
@@ -29,7 +29,7 @@ class CurationTests(unittest.TestCase):
         for title in ("New AI regulation adopted", "KI-Firma übernimmt Modellanbieter",
                       "AI startup announces funding round", "EU beschliesst KI-Gesetz"):
             with self.subTest(title=title):
-                self.assertEqual(curation.score(item("policy", title))["impact"], 10)
+                self.assertEqual(curation.score(item("policy", title))["impact"], 15)
 
     def test_evaluate_before_limiting_and_keep_variety(self):
         items = [item(str(i), f"Routine build {i}") for i in range(10)]
@@ -73,7 +73,7 @@ class CurationTests(unittest.TestCase):
         with patch.object(fetch_evidence, "fetch_page", side_effect=lambda x: dict(x, status="ok")):
             pages = fetch_evidence.prefetch(items, [candidate("mandatory", mandatory=True)],
                                              references=[candidate("lesson")])
-        self.assertEqual([p["source"] for p in pages], ["mandatory", "a", "b", "c", "lesson"])
+        self.assertEqual([p["source"] for p in pages], ["mandatory", "a", "c", "b", "lesson"])
 
     def test_archive_records_sources_versions_and_uses_fourteen_previous_days(self):
         draft = brief()
@@ -250,7 +250,14 @@ class NewsletterTests(unittest.TestCase):
             with self.assertRaisesRegex(AssertionError, "try_today"):
                 validate_daily.validate_newsletter(damaged, lang)
         doc["sections"][0]["stories"].pop()
-        with self.assertRaisesRegex(ValueError, "4–16"):
+        doc["research_audit"]["claims"].pop()
+        generate_daily.validate_draft(doc, doc["date"], {URL})
+        for lang in ("de", "en"):
+            html = render_daily.render(doc, lang)
+            self.assertEqual(validate_daily.validate_newsletter(html, lang),
+                             [("models", 2), ("quick", 1), ("try_today", 1)])
+        doc["sections"][0]["stories"].pop()
+        with self.assertRaisesRegex(ValueError, "3–16"):
             generate_daily.validate_draft(doc, doc["date"], {URL})
 
     def test_activity_and_sunday_forecasts_do_not_count_as_extra_stories(self):

@@ -14,11 +14,11 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 try:
     from . import artificial_analysis
-    from .curation import security_event
+    from .curation import DISCOVERY_MINIMUM, ranking_score, security_event
     from .evidence_cache import host, open_cache
 except ImportError:
     import artificial_analysis
-    from curation import security_event
+    from curation import DISCOVERY_MINIMUM, ranking_score, security_event
     from evidence_cache import host, open_cache
 
 MAX_PAGE_BYTES = 3_000_000
@@ -183,7 +183,7 @@ def fetch_page(item: dict) -> dict:
 
 def prefetch(candidates: list[dict], manual_checks: list[dict], checkpoint=None, *,
              references=(), backfill=False, benchmark_references=()) -> list[dict]:
-    # Preserve source variety and prefer highly ranked events within each round.
+    # Use the same modest publisher penalty as discovery for accessible pages.
     references = list(references)
     with open_cache() as cache:
         warnings = cache.warnings() if cache else {}
@@ -206,7 +206,8 @@ def prefetch(candidates: list[dict], manual_checks: list[dict], checkpoint=None,
             group = (source, paused, unreliable, proxy)
             rank = rounds.get(group, 0)
             rounds[group] = rank + 1
-            ranked.append(((paused, unreliable, proxy, item.get("low_priority", False), rank, -item.get("score", 0),
+            priority = ranking_score(item.get("score", 0), rank)
+            ranked.append(((paused, unreliable, proxy, item.get("low_priority", False), -priority, rank,
                             item.get("role") != "primary"), item))
         ranked.sort(key=lambda pair: pair[0])
         # Reserve up to a quarter of feed slots for different independent
@@ -235,17 +236,17 @@ def prefetch(candidates: list[dict], manual_checks: list[dict], checkpoint=None,
                 reserved.append(item)
                 used_hosts.add(domain)
                 security_hosts.add(domain)
-        # Look across all publishers for a usable tool and first-hand engineering.
+        # Prioritise transferable discoveries. Return unused slots to ordinary ranking.
         # Stay within the existing page budget and preserve lesson references.
-        for discovery in ("tool", "field report", "workflow"):
+        for discovery, threshold in DISCOVERY_MINIMUM.items():
             if available <= len(references) + len(reserved):
                 break
-            for (paused, unreliable, proxy, *_), item in ranked:
-                domain = host(item["url"])
-                if (item.get("discovery") == discovery and item.get("score", 0) >= 50
-                        and not (paused or unreliable or proxy) and domain not in used_hosts):
+            if any(item.get("discovery") == discovery for item in reserved):
+                continue
+            for (paused, unreliable, proxy, low, *_), item in ranked:
+                if (item.get("discovery") == discovery and item.get("score", 0) >= threshold
+                        and not (paused or unreliable or proxy or low)):
                     reserved.append(item)
-                    used_hosts.add(domain)
                     break
         # Matching model references and new reports share one allocation.
         def available_benchmark(item):
