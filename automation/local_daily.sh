@@ -28,7 +28,12 @@ work=$(mktemp -d "$output/run.XXXXXXXX")
 echo "Edition and diagnostics: $work"
 if [[ $mode == --submit ]]; then
   remote=${BRIEF_REMOTE:-$(git remote get-url origin)}
-  git clone --quiet --depth=1 --branch main --single-branch "$remote" "$work"
+  if [[ ${BRIEF_FRESH_CHECKOUT:-} == "$root" ]]; then
+    # The container already fetched main to load this exact runner.
+    cp -a "$root/." "$work/"
+  else
+    git clone --quiet --depth=1 --branch main --single-branch "$remote" "$work"
+  fi
   candidate=$(git -C "$work" ls-remote origin "refs/heads/brief/$date_key")
   if [[ -n $candidate ]]; then
     echo "Candidate already submitted. Check GitHub Actions."

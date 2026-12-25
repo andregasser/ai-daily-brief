@@ -1,63 +1,90 @@
 # AI Daily Brief auf dem Ubuntu-Server
 
-Der Container führt eine Ausgabe aus und beendet sich. Die Uhrzeit bestimmt der Host. Es gibt keinen Webdienst, keinen Port und keinen automatischen Push. Der T3-Container und sein Login bleiben getrennt.
+Der systemd-Timer startet täglich einen kurzlebigen Container. Für jeden Tageslauf lädt der Container den aktuellen Stand von `main` in ein temporäres Verzeichnis und protokolliert die Commit-ID. Nach dem Lauf löscht er dieses Verzeichnis. Das Entwicklungsprojekt unter `/srv/projects/ai-daily-brief` bleibt für T3 verfügbar. Der Tageslauf braucht dort weder einen Mount noch ein `git pull`.
 
-## 1. Dateien bereitstellen
+- In `/srv/docker/ai-daily-brief` liegen `Dockerfile`, `compose.yaml`, `.env` und `entrypoint.sh`.
+- In `/srv/data/ai-daily-brief` bleiben der ChatGPT-Login unter `.codex`, der GitHub-Schlüssel unter `.ssh` und die Laufdaten unter `runs`. Im Container ist das Verzeichnis als `/home/developer` eingebunden.
 
-Das Projekt unter `/srv/projects/ai-daily-brief` muss den neuen Codex-Generator und `automation/local_daily.sh` enthalten. Benutze für alle Befehle das Konto mit Docker-Zugriff. Die Zielverzeichnisse müssen diesem Benutzer gehören.
+## Bestehenden Server umstellen
+
+Prüfe zuerst den effektiven Startbefehl des Dienstes.
 
 ```bash
-cd /srv/projects/ai-daily-brief
-mkdir -p /srv/docker/ai-daily-brief
-mkdir -p -m 700 /srv/data/ai-daily-brief
-cp deploy/Dockerfile deploy/compose.yaml /srv/docker/ai-daily-brief/
-cp -n deploy/.env.example /srv/docker/ai-daily-brief/.env
+systemctl show ai-daily-brief.service -p WorkingDirectory -p ExecStart --no-pager
+```
+
+Für die Veröffentlichung muss der Dienst `--submit` übergeben. Auch der bisherige Aufruf mit `bash automation/local_daily.sh --submit` funktioniert weiter. Falls der Dienst bisher die Veröffentlichung dem Standardbefehl in Compose überlässt, passe ihn vor dem Wechsel wie unten beschrieben an.
+
+Kopiere die drei Dateien einmalig aus dem aktualisierten Entwicklungsprojekt. Die vorhandene `.env` und das Image bleiben erhalten. Die folgenden Befehle prüfen die neue Konfiguration vor der Aktivierung. Sie erzeugen keine Ausgabe und brauchen kein Codex-Kontingent.
+
+```bash
 cd /srv/docker/ai-daily-brief
+src=/srv/projects/ai-daily-brief/deploy
+cp -p compose.yaml "compose.yaml.bak.$(date +%Y%m%d-%H%M%S)"
+cp "$src/Dockerfile" "$src/entrypoint.sh" .
+cp "$src/compose.yaml" compose.next.yaml
+docker compose -f compose.next.yaml config --quiet &&
+  docker compose -f compose.next.yaml run --rm -T ai-daily-brief codex login status &&
+  docker compose -f compose.next.yaml run --rm -T ai-daily-brief --test &&
+  mv compose.next.yaml compose.yaml
+```
+
+Die Tests laufen auf GitHubs aktuellem `main`. Erst nach erfolgreichem Abschluss ersetzt der letzte Befehl die Compose-Datei. Zum Zurückwechseln die gesicherte Compose-Datei wieder als `compose.yaml` ablegen. Das alte Setup braucht dafür wieder das Projektverzeichnis.
+
+## Erstinstallation
+
+Bei einer Neuinstallation mit Docker Compose die drei Dateien und `.env.example` aus `deploy/` in das Docker-Verzeichnis übertragen. Die beiden Verzeichnisse müssen dem Benutzer mit Docker-Zugriff gehören. Unter `/srv/data/ai-daily-brief/.ssh` müssen der eigene GitHub-Deploy-Key `id_ed25519` mit Schreibzugriff auf das Repository und eine geprüfte `known_hosts` für den ED25519-Hostschlüssel von GitHub liegen. Andere Repositories lassen sich über `BRIEF_REMOTE` in `.env` einstellen.
+
+```bash
+cd /srv/docker/ai-daily-brief
+cp -n .env.example .env
 id -u
 id -g
 nano .env
 ```
 
-Trage die beiden Zahlen als USER_UID und USER_GID ein. Die Datei enthält keine Zugangsdaten. Der Build installiert Codex und die Python-Umgebung in /opt/tools. Bei Änderungen an automation/requirements.txt die Paketversion im Dockerfile abgleichen und neu bauen.
-
-## 2. Bauen und ohne Generierung prüfen
+Trage die beiden Zahlen als `USER_UID` und `USER_GID` ein. Baue das Image und melde dich mit ChatGPT an. Bestätige den Gerätecode im Browser.
 
 ```bash
-docker compose config
+docker compose config --quiet
 docker compose build
-docker compose run --rm ai-daily-brief codex --version
-docker compose run --rm ai-daily-brief python3 -m unittest discover -s tests
-```
-
-Die Befehle nach dem Dienstnamen ersetzen jeweils den Standardbefehl des Containers. Die Tests verwenden keine echte KI-Anfrage.
-
-## 3. Einmal mit ChatGPT anmelden
-
-```bash
 docker compose run --rm ai-daily-brief codex login --device-auth
-docker compose run --rm ai-daily-brief codex login status
+docker compose run --rm -T ai-daily-brief codex login status
+docker compose run --rm -T ai-daily-brief --test
 ```
 
-Bestätige den Gerätecode im Browser. Erwartete Meldung ist `Logged in using ChatGPT`. Der Login bleibt in `/srv/data/ai-daily-brief/.codex`. Behandle dieses Verzeichnis vertraulich. Bei abgelaufener Sitzung die Anmeldung wiederholen.
+Erwartet werden `Logged in using ChatGPT`, eine Commit-ID und bestandene Tests. Bei abgelaufener Sitzung die Anmeldung wiederholen. Zugangsdaten bleiben ausserhalb des Build-Kontexts.
 
-## 4. Ausgabe manuell erzeugen
+## Tageslauf und Veröffentlichung
+
+Der Dienst nutzt diese Einstellungen für die tägliche Einreichung. Falls beim bestehenden Dienst nur der Startbefehl geändert werden muss, lässt er sich mit `sudo systemctl edit ai-daily-brief.service` überschreiben. Die leere Zeile `ExecStart=` entfernt den alten Befehl im Override.
+
+```ini
+[Service]
+WorkingDirectory=/srv/docker/ai-daily-brief
+ExecStart=
+ExecStart=/usr/bin/docker compose run --rm -T ai-daily-brief --submit
+```
+
+Der bestehende Timer mit `OnCalendar=*-*-* 07:00:00 Europe/Zurich` kann unverändert bleiben. So prüfst du den nächsten Start und das Protokoll des letzten Laufs.
 
 ```bash
-docker compose run --rm ai-daily-brief
-cat /srv/data/ai-daily-brief/runs/latest/data/latest.json
+systemctl list-timers ai-daily-brief.timer --no-pager
+journalctl -u ai-daily-brief.service -n 50 --no-pager
 ```
 
-Der Standardbefehl startet `bash automation/local_daily.sh --local` und verwendet Codex-Kontingent. Die Eingabedateien werden aus dem schreibgeschützten Projekt kopiert. Nach erfolgreicher Validierung zeigt `runs/latest` auf die fertige Website. Die nächste Ausgabe übernimmt deren Archiv. Pro Tag wird nur eine erfolgreiche lokale Ausgabe erzeugt. Bei Fehlern bleibt der letzte erfolgreiche Stand erhalten. Alte Laufverzeichnisse werden nicht automatisch gelöscht. Bewahre das Ziel von `runs/latest` auf.
+Für einen manuellen Lauf im Docker-Verzeichnis den gewünschten Modus angeben, zum Beispiel `docker compose run --rm -T ai-daily-brief --preview`.
 
-## 5. Optional täglich starten
+| Modus | Ergebnis |
+| --- | --- |
+| `--test` | Lädt `main` und führt die Python-Tests ohne echte KI-Anfragen aus. |
+| `--preview` | Erstellt eine Vorschau im angezeigten Laufverzeichnis. |
+| `--local` (Standard) | Aktualisiert nach erfolgreicher Validierung `runs/latest` und übernimmt beim nächsten lokalen Lauf dessen Archiv. |
+| `--submit` | Überträgt die validierte Ausgabe auf `brief/YYYY-MM-DD`. GitHub Actions prüft sie vor der Veröffentlichung. |
 
-Prüfe mit `timedatectl` die Zeitzone des Hosts. Für einen Ubuntu-Host mit Europe/Zurich folgende Zeile über `crontab -e` beim selben Benutzer eintragen. Der Container setzt die Host-Zeitzone nicht. Bei ausgeschaltetem Server entfällt der Termin.
+Die drei redaktionellen Modi verwenden bei einer neuen Generierung Codex-Kontingent. Bereits auf `main` veröffentlichte Tagesausgaben werden übersprungen. Bei `--submit` verhindert auch ein bestehender Tagesbranch eine erneute Einreichung. Alte Laufverzeichnisse bleiben für die Diagnose erhalten. Beim Aufräumen das Ziel von `runs/latest` aufbewahren.
 
-```cron
-0 7 * * * cd /srv/docker/ai-daily-brief && /usr/bin/docker compose run --rm -T ai-daily-brief >> /srv/data/ai-daily-brief/daily.log 2>&1
-```
-
-Die Logdatei auf dem Host bleibt nach dem Entfernen des Containers bestehen. Sie muss bei Bedarf separat rotiert werden. Zum Abschalten die Cronzeile entfernen. Der bisherige API-Zeitplan auf GitHub bleibt aktiv, bis er dort deaktiviert oder ersetzt wird.
+Änderungen an Generator, Textvorgaben und Quellen kommen mit dem nächsten Lauf von `main`. Änderungen an den Dateien in `deploy/` müssen separat ins Docker-Verzeichnis übernommen werden. Bei geänderten Python-Abhängigkeiten die Versionen im Dockerfile mit `automation/requirements.txt` abgleichen und das Image neu bauen.
 
 ## Tokenverbrauch prüfen
 

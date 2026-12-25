@@ -40,4 +40,5 @@ ENV CODEX_HOME=/home/developer/.codex
 ENV BRIEF_STATE_DIR=/home/developer/runs
 
 WORKDIR /workspace
-CMD ["bash", "automation/local_daily.sh", "--local"]
+# Compose supplies the read-only launcher and run mode.
+CMD ["bash"]

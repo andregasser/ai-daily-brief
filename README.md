@@ -119,7 +119,7 @@ The site intentionally separates presentation from generated briefing content so
 
 ## Automated publishing
 
-For a dedicated Ubuntu host, see the [Docker Compose and cron setup](deploy/README.md).
+For a dedicated Ubuntu host, see the [Docker Compose and systemd setup](deploy/README.md).
 
 Editorial work runs locally using [Codex CLI with ChatGPT sign-in](https://learn.chatgpt.com/docs/auth). GitHub receives generated files only. There is no API-key fallback. Codex usage counts against the account's plan limits. Keep the login on a trusted machine and never commit or upload its credentials.
 
