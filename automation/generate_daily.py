@@ -19,7 +19,7 @@ from urllib.parse import urlsplit
 
 from jsonschema import Draft202012Validator, FormatChecker, ValidationError
 try:
-    from . import artificial_analysis, concept_plan, curation, newsletter, repair_context, update_intelligence
+    from . import artificial_analysis, concept_plan, curation, feed_coverage, newsletter, repair_context, update_intelligence
     from . import selection_report as editorial_report
     from .token_metrics import Monitor, format_usage, read_usage
     from .prepare_daily_context import canonical_url, recent_stories
@@ -30,6 +30,7 @@ except ImportError:
     import artificial_analysis
     import concept_plan
     import curation
+    import feed_coverage
     import newsletter
     import selection_report as editorial_report
     import repair_context
@@ -474,7 +475,10 @@ Distinguish checks of supplied excerpts from independent retrieval in each asses
 Coverage gaps describe the original research stage only. Check later evidence separately.
 Do not treat a local HTTP fetch failure as proof the separate web search failed to retrieve the page.
 Use draft.research_audit.retrieval for all page outcomes. Only selected excerpts are included.
-Use draft.research_audit.source_coverage for feed failures; page fetch outcomes and feed fetch outcomes are distinct.
+Python validates draft.research_audit.source_coverage against the collector log. This is a read-only
+summary. Individual observations are intentionally omitted. Do not recount feeds from candidates,
+articles, page retrievals or failure details. Flag any conflicting prose at its editable text path.
+Feed outcomes and individual page retrievals are separate measurements.
 Prior continuity status is historical, not newly verified; lack of evidence is inconclusive, not falsification.
 omitted_context counts records OMITTED from the compact packet, not records included or reviewed.
 Only block for material factual, evidence, translation, comprehension or publication-contract defects. Optional enrichment,
@@ -498,6 +502,16 @@ If a material claim remains unsupported, flag it for correction, qualification o
 The search budget never excuses an incomplete check or approval with unresolved material issues."""
 
 
+def feed_measurement(path):
+    return path == "/research_audit/source_coverage" or path.startswith("/research_audit/source_coverage/")
+
+
+def editorial_issue(issue):
+    """A measurement-only objection needs independent rechecking, never a model edit."""
+    return not (isinstance(issue, dict) and issue.get("paths")
+                and all(feed_measurement(repair_context.pointer(p) or "") for p in issue["paths"]))
+
+
 def apply_repairs(brief, patch):
     """Apply bounded JSON Pointer edits (object writes upsert), then validate."""
     changes = patch.get("changes")
@@ -508,6 +522,9 @@ def apply_repairs(brief, patch):
         path, operation = change.get("path"), change.get("op")
         if not isinstance(path, str) or not path.startswith("/") or operation not in {"add", "replace", "remove"}:
             raise ValueError("Invalid repair operation")
+        if feed_measurement(path):
+            print("Ignoring repair to collector-owned feed measurements", flush=True)
+            continue
         keys = [key.replace("~1", "/").replace("~0", "~") for key in path[1:].split("/")]
         target = result
         for key in keys[:-1]:
@@ -527,6 +544,9 @@ def apply_repairs(brief, patch):
             target.insert(key, change["value"])
         else:
             target[key] = change["value"]
+    # A full repair can also replace the entire audit object.
+    if "source_coverage" in brief.get("research_audit", {}) and isinstance(result.get("research_audit"), dict):
+        result["research_audit"]["source_coverage"] = copy.deepcopy(brief["research_audit"]["source_coverage"])
     return result
 
 
@@ -564,7 +584,8 @@ or appends at index equal to array length; array replace/remove requires an exis
 Do not emit temporary edits, cancellations or whitespace typos in paths. Escape / as ~1 and ~ as ~0.
 Fix all supplied issues in both languages. Independent source checks supplied with review issues
 may supplement the original dossier. Update dependent claims, caveats and audit entries consistently.
-Coverage is already in draft.research_audit.source_coverage for editorial repairs."""
+Python owns research_audit.source_coverage. Never edit it or infer counts from excerpts.
+Correct conflicting editorial text only."""
     full = {**inputs, "draft": brief, "issues": issues}
     # Only editorial review runs after schema validation. Structural errors need the full schema.
     focused = None
@@ -823,6 +844,9 @@ def generate(run_date, output, client):
     evidence = json.loads((output / "evidence.json").read_text())
     if research["run_date"] != run_date or context["run_date"] != run_date:
         raise ValueError("Prepared inputs do not match the workflow date")
+    measured = research["coverage"]
+    feed_coverage.verify(measured, output, run_date)
+    research["coverage"] = feed_coverage.summary(measured)
     checkpoint = output / "checkpoint-restored.json"
     phases = json.loads(checkpoint.read_text()).get('phases', []) if checkpoint.exists() else []
     resumed = 'research' in phases
@@ -984,7 +1008,10 @@ Copy every source URL verbatim from the supplied dossier or evidence."""
                      "evidence": select_evidence("review", evidence, dossier, research, brief)}
     review = client.call("review", REVIEW, review_inputs, seconds=360, search=True, schema=REVIEW_SCHEMA)
     if not review["approved"] or review["issues"]:
-        if repaired:
+        first_issues = review["issues"]
+        editable = [issue for issue in first_issues if editorial_issue(issue)]
+        needs_edit = bool(editable) or not first_issues
+        if repaired and needs_edit:
             raise ValueError("Review rejected repaired draft; previous edition retained")
         checks = review.get("source_checks", [])
         extra = review_evidence(checks, evidence, output)
@@ -996,9 +1023,11 @@ Copy every source URL verbatim from the supplied dossier or evidence."""
         repair_inputs["evidence"] = evidence
         repair_inputs["independent_source_checks"] = checks
         original = brief
-        first_issues = review["issues"]
-        brief = repair_draft(client, instructions, repair_inputs, brief, first_issues, research=research,
-                             new_sources=any(page["status"] == "ok" for page in extra))
+        if needs_edit:
+            brief = repair_draft(client, instructions, repair_inputs, brief, editable, research=research,
+                                 new_sources=any(page["status"] == "ok" for page in extra))
+        else:
+            print("Feed measurements verified against collector records. Rechecking without edits.", flush=True)
         # Preserve the actual first review evidence even if the recheck returns different excerpts.
         brief["research_audit"]["initial_review_source_checks"] = checks
         brief["research_audit"]["retrieval"] = [
@@ -1011,6 +1040,8 @@ A failed source check can justify removing a claim, never adding that URL. Accep
 accurately attributed claim when the requested citation was unavailable and the discrepancy
 is no longer presented as settled. Verify repairs against the
 original evidence. Check all previous issues and any new material problems caused by the corrections.
+For any earlier feed-count objection use the Python-verified summary. A manual miscount of the
+omitted records needs no editorial change. Still check all claims about the scope of the research.
 Report discrepancies in issues. Do not repeat unchanged source_checks.
 Include previous_issues_resolved (boolean) in the JSON. Set it true only if ALL previous issues
 were fully resolved. A repeated issue, even when reworded or moved, means false. Report every
@@ -1039,7 +1070,9 @@ remaining or newly discovered material issue and its exact paths. Never approve 
             raise ValueError("Material review issues remain unresolved; previous edition retained")
     if not review["approved"] or review["issues"]:
         raise ValueError("Material review issues remain; previous edition retained")
-    audit = brief["research_audit"]
+    # Publish the original observations only after review of the compact summary.
+    audit = {**brief["research_audit"], "source_coverage": measured}
+    brief = {**brief, "research_audit": audit}
     for claim in audit["claims"]:
         claim["id"] = run_date + "-" + hashlib.sha256(claim["claim"].encode()).hexdigest()[:12]
     if lesson:

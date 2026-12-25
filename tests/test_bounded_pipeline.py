@@ -282,6 +282,8 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(selected[-1]["url"], URL)
         for folder in ("automation", "config", "data"):
             shutil.copytree(ROOT / folder, self.path / folder, ignore=shutil.ignore_patterns("__pycache__"))
+        # The fixture reuses a published date. Keep its empty feed log isolated from the real edition.
+        (self.path / "data/source_metrics.json").write_text(json.dumps({"sources": {}}))
         subprocess.run([sys.executable, str(self.path / "automation/render_daily.py"), str(self.path / "daily-brief.json"), "--date", "2026-09-30", "--approved"], check=True, capture_output=True)
         subprocess.run([sys.executable, str(self.path / "automation/validate_daily.py"), "2026-09-30"], check=True, capture_output=True)
         self.assertEqual(json.loads((self.path / "data/latest.json").read_text())["date"], "2026-09-30")

@@ -29,13 +29,13 @@ from typing import Any
 
 try:
     from . import artificial_analysis
-    from . import concept_plan, curation, selection_report
+    from . import concept_plan, curation, feed_coverage, selection_report
     from .curation import canonical_url
     from .evidence_cache import retrieval_warnings
     from .fetch_evidence import prefetch, PublicRedirect, public_url
 except ImportError:
     import artificial_analysis
-    import concept_plan, curation, selection_report
+    import concept_plan, curation, feed_coverage, selection_report
     from curation import canonical_url
     from evidence_cache import retrieval_warnings
     from fetch_evidence import prefetch, PublicRedirect, public_url
@@ -525,20 +525,15 @@ def build(run_date: str, output_dir: Path) -> None:
         "limits": limits, "publisher_penalty": curation.PUBLISHER_PENALTY,
         "items": [dict(item, candidate_id=f"F{i:03d}") for i, item in enumerate(items, 1)],
         "history": history, "sources": sources,
-        "feeds": [{k: v for k, v in feed.items() if k != "items"} for feed in feed_results],
+        "feeds": [{**{k: v for k, v in feed.items() if k != "items"}, "items_seen": len(feed["items"])}
+                  for feed in feed_results],
     }
+    coverage = feed_coverage.measure(snapshot)
     selection_report.save_json(output_dir / "feed-items.json", snapshot)
     candidates, selection = selection_report.shortlist(snapshot)
     log_path = output_dir / "selection.json"
     selection_report.save_json(log_path, selection)
     selection_report.render(output_dir, run_date, selection)
-    failures = [{"source": result["source"], "feed": result["url"], "error": result.get("error")} for result in feed_results if result["status"] != "ok"]
-    observations = []
-    for result in feed_results:
-        observation = {"source": result["source"], "status": result["status"], "items_seen": len(result["items"])}
-        if "link_error" in result:
-            observation["link_error"] = result["link_error"]
-        observations.append(observation)
     models = [page for feed in feed_results for page in feed.get("model_pages", [])]
     benchmarks = artificial_analysis.comparison_pages(candidates, models)
     research = {
@@ -547,8 +542,7 @@ def build(run_date: str, output_dir: Path) -> None:
         "run_date": run_date,
         "window_start": cutoff.isoformat(),
         "limits": limits,
-        "coverage": {"catalog_sources": len(sources), "feed_sources": len(feed_sources), "successful_feeds": len(feed_sources) - len(failures), "failed_feeds": failures,
-                     "observations": observations},
+        "coverage": coverage,
         "candidates": candidates[:MAX_RESEARCH_CANDIDATES],
         "manual_checks": [
             {k: source.get(k) for k in ("name", "url", "role", "roles", "mandatory", "purpose", "note")}
@@ -608,7 +602,7 @@ def build(run_date: str, output_dir: Path) -> None:
     (output_dir / "research-input.json").write_text(json.dumps(research, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (output_dir / "editorial-context.json").write_text(json.dumps(editorial_packet(run_date), ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Prepared {len(candidates)} candidates locally, {len(sent)} for research "
-          f"from {len(feed_sources) - len(failures)}/{len(feed_sources)} feeds")
+          f"from {coverage['successful_feeds']}/{coverage['feed_sources']} feeds")
 
 
 def main() -> int:

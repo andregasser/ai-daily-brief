@@ -11,9 +11,9 @@ from pathlib import Path
 
 
 try:
-    from . import newsletter
+    from . import feed_coverage, newsletter
 except ImportError:
-    import newsletter
+    import feed_coverage, newsletter
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -167,6 +167,13 @@ def main() -> int:
     if not contains_path(research, run_date):
         raise AssertionError(f"{research_path} does not identify the run date")
 
+    coverage = research.get("source_coverage", {})
+    feed_coverage.validate(coverage)
+    metrics = load_json("data/source_metrics.json")
+    recorded = metrics.get("pipeline_observations", {}).get(run_date, [])
+    if recorded != coverage.get("observations", []):
+        raise AssertionError("Feed observations differ between research audit and source metrics")
+
     covers = load_json("data/covers.json")
     if run_date >= "2026-09-30":
         review = research.get("red_team_report", {})
@@ -203,6 +210,6 @@ def main() -> int:
 if __name__ == "__main__":
     try:
         raise SystemExit(main())
-    except AssertionError as exc:
+    except (AssertionError, ValueError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         raise SystemExit(1) from exc

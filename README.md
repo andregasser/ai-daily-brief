@@ -201,6 +201,16 @@ must explain a concrete reason to share, try, reconsider a technical limit,
 save time or money, revisit an expectation or respond to a security risk.
 The independent review checks the final story against the evidence.
 
+**Feed counts.** Python counts one result per configured feed, including
+successful feeds with no new items. A failed article download or a failure
+to extract further links from a newsletter leaves that feed's status intact.
+Before generation and rendering, Python compares the counts and observations
+with the saved feed snapshot when available. Codex receives a read-only
+summary with failures. Editorial repairs cannot change these measurements.
+A finding confined to the measurements goes straight to independent rechecking.
+Approval is still required. The published audit retains the full observations,
+which the publication validator checks against the source metrics.
+
 **Local selection report.** Each fresh run writes a German Markdown report and
 three JSON files in its private `.ai-daily` directory. Use the run name printed
 after `Edition and diagnostics`. On the Ubuntu host, substitute the actual date

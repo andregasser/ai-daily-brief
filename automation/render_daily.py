@@ -13,9 +13,10 @@ from pathlib import Path
 from typing import Any
 
 try:
-    from . import concept_plan, newsletter, render_visuals, update_intelligence
+    from . import concept_plan, feed_coverage, newsletter, render_visuals, update_intelligence
 except ImportError:
     import concept_plan
+    import feed_coverage
     import newsletter
     import render_visuals
     import update_intelligence
@@ -333,6 +334,7 @@ def main() -> int:
             provenance = load(args.input.parent / "provenance.json")
             lesson = provenance.get("lesson")
             validate_draft(brief, args.expected_date, set(provenance["retrieved_urls"]), lesson)
+            feed_coverage.verify(brief["research_audit"].get("source_coverage", {}), args.input.parent, brief["date"])
             report = brief["research_audit"].get("red_team_report", {})
             if report.get("approved") is not True or report.get("issues") != []:
                 raise ValueError("Independent review did not approve publication")
