@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 631.85" role="img" aria-labelledby="title desc">
+<title id="title">Korrekturvorschläge und behobene Probleme</title><desc id="desc">Wie oft lag ein Korrekturvorschlag vor und wie oft war das gemeldete Problem behoben? % aller Meldungen: Mit Korrekturvorschlag 84; Problem behoben 25. Laut Anthropic enthielten 84 % der Meldungen einen Vorschlag von Claude, während die Teams bis zum Stichtag 25 % aller gemeldeten Probleme behoben hatten. Basis sind dieselben 85’077 Meldungen aus 594 freiwillig teilnehmenden Projekten bis zum 15. Dezember. Die Gruppen können sich überschneiden. Anthropic nennt keine Übernahmequote für Claudes Code.</desc>
+<rect width="480" height="631.85" fill="#fffdf8"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="32" font-size="13" fill="#16786d" font-weight="700" text-anchor="start">DATENVERGLEICH</text>
+<text x="28" y="68" font-size="27" fill="#233548" font-weight="700" text-anchor="start">Korrekturvorschläge und</text>
+<text x="28" y="104.45" font-size="27" fill="#233548" font-weight="700" text-anchor="start">behobene Probleme</text>
+<text x="28" y="155.9" font-size="17" fill="#64748b" font-weight="400" text-anchor="start">% aller Meldungen</text>
+<path d="M28 193.85 L28 372.85" stroke="#dce3e9" stroke-width="1" fill="none"/>
+<text x="28" y="397.85" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle">0</text>
+<path d="M125.5 193.85 L125.5 372.85" stroke="#dce3e9" stroke-width="1" fill="none"/>
+<text x="125.5" y="397.85" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle">21</text>
+<path d="M223 193.85 L223 372.85" stroke="#dce3e9" stroke-width="1" fill="none"/>
+<text x="223" y="397.85" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle">42</text>
+<path d="M320.5 193.85 L320.5 372.85" stroke="#dce3e9" stroke-width="1" fill="none"/>
+<text x="320.5" y="397.85" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle">63</text>
+<path d="M418 193.85 L418 372.85" stroke="#dce3e9" stroke-width="1" fill="none"/>
+<text x="418" y="397.85" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle">84</text>
+<text x="28" y="213.85" font-size="21" fill="#233548" font-weight="600" text-anchor="start">Mit Korrekturvorschlag</text>
+<rect class="data-bar" data-value="84" x="28" y="247.2" width="390" height="19" rx="2" fill="#8b9bb0"/>
+<text x="450" y="213.85" font-size="24" fill="#8b9bb0" font-weight="700" text-anchor="end">84</text>
+<text x="28" y="305.85" font-size="21" fill="#233548" font-weight="600" text-anchor="start">Problem behoben</text>
+<rect class="data-bar" data-value="25" x="28" y="339.2" width="116.071" height="19" rx="2" fill="#16786d"/>
+<text x="450" y="305.85" font-size="24" fill="#16786d" font-weight="700" text-anchor="end">25</text>
+<path d="M28 437.85 L452 437.85" stroke="#16786d" stroke-width="2" fill="none"/>
+<text x="28" y="470.85" font-size="20" fill="#233548" font-weight="600" text-anchor="start">Laut Anthropic enthielten 84 % der</text>
+<text x="28" y="497.85" font-size="20" fill="#233548" font-weight="600" text-anchor="start">Meldungen einen Vorschlag von</text>
+<text x="28" y="524.85" font-size="20" fill="#233548" font-weight="600" text-anchor="start">Claude, während die Teams bis zum</text>
+<text x="28" y="551.85" font-size="20" fill="#233548" font-weight="600" text-anchor="start">Stichtag 25 % aller gemeldeten</text>
+<text x="28" y="578.85" font-size="20" fill="#233548" font-weight="600" text-anchor="start">Probleme behoben hatten.</text>
+</g></svg>

@@ -1393,7 +1393,7 @@
       "reviews": [
         {
           "date": "2026-12-25",
-          "note": "Independent ART replication or experimental clarification of function by October 31 remains unverified.",
+          "note": "No retrieved experimental follow-up establishes independent replication or a clearer biological function for ART by October 31.",
           "sources": []
         }
       ],
@@ -1507,7 +1507,7 @@
       "reviews": [
         {
           "date": "2026-12-25",
-          "note": "The reviewed material does not establish what a signed US accord specified about auditor powers by October 30.",
+          "note": "The reviewed evidence cannot establish what signed US accord or implementation text specified about auditor powers by October 30.",
           "sources": []
         }
       ],
@@ -1530,7 +1530,7 @@
       "reviews": [
         {
           "date": "2026-12-25",
-          "note": "No retrieved evidence resolves whether Quine's pancreatic cell-state result gained protocols, held-out comparisons or replication by October 31.",
+          "note": "No retrieved protocol, held-out comparison or replication resolves the status of Quine's pancreatic-cancer cell-state result by October 31.",
           "sources": []
         }
       ],
@@ -1554,7 +1554,7 @@
       "reviews": [
         {
           "date": "2026-12-25",
-          "note": "Google's internal research use does not resolve paid Argon API access outside the initial group by October 31.",
+          "note": "No Google notice establishes paid Argon API access outside the initial tester group or continued exclusivity through October 31.",
           "sources": []
         }
       ],
@@ -1578,7 +1578,7 @@
       "reviews": [
         {
           "date": "2026-12-25",
-          "note": "No qualifying evidence establishes service, scheduled compelled testimony or explicit postponement in the FTC investigation by October 31.",
+          "note": "No evidence establishes service of a formal FTC demand, scheduled compelled testimony or an explicit postponement by October 31.",
           "sources": []
         }
       ],
@@ -1618,7 +1618,7 @@
       "reviews": [
         {
           "date": "2026-12-25",
-          "note": "No retrieved quantitative SynthID Bio robustness or false-positive assessment establishes the October 31 milestone.",
+          "note": "No qualifying quantitative SynthID Bio assessment or explicit deferral was retrieved for the October 31 deadline.",
           "sources": []
         }
       ],
@@ -1658,7 +1658,7 @@
       "reviews": [
         {
           "date": "2026-12-25",
-          "note": "No dated qualifying partner order with 64GB stock or delivery by October 23, or explicit delay, is established.",
+          "note": "No dated evidence establishes a named partner accepting regular 64GB DGX Spark orders with stock or delivery information by October 23, or an explicit delay.",
           "sources": []
         }
       ],
@@ -1988,7 +1988,7 @@
       "reviews": [
         {
           "date": "2026-12-25",
-          "note": "Google's December research reference to Argon provides no evidence of model-specific operating limits documented by October 28.",
+          "note": "No dated Google documentation establishes an Argon-specific operating limit or explicit deferral by October 28.",
           "sources": []
         }
       ],
@@ -2348,46 +2348,17 @@
       "evidence": []
     },
     {
-      "prediction": "By January 15, 2027, the first officially documented US presidential decision after December 25, 2026, on the chip export bill passed by Congress will be a signature.",
-      "review_after": "2027-01-16",
-      "confirmation_criteria": [
-        "The first official US presidential disposition of this bill documented from December 26, 2026, through January 15, 2027, inclusive, records that the president signed it."
-      ],
-      "falsification_criteria": [
-        "The first official US presidential disposition of this bill documented from December 26, 2026, through January 15, 2027, inclusive, records a veto or an explicit decision to allow enactment without signature. Intentions, missing evidence or an indeterminate sequence are inconclusive."
-      ],
-      "confidence": "high",
-      "id": "pred-2026-12-25-61a2c10a404f",
-      "created": "2026-12-25",
-      "status": "open",
-      "evidence": []
-    },
-    {
-      "prediction": "By January 31, 2027, Beijing’s first formal decision published after December 25, 2026, on its response to this US chip export bill will adopt at least one specific countermeasure and name the affected products, entities or activities.",
+      "prediction": "By January 31, 2027, Norway's parliament will formally consider at least one proposal for a temporary nationwide ban on smart glasses and similar wearable devices capable of covert surveillance.",
       "review_after": "2027-02-01",
       "confirmation_criteria": [
-        "The first formal Chinese government decision published from December 26, 2026, through January 31, 2027, inclusive, resolving its response to this bill adopts at least one specific countermeasure and names the affected products, entities or activities. Adoption counts even if implementation starts later."
+        "An official parliamentary record or credible dated reporting establishes that a Norwegian parliamentary committee or plenary session actually considered at least one qualifying temporary nationwide ban proposal between December 25, 2026 and January 31, 2027 inclusive. Scheduling alone does not qualify."
       ],
       "falsification_criteria": [
-        "The first formal Chinese government decision published from December 26, 2026, through January 31, 2027, inclusive, resolving its response to this bill explicitly rules out countermeasures or defers adoption of all measures, even if it names a proposed restriction and its targets. General threats, unclear adoption status or targets of an adopted measure, missing evidence or an indeterminate sequence are inconclusive."
+        "An official parliamentary record or credible dated reporting establishes that no qualifying proposal received committee or plenary consideration between December 25, 2026 and January 31, 2027 inclusive, because all such consideration was cancelled, withdrawn or deferred beyond January 31.",
+        "Missing records, an inaccessible agenda or an unconfirmed scheduled meeting leave the prediction inconclusive."
       ],
       "confidence": "medium",
-      "id": "pred-2026-12-25-d7bd67b4b35a",
-      "created": "2026-12-25",
-      "status": "open",
-      "evidence": []
-    },
-    {
-      "prediction": "By February 28, 2027, OpenAI’s first published update after December 25, 2026, specifying current GPT-Ada access through Voyager will confirm that access remains restricted to individually selected companies or research organizations.",
-      "review_after": "2027-03-01",
-      "confirmation_criteria": [
-        "The first OpenAI update published from December 26, 2026, through February 28, 2027, inclusive, that explicitly defines current GPT-Ada access through Voyager states that only individually selected companies or research organizations can use it."
-      ],
-      "falsification_criteria": [
-        "The first OpenAI update published from December 26, 2026, through February 28, 2027, inclusive, that explicitly defines current GPT-Ada access through Voyager documents actual access beyond individually selected companies or research organizations, or explicitly ends all such access. Future plans, waitlists, missing evidence or an indeterminate sequence are inconclusive."
-      ],
-      "confidence": "medium",
-      "id": "pred-2026-12-25-c758b9fd98f0",
+      "id": "pred-2026-12-25-ae213e0ff25a",
       "created": "2026-12-25",
       "status": "open",
       "evidence": []
@@ -2397,7 +2368,7 @@
     "confirmed": 2,
     "falsified": 3,
     "expired": 0,
-    "open": 70,
+    "open": 68,
     "progress": 1
   },
   "last_daily_review": "2026-12-25",

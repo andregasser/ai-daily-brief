@@ -1,134 +1,117 @@
-<section class="briefing-intro">
-
-  <div class="brief-label">AI Daily Brief · 25.12.2026</div>
-
-  <h1>GitHub’s AI assistant answers more difficult questions correctly using past database queries</h1>
-
-  <p class="dek">GitHub reports a gain of about 20 percentage points in accuracy on difficult questions in an internal test. The available excerpt gives no question count for that group.</p>
-
-  <p><strong>Analysis:</strong> Counting active customers means deciding which accounts qualify. A past database query can make that decision visible. Data owners now have another job if they want an assistant to reuse those examples. They need to check which ones still reflect current business rules.</p>
-
-</section>
-
-<section class="executive">
-
-  <div class="section-kicker">In 60 Seconds</div>
-
-  <div class="signal-grid">
-
-    <div><strong>GitHub reuses employees’ queries</strong><br>Past queries show Qubot how employees join tables and combine results.</div>
-
-    <div><strong>China threatens retaliation</strong><br>The BBC reports that Trump intends to sign tighter chip export controls that could also affect equipment maintenance.</div>
-
-    <div><strong>Google checks molecular structures against measurements</strong><br>Google says its research system can identify a follow-up measurement that could distinguish two plausible structures.</div>
-
-    <div><strong>OpenAI previews editable 3D scenes</strong><br>OpenAI says artists can edit camera movements and characters separately. Early access remains limited to selected organizations.</div>
-
+<section class="chapter news-news" data-edition="newsletter">
+  <h2><span class="editorial-icon" aria-hidden="true">🚀</span>News &amp; Releases</h2>
+  <div id="story-1" class="news-item">
+  <article class="story">
+    <h3><a href="https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report">Open-source teams patch a quarter of the issues Anthropic reported</a></h3>
+    <p>Anthropic says 594 projects that opted into its OSS Scanner received 85,077 security reports since October. Claude generated and checked at least one proposed fix for 71,199 reports (84%). By December 15, maintainers had patched 21,337 reported issues (25%). Among the 12,253 reports rated high or critical, they had patched 36%. The figures leave open how often maintainers used Claude’s code. Some reports may be false alarms.</p>
+<figure class="editorial-visual visual-editorial-data visual-data-visualization" data-visual-id="scanner-proposals-and-patches"><img src="assets/illustrations/2026-12-25-scanner-proposals-and-patches-en.svg" alt="% of all reports: Proposed fix included 84; Issue patched 25. Anthropic says 84% of reports included a Claude suggestion, while teams had patched 25% of all reported issues by the cutoff." loading="lazy"><figcaption><strong class="visual-question">How often did a report include a proposed fix, and how often was the issue patched?</strong> Anthropic says 84% of reports included a Claude suggestion, while teams had patched 25% of all reported issues by the cutoff. Both figures use the same 85,077 reports from 594 participating projects through December 15. The groups can overlap. Anthropic supplies no adoption rate for Claude’s code.<span class="visual-sources">AI Daily Brief · Original graphic · <a href="https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report">WIRED</a></span></figcaption></figure>
+    <div class="sources"><strong>Vendor claim:</strong> <a href="https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report">WIRED</a></div>
+  </article>
   </div>
-
+  <div id="story-2" class="news-item">
+  <article class="story">
+    <h3><a href="https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off">Cloudflare warns of attacks on publicly accessible test sites</a></h3>
+    <p>When you publish a website preview, check who can sign in. Cloudflare says attackers using AI tools increasingly target development and test systems. These often lack the monitoring, security updates or access controls used in production. Teams can compare their public test sites against the company’s sign-in policies. Cloudflare provides no representative breakdown of attacks by environment or evidence quantifying AI’s contribution.</p>
+    <div class="sources"><strong>Reported:</strong> <a href="https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off">TechCrunch</a></div>
+  </article>
+  </div>
+  <div id="story-3" class="news-item">
+  <article class="story">
+    <h3><a href="https://www.theguardian.com/world/2026/dec/25/most-britons-uncomfortable-over-use-of-smart-glasses-poll-finds">60% feel uncomfortable around smart glasses in British poll</a></h3>
+    <p>Ipsos surveyed more than 2,100 adults in Great Britain for the Guardian in December. 60% felt uncomfortable around smart glasses. 33% felt comfortable with their use by neighbours, in local shops or by council workers. Meta told The Verge its glasses blur faces before content for AI queries reaches its servers. An audio filter aims to suppress other people’s speech. How reliably the filters work and which recording modes they cover remain unclear.</p>
+    <div class="sources"><strong>Independent reporting:</strong> <a href="https://www.theguardian.com/world/2026/dec/25/most-britons-uncomfortable-over-use-of-smart-glasses-poll-finds">The Guardian / Ipsos</a> · <a href="https://www.theverge.com/tech/1061155/meta-glasslighting-privacy-bystander-facial-audio-redaction-smart-glasses">The Verge</a></div>
+  </article>
+  </div>
 </section>
-
-<section class="chapter">
-  <div class="section-kicker">Models, agents and engineering</div>
+<section class="chapter news-tools">
+  <h2><span class="editorial-icon" aria-hidden="true">🛠️</span>Tools &amp; Open Source</h2>
+  <div id="story-4" class="news-item">
   <article class="story">
-    <div class="story-meta"><span class="priority high">LEAD</span><span class="evidence reported">VENDOR_CLAIM</span></div>
-    <h2>GitHub reports that employee queries helped Qubot answer more difficult questions correctly in internal testing</h2>
-    <p>Calculating a business metric often means combining records from several tables. GitHub’s internal analytics assistant, Qubot, looks for similar queries written by employees. Those examples show it which tables belong together and how to combine individual values into a total.</p>
-    <p>GitHub schedules selection nightly and runs it only when enough evidence has accumulated. The system selects successful employee queries, excludes automated routine queries and removes duplicates. It ranks examples by reuse, recency, complexity and cost. Limits per person and database schema keep any one contributor or group of tables from dominating.</p>
-    <p>GitHub compared Qubot with the library switched on and off. The company reports that accuracy rose by about 20 percentage points on the difficult questions in its internal test, with no meaningful increase in response time.</p>
-    <p class="changed"><strong><span class="editorial-icon" aria-hidden="true">✨</span>What changed?</strong> On December 22, GitHub also described a separate process scheduled weekly. When enough evidence has accumulated, it reviews session logs and submits proposed fixes for review.</p>
-    <p class="why"><strong><span class="editorial-icon" aria-hidden="true">🎯</span>Why it matters:</strong> Analytics leads must decide which examples to approve. Even a popular query can encode an outdated definition of a customer.</p>
-    <p class="engineering"><strong><span class="editorial-icon" aria-hidden="true">🛠️</span>Practical check:</strong> Set aside difficult questions with verified answers. Remove their worked solutions from the library. Ask the same model each question with and without approved examples. Compare correct results and response times. Expand the library only if it helps on unfamiliar questions too.</p>
-    <p class="signal-hype"><strong><span class="editorial-icon" aria-hidden="true">⚖️</span>Signal vs. Hype:</strong> The excerpt gives no absolute accuracy rates, detailed scoring rules or checks for overlap with the library. The measured gain concerns the library alone.</p>
-    <div class="sources"><strong>Sources:</strong> <a href="https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream">GitHub Engineering</a></div>
+    <h3><a href="https://github.com/ollama/ollama/releases/tag/v0.40.26">Ollama accepts earlier tool calls with empty arguments</a></h3>
+    <p>If a saved chat failed when you resumed it locally, try replaying it with Ollama 0.40.26. The /v1/chat/completions endpoint should now accept a conversation containing an earlier tool call with no input values. On Apple’s MLX, Ollama also keeps previously processed text in memory when a client edits a reply before sending it back. Ollama says this speeds up Claude Code but supplies no measurements.</p>
+    <div class="sources"><strong>Primary source:</strong> <a href="https://github.com/ollama/ollama/releases/tag/v0.40.26">Ollama v0.40.26</a></div>
   </article>
+  </div>
+  <div id="story-5" class="news-item">
   <article class="story">
-    <div class="story-meta"><span class="priority high">HIGH</span><span class="evidence reported">VENDOR_CLAIM</span></div>
-    <h2>Google uses laboratory measurements to rank possible molecular structures</h2>
-    <p>Two molecules can share a chemical formula yet have different structures. Nuclear magnetic resonance spectroscopy measures how atomic nuclei respond to radio waves in a magnetic field. The resulting pattern of signals offers clues about how the atoms connect.</p>
-    <p>Google’s AI programs calculate the signals that several possible structures would produce. They compare those patterns with measurements and return a ranked list with supporting evidence. When two candidates look similar, the calculations can suggest where another measurement might reveal a difference.</p>
-    <p>Google reports a 95% success rate on a test of 20 chemistry problems. The team checked matches using standardized text representations of molecular structures. The available excerpt leaves the selection of problems, possible exclusions and exact scoring rules unclear.</p>
-    <p class="changed"><strong><span class="editorial-icon" aria-hidden="true">✨</span>What changed?</strong> Google Research introduced the scientist-guided research system on December 23. Public access remains unverified.</p>
-    <p class="why"><strong><span class="editorial-icon" aria-hidden="true">🎯</span>Why it matters:</strong> Lab managers can better allocate scarce instrument time when several structures fit the measurements already available.</p>
-    <p class="engineering"><strong><span class="editorial-icon" aria-hidden="true">🛠️</span>Practical check:</strong> Compare rankings for known cases against their confirmed structures. For close calls, require the distinguishing signals before acting on a recommendation.</p>
-    <p class="signal-hype"><strong><span class="editorial-icon" aria-hidden="true">⚖️</span>Signal vs. Hype:</strong> Overlapping signals and prediction errors can hide differences. The evidence includes no independent validation for routine laboratory work.</p>
-    <div class="sources"><strong>Sources:</strong> <a href="https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures">Google Research</a></div>
+    <h3><a href="https://openai.com/index/chatgpt-financial-services-updates">ChatGPT for Financial Services adds company filters and data sources</a></h3>
+    <p>OpenAI announced investment filters, consensus analyst estimates from LSEG and private-company data from Grata Intelligence. If you have access, try the revised search on a known refinancing. Does it find both the original repayment date and the subsequent amendment? OpenAI’s internal evaluation of 56 investment banking tasks cannot answer that question. The models received all the necessary information upfront. Account eligibility remains unclear.</p>
+    <div class="sources"><strong>Primary source:</strong> <a href="https://openai.com/index/chatgpt-financial-services-updates">OpenAI</a></div>
   </article>
-  <article class="story">
-    <div class="story-meta"><span class="priority high">STANDARD</span><span class="evidence reported">VENDOR_CLAIM</span></div>
-    <h2>OpenAI previews separate camera edits in scenes built with GPT-Ada</h2>
-    <p>The character is approved, but the director wants the camera to follow from another angle. OpenAI says GPT-Ada uses code and professional 3D software to build characters, scenery and camera movements as separately editable parts of a scene.</p>
-    <p>Artists can describe revisions or make them by hand, according to OpenAI. In one study, the team varied lighting, weather and a dinosaur’s appearance. OpenAI also says it reused the underlying 3D world of an animated film to build a playable game.</p>
-    <p class="changed"><strong><span class="editorial-icon" aria-hidden="true">✨</span>What changed?</strong> The December 23 preview adds animation studies to the Voyager program announcement. Early access is limited to selected companies and research organizations.</p>
-    <p class="why"><strong><span class="editorial-icon" aria-hidden="true">🎯</span>Why it matters:</strong> Studio leads need to know whether their existing software can preserve approved scene elements before committing to the tool.</p>
-    <p class="engineering"><strong><span class="editorial-icon" aria-hidden="true">🛠️</span>Practical check:</strong> Request an editable project. Change only the camera path in your software and compare characters and materials with the original. Unintended changes would argue against adoption.</p>
-    <p class="signal-hype"><strong><span class="editorial-icon" aria-hidden="true">⚖️</span>Signal vs. Hype:</strong> The films did not load in the available material. File compatibility, labor, rendering costs and reliability across repeated edits remain unverified.</p>
-    <div class="sources"><strong>Sources:</strong> <a href="https://openai.com/index/animating-worlds">OpenAI</a></div>
-  </article>
+  </div>
 </section>
-
-<section class="chapter">
-  <div class="section-kicker">Business and strategy</div>
+<section class="chapter news-engineering">
+  <h2><span class="editorial-icon" aria-hidden="true">⚙️</span>Engineering in practice</h2>
+  <div id="story-6" class="news-item">
   <article class="story">
-    <div class="story-meta"><span class="priority high">HIGH</span><span class="evidence reported">INDEPENDENT_REPORTING</span></div>
-    <h2>China threatens retaliation over planned US chip export controls</h2>
-    <p>Buying computing capacity for AI also means assessing whether suppliers can deliver. The BBC reports that Congress passed legislation that would tighten export licensing, require chip locations to be tracked and extend controls to more chipmaking equipment.</p>
-    <p>Dutch equipment maker ASML warned of further supply disruption. Less advanced machines and maintenance services could also be affected, according to the BBC. China threatened countermeasures if the legislation is signed but has yet to specify what they would entail.</p>
-    <p class="changed"><strong><span class="editorial-icon" aria-hidden="true">✨</span>What changed?</strong> On December 25, the BBC reported that Trump intends to sign the legislation. His signature and the effective date remain unverified.</p>
-    <p class="why"><strong><span class="editorial-icon" aria-hidden="true">🎯</span>Why it matters:</strong> Procurement managers must commit to schedules while it remains unclear which products and services will need approval at each site.</p>
-    <p class="engineering"><strong><span class="editorial-icon" aria-hidden="true">🛠️</span>Practical check:</strong> Ask suppliers to flag affected orders and service contracts. Compare confirmed dates with the expansion schedule and arrange alternatives where approvals threaten delivery.</p>
-    <p class="signal-hype"><strong><span class="editorial-icon" aria-hidden="true">⚖️</span>Signal vs. Hype:</strong> Both countries extended their trade truce until July. Trump left implementation details open. Specific delivery failures have yet to be established.</p>
-    <div class="sources"><strong>Sources:</strong> <a href="https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&amp;at_campaign=rss">BBC Business</a></div>
+    <h3><a href="https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore">AWS AgentCore blocks requests when an external security check fails</a></h3>
+    <p>A security provider outage can interrupt customer requests. AWS shows how Bedrock AgentCore sends selected content to a licensed provider for inspection. If the provider times out, rejects credentials or returns an error, AgentCore denies the request. This applies only to requests routed through the gateway whose actions and data fields match the policy. With enforcement and gateway tracing enabled, operators can see the decision, the relevant policies and each provider’s response time.</p>
+    <div class="sources"><strong>Primary source:</strong> <a href="https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore">AWS Machine Learning</a></div>
   </article>
+  </div>
+  <div id="story-7" class="news-item">
   <article class="story">
-    <div class="story-meta"><span class="priority high">STANDARD</span><span class="evidence reported">CONFIRMED_PRIMARY</span></div>
-    <h2>Mistral introduces a 12-scientist team to develop open research tools</h2>
-    <p>Reproducing a research result often requires access to the model and data behind it. Mistral says its Discovery team will work with outside scientists on research problems and use that work to develop open models and tools.</p>
-    <p>The team plans new ways to simulate materials and molecules on computers. It also wants tools for scientific reasoning to run on hardware available to academic groups. Mistral mentions a single laptop as a possible target.</p>
-    <p class="changed"><strong><span class="editorial-icon" aria-hidden="true">✨</span>What changed?</strong> Mistral publicly introduced Discovery on December 22. The company says its dozen scientists have already been working together for several months.</p>
-    <p class="why"><strong><span class="editorial-icon" aria-hidden="true">🎯</span>Why it matters:</strong> Research directors weighing a partnership need to know whether they can legally and technically reproduce results on their own equipment after funding ends.</p>
-    <p class="engineering"><strong><span class="editorial-icon" aria-hidden="true">🛠️</span>Practical check:</strong> Request license terms, hardware requirements and a worked reference example. Budget for local operation once your team can reproduce the result on its equipment.</p>
-    <p class="signal-hype"><strong><span class="editorial-icon" aria-hidden="true">⚖️</span>Signal vs. Hype:</strong> The excerpt provides no delivery schedule or verified hardware requirements for future tools. Release terms for individual projects remain open.</p>
-    <div class="sources"><strong>Sources:</strong> <a href="https://mistral.ai/news/mistral-discovery">Mistral AI</a></div>
+    <h3><a href="https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream">GitHub builds a library of useful database queries for Qubot overnight</a></h3>
+    <p>GitHub’s internal analytics assistant Qubot can use past database queries as templates. A nightly job selects successful queries written by staff, combines variants with different dates and limits contributions per person and database schema. GitHub says the library raised accuracy on difficult questions by about 20 percentage points in an internal test. A separate weekly job submits proposed fixes for recurring mistakes for review. A popular query can still encode a mistake.</p>
+    <div class="sources"><strong>Primary source:</strong> <a href="https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream">GitHub Engineering</a></div>
   </article>
+  </div>
 </section>
-
-<section class="signal-box emerging-callout">
-  <div class="section-kicker">Emerging Signal</div>
-  <h2>Which evidence helps reviewers check an AI answer?</h2>
-  <p><strong>Confidence: early_signal.</strong> GitHub uses past queries as templates. Google ranks proposals by their agreement with measurements. Both approaches give reviewers a concrete point of comparison when they can inspect the examples or measurements.</p>
-  <p><strong>Falsifiable:</strong> Have specialists review the same flawed answers with and without supporting evidence. If they catch no additional errors with the evidence, its value for that review is doubtful.</p>
+<section class="chapter news-research">
+  <h2><span class="editorial-icon" aria-hidden="true">🔬</span>Research explained</h2>
+  <div id="story-8" class="news-item">
+  <article class="story">
+    <h3><a href="https://arxiv.org/abs/2612.40183">LiveDraft revises live video descriptions as the scene changes</a></h3>
+    <p>While a car stays in view, a video model can reuse parts of its last description. When the car moves off, it needs to revise the text. LiveDraft checks its draft against new frames without additional training. In a preprint, the authors report 2.7–4.4 times faster live commentary across three models than with their chosen comparison method. Both covered the same share of events. The abstract omits hardware and precise timing details.</p>
+    <div class="sources"><strong>Preliminary finding:</strong> <a href="https://arxiv.org/abs/2612.40183">Chen et al. — LiveDraft</a></div>
+  </article>
+  </div>
 </section>
-
+<section class="chapter news-reads">
+  <h2><span class="editorial-icon" aria-hidden="true">💡</span>Worth reading</h2>
+  <div id="story-9" class="news-item">
+  <article class="story">
+    <h3><a href="https://latent.space/p/greptile">Greptile customers let the bot merge code before Greptile did</a></h3>
+    <p>A human reviewer can dismiss a nitpick. A coding assistant might rewrite working code because of it. In a Latent Space interview, Greptile CEO Daksh Gupta describes how customers connected automated reviews directly to coding assistants. His own willingness to delegate approval depends heavily on whether a change affects billing. Teams considering automatic approval can count unnecessary edits alongside genuine bugs caught.</p>
+    <div class="sources"><strong>Reported:</strong> <a href="https://latent.space/p/greptile">Latent Space — Daksh Gupta</a></div>
+  </article>
+  </div>
+</section>
+<section class="chapter news-quick">
+  <h2><span class="editorial-icon" aria-hidden="true">⚡</span>Quick Links</h2>
+  <div id="story-10" class="news-item">
+  <article class="story">
+    <h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.358">Claude Code changes deletion checks on Windows</a></h3>
+    <p>In version 2.1.358, auto mode now evaluates Git Bash rm commands that use wildcards after changing directories. Previously, it asked for approval or refused.</p>
+    <div class="sources"><strong>Primary source:</strong> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.358">Claude Code v2.1.358</a></div>
+  </article>
+  </div>
+  <div id="story-11" class="news-item">
+  <article class="story">
+    <h3><a href="https://mistral.ai/news/mistral-discovery">Mistral introduces its Discovery research team</a></h3>
+    <p>Mistral says a dozen scientists are working on projects including physics simulations. The team plans open models and tools. The announcement offers no new downloadable Discovery model.</p>
+    <div class="sources"><strong>Primary source:</strong> <a href="https://mistral.ai/news/mistral-discovery">Mistral AI</a></div>
+  </article>
+  </div>
+</section>
 <section class="concept">
-  <div class="section-kicker">🔬 Concept of the Day</div>
-  <h2 class="concept-heading">Retrieval-augmented generation (RAG) – how can a chatbot answer from our handbook?</h2>
+  <div class="section-kicker">🧠 Concept of the Day</div>
+  <h2 class="concept-heading">Retrieval-augmented generation (RAG) – How can a chatbot answer from our handbook?</h2>
   <h3>What is it?</h3>
-  <p>You want to know whether you can replace a broken work phone directly. The handbook files the rule under “mobile device replacement.” Searching for “broken phone” might miss it. A chatbot using RAG can look up the relevant rule first and then explain it in everyday language.</p>
+  <p>You need to know when to submit an expense claim. Your chatbot might know common deadlines, but your employer has its own rules. With RAG, the assistant consults the internal handbook before answering.</p>
   <h3>How does it work?</h3>
-    <p>First, the system makes documents searchable. It can divide long documents into passages and record them in a search index. It can also search a connected source directly. The search must return only material you have permission to read.</p>
-    <p>Next, the system looks for relevant passages. Keyword search can find exact terms such as a device number. Search by meaning can connect “phone” with “mobile device.” The system can combine both approaches and select the most relevant results.</p>
-    <p>Finally, the language model receives your question alongside the selected passages. It has limited room for this material. A short passage containing the crucial exception can therefore be more useful than a whole chapter of general rules.</p>
+    <p>The system must be configured to search only documents you have permission to read. It can look for exact words and similar meanings. That helps it find a rule about expenses under a heading such as “Reimbursements”.</p>
+    <p>The language model then receives your question alongside selected passages. It uses that information to compose an answer. A source reference helps you check the decisive passage yourself.</p>
   <h3>An everyday example</h3>
-  <p>Illustrative example. You ask, “Can I order a replacement phone myself?” The search finds “For faulty devices, IT support orders the replacement.” The chatbot replies, “Report the fault to IT support. They place the order.” You can check who is responsible against the passage.</p>
+  <p>In an illustrative example, you ask about the deadline for a business trip claim. The chatbot says 30 days. The linked paragraph actually says that accounting pays supplier invoices within 30 days.</p>
   <h3>Try it yourself</h3>
-  <p>Ask a question you know the answer to, once in everyday language and once using the official term. Request the source passage each time. If the rule is missing, investigate the search. If the right passage appears alongside a wrong answer, check the summary. A genuine citation can still accompany a mistaken conclusion.</p>
-<figure class="editorial-visual visual-editorial-data visual-explanatory-diagram" data-visual-id="rag-handbook-check"><img src="assets/illustrations/2026-12-25-rag-handbook-check-en.svg" alt="The handbook assigns ordering to IT support. The chatbot tells me to order the phone myself. Which passage did the model receive? No relevant rule — Check search terms and searchable documents.; The correct rule — Compare the assigned responsibility with the answer.; Conflicting rules — Check which documents apply and are current.. Selected in this example: The correct rule. In this example, the model received the current rule and reversed the responsibility in its answer.. When the right rule is already present, check how the chatbot summarizes it first." loading="lazy"><figcaption><strong class="visual-question">Where should the team look when the chatbot tells the wrong person to order?</strong> When the right rule is already present, check how the chatbot summarizes it first. Illustrative case with a known rule. A readable answer with a genuine citation can still assign responsibility incorrectly.<span class="visual-sources">AI Daily Brief · Original graphic · <a href="https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview">Microsoft Learn — Retrieval-augmented generation (RAG)</a></span></figcaption></figure>
+  <p>Ask the chatbot to quote the sentence about submitting travel expenses. Check who must do what under that rule. If the search missed the relevant passage, even a convincing answer can be wrong.</p>
+<figure class="editorial-visual visual-editorial-data visual-explanatory-diagram" data-visual-id="rag-expense-check"><img src="assets/illustrations/2026-12-25-rag-expense-check-en.svg" alt="Retrieved sentence: Accounting pays supplier invoices within 30 days. Is this about employees submitting travel expenses? Yes — Check the deadline and conditions in this passage.; No — Search for the rule on submitting travel expenses.. Selected in this example: No. The submission deadline remains unknown. The 30 days apply to a different task.. The accounting department’s payment deadline does not tell employees when to submit travel expenses." loading="lazy"><figcaption><strong class="visual-question">Does the retrieved passage establish your expense claim deadline?</strong> The accounting department’s payment deadline does not tell employees when to submit travel expenses. Illustrative example. Even an accurately quoted document can answer a different question.<span class="visual-sources">AI Daily Brief · Original graphic · <a href="https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview">Microsoft Learn — Retrieval-augmented generation (RAG)</a></span></figcaption></figure>
   <div class="sources"><strong>Sources:</strong> <a href="https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview">Microsoft Learn — Retrieval-augmented generation (RAG)</a></div>
 </section>
-
-<section class="chapter">
-
-  <div class="section-kicker">What comes next</div>
-
-  <article class="story"><ul>
-
-    <li>By January 15, 2027, I expect the first officially documented US presidential decision after December 25 on the chip bill passed by Congress to be a signature.</li>
-
-    <li>By January 31, 2027, I expect Beijing’s first formal decision published after December 25 on its response to this US chip bill to adopt at least one specific countermeasure and name the affected products, entities or activities.</li>
-
-    <li>By February 28, 2027, I expect OpenAI’s first update after December 25 on current GPT-Ada access through Voyager to confirm that only individually selected companies or research organizations can still use the model.</li>
-
-  </ul></article>
-
+<section class="chapter digest-outlook">
+  <h2>What we’re watching</h2>
+  <ul>
+    <li>By January 31, Norway’s parliament is expected to consider a temporary nationwide ban on smart glasses and similar devices capable of covert surveillance.</li>
+  </ul>
 </section>

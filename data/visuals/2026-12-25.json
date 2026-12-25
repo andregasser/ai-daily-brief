@@ -1,69 +1,106 @@
 [
   {
-    "id": "rag-handbook-check",
+    "id": "scanner-proposals-and-patches",
+    "target": "story-1",
+    "kind": "bars",
+    "title": {
+      "de": "Korrekturvorschläge und behobene Probleme",
+      "en": "Proposed fixes and patched issues"
+    },
+    "question": {
+      "de": "Wie oft lag ein Korrekturvorschlag vor und wie oft war das gemeldete Problem behoben?",
+      "en": "How often did a report include a proposed fix, and how often was the issue patched?"
+    },
+    "caption": {
+      "de": "Basis sind dieselben 85’077 Meldungen aus 594 freiwillig teilnehmenden Projekten bis zum 15. Dezember. Die Gruppen können sich überschneiden. Anthropic nennt keine Übernahmequote für Claudes Code.",
+      "en": "Both figures use the same 85,077 reports from 594 participating projects through December 15. The groups can overlap. Anthropic supplies no adoption rate for Claude’s code."
+    },
+    "takeaway": {
+      "de": "Laut Anthropic enthielten 84 % der Meldungen einen Vorschlag von Claude, während die Teams bis zum Stichtag 25 % aller gemeldeten Probleme behoben hatten.",
+      "en": "Anthropic says 84% of reports included a Claude suggestion, while teams had patched 25% of all reported issues by the cutoff."
+    },
+    "unit": {
+      "de": "% aller Meldungen",
+      "en": "% of all reports"
+    },
+    "items": [
+      {
+        "label": {
+          "de": "Mit Korrekturvorschlag",
+          "en": "Proposed fix included"
+        },
+        "value": 84
+      },
+      {
+        "label": {
+          "de": "Problem behoben",
+          "en": "Issue patched"
+        },
+        "value": 25
+      }
+    ],
+    "sources": [
+      {
+        "label": "WIRED",
+        "url": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report"
+      }
+    ]
+  },
+  {
+    "id": "rag-expense-check",
     "target": "concept",
     "kind": "decision",
     "example": true,
     "title": {
-      "de": "Die Fehlerquelle im Handbuch-Chat finden",
-      "en": "Finding the source of a handbook chatbot error"
+      "de": "Die Frist im Handbuch prüfen",
+      "en": "Checking the handbook deadline"
     },
     "question": {
-      "de": "Wo sollte das Team nachsehen, wenn der Chatbot die falsche Person bestellen lässt?",
-      "en": "Where should the team look when the chatbot tells the wrong person to order?"
+      "de": "Belegt die gefundene Textstelle die Frist für Ihre Spesenabrechnung?",
+      "en": "Does the retrieved passage establish your expense claim deadline?"
     },
     "caption": {
-      "de": "Fiktiver Fall mit einer bekannten Regel. Eine lesbare Antwort mit einer echten Fundstelle kann die Zuständigkeit trotzdem falsch wiedergeben.",
-      "en": "Illustrative case with a known rule. A readable answer with a genuine citation can still assign responsibility incorrectly."
+      "de": "Erfundenes Beispiel. Auch ein korrekt zitiertes Dokument kann eine andere Frage beantworten.",
+      "en": "Illustrative example. Even an accurately quoted document can answer a different question."
     },
     "takeaway": {
-      "de": "Wenn die richtige Regel bereits vorliegt, prüfen Sie zuerst, wie der Chatbot sie zusammenfasst.",
-      "en": "When the right rule is already present, check how the chatbot summarizes it first."
+      "de": "Die Zahlungsfrist der Buchhaltung sagt nichts darüber aus, bis wann Mitarbeitende ihre Reisespesen einreichen müssen.",
+      "en": "The accounting department’s payment deadline does not tell employees when to submit travel expenses."
     },
     "input": {
-      "de": "Das Handbuch weist die Bestellung dem IT-Service zu. Der Chatbot sagt, ich solle selbst bestellen.",
-      "en": "The handbook assigns ordering to IT support. The chatbot tells me to order the phone myself."
+      "de": "Gefundener Satz: Die Buchhaltung bezahlt Lieferantenrechnungen innerhalb von 30 Tagen.",
+      "en": "Retrieved sentence: Accounting pays supplier invoices within 30 days."
     },
     "question_label": {
-      "de": "Welche Textstelle erhielt das Modell?",
-      "en": "Which passage did the model receive?"
+      "de": "Geht es um Mitarbeitende, die Reisespesen einreichen?",
+      "en": "Is this about employees submitting travel expenses?"
     },
     "outcomes": [
       {
         "label": {
-          "de": "Keine passende Regel",
-          "en": "No relevant rule"
+          "de": "Ja",
+          "en": "Yes"
         },
         "detail": {
-          "de": "Suchbegriffe und auffindbare Dokumente prüfen.",
-          "en": "Check search terms and searchable documents."
+          "de": "Frist und Bedingungen aus diesem Abschnitt prüfen.",
+          "en": "Check the deadline and conditions in this passage."
         }
       },
       {
         "label": {
-          "de": "Die richtige Regel",
-          "en": "The correct rule"
+          "de": "Nein",
+          "en": "No"
         },
         "detail": {
-          "de": "Die genannte Zuständigkeit mit der Antwort vergleichen.",
-          "en": "Compare the assigned responsibility with the answer."
-        }
-      },
-      {
-        "label": {
-          "de": "Widersprüchliche Regeln",
-          "en": "Conflicting rules"
-        },
-        "detail": {
-          "de": "Gültigkeit und Anwendungsbereich der Dokumente klären.",
-          "en": "Check which documents apply and are current."
+          "de": "Nach der Regel für das Einreichen von Reisespesen suchen.",
+          "en": "Search for the rule on submitting travel expenses."
         }
       }
     ],
     "selected": 1,
     "result": {
-      "de": "Im Beispiel erhielt das Modell die gültige Regel. Beim Formulieren vertauschte es die Zuständigkeit.",
-      "en": "In this example, the model received the current rule and reversed the responsibility in its answer."
+      "de": "Die Einreichungsfrist bleibt offen. Die 30 Tage betreffen eine andere Aufgabe.",
+      "en": "The submission deadline remains unknown. The 30 days apply to a different task."
     },
     "sources": [
       {

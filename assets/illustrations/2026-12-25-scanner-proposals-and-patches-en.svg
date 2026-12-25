@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 604.85" role="img" aria-labelledby="title desc">
+<title id="title">Proposed fixes and patched issues</title><desc id="desc">How often did a report include a proposed fix, and how often was the issue patched? % of all reports: Proposed fix included 84; Issue patched 25. Anthropic says 84% of reports included a Claude suggestion, while teams had patched 25% of all reported issues by the cutoff. Both figures use the same 85,077 reports from 594 participating projects through December 15. The groups can overlap. Anthropic supplies no adoption rate for Claude’s code.</desc>
+<rect width="480" height="604.85" fill="#fffdf8"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="32" font-size="13" fill="#16786d" font-weight="700" text-anchor="start">DATA COMPARISON</text>
+<text x="28" y="68" font-size="27" fill="#233548" font-weight="700" text-anchor="start">Proposed fixes and patched</text>
+<text x="28" y="104.45" font-size="27" fill="#233548" font-weight="700" text-anchor="start">issues</text>
+<text x="28" y="155.9" font-size="17" fill="#64748b" font-weight="400" text-anchor="start">% of all reports</text>
+<path d="M28 193.85 L28 372.85" stroke="#dce3e9" stroke-width="1" fill="none"/>
+<text x="28" y="397.85" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle">0</text>
+<path d="M125.5 193.85 L125.5 372.85" stroke="#dce3e9" stroke-width="1" fill="none"/>
+<text x="125.5" y="397.85" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle">21</text>
+<path d="M223 193.85 L223 372.85" stroke="#dce3e9" stroke-width="1" fill="none"/>
+<text x="223" y="397.85" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle">42</text>
+<path d="M320.5 193.85 L320.5 372.85" stroke="#dce3e9" stroke-width="1" fill="none"/>
+<text x="320.5" y="397.85" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle">63</text>
+<path d="M418 193.85 L418 372.85" stroke="#dce3e9" stroke-width="1" fill="none"/>
+<text x="418" y="397.85" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle">84</text>
+<text x="28" y="213.85" font-size="21" fill="#233548" font-weight="600" text-anchor="start">Proposed fix included</text>
+<rect class="data-bar" data-value="84" x="28" y="247.2" width="390" height="19" rx="2" fill="#8b9bb0"/>
+<text x="450" y="213.85" font-size="24" fill="#8b9bb0" font-weight="700" text-anchor="end">84</text>
+<text x="28" y="305.85" font-size="21" fill="#233548" font-weight="600" text-anchor="start">Issue patched</text>
+<rect class="data-bar" data-value="25" x="28" y="339.2" width="116.071" height="19" rx="2" fill="#16786d"/>
+<text x="450" y="305.85" font-size="24" fill="#16786d" font-weight="700" text-anchor="end">25</text>
+<path d="M28 437.85 L452 437.85" stroke="#16786d" stroke-width="2" fill="none"/>
+<text x="28" y="470.85" font-size="20" fill="#233548" font-weight="600" text-anchor="start">Anthropic says 84% of reports</text>
+<text x="28" y="497.85" font-size="20" fill="#233548" font-weight="600" text-anchor="start">included a Claude suggestion, while</text>
+<text x="28" y="524.85" font-size="20" fill="#233548" font-weight="600" text-anchor="start">teams had patched 25% of all</text>
+<text x="28" y="551.85" font-size="20" fill="#233548" font-weight="600" text-anchor="start">reported issues by the cutoff.</text>
+</g></svg>
