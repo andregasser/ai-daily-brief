@@ -29,13 +29,13 @@ from typing import Any
 
 try:
     from . import artificial_analysis
-    from . import concept_plan, curation
+    from . import concept_plan, curation, selection_report
     from .curation import canonical_url
     from .evidence_cache import retrieval_warnings
     from .fetch_evidence import prefetch, PublicRedirect, public_url
 except ImportError:
     import artificial_analysis
-    import concept_plan, curation
+    import concept_plan, curation, selection_report
     from curation import canonical_url
     from evidence_cache import retrieval_warnings
     from fetch_evidence import prefetch, PublicRedirect, public_url
@@ -517,10 +517,21 @@ def build(run_date: str, output_dir: Path) -> None:
         feed_results = list(pool.map(lambda source: fetch_feed(source, cutoff), feed_sources))
 
     history = list(recent_stories(run_date))
-    candidates, selection = curation.shortlist(
-        (item for result in feed_results for item in result["items"]), history, MAX_CANDIDATES, MAX_PER_SOURCE)
+    limits = {"max_candidates": MAX_CANDIDATES, "max_research_candidates": MAX_RESEARCH_CANDIDATES,
+              "max_per_source": MAX_PER_SOURCE, "summary_chars": MAX_SUMMARY_CHARS}
+    items = [item for feed in feed_results for item in feed["items"]]
+    snapshot = {
+        "schema_version": 1, "run_date": run_date, "window_start": cutoff.isoformat(),
+        "limits": limits, "publisher_penalty": curation.PUBLISHER_PENALTY,
+        "items": [dict(item, candidate_id=f"F{i:03d}") for i, item in enumerate(items, 1)],
+        "history": history, "sources": sources,
+        "feeds": [{k: v for k, v in feed.items() if k != "items"} for feed in feed_results],
+    }
+    selection_report.save_json(output_dir / "feed-items.json", snapshot)
+    candidates, selection = selection_report.shortlist(snapshot)
     log_path = output_dir / "selection.json"
-    log_path.write_text(json.dumps(selection, ensure_ascii=False, indent=2) + "\n")
+    selection_report.save_json(log_path, selection)
+    selection_report.render(output_dir, run_date, selection)
     failures = [{"source": result["source"], "feed": result["url"], "error": result.get("error")} for result in feed_results if result["status"] != "ok"]
     observations = []
     for result in feed_results:
@@ -532,11 +543,10 @@ def build(run_date: str, output_dir: Path) -> None:
     benchmarks = artificial_analysis.comparison_pages(candidates, models)
     research = {
         "benchmark_references": benchmarks,
-        "schema_version": 2,
+        "schema_version": 3,
         "run_date": run_date,
         "window_start": cutoff.isoformat(),
-        "limits": {"max_candidates": MAX_CANDIDATES, "max_research_candidates": MAX_RESEARCH_CANDIDATES,
-                   "max_per_source": MAX_PER_SOURCE, "summary_chars": MAX_SUMMARY_CHARS},
+        "limits": limits,
         "coverage": {"catalog_sources": len(sources), "feed_sources": len(feed_sources), "successful_feeds": len(feed_sources) - len(failures), "failed_feeds": failures,
                      "observations": observations},
         "candidates": candidates[:MAX_RESEARCH_CANDIDATES],
@@ -562,18 +572,24 @@ def build(run_date: str, output_dir: Path) -> None:
         temporary.replace(target)
     options, fallback = concept_plan.shortlist(ROOT)
     references = [{"url": item["url"], "name": item["name"]} for item in options]
+    trace = {}
     evidence = prefetch(candidates, research["manual_checks"], checkpoint=checkpoint,
-                        references=references, backfill=True, benchmark_references=benchmarks)
+                        references=references, backfill=True, benchmark_references=benchmarks, trace=trace)
     research["candidates"] = research_candidates(candidates, evidence)
-    sent = {item["url"] for item in research["candidates"]}
+    sent = {item["candidate_id"] for item in research["candidates"]}
     outcomes = {page["url"]: page for page in evidence}
+    alternatives = {c["candidate_id"]: [a["url"] for a in c.get("also_reported", [])
+                    if outcomes.get(a["url"], {}).get("status") == "ok"] for c in candidates}
     for entry in selection:
         if entry["decision"] == "shortlisted":
-            entry["in_research"] = entry["url"] in sent
+            entry["in_research"] = entry["candidate_id"] in sent
+            entry["fetch"] = trace.get(entry["url"], {})
+            entry["alternate_retrieved"] = alternatives[entry["candidate_id"]]
         if entry["decision"] == "shortlisted" or entry["url"] in outcomes:
             page = outcomes.get(entry["url"], {})
             entry["retrieval"] = page.get("error") or page.get("status", "outside retrieval budget")
-    log_path.write_text(json.dumps(selection, ensure_ascii=False, indent=2) + "\n")
+    selection_report.save_json(log_path, selection)
+    selection_report.render(output_dir, run_date, selection)
     research["lesson"] = concept_plan.assignment(options, fallback, evidence)
     research["lesson_references"] = [item["url"] for item in references]
     print("Concept of the day:", research["lesson"].get("name", "New topic in " + fallback["area"]))

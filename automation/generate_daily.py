@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 import json
 import os
 import re
+import shutil
 from pathlib import Path
 import subprocess
 import tempfile
@@ -19,6 +20,7 @@ from urllib.parse import urlsplit
 from jsonschema import Draft202012Validator, FormatChecker, ValidationError
 try:
     from . import artificial_analysis, concept_plan, curation, newsletter, repair_context, update_intelligence
+    from . import selection_report as editorial_report
     from .token_metrics import Monitor, format_usage, read_usage
     from .prepare_daily_context import canonical_url, recent_stories
     from .evidence_cache import retrieval_warnings
@@ -29,6 +31,7 @@ except ImportError:
     import concept_plan
     import curation
     import newsletter
+    import selection_report as editorial_report
     import repair_context
     import update_intelligence
     from token_metrics import Monitor, format_usage, read_usage
@@ -229,13 +232,27 @@ def align_retrieved_sources(value, known_urls):
             align_retrieved_sources(child, known_urls)
 
 
-def validate_draft(brief, run_date, evidence_urls, lesson=None, *, pages=None):
+def draft_schema(research_ids=None):
+    """Add a temporary mapping key only for drafts with an audited selection."""
     schema = json.loads((ROOT / "config/daily_brief.schema.json").read_text())
+    if research_ids is not None:
+        story = schema["$defs"]["story"]
+        story["properties"]["research_id"] = {"type": "string", "enum": research_ids}
+        story["required"].append("research_id")
+    return schema
+
+
+def validate_draft(brief, run_date, evidence_urls, lesson=None, *, pages=None, research_ids=None):
+    schema = draft_schema(research_ids)
     Draft202012Validator(schema, format_checker=FormatChecker()).validate(brief)
     concept_plan.validate(brief["concept"], concept_plan.library(ROOT), run_date, lesson)
     if brief["date"] != run_date:
         raise ValueError("Model changed the workflow run date")
     stories = [s for section in brief["sections"] for s in section["stories"]]
+    if research_ids is not None:
+        ids = [story.get("research_id") for story in stories]
+        if len(set(ids)) != len(ids):
+            raise ValueError("Use a distinct research_id from the dossier for each story")
     newsletter.validate(brief)
     retrieved = {canonical_url(x) for x in evidence_urls}
     unknown = {url for url in all_source_urls(brief) if canonical_url(url) not in retrieved}
@@ -733,7 +750,7 @@ def research_excerpts(evidence, research):
     return result
 
 
-def screen_stories(dossier):
+def screen_stories(dossier, decisions=None):
     """Drop unsupported selections. The independent review judges the actual rationale."""
     keep, rejected = [], list(dossier.get("rejected", []))
     for story in dossier.get("stories", []):
@@ -747,39 +764,56 @@ def screen_stories(dossier):
         else:
             keep.append(story)
             continue
+        if decisions:
+            for decision in decisions.values():
+                if decision.get("story_id") == story["id"]:
+                    decision["screened_out"] = reason
         rejected.append({"title": story.get("title", ""), "reason": reason})
     return {**dossier, "stories": keep, "rejected": rejected,
             "publish": dossier.get("publish") is True and newsletter.MIN_STORIES <= len(keep) <= newsletter.MAX_STORIES}
 
 
-def selection_report(output, dossier, final=None):
+def selection_report(output, dossier, final=None, *, run_date=None, decisions=None, error=None):
     """Keep selection reasons local, including near misses and unmatched sources."""
     leads = []
     for story in dossier.get("stories", []):
-        lead = {key: story.get(key) for key in ("title", "reader_value", "why")}
+        lead = {key: story.get(key) for key in ("id", "title", "reader_value", "why")}
         lead["urls"] = sorted(all_source_urls(story))
         leads.append(lead)
     report = {"research_picks": leads, "rejected": dossier.get("rejected", []),
               "coverage_gaps": dossier.get("coverage_gaps", [])}
+    entries = []
+    if decisions is not None:
+        report.update(run_date=run_date, decisions=decisions,
+                      decision_repair=any((output / name).exists() for name in
+                                          ("selection_repair.json", "selection_revision_repair.json")))
+    if error:
+        report["error"] = error
     discovery = output / "selection.json"
     if discovery.exists():
         entries = json.loads(discovery.read_text())
         ranked = sorted((x for x in entries if "rank" in x), key=lambda x: x["rank"])
         # Absence from the prompt is a budget decision, not an editorial rejection.
         report["outside_research"] = [
-            {k: x.get(k) for k in ("title", "url", "rank", "ranking_score", "decision", "retrieval")}
+            {k: x.get(k) for k in ("candidate_id", "title", "url", "rank", "ranking_score", "decision", "retrieval")}
             for x in ranked if x.get("in_research") is False or x["decision"] == "shortlist limit"
         ][:10]
     if final is not None:
         report["approved"] = []
         for item in final:
-            urls = {canonical_url(u) for u in item["urls"]}
-            matches = [lead for lead in leads if any(canonical_url(u) in urls for u in lead["urls"])]
             selected = {"title": item["title"]["de"], "urls": item["urls"]}
+            if decisions is not None:
+                selected["story_id"] = item["research_id"]
+                matches = [lead for lead in leads if lead["id"] == item["research_id"]]
+            else:
+                urls = {canonical_url(u) for u in item["urls"]}
+                matches = [lead for lead in leads if any(canonical_url(u) in urls for u in lead["urls"])]
             # Several items can share one source. Never guess which reason applied.
             if len(matches) == 1:
                 selected.update(reader_value=matches[0]["reader_value"], why=matches[0]["why"])
             report["approved"].append(selected)
+    if decisions is not None:
+        editorial_report.render(output, run_date, entries, report)
     write(output / "selection-review.json", report)
 
 
@@ -793,17 +827,29 @@ def generate(run_date, output, client):
     phases = json.loads(checkpoint.read_text()).get('phases', []) if checkpoint.exists() else []
     resumed = 'research' in phases
     lesson = research.get("lesson")
+    tracked = research.get("schema_version", 1) >= 3
+    guide = editorial_report.GUIDE if tracked else ""
+
+    def read_ledger(result, stage):
+        try:
+            return editorial_report.read_decisions(client, result, research["candidates"], stage)
+        except (ValueError, RuntimeError, TimeoutError):
+            selection_report(output, {}, run_date=run_date, decisions={},
+                             error="Die Auswahlentscheidungen sind unvollständig oder ungültig.")
+            raise
+
     if resumed:
         dossier = json.loads((output / "research.json").read_text())
         print("Reusing completed " + ', '.join(phases) + " from a recent failed run; validating and reviewing afresh", flush=True)
     else:
         # Reference pages are for the lesson. Avoid spending news research tokens on them.
         news = research_excerpts(evidence, research)
-        dossier = client.call("research", RESEARCH, {"research": research, "context": context, "evidence": news}, seconds=600, search=True)
+        dossier = client.call("research", RESEARCH + guide, {"research": research, "context": context, "evidence": news}, seconds=600, search=True)
+    decisions = read_ledger(dossier, "selection_repair") if tracked else None
     # Older checkpoints predate the explicit reader_value field.
     if research.get("schema_version", 1) >= 2:
-        dossier = screen_stories(dossier)
-    selection_report(output, dossier)
+        dossier = screen_stories(dossier, decisions)
+    selection_report(output, dossier, run_date=run_date, decisions=decisions)
     if dossier.get("publish") is not True:
         raise ValueError("Research did not clear the evidence threshold; previous edition retained")
     if lesson and lesson.get("id"):
@@ -836,9 +882,14 @@ def generate(run_date, output, client):
         revised = revise_stories(client, dossier, revision_inputs)
         if revised is None:
             print("Research revision using full context", flush=True)
-            revised = client.call("research_revision", FULL_REVISION, revision_inputs, seconds=360, search=False)
-        dossier = screen_stories(revised) if research.get("schema_version", 1) >= 2 else revised
-        selection_report(output, dossier)
+            if tracked:
+                revision_inputs["research"] = editorial_report.candidate_index(research["candidates"])
+                shutil.copyfile(output / "selection-review.json", output / "selection-before-revision.json")
+            revised = client.call("research_revision", FULL_REVISION + guide, revision_inputs, seconds=360, search=False)
+            if tracked:
+                decisions = read_ledger(revised, "selection_revision_repair")
+        dossier = screen_stories(revised, decisions) if research.get("schema_version", 1) >= 2 else revised
+        selection_report(output, dossier, run_date=run_date, decisions=decisions)
         if dossier.get("publish") is not True:
             raise ValueError("Insufficient retrieved evidence for a revised edition")
         align_retrieved_sources(dossier, known_urls)
@@ -867,7 +918,8 @@ def generate(run_date, output, client):
     if matches:
         dossier["previous_coverage"] = matches
     update_intelligence.prediction_review_pairs(dossier, context.get("predictions_due_or_near_due", []))
-    schema = json.loads((ROOT / "config/daily_brief.schema.json").read_text())
+    research_ids = [story["id"] for story in dossier["stories"]] if tracked else None
+    schema = draft_schema(research_ids)
     instructions = (ROOT / ".github/codex/prompts/publish-daily-brief.md").read_text()
     instructions = instructions.replace("{{READER_GUIDE}}", newsletter.READER_GUIDE)
     instructions = instructions.replace("{{SECTION_GUIDE}}", newsletter.SECTION_GUIDE) + """\nUse the supplied original evidence and measured coverage records.
@@ -888,6 +940,9 @@ continuity reviews, omitted context or model metadata there: Python adds those f
 before the independent review. Do not copy historical audit records. Group directly related facts into
 short auditable claims with their actual sources and caveats; do not omit material claims to save space.
 Copy every source URL verbatim from the supplied dossier or evidence."""
+    if tracked:
+        instructions += ("\nCopy the exact dossier story id into research_id for every story, including quick links. "
+                         "Keep it through edits and reordering. Never reuse an ID.")
     draft_inputs = {"date": run_date, "updated_at": datetime.now(timezone.utc).isoformat(), "dossier": dossier, "context": context, "schema": schema,
                     "weekly_evidence": research.get("weekly_evidence", []), "evidence": evidence, "coverage": research["coverage"]}
     brief = json.loads((output / "draft.json").read_text()) if "draft" in phases else None
@@ -901,13 +956,13 @@ Copy every source URL verbatim from the supplied dossier or evidence."""
     # can authorize a second, strictly targeted repair.
     repaired = False
     try:
-        validate_draft(brief, run_date, known_urls, lesson, pages=evidence)
+        validate_draft(brief, run_date, known_urls, lesson, pages=evidence, research_ids=research_ids)
     except (ValueError, ValidationError) as exc:
         # jsonschema ValidationError includes the full instance in str(); give only its message.
         issue = (f"{exc.json_path}: {exc.message}" if isinstance(exc, ValidationError) else str(exc))[:1200]
         write(output / "validation-issues.json", [issue])
         brief = repair_draft(client, instructions, draft_inputs, brief, [issue])
-        validate_draft(brief, run_date, known_urls, lesson, pages=evidence)
+        validate_draft(brief, run_date, known_urls, lesson, pages=evidence, research_ids=research_ids)
         repaired = True
     # Review the metadata that will actually be published. Do not replace the
     # reviewed continuity observations with unreviewed dossier text afterwards.
@@ -948,7 +1003,7 @@ Copy every source URL verbatim from the supplied dossier or evidence."""
         brief["research_audit"]["initial_review_source_checks"] = checks
         brief["research_audit"]["retrieval"] = [
             {k: v for k, v in page.items() if k != "text"} for page in evidence]
-        validate_draft(brief, run_date, known_urls, lesson, pages=evidence)
+        validate_draft(brief, run_date, known_urls, lesson, pages=evidence, research_ids=research_ids)
         recheck = REVIEW_BASE + """\nRE-REVIEW: No new retrieval. Use draft.research_audit.initial_review_source_checks
 for supplementary evidence provided to the writer during repair. These may include checks of supplied
 excerpts as well as independent retrieval. Only successful retrieval records allow citations.
@@ -976,7 +1031,7 @@ remaining or newly discovered material issue and its exact paths. Never approve 
             if corrected == brief:
                 raise ValueError("Second repair left the draft unchanged")
             brief = corrected
-            validate_draft(brief, run_date, known_urls, lesson, pages=evidence)
+            validate_draft(brief, run_date, known_urls, lesson, pages=evidence, research_ids=research_ids)
             final_inputs = {**recheck_inputs, "draft": brief, "previous_issues": first_issues + review["issues"],
                             "previous_recheck_sources": review.get("source_checks", [])}
             review = client.call("review_final", recheck, final_inputs, seconds=180, search=False, schema=RECHECK_SCHEMA)
@@ -1003,7 +1058,11 @@ remaining or newly discovered material issue and its exact paths. Never approve 
     audit.update(red_team_report=review, publish_decision="publish")
     update_intelligence.validate_prediction_reviews(audit, context.get("predictions_due_or_near_due", []), run_date)
     audit["visual_plan"] = [{k: spec[k] for k in ("id", "target", "kind", "title", "question", "takeaway", "sources")} for spec in brief["visuals"]]
-    selection_report(output, dossier, audit["selection"]["items"])
+    final = audit["selection"]["items"]
+    if tracked:
+        final = [dict(item, research_id=story.pop("research_id"))
+                 for item, (_, story) in zip(final, stories, strict=True)]
+    selection_report(output, dossier, final, run_date=run_date, decisions=decisions)
     write(output / "daily-brief.json", brief)
     write(output / "provenance.json", {"retrieved_urls": sorted(known_urls), "lesson": lesson})
 

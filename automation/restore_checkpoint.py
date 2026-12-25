@@ -17,6 +17,7 @@ FILES = ("research-input.json", "editorial-context.json", "evidence.json", "rese
 def restore(source, output, run_date):
     try:
         files = list(FILES)
+        files.extend(name for name in ("feed-items.json", "selection.json") if (source / name).is_file())
         phases = ['research']
         if (source / 'draft.json').exists() or (source / 'draft.response.json').exists():
             files += ['draft.json', 'draft.response.json']

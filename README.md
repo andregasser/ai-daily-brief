@@ -201,14 +201,55 @@ must explain a concrete reason to share, try, reconsider a technical limit,
 save time or money, revisit an expectation or respond to a security risk.
 The independent review checks the final story against the evidence.
 
-**Selection diagnostics.** Two files stay in the run’s local `.ai-daily` folder.
+**Local selection report.** Each fresh run writes a German Markdown report and
+three JSON files in its private `.ai-daily` directory. Use the run name printed
+after `Edition and diagnostics`. On the Ubuntu host, substitute the actual date
+and run name in this example.
 
-- `selection.json` records each lead, five score components, source round,
-  adjusted score, rank, duplicate grouping, budget decisions and retrieval status.
-- `selection-review.json` lists the research picks and reasons, editorial
-  rejections, coverage gaps and the ten highest ranked leads outside the research
-  packet. After approval, `approved` lists the final items with their rationale
-  when a source uniquely matches a research pick.
+```bash
+RUN=/srv/data/ai-daily-brief/runs/2026-12-25/run.XXXXXXXX/.ai-daily
+less "$RUN/selection.md"
+```
+
+Search for `/Verpasste Chancen` or a run-local ID such as `/F012` in `less`.
+Press `n` to find the next match and `q` to quit. Runs that skip generation
+because the edition already exists do not produce another report.
+
+- `feed-items.json` saves normalized feed items before scoring, the coverage
+  window, recent story index, catalog, feed outcomes and limits. It contains
+  the inputs to local ranking after feed parsing and date filtering.
+- `selection.json` records every candidate ID, score components, matched
+  terms, rules, duplicate group, publisher penalty, raw and final ranks,
+  reserved slots, retrieval and inclusion in the research packet.
+- `selection-review.json` maps each submitted ID to a decision, and selected
+  IDs to research stories. The writer carries each story ID through editing
+  even if the headline, URL or order changes. The temporary mapping is removed
+  before rendering. The file also records unlinked discoveries, rejections,
+  coverage gaps, source counts and final editorial approval. During a full
+  revision the preceding decisions remain in `selection-before-revision.json`.
+- `selection.md` summarises the funnel, lists all shortlisted items in actual
+  rank order and explains their scores. It separates editorial misses at 70+
+  raw points from strong leads excluded by budget. Source statistics credit
+  the feed that suggested a lead. The history counts days with approved
+  leads from that feed across the preceding 14 calendar days, using the
+  latest locally approved run per day, including previews. Approval alone
+  does not establish publication.
+
+The report is available after preparation and updates after research and
+approval. The research response includes compact decision rows. A missing or
+invalid decision triggers one short correction without web access per affected
+research response. If that fails, generation stops. The additional rows use
+tokens in the research stage. They stay out of the draft and review prompts.
+
+To simulate the local ranking with the current code, run the following from
+the repository root with the saved snapshot accessible. The command needs only
+Python, makes no network or model calls and leaves the original files intact.
+It does not simulate page retrieval or editorial judgement.
+
+```bash
+python3 automation/selection_report.py "$RUN/feed-items.json" > "$RUN/simulation.json"
+jq '.[] | select(.candidate_id == "F012")' "$RUN/simulation.json"
+```
 
 The initial batch allows 36 pages including mandatory and lesson checks.
 If articles fail, up to six additional slots try alternate reports on the same

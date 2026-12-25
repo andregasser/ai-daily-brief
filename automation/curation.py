@@ -179,7 +179,7 @@ def signals(item):
     return ""
 
 
-def score(item, previous=(), *, signal=None, covered=False):
+def score(item, previous=(), *, signal=None, covered=False, trace=None):
     title = item["title"].casefold()
     text = title + " " + item.get("summary", "").casefold()
     if signal is None:
@@ -193,25 +193,26 @@ def score(item, previous=(), *, signal=None, covered=False):
     research = host(item["url"]) == "arxiv.org" or item.get("source") == "HF Daily Papers"
     if signal == "security":
         relevance = 25 if SECURITY_AI.search(title) or "primary" in item.get("roles", []) else 15
+        relevance_rule = "KI-Sicherheit"
     elif routine or niche:
-        relevance = 10
+        relevance, relevance_rule = 10, "Routine" if routine else "Spezialfall"
     elif not relevant:
-        relevance = 5
+        relevance, relevance_rule = 5, "kein klares KI-Signal"
     elif research:
-        relevance = 15
+        relevance, relevance_rule = 15, "Forschungsarbeit"
     elif hands_on or signal == "experiment" or CODING.search(title) or (topical and CAPABILITY.search(title)):
-        relevance = 25
+        relevance, relevance_rule = 25, "Schwerpunktthema"
     elif topical or INFRA.search(text):
-        relevance = 20
+        relevance, relevance_rule = 20, "KI oder Infrastruktur"
     else:
-        relevance = 14
+        relevance, relevance_rule = 14, "KI im Kurztext"
 
     covered = covered or any(same_event(terms(title), t) for t in previous)
     active = relevant and not routine
     practical = hands_on or signal == "field report" or bool(CODING.search(title))
     unexpected = (SURPRISE.search(title) or (not research and DEMO.search(title)) or
                   (signal == "local model" and re.search(r"\d+\s*gb\b", title)) or
-                  (re.search(r"\b(?:first|erstmals)\b", title) and practical))
+                  (practical and re.search(r"\b(?:first|erstmals)\b", title)))
     impact = signal == "security" or IMPACT.search(title)
     points = {
         "relevance": relevance,
@@ -222,12 +223,35 @@ def score(item, previous=(), *, signal=None, covered=False):
     }
     if not active:
         points.update(surprise=0, practical=0, impact=0)
+    if trace is not None:
+        trace["rules"] = {
+            "relevance": relevance_rule,
+            "novelty": "bereits behandelt" if covered else "Routine" if routine else
+                       "mit Datum" if item.get("published_at") else "ohne Datum",
+        }
+        for field, pattern in (("surprise", SURPRISE), ("practical", PRACTICE), ("impact", IMPACT)):
+            if not active:
+                trace["rules"][field] = "Routine" if routine else "kein KI-Bezug"
+            elif points[field]:
+                direct = {"surprise": unexpected, "practical": practical, "impact": impact}[field]
+                clue = direct or pattern.search(text)
+                if field == "practical" and practical and not (hands_on or signal == "field report"):
+                    clue = CODING.search(title)
+                trace["rules"][field] = clue[0] if isinstance(clue, re.Match) else signal
+        trace["matches"] = {name: match[0] for name, pattern in (
+            ("AI", AI), ("coding", CODING), ("local", LOCAL_MODEL), ("capability", CAPABILITY),
+            ("niche", NICHE), ("security", SECURITY_EVENT), ("infra", INFRA), ("demo", DEMO),
+            ("workflow", WORKFLOW), ("tool", TOOL), ("field report", FIELD_REPORT))
+            if (match := pattern.search(text))}
     return points
+
+
+PUBLISHER_PENALTY = 4
 
 
 def ranking_score(points, earlier):
     """Soft diversity preference, also used when choosing which pages to fetch."""
-    return points - 4 * earlier
+    return points - PUBLISHER_PENALTY * earlier
 
 
 def story_record(kind, story, claims, candidates):
@@ -282,12 +306,14 @@ def prior_coverage(item, index, *, urls=None):
 def shortlist(items, headlines, limit, per_source):
     index = coverage_index(headlines)
     log, ranked = [], []
-    for item in items:
+    for number, item in enumerate(items, 1):
+        item = dict(item, candidate_id=item.get("candidate_id", f"F{number:03d}"))
         prior = prior_coverage(item, index)
         signal = signals(item)
-        points = score(item, covered=bool(prior), signal=signal)
-        entry = dict(url=item["url"], title=item["title"], source=item["source"],
-                     signal=signal, points=points, score=sum(points.values()))
+        entry = dict(candidate_id=item["candidate_id"], url=item["url"], title=item["title"],
+                     source=item["source"], signal=signal)
+        points = score(item, covered=bool(prior), signal=signal, trace=entry)
+        entry.update(points=points, score=sum(points.values()))
         if item.get("published_at"):
             entry["published_at"] = item["published_at"]
         log.append(entry)
@@ -308,18 +334,19 @@ def shortlist(items, headlines, limit, per_source):
             item = dict(item, discovery=signal)
         if (prior and signal != "security") or signal in {"maintenance", "announcement"}:
             item = dict(item, low_priority=True)
+            entry["low_priority"] = True
         ranked.append((entry, item))
     # Apply this before the per-publisher cap, then restore ordinary scoring
     # for leads outside the protected allocation.
     ranked.sort(key=lambda pair: (security_event(pair[1]), not pair[1].get("low_priority"), pair[0]["score"],
                                   pair[1].get("published_at") or ""), reverse=True)
-    counts, groups, seen = Counter(), [], set()
+    counts, groups, seen = Counter(), [], {}
     for entry, item in ranked:
         url, source = item["url"], item["source"]
         if url in seen:
-            entry["decision"] = "duplicate URL"
+            entry.update(decision="duplicate URL", grouped_id=seen[url])
             continue
-        seen.add(url)
+        seen[url] = entry["candidate_id"]
         if not host(url) or not url.startswith(("http://", "https://")):
             entry["decision"] = "invalid article URL"
             continue
@@ -330,17 +357,19 @@ def shortlist(items, headlines, limit, per_source):
         tokens = terms(item["title"])
         match = next((lead for keys, lead in groups if same_event(keys, tokens)), None)
         if match:
-            entry.update(decision="same event", grouped_with=match["url"])
+            entry.update(decision="same event", grouped_with=match["url"], grouped_id=match["candidate_id"])
             if len(match.setdefault("also_reported", [])) < 3:
                 match["also_reported"].append({"source": source, "url": url})
             continue
         # A single publisher may operate several subject feeds.
         publisher = "arXiv" if source.startswith("arXiv ") else source
+        entry["publisher"] = publisher
         if counts[publisher] >= per_source:
             entry["decision"] = "source limit"
             continue
         entry["source_round"] = counts[publisher] + 1
         entry["ranking_score"] = ranking_score(entry["score"], counts[publisher])
+        entry["penalty"] = entry["score"] - entry["ranking_score"]
         candidate = dict(item, score=entry["score"])
         groups.append((tokens, candidate))
         counts[publisher] += 1
@@ -352,6 +381,8 @@ def shortlist(items, headlines, limit, per_source):
         # A minor release should not displace a stronger second story from another outlet.
         return (pair[1].get("low_priority", False), -entry["ranking_score"], entry["source_round"])
 
+    for rank, (_, item) in enumerate(sorted(groups, key=lambda pair: -pair[1]["score"]), 1):
+        entries[item["url"]]["raw_rank"] = rank
     groups.sort(key=priority)
     # Protect a small number of security leads even on crowded release days.
     # Keep comparable events in reader-value order inside each allocation.
@@ -361,6 +392,8 @@ def shortlist(items, headlines, limit, per_source):
     protected = {item["url"]: index for index, item in enumerate(protected_items)}
     groups.sort(key=lambda pair: protected.get(pair[1]["url"], len(protected)))
     for index, (_, item) in enumerate(groups):
+        if item["url"] in protected:
+            entries[item["url"]]["priority_slot"] = "security" if item.get("discovery") == "security" else "benchmark"
         entries[item["url"]].update(rank=index + 1,
                                     decision="shortlisted" if index < limit else "shortlist limit")
     return [item for _, item in groups[:limit]], log

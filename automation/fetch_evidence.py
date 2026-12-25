@@ -182,7 +182,7 @@ def fetch_page(item: dict) -> dict:
 
 
 def prefetch(candidates: list[dict], manual_checks: list[dict], checkpoint=None, *,
-             references=(), backfill=False, benchmark_references=()) -> list[dict]:
+             references=(), backfill=False, benchmark_references=(), trace=None) -> list[dict]:
     # Use the same modest publisher penalty as discovery for accessible pages.
     references = list(references)
     with open_cache() as cache:
@@ -192,6 +192,7 @@ def prefetch(candidates: list[dict], manual_checks: list[dict], checkpoint=None,
         for item in benchmark_references:
             pages.setdefault(item["url"], item)
         saved = {url: cache.lookup(item) for url, item in pages.items()} if cache else {}
+        slots_by_url = {}
         rounds = {}
         ranked = []
         for item in candidates:
@@ -207,6 +208,8 @@ def prefetch(candidates: list[dict], manual_checks: list[dict], checkpoint=None,
             rank = rounds.get(group, 0)
             rounds[group] = rank + 1
             priority = ranking_score(item.get("score", 0), rank)
+            if trace is not None:
+                trace[item["url"]] = dict(priority=priority, cooldown=paused, unreliable=unreliable, proxy=proxy)
             ranked.append(((paused, unreliable, proxy, item.get("low_priority", False), -priority, rank,
                             item.get("role") != "primary"), item))
         ranked.sort(key=lambda pair: pair[0])
@@ -221,6 +224,7 @@ def prefetch(candidates: list[dict], manual_checks: list[dict], checkpoint=None,
                 if (not paused and not unreliable and not proxy and domain not in used_hosts
                         and role in (item.get("roles") or [item.get("role")])):
                     reserved.append(item)
+                    slots_by_url[item["url"]] = role
                     used_hosts.add(domain)
                     break
         # Include security advisories from labs even when their landing page is mandatory.
@@ -236,6 +240,7 @@ def prefetch(candidates: list[dict], manual_checks: list[dict], checkpoint=None,
                 reserved.append(item)
                 used_hosts.add(domain)
                 security_hosts.add(domain)
+                slots_by_url[item["url"]] = "security"
         # Prioritise transferable discoveries. Return unused slots to ordinary ranking.
         # Stay within the existing page budget and preserve lesson references.
         for discovery, threshold in DISCOVERY_MINIMUM.items():
@@ -247,6 +252,7 @@ def prefetch(candidates: list[dict], manual_checks: list[dict], checkpoint=None,
                 if (item.get("discovery") == discovery and item.get("score", 0) >= threshold
                         and not (paused or unreliable or proxy or low)):
                     reserved.append(item)
+                    slots_by_url[item["url"]] = discovery
                     break
         # Matching model references and new reports share one allocation.
         def available_benchmark(item):
@@ -261,6 +267,7 @@ def prefetch(candidates: list[dict], manual_checks: list[dict], checkpoint=None,
                 break
             if available_benchmark(item) and item["url"] not in {p["url"] for p in reserved}:
                 reserved.append(pages[item["url"]])
+                slots_by_url[item["url"]] = "benchmark"
                 slots -= 1
         selected, urls = [], set()
         for item in manual + reserved + references + [item for _, item in ranked]:
@@ -273,6 +280,9 @@ def prefetch(candidates: list[dict], manual_checks: list[dict], checkpoint=None,
         def batch(pool, items, *, refresh=False):
             futures = {}
             for index, item in enumerate(items, len(results)):
+                if trace is not None and item["url"] in trace:
+                    slot = "backfill" if refresh else slots_by_url.get(item["url"], "ranking")
+                    trace[item["url"]].update(position=index + 1, slot=slot)
                 hit = saved.get(item["url"])
                 if cache and (refresh or item["url"] not in saved):
                     hit = cache.lookup(item)

@@ -168,9 +168,17 @@ Check the preceding 14 calendar days of daily audits. Compare individual
 headlines in both languages, original feed titles and normalized source links.
 A new article date or a rewritten headline alone gives no novelty credit.
 Keep possible follow-ups for verification. Show the new dated fact up front.
-Record discovery decisions locally in `selection.json` and editorial
-rejections with reasons in the research dossier. Keep the selection summary
-in the local `selection-review.json` file.
+Retain the normalized ranking inputs in `feed-items.json` and trace every
+discovery decision in `selection.json`. Give each submitted candidate exactly
+one decision in the research response. Link `selected` to a unique research
+story ID, including when a stronger source replaces the feed URL. Use
+`low_relevance`, `too_specialized`, `low_novelty`, `already_covered`,
+`insufficient_evidence`, `unverified_date`, `duplicate` or `better_alternative`
+for other candidates. Include a concrete German reason for every rejection
+with at least 70 raw points. This threshold only determines reporting detail.
+Keep material near misses in the dossier. Keep candidate decisions and
+source statistics local in `selection-review.json` and `selection.md`.
+Distinguish a budget exclusion, an editorial rejection and a later omission.
 
 Also evaluate whether a story materially changes architecture, developer workflow, deployment options, unit economics, security posture, market structure, regulation or strategic control of the AI stack. A model/version launch with no meaningful change should normally not receive prominent coverage.
 
