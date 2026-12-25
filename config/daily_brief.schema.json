@@ -104,6 +104,15 @@
           "items": {
             "$ref": "#/$defs/source"
           }
+        },
+        "security_type": {
+          "enum": [
+            "vulnerability",
+            "attack",
+            "leak",
+            "defense",
+            "lab"
+          ]
         }
       },
       "additionalProperties": false
@@ -124,7 +133,7 @@
     "sections": {
       "type": "array",
       "minItems": 1,
-      "maxItems": 6,
+      "maxItems": 7,
       "items": {
         "type": "object",
         "required": [
@@ -136,6 +145,7 @@
           "kind": {
             "enum": [
               "news",
+              "security",
               "tools",
               "engineering",
               "research",
@@ -149,6 +159,38 @@
             "maxItems": 5,
             "items": {
               "$ref": "#/$defs/story"
+            }
+          }
+        },
+        "if": {
+          "properties": {
+            "kind": {
+              "const": "security"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "stories": {
+              "maxItems": 4,
+              "items": {
+                "required": [
+                  "security_type"
+                ]
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "stories": {
+              "items": {
+                "not": {
+                  "required": [
+                    "security_type"
+                  ]
+                }
+              }
             }
           }
         }

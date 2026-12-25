@@ -5,19 +5,19 @@ version: 1
 roles:
   discovery:
     purpose: "High-recall detection of new developments; never sufficient alone for material claims."
-    sources: ["The Rundown AI", "Product Hunt", "GitHub Trending", "Ben's Bites News", "Ben's Bites", "AI Weekly", "TLDR AI", "THE DECODER DE", "THE DECODER EN", "Google News DE/CH AI", "Hacker News AI 100+ points"]
+    sources: ["AI Incident Database", "The Rundown AI", "Product Hunt", "GitHub Trending", "Ben's Bites News", "Ben's Bites", "AI Weekly", "TLDR AI", "THE DECODER DE", "THE DECODER EN", "Google News DE/CH AI", "Hacker News AI 100+ points"]
 
   primary:
     purpose: "Authoritative original evidence for releases, technical claims, policy and project facts."
-    sources: ["Codex Releases", "Claude Code Releases", "Gemini CLI Releases", "Ollama Releases", "Open WebUI Releases", "llama.cpp Releases", "Docker AI", "OpenAI", "Anthropic", "Google DeepMind", "Google AI", "Google Research Blog", "Meta AI", "Meta AI Research", "Meta Engineering", "Microsoft AI", "Microsoft Research", "AWS Machine Learning", "AWS Machine Learning Blog", "NVIDIA AI", "NVIDIA Blog", "NVIDIA Developer Blog", "Hugging Face", "Mistral AI", "DeepSeek", "World Labs", "GitHub Blog AI and ML", "PyTorch Blog", "Ollama Blog", "European Commission Digital Strategy", "UK AI Security Institute"]
+    sources: ["Microsoft Security", "GitHub Security", "AWS Security Bulletins", "UK NCSC", "OWASP GenAI", "Codex Releases", "Claude Code Releases", "Gemini CLI Releases", "Ollama Releases", "Open WebUI Releases", "llama.cpp Releases", "Docker AI", "OpenAI", "Anthropic", "Google DeepMind", "Google AI", "Google Research Blog", "Meta AI", "Meta AI Research", "Meta Engineering", "Microsoft AI", "Microsoft Research", "AWS Machine Learning", "AWS Machine Learning Blog", "NVIDIA AI", "NVIDIA Blog", "NVIDIA Developer Blog", "Hugging Face", "Mistral AI", "DeepSeek", "World Labs", "GitHub Blog AI and ML", "PyTorch Blog", "Ollama Blog", "European Commission Digital Strategy", "UK AI Security Institute"]
 
   journalism:
     purpose: "Independent reporting, deal/regulatory context, contested-claim triangulation and market facts."
-    sources: ["Reuters AI", "Financial Times AI", "TechCrunch AI", "Ars Technica AI", "MIT Technology Review AI", "IEEE Spectrum AI", "404 Media", "Platformer", "Wired AI", "The Verge AI", "CNBC Technology", "BBC Technology", "NYT Technology", "The Guardian AI", "heise online"]
+    sources: ["BleepingComputer", "SecurityWeek", "The Hacker News", "Reuters AI", "Financial Times AI", "TechCrunch AI", "Ars Technica AI", "MIT Technology Review AI", "IEEE Spectrum AI", "404 Media", "Platformer", "Wired AI", "The Verge AI", "CNBC Technology", "BBC Technology", "NYT Technology", "The Guardian AI", "heise online"]
 
   engineering:
     purpose: "Deep technical interpretation, architecture, implementation detail and production lessons."
-    sources: ["Simon Willison", "Latent Space", "Ahead of AI", "Lil'Log", "Andrej Karpathy", "SemiAnalysis", "Interconnects", "NVIDIA Developer Blog", "Hugging Face", "PyTorch Blog", "GitHub Blog AI and ML", "AWS Machine Learning Blog", "Ollama Blog"]
+    sources: ["Wiz Research", "Trail of Bits", "Simon Willison", "Latent Space", "Ahead of AI", "Lil'Log", "Andrej Karpathy", "SemiAnalysis", "Interconnects", "NVIDIA Developer Blog", "Hugging Face", "PyTorch Blog", "GitHub Blog AI and ML", "AWS Machine Learning Blog", "Ollama Blog"]
 
   research:
     purpose: "Forward-looking research discovery; papers must be checked at the original paper/repository."
@@ -38,6 +38,10 @@ roles:
   community_signal:
     purpose: "Weak signals, real-world experience and adoption friction; verify material claims elsewhere."
     sources: ["r/LocalLLaMA", "Hacker News AI 100+ points", "LessWrong"]
+
+  security:
+    purpose: "Daily incident and remediation coverage. Require a material AI connection."
+    sources: ["Microsoft Security", "GitHub Security", "AWS Security Bulletins", "UK NCSC", "OWASP GenAI", "Wiz Research", "Trail of Bits", "BleepingComputer", "SecurityWeek", "The Hacker News", "AI Incident Database"]
 
   regional:
     purpose: "German/Swiss/EU discovery and regional context."

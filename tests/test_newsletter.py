@@ -142,14 +142,16 @@ class CurationTests(unittest.TestCase):
 
 
 class NewsletterTests(unittest.TestCase):
-    def test_twelve_items_in_six_sections_and_global_visual_numbering(self):
+    def test_twelve_items_in_seven_sections_and_global_visual_numbering(self):
         doc = brief()
         template = doc["sections"][0]["stories"][0]
         doc["sections"] = []
-        for kind, count in zip(newsletter.SECTIONS, (3, 2, 2, 1, 1, 3)):
+        for kind, count in zip(newsletter.SECTIONS, (2, 2, 2, 1, 1, 1, 3)):
             stories = []
             for i in range(count):
                 story = copy.deepcopy(template)
+                if kind == "security":
+                    story["security_type"] = ("attack", "defense")[i]
                 for lang in ("de", "en"):
                     story["title"][lang] = f"{kind} {i} {lang}"
                     story["body"][lang][0] += f" {kind} {i}"

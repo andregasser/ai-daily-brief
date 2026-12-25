@@ -13,8 +13,10 @@ from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 try:
+    from .curation import security_event
     from .evidence_cache import host, open_cache
 except ImportError:
+    from curation import security_event
     from evidence_cache import host, open_cache
 
 MAX_PAGE_BYTES = 3_000_000
@@ -29,14 +31,23 @@ PASSAGE_MARKERS = (
 )
 
 
-def article_excerpt(text: str) -> str:
+SECURITY_PASSAGES = (
+    r"affected versions?|fixed in|security (?:update|patch)|mitigation|workaround|remediation|"
+    r"betroffene Version|Sicherheitsupdate|Schutzmassnahmen",
+    r"actively exploited|in the wild|no evidence|confirmed incident|data exposed|"
+    r"keine Hinweise|aktiv ausgenutzt",
+)
+
+
+def article_excerpt(text: str, *, security=False) -> str:
     """Keep the lead and up to two later passages, in order, with explicit gaps."""
     if len(text) <= EXCERPT_CHARS:
         return text
     gap = " […] "
     width = 950
     starts = []
-    for pattern in PASSAGE_MARKERS:
+    markers = SECURITY_PASSAGES + PASSAGE_MARKERS if security else PASSAGE_MARKERS
+    for pattern in markers:
         for match in re.compile(pattern, re.IGNORECASE).finditer(text, 3100):
             start = min(len(text) - width, max(3100, match.start() - 440))
             if all(abs(start - old) >= width for old in starts):
@@ -135,7 +146,8 @@ def fetch_page(item: dict) -> dict:
             if len(text) < 150:
                 raise ValueError("No useful source text")
             result.update(status="ok", fetched_at=datetime.now(timezone.utc).isoformat(),
-                          final_url=response.url, text=article_excerpt(text), truncated=len(text) > EXCERPT_CHARS)
+                          final_url=response.url, text=article_excerpt(text, security=item.get("discovery") == "security"),
+                          truncated=len(text) > EXCERPT_CHARS)
     except HTTPError as exc:
         result["error"] = f"HTTP {exc.code}"
         exc.close()
@@ -188,6 +200,19 @@ def prefetch(candidates: list[dict], manual_checks: list[dict], checkpoint=None,
                     reserved.append(item)
                     used_hosts.add(domain)
                     break
+        # Include security advisories from labs even when their landing page is mandatory.
+        # Count security journalism already selected. Never evict lesson references.
+        security_hosts = {host(x["url"]) for x in reserved if x.get("discovery") == "security"}
+        security_leads = [pair for pair in ranked if pair[1].get("discovery") == "security"]
+        security_leads.sort(key=lambda pair: security_event(pair[1]), reverse=True)
+        for (paused, unreliable, proxy, *_), item in security_leads:
+            if len(security_hosts) >= 4 or available <= len(references) + len(reserved):
+                break
+            domain = host(item["url"])
+            if not (paused or unreliable or proxy) and domain not in security_hosts:
+                reserved.append(item)
+                used_hosts.add(domain)
+                security_hosts.add(domain)
         # Look across all publishers for a usable tool and first-hand engineering.
         # Stay within the existing page budget and preserve lesson references.
         for discovery in ("tool", "field report", "workflow"):

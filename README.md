@@ -56,13 +56,20 @@ Every run can combine several explicit passes:
 ## Editorial standards
 
 Daily editions open with three short topics in the title. Each development
-appears once, with its title linked to the best verified source. The six
-optional sections cover releases, tools and open source, engineering,
+appears once, with its title linked to the best verified source. The seven
+optional sections cover releases, AI Security, tools and open source, engineering,
 accessible research, interesting reads and quick links. Select 4–16 verified
 events by reader value without a target count. Lead with a consequence that
 changes a familiar task or a result worth sharing. Use a title of at most
 16 words and one paragraph, usually 35–65 words, at most 90. Quick links
 have up to 30 words. Keep concrete examples, attribution and limitations together.
+
+**AI Security** appears after News & Releases, or first if that section is
+absent. It contains up to four verified developments. Each item identifies
+a vulnerability, observed attack, data leak, mitigation or lab finding and
+explains who is affected and what they can do. Both languages use the same
+classification and advisory identifiers. Omit any quiet section entirely.
+
 An optional “Try it today” exercise follows the news when primary documentation
 supports a specific check. It covers access, one reversible step and an observable
 result in up to 80 words. Each edition also teaches a standalone practical
@@ -145,7 +152,7 @@ The last command uses live feeds and Codex quota. It creates an isolated copy of
 
 Each phase runs in a fresh, read-only [codex exec](https://learn.chatgpt.com/docs/non-interactive-mode) session. The CLI selects its default OpenAI model. Only research and independent review enable live search. Research shortlists events from supplied material and skips search when excerpts suffice. It may batch material evidence gaps into one web call. Independent review checks the entire draft against supplied excerpts first. It skips search when those suffice and may batch unresolved material gaps or conflicts into one separate web call. Unsupported material claims still block approval. Both rechecks run with search disabled. These limits are prompt guidance. Check the actual counts in each stage’s `web_searches` metric. Python retrieves newly cited pages and rejects unavailable evidence. A schema repair or an editorial repair uses the first repair slot. The editorial budget is 30 minutes. Missing ChatGPT authentication, CLI errors, malformed output and failed checks stop publication.
 
-The daily runner shares a SQLite cache across preparation, research and review. Article downloads are limited to 3,000,000 bytes and excerpts to 5,000 characters. Successful excerpts are reused by URL until local midnight. RSS feeds are fetched afresh. After a 403 the URL pauses for 30 minutes. A 429 pauses new requests to the host for 30 minutes. Two failures or one rate limit within six hours flag a host for lower retrieval priority and alert the research and review prompts. Successful retrieval clears earlier failures for that URL. Mandatory checks keep priority. Up to a quarter of remaining feed slots (maximum three) prioritize independent journalism and counterevidence from distinct accessible hosts. Up to three further slots prioritise a tool, a first-hand engineering report and a workflow from distinct hosts. Remaining slots follow source rounds, scores and availability. Long pages retain their opening and up to two passages about methods, limitations or results. A […] marks gaps within the same 5,000-character limit.
+The daily runner shares a SQLite cache across preparation, research and review. Article downloads are limited to 3,000,000 bytes and excerpts to 5,000 characters. Successful excerpts are reused by URL until local midnight. RSS feeds are fetched afresh. After a 403 the URL pauses for 30 minutes. A 429 pauses new requests to the host for 30 minutes. Two failures or one rate limit within six hours flag a host for lower retrieval priority and alert the research and review prompts. Successful retrieval clears earlier failures for that URL. Mandatory checks keep priority. Up to a quarter of remaining feed slots (maximum three) prioritize independent journalism and counterevidence from distinct accessible hosts. Up to six of the 50 candidates and four distinct hosts within the 36 initial page requests are prioritised for AI security, counting security reporting already selected. Unused capacity returns to other topics. Up to three further slots prioritise a tool, a first-hand engineering report and a workflow from distinct hosts. Remaining slots follow source rounds, scores and availability. Long pages retain their opening and up to two passages about methods, limitations, results or security fixes and exposure. A […] marks gaps within the same 5,000-character limit.
 
 When unavailable citations affect only one or two stories and each retains retrieved evidence, `research_revision` receives those stories and their remaining excerpts. Python accepts only replacements with the same IDs, categories and fields, sourced facts and citations drawn from each story’s remaining URLs. It preserves the other stories and appends new coverage gaps. Broader failures, incomplete mappings or loss of a story’s sole source use the full dossier from the start. The console explains why a full revision was selected. Both paths share one offline revision attempt. An invalid response stops generation.
 
@@ -154,7 +161,8 @@ translated titles, original feed titles when matched, cited URLs, entities,
 detected version strings and a short excerpt. The selector consults the
 previous 14 calendar days, using headlines and claim support for older
 formats. It excludes older or undated matches and lowers the priority of
-possible updates. Only matching history goes into the dossier for checking
+possible updates. Security follow-ups keep their priority so a new patch or
+confirmed incident can be checked against the original report. Only matching history goes into the dossier for checking
 the new development. The independent review checks that follow-ups explain
 the difference. No additional Codex calls are required.
 

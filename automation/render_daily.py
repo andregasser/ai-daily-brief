@@ -103,10 +103,14 @@ def paragraphs(values: Any) -> str:
 
 
 def story_html(story: dict[str, Any], lang: str) -> str:
+    body = paragraphs(story["body"][lang])
+    if category := story.get("security_type"):
+        label = newsletter.SECURITY_LABELS[category][lang]
+        body = f'    <p><strong data-security-type="{category}">{label}</strong> · {esc(story["body"][lang][0])}</p>'
     return "\n".join([
         '  <article class="story">',
         f'    <h3><a href="{esc(story["sources"][0]["url"])}">{esc(loc(story["title"], lang, "story.title"))}</a></h3>',
-        paragraphs(story["body"][lang]),
+        body,
         *(render_visuals.figure(v, lang) for v in story.get("_visuals", [])),
         "    " + source_links(story["sources"], lang, story["evidence"]),
         "  </article>",
@@ -115,10 +119,11 @@ def story_html(story: dict[str, Any], lang: str) -> str:
 
 def news_section(kind: str, stories: list, lang: str, start: int) -> str:
     marker = ' data-edition="newsletter"' if start == 1 else ""
+    anchor = ' id="ai-security"' if kind == "security" else ""
     icon, label = newsletter.SECTIONS[kind][1 if lang == "de" else 2].split(" ", 1)
     return "\n".join([
         f'<section class="chapter news-{kind}"{marker}>',
-        f'  <h2><span class="editorial-icon" aria-hidden="true">{icon}</span>{esc(label)}</h2>',
+        f'  <h2{anchor}><span class="editorial-icon" aria-hidden="true">{icon}</span>{esc(label)}</h2>',
         *(f'  <div id="story-{index}" class="news-item">\n{story_html(story, lang)}\n  </div>'
           for index, story in enumerate(stories, start)),
         "</section>",

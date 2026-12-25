@@ -35,6 +35,11 @@ watches:
     queries: ["agent memory", "context engineering", "long term memory agents", "context compression", "retrieval agents", "memory benchmark"]
     signals: [memory_architecture, context_cost, retrieval_quality, provenance, invalidation]
 
+  - id: ai-security
+    title: AI security, vulnerabilities, real attacks, data leaks and verified fixes
+    queries: ["AI incident disclosure", "AI security advisory", "AI data exposure", "AI supply chain security"]
+    signals: [affected_versions, active_abuse, breach, remediation, vendor_update]
+
   - id: agent-security
     title: Agent security, sandboxing & prompt injection
     queries: ["agent security", "prompt injection", "sandbox escape AI agent", "agent permissions", "AI agent cyber", "tool security LLM"]

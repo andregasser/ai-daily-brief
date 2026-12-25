@@ -11,11 +11,13 @@ run broad searches without a limit, update the repository or run tests itself.
 
 - Python scores feed entries before limiting discovery to 50 candidates.
   Check up to 36 pages initially, including mandatory checks, up to three
-  independent or contrarian sources, up to three practical discoveries and the
-  lesson references. Replace failed articles with up to six further requests,
+  independent or contrarian sources, up to four security sources, up to three
+  practical discoveries and the lesson references. Protect up to six AI
+  security leads within the 50 candidates. Return unused capacity to other
+  topics. Replace failed articles with up to six further requests,
   preferring alternate coverage before the next ranked event. Long excerpts
   combine the opening with up to two relevant passages
-  on methods, exclusions or results within 5,000 characters. The marker
+  on methods, exclusions, results, exposure or fixes within 5,000 characters. The marker
   `[…]` separates passages. Record failures, truncation and missing context.
   The discovery window starts at the previous edition, with a two-day fallback.
 - Codex reviews up to 50 candidates, the compact continuity packet and
@@ -178,8 +180,18 @@ Every edition is built from one canonical research set and then rendered in Germ
 - Use 4–16 verified stories including quick links with no target count.
   Six strong items can make a complete quiet edition. Stop when reader value
   runs out. Below four, retain the last edition. Keep this order and use
-  only worthwhile sections. Ceilings are five news items, four tools, three
+  only worthwhile sections. Omit empty sections without a placeholder.
+  Ceilings are five news items, four AI Security items, four tools, three
   engineering reports, two research findings, two reads and five quick links.
+- Review security leads daily across all feeds. Include only material changes
+  affecting AI systems or involving documented AI misuse. Report each event
+  once in AI Security, in order of urgency and impact. Label the main finding
+  as a vulnerability, observed attack, data leak, mitigation or lab finding.
+  Distinguish potential exposure, actual access and confirmed theft. Give
+  affected versions, known exploitation status and documented remedies when
+  available. Cite original advisories or incident reports and check disputed
+  claims independently. Use incident databases for discovery. Never include
+  secrets, personal data, attack instructions or links to stolen material.
 - Link each title (up to 16 words) to the best verified original publication.
   Open with the consequence for an everyday task. Write one self-contained
   paragraph, usually 35–65 words with a hard limit of 90 words.

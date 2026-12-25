@@ -77,6 +77,35 @@ CORPORATE = re.compile(r"\b(new research team|new (?:ceo|cto)|appoints|joins the
                        r"neues forschungsteam|personalie|ernennt)\b")
 
 
+# Feed hints only. "Agent", code review or security alone occur in unrelated IT stories.
+SECURITY_AI = re.compile(
+    r"\b(ai|ki|artificial intelligence|künstliche\w* intelligenz|llms?|language models?|sprachmodell\w*|"
+    r"gpt\w*|chatgpt|openai|anthropic|claude|codex|gemini|copilot|deepseek|ollama|llama|vllm|mistral|"
+    r"hugging face|langchain|open webui|cursor (?:ide|editor)|model context protocol|mcp|coding agents?|bedrock agentcore|"
+    r"ki.assistent\w*|ki.agent\w*|chatbots?|machine learning|deepfakes?|prompt.injection\w*|model poisoning|jailbreaks?)\b")
+SECURITY_EVENT = re.compile(
+    r"\b(cve-\d{4}-\d+|ghsa-[\w-]+|vulnerabilit\w*|flaws?|zero.day|security (?:advisor(?:y|ies)|fix\w*|patch\w*|updates?)|"
+    r"exploit\w*|malicious|malware|(?:cyber)?attacks?|attackers?|rce|remote code execution|backdoors?|breach\w*|hack(?:s|ed|ers?|ing)?|compromis\w*|"
+    r"leak\w*|expos(?:e[ds]?|ure)|exfiltrat\w*|stolen|phishing|ransomware|unauthori[sz]ed|"
+    r"prompt.injection\w*|poisoning|jailbreaks?|sandbox escape|guardrails?|mitigat\w*|hardening|"
+    r"gegenmassnahmen|schutzmassnahmen|absicher\w*|sicherheits(?:lücke|update|vorfall|warnung)\w*|"
+    r"schwachstell\w*|(?:cyber)?angriff\w*|angreifer\w*|daten(?:leck|abfluss|panne)\w*|gehackt|gestohlen|"
+    r"kompromittiert\w*|ausgenutzt|schadsoftware|schadcode|unbefugt\w*)\b")
+SECURITY_GUIDANCE = re.compile(
+    r"\b(ai security|ki.sicherheit|security (?:of|for) (?:ai|llm)|securing|safeguard\w*|"
+    r"protecting|defending|defen[cs]es?|protection|bedrohung\w*|schutz vor)\b")
+
+
+def security_signal(text):
+    return bool(SECURITY_AI.search(text) and (SECURITY_EVENT.search(text) or SECURITY_GUIDANCE.search(text)))
+
+
+def security_event(item):
+    """Prioritise concrete incident and patch leads over general guides for verification."""
+    return item.get("discovery") == "security" and bool(SECURITY_EVENT.search(
+        (item.get("title", "") + " " + item.get("summary", "")).casefold()))
+
+
 def signals(item):
     title = item["title"].casefold()
     summary = item.get("summary", "").casefold()
@@ -84,6 +113,8 @@ def signals(item):
     if release:
         summary = re.split(r"website:|assisted-by:|attestations:|signed-off-by:", summary)[0]
     text = title + " " + summary
+    if security_signal(text):
+        return "security"
     if not MATERIAL.search(text):
         if release and (len(summary.strip()) < 50 or MINOR.search(text)):
             return "maintenance"
@@ -112,7 +143,7 @@ def score(item, previous=(), *, signal=None, covered=False):
         signal = signals(item)
     routine = signal in {"maintenance", "announcement"}
     practical = signal in {"field report", "workflow", "tool"}
-    topical = practical or "/releases/tag/" in item["url"] or AI.search(title)
+    topical = signal == "security" or practical or "/releases/tag/" in item["url"] or AI.search(title)
     relevant = topical or AI.search(text)
     useful = practical or PRACTICE.search(text)
     proxy = host(item["url"]) == "news.google.com"
@@ -124,7 +155,7 @@ def score(item, previous=(), *, signal=None, covered=False):
                    else 20 if item.get("published_at") else 10,
         "practical": 0 if routine else 20 if practical else 10 if useful and relevant else 0,
         "surprise": 15 if SURPRISE.search(title) else 0,
-        "impact": 10 if IMPACT.search(title) else 5 if IMPACT.search(text) else 0,
+        "impact": 10 if signal == "security" or IMPACT.search(title) else 5 if IMPACT.search(text) else 0,
         "quality": 0 if proxy else {1: 10, 2: 7, 3: 4}.get(item.get("tier"), 2),
     }
 
@@ -140,7 +171,8 @@ def story_record(kind, story, claims, candidates):
     names = " ".join([*story["title"].values(), *originals, *entities])
     versions = set(re.findall(r"\bv?\d+(?:\.\d+){1,3}\b(?!%)", names))
     versions.update(re.findall(r"\b(?:v\d+\.\d+|\d+\.\d+\.\d+)(?:\.\d+)*\b", text))
-    return dict(kind=kind, title=story["title"], url=urls[0], urls=urls, original_titles=originals,
+    labels = {"security_type": story["security_type"]} if kind == "security" else {}
+    return dict(**labels, kind=kind, title=story["title"], url=urls[0], urls=urls, original_titles=originals,
                 entities=entities, versions=sorted(versions), summary=text[:240])
 
 
@@ -187,6 +219,9 @@ def shortlist(items, headlines, limit, per_source):
         entry = dict(url=item["url"], title=item["title"], source=item["source"],
                      signal=signal, points=points, score=sum(points.values()))
         log.append(entry)
+        if "security" in item.get("roles", []) and signal != "security":
+            entry["decision"] = "no clear AI security connection"
+            continue
         if prior:
             entry["previous"] = prior
             # A new timestamp may indicate a substantive edit to a rolling page.
@@ -194,12 +229,17 @@ def shortlist(items, headlines, limit, per_source):
                 entry["decision"] = "already covered"
                 continue
             item = dict(item, previous=prior)
-        if signal in {"tool", "workflow", "field report"} and not prior:
+        if signal == "security":
+            # A patch or confirmed incident can follow an earlier warning at the same URL.
+            item = dict(item, discovery="security")
+        elif signal in {"tool", "workflow", "field report"} and not prior:
             item = dict(item, discovery=signal)
-        if prior or signal in {"maintenance", "announcement"}:
+        if (prior and signal != "security") or signal in {"maintenance", "announcement"}:
             item = dict(item, low_priority=True)
         ranked.append((entry, item))
-    ranked.sort(key=lambda pair: (not pair[1].get("low_priority"), pair[0]["score"],
+    # Apply this before the per-publisher cap, then restore ordinary scoring
+    # for leads outside the protected allocation.
+    ranked.sort(key=lambda pair: (security_event(pair[1]), not pair[1].get("low_priority"), pair[0]["score"],
                                   pair[1].get("published_at") or ""), reverse=True)
     counts, groups, seen = Counter(), [], set()
     for entry, item in ranked:
@@ -238,9 +278,15 @@ def shortlist(items, headlines, limit, per_source):
     def priority(pair):
         entry = entries[pair[1]["url"]]
         # A minor release should not displace a stronger second story from another outlet.
-        return (pair[1].get("low_priority", False), entry["source_round"])
+        return (pair[1].get("low_priority", False), entry["source_round"], -entry["score"])
 
     groups.sort(key=priority)
+    # Protect a small number of security leads even on crowded release days.
+    # Sorting is stable so publishers still rotate within this allocation.
+    leads = [item for _, item in groups if item.get("discovery") == "security"]
+    leads.sort(key=security_event, reverse=True)
+    protected = {item["url"]: index for index, item in enumerate(leads[:6])}
+    groups.sort(key=lambda pair: protected.get(pair[1]["url"], len(protected)))
     for index, (_, item) in enumerate(groups):
         entries[item["url"]]["decision"] = "shortlisted" if index < limit else "shortlist limit"
     return [item for _, item in groups[:limit]], log

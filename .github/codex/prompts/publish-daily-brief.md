@@ -34,6 +34,7 @@ Let quality determine length. Four to sixteen items including quick links is the
 allowed range. Six excellent items are enough. Omit weak material. Use the
 following order and ceilings, skipping any section without a strong story.
 - news (up to 5) launches, changes, decisions and real-world consequences
+- security (up to 4) AI Security, ordered by impact on readers and urgency
 - tools (up to 4) useful products, open source, local models or self-hosted apps
 - engineering (up to 3) a workflow, production experience or automation
 - research (up to 2) one understandable result with scope and a practical example
@@ -61,6 +62,28 @@ Never repeat a whole statistic or takeaway in prose and a caption.
 When a tool is available, explain what a reader could try and what to expect.
 Prefer specific inputs, numbers, limits or surprises over abstract significance.
 No hype, generic takeaways, question labels, obligatory tests or repeated teasers.
+
+## AI Security
+
+Give each verified AI security development one home in security, even if it
+also concerns a release or a research paper. Include security only when there
+is worthwhile news. Omit any quiet section without a placeholder.
+Set security_type on each security story only. Python displays its label.
+- vulnerability for a documented flaw, including a risk of disclosure
+- attack for documented real-world attacks, distinguishing attempts from success
+- leak for a verified data exposure, stating whether access or theft is known
+- defense for a material protective measure or a newly available fix
+- lab for a controlled demonstration with no established real-world incident
+
+Explain who is affected and what the consequence is. In the same short
+paragraph give the affected versions or configuration if known, the state
+of exploitation and a documented remedy if available. Attribute claims,
+flag important gaps and distinguish disclosure from incident dates. Link
+a claim in the audit to the story source. Cite original maintainer guidance
+for fixes. Include a CVE or GHSA only if useful and present verbatim in a
+cited excerpt in both editions. Never infer a breach from a flaw. Avoid
+unsupported alarm, attack instructions, secrets and links to leaked data.
+Keep the exercise separate from incident response.
 
 ## Optional hands-on check
 

@@ -1,9 +1,11 @@
 """Common rules for the bilingual newsletter draft and its rendered fragments."""
+import re
 from urllib.parse import urlsplit
 
 # Reading order and upper limits. Sparse editions can omit any section.
 SECTIONS = {
     "news": (5, "🚀 News & Releases", "🚀 News & Releases"),
+    "security": (4, "🛡️ AI Security", "🛡️ AI Security"),
     "tools": (4, "🛠️ Tools & Open Source", "🛠️ Tools & Open Source"),
     "engineering": (3, "⚙️ Engineering & Praxis", "⚙️ Engineering in practice"),
     "research": (2, "🔬 Forschung verständlich erklärt", "🔬 Research explained"),
@@ -12,10 +14,38 @@ SECTIONS = {
 }
 
 
+SECURITY_LABELS = {
+    "vulnerability": {"de": "Schwachstelle", "en": "Vulnerability"},
+    "attack": {"de": "Beobachteter Angriff", "en": "Observed attack"},
+    "leak": {"de": "Datenleck", "en": "Data leak"},
+    "defense": {"de": "Schutzmassnahme", "en": "Mitigation"},
+    "lab": {"de": "Laborbefund", "en": "Lab finding"},
+}
+ADVISORY_ID = re.compile(r"\b(?:CVE-\d{4}-\d{4,}|GHSA-[a-z0-9]{4}(?:-[a-z0-9]{4}){2})\b", re.I)
+
+
+def advisory_ids(text):
+    return {identifier.upper() for identifier in ADVISORY_ID.findall(text)}
+
+
+def story_advisories(story, lang):
+    return advisory_ids(" ".join([story["title"][lang], *story["body"][lang]]))
+
+
+def validate_security(story, claims):
+    if story["security_type"] in {"attack", "leak"} and story["evidence"] == "early_signal":
+        raise ValueError("Preliminary evidence cannot establish a real attack or data leak")
+    links = {s["url"] for s in story["sources"]}
+    if not any(s["url"] in links for claim in claims for s in claim["support"]):
+        raise ValueError("AI Security needs claim-level support linked to the story")
+    if story_advisories(story, "de") != story_advisories(story, "en"):
+        raise ValueError("AI Security advisory identifiers must match in both languages")
+
+
 def check_order(counts):
     kinds = [kind for kind, _ in counts]
     if kinds != [kind for kind in SECTIONS if kind in kinds]:
-        raise ValueError("Use each section once in news, tools, engineering, research, reads, quick order")
+        raise ValueError("Use each section once in " + ", ".join(SECTIONS) + " order")
     for kind, count in counts:
         if not 1 <= count <= SECTIONS[kind][0]:
             raise ValueError(f"Expected 1–{SECTIONS[kind][0]} stories in {kind}")
@@ -76,6 +106,8 @@ def validate(brief):
                     issues.append(f"{path} repeats an entire {lang} paragraph")
                 paragraphs.add(text)
                 if lang == "de":
+                    if section["kind"] == "security":
+                        validate_security(story, brief["research_audit"]["claims"])
                     for source in story["sources"]:
                         url = urlsplit(source["url"])
                         if url.scheme not in {"http", "https"} or not url.hostname:

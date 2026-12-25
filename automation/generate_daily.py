@@ -226,7 +226,7 @@ def align_retrieved_sources(value, known_urls):
             align_retrieved_sources(child, known_urls)
 
 
-def validate_draft(brief, run_date, evidence_urls, lesson=None):
+def validate_draft(brief, run_date, evidence_urls, lesson=None, *, pages=None):
     schema = json.loads((ROOT / "config/daily_brief.schema.json").read_text())
     Draft202012Validator(schema, format_checker=FormatChecker()).validate(brief)
     concept_plan.validate(brief["concept"], concept_plan.library(ROOT), run_date, lesson)
@@ -238,6 +238,20 @@ def validate_draft(brief, run_date, evidence_urls, lesson=None):
     unknown = {url for url in all_source_urls(brief) if canonical_url(url) not in retrieved}
     if unknown:
         raise ValueError("Unretrieved citation URLs: " + ", ".join(sorted(unknown))[:600])
+    if pages is not None:
+        for story in stories:
+            if "security_type" not in story:
+                continue
+            ids = newsletter.story_advisories(story, "en")
+            if not ids:
+                continue
+            linked = {canonical_url(s["url"]) for s in story["sources"]}
+            for page in pages:
+                if page["status"] == "ok" and (canonical_url(page["url"]) in linked
+                        or canonical_url(page.get("final_url", page["url"])) in linked):
+                    ids -= newsletter.advisory_ids(page.get("text", ""))
+            if ids:
+                raise ValueError("Remove advisory IDs absent from cited excerpts: " + ", ".join(sorted(ids)))
     if not brief.get("research_audit", {}).get("claims"):
         raise ValueError("Missing claim-level evidence")
     targets = [v["target"] for v in brief["visuals"]]
@@ -294,7 +308,19 @@ of success or failure in production. Check availability and distinguish working 
 from plans. For a worthwhile hands-on check use builder_action to specify a prerequisite,
 one reversible action and an observable result grounded in cited primary documentation.
 Skip routine version bumps, hype, repeats, unrelated IT news and niche papers.
-Categories in reading order: news, tools, engineering, research, reads, quick. Never add filler.
+Reading order is news, security, tools, engineering, research, reads, quick.
+Omit any category with no material verified news. Never add filler or empty-day notices.
+Every day examine security leads across all feeds, even short patch releases. Prioritize
+observed attacks, exposed data, urgent advisories and effective mitigations affecting AI
+systems or involving documented material AI misuse. Cover significant AI-specific lab
+findings separately from observed abuse. Exclude generic cyber news with passing AI mentions.
+For category security verify incident vs disclosure date, affected products, versions,
+scope, exploitation status and available remedies from original advisories, incident
+statements or first-hand research. Seek corroboration for disputed claims. Use incident
+indexes only for discovery. A new fix, confirmed abuse or scope change merits a follow-up.
+Record unresolved high-impact leads and missing documentation in coverage_gaps.
+Keep security coverage defensive. Never retrieve leaked datasets or share secrets,
+personal data, attack instructions, payloads or links to stolen material.
 Use successfully retrieved excerpts first. recent_fetch_problems lists hosts with repeated local
 failures or rate limits. Avoid failed URLs. Prefer accessible original publications, official documents
 or equivalent primary evidence for the same event. Retain independent corroboration and contrary
@@ -371,6 +397,12 @@ Flag filler even on quiet days. Compare matches in dossier.previous_coverage aga
 current evidence. Require a dated material change explained to the reader for follow-ups.
 Check whether the title and first sentence convey the consequence, with essential numbers
 only. Flag numbers or conclusions repeated across prose, charts and captions without value.
+Check material security events appear once in security. Verify the security_type against
+the sources. A lab demonstration or advisory alone cannot establish a real attack.
+Distinguish exposure, access and confirmed theft. Verify AI involvement, dates, affected
+versions, identifiers and fixes. Require direct vendor or maintainer documentation for
+remediation advice. Flag unsupported urgency, sensitive details and actionable attack
+instructions. No evidence of exploitation does not establish that none occurred.
 If try_today exists, check the linked primary documentation for access, prerequisites,
 action and expected observation in both languages. It must add a practical check distinct
 from the lesson and news. If unsupported, request removal at $.draft.try_today.
@@ -656,9 +688,19 @@ def research_excerpts(evidence, research):
     pages = [page for page in evidence if page["url"] not in references]
     articles = sum(bool(p.get("text")) and p["url"] not in manual for p in pages)
     limit = min(5000, 90000 // max(articles, 1))
+    security = {c["url"] for c in research.get("candidates", []) if c.get("discovery") == "security"}
     result = []
     for page in pages:
         cap = 500 if page["url"] in manual else limit
+        # Retain later patch and exposure details within the same character budget.
+        if page["url"] in security and cap >= 2000 and len(page.get("text", "")) > cap:
+            gap = " […] "
+            text = page["text"]
+            # Two 950-character passages can survive even a full discovery day.
+            tail = min(1900, cap - 600) if gap in text else cap // 2
+            start = text[:cap - tail - len(gap)].rsplit(" ", 1)[0]
+            end = text[-tail:].split(" ", 1)[-1]
+            page = dict(page, text=start + gap + end, truncated=True)
         if len(page.get("text", "")) > cap:
             page = dict(page, text=page["text"][:cap], truncated=True)
         result.append(page)
@@ -775,13 +817,13 @@ Copy every source URL verbatim from the supplied dossier or evidence."""
     # can authorize a second, strictly targeted repair.
     repaired = False
     try:
-        validate_draft(brief, run_date, known_urls, lesson)
+        validate_draft(brief, run_date, known_urls, lesson, pages=evidence)
     except (ValueError, ValidationError) as exc:
         # jsonschema ValidationError includes the full instance in str(); give only its message.
         issue = (f"{exc.json_path}: {exc.message}" if isinstance(exc, ValidationError) else str(exc))[:1200]
         write(output / "validation-issues.json", [issue])
         brief = repair_draft(client, instructions, draft_inputs, brief, [issue])
-        validate_draft(brief, run_date, known_urls, lesson)
+        validate_draft(brief, run_date, known_urls, lesson, pages=evidence)
         repaired = True
     # Review the metadata that will actually be published. Do not replace the
     # reviewed continuity observations with unreviewed dossier text afterwards.
@@ -822,7 +864,7 @@ Copy every source URL verbatim from the supplied dossier or evidence."""
         brief["research_audit"]["initial_review_source_checks"] = checks
         brief["research_audit"]["retrieval"] = [
             {k: v for k, v in page.items() if k != "text"} for page in evidence]
-        validate_draft(brief, run_date, known_urls, lesson)
+        validate_draft(brief, run_date, known_urls, lesson, pages=evidence)
         recheck = REVIEW_BASE + """\nRE-REVIEW: No new retrieval. Use draft.research_audit.initial_review_source_checks
 for supplementary evidence provided to the writer during repair. These may include checks of supplied
 excerpts as well as independent retrieval. Only successful retrieval records allow citations.
@@ -850,7 +892,7 @@ remaining or newly discovered material issue and its exact paths. Never approve 
             if corrected == brief:
                 raise ValueError("Second repair left the draft unchanged")
             brief = corrected
-            validate_draft(brief, run_date, known_urls, lesson)
+            validate_draft(brief, run_date, known_urls, lesson, pages=evidence)
             final_inputs = {**recheck_inputs, "draft": brief, "previous_issues": first_issues + review["issues"],
                             "previous_recheck_sources": review.get("source_checks", [])}
             review = client.call("review_final", recheck, final_inputs, seconds=180, search=False, schema=RECHECK_SCHEMA)

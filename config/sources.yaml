@@ -341,6 +341,55 @@ catalog:
         url: "https://ollama.com/blog"
         tier: 1
 
+  ai_security:
+    role: security
+    cadence: daily
+    sources:
+      - name: Microsoft Security
+        feed: "https://www.microsoft.com/en-us/security/blog/feed/"
+        url: "https://www.microsoft.com/en-us/security/blog/"
+        tier: 1
+      - name: GitHub Security
+        feed: "https://github.blog/security/feed/"
+        url: "https://github.blog/security/"
+        tier: 1
+      - name: AWS Security Bulletins
+        feed: "https://aws.amazon.com/security/security-bulletins/rss/feed/"
+        url: "https://aws.amazon.com/security/security-bulletins/"
+        tier: 1
+      - name: UK NCSC
+        feed: "https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml"
+        url: "https://www.ncsc.gov.uk/"
+        tier: 1
+      - name: OWASP GenAI
+        feed: "https://genai.owasp.org/feed/"
+        url: "https://genai.owasp.org/"
+        tier: 1
+      - name: Wiz Research
+        feed: "https://www.wiz.io/blog/rss.xml"
+        url: "https://www.wiz.io/blog/"
+        tier: 2
+      - name: Trail of Bits
+        feed: "https://blog.trailofbits.com/feed/"
+        url: "https://blog.trailofbits.com/"
+        tier: 2
+      - name: BleepingComputer
+        feed: "https://www.bleepingcomputer.com/feed/"
+        url: "https://www.bleepingcomputer.com/"
+        tier: 2
+      - name: SecurityWeek
+        feed: "https://www.securityweek.com/feed/"
+        url: "https://www.securityweek.com/"
+        tier: 2
+      - name: The Hacker News
+        feed: "https://feeds.feedburner.com/TheHackersNews"
+        url: "https://thehackernews.com/"
+        tier: 2
+      - name: AI Incident Database
+        feed: "https://incidentdatabase.ai/rss.xml"
+        url: "https://incidentdatabase.ai/"
+        tier: 3
+
   german_language:
     role: regional_discovery_and_context
     cadence: daily

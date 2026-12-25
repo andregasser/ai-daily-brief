@@ -24,6 +24,14 @@ const hasIllustration = !!covers[date]?.illustration;
           assert.equal((await page.locator('#cover-title').textContent()).split('·').length, 3);
           assert.equal(await page.locator('.cover-action').isVisible(), false);
           assert.equal(await page.locator('.executive, .news-lead, .section-intro').count(), 0);
+          const security = page.locator('.news-security');
+          assert.equal(await page.locator('h2#ai-security').count(), await security.count());
+          if (await security.count()) {
+            assert.match(await security.locator('h2#ai-security').innerText(), /AI Security/);
+            const count = await security.locator('.story').count();
+            assert.ok(count > 0 && count <= 4);
+            assert.equal(await security.locator('.story p strong[data-security-type]').count(), count);
+          }
           const stories = page.locator('.news-item .story');
           assert.ok(await stories.count() >= 4);
           assert.ok(await stories.evaluateAll(items => items.every(item =>

@@ -68,13 +68,15 @@ def validate_digest(html: str, path: str) -> None:
         raise AssertionError(f"Expected one practical lesson: {path}")
 
 
-def validate_newsletter(html: str, path: str):
+def validate_newsletter(html: str, path: str, language=None):
     sections = re.findall(r'<section class="chapter news-(\w+)"( data-edition="newsletter")?>(.*?)</section>', html, re.S)
     if (not html.startswith('<section class="chapter news-') or not sections or not sections[0][1]
             or html.count('data-edition="newsletter"') != 1 or 'class="executive"' in html):
         raise AssertionError(f"Expected newsletter to open directly with news: {path}")
     counts, number = [], 0
     for kind, _, section in sections:
+        if kind == "security" and '<h2 id="ai-security">' not in section:
+            raise AssertionError(f"Missing AI Security heading: {path}")
         stories = re.findall(r'<div id="story-(\d+)" class="news-item">\s*'
                              r'<article class="story">(.*?)</article>', section, re.S)
         counts.append((kind, len(stories)))
@@ -82,8 +84,14 @@ def validate_newsletter(html: str, path: str):
             number += 1
             title = re.search(r'<h3><a href="(https?://[^"]+)">[^<]+</a></h3>', story)
             source = re.search(r'<div class="sources">.*?<a href="([^"]+)"', story)
-            if (anchor != str(number) or not title or not source or title[1] != source[1]
-                    or not re.search(r'<p>[^<]+</p>', story)):
+            if kind == "security":
+                tag = re.search(r'<p><strong data-security-type="(\w+)">([^<]+)</strong> · [^<]+</p>', story)
+                labels = newsletter.SECURITY_LABELS.get(tag[1], {}) if tag else {}
+                if not tag or tag[2] not in labels.values() or (language and labels.get(language) != tag[2]):
+                    raise AssertionError(f"Missing or incorrect AI Security label: {path}")
+            elif 'data-security-type=' in story or not re.search(r'<p>[^<]+</p>', story):
+                raise AssertionError(f"Invalid story body {number}: {path}")
+            if anchor != str(number) or not title or not source or title[1] != source[1]:
                 raise AssertionError(f"Incomplete or unsourced item {number}: {path}")
     newsletter.check_order(counts)
     concept = '<section class="concept">'
@@ -111,7 +119,9 @@ def validate_html(relative_path: str, language: str):
     html = path.read_text(encoding="utf-8")
     counts = None
     if 'data-edition="newsletter"' in html:
-        counts = validate_newsletter(html, relative_path)
+        counts = validate_newsletter(html, relative_path, language)
+        # A translation must never silently turn a lab finding into a live incident.
+        counts = (counts, re.findall(r'data-security-type="(\w+)"', html))
     elif 'data-edition="digest"' in html:
         validate_digest(html, relative_path)
     elif len(html) < 8_000:
