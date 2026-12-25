@@ -4,8 +4,10 @@ import re
 import urllib.parse
 
 try:
+    from . import artificial_analysis
     from .evidence_cache import host
 except ImportError:
+    import artificial_analysis
     from evidence_cache import host
 
 
@@ -117,6 +119,8 @@ def signals(item):
     text = title + " " + summary
     if security_signal(text):
         return "security"
+    if item.get("benchmark_kind"):
+        return "benchmark"
     if not MATERIAL.search(text):
         if release and (len(summary.strip()) < 50 or MINOR.search(text)):
             return "maintenance"
@@ -145,7 +149,7 @@ def score(item, previous=(), *, signal=None, covered=False):
         signal = signals(item)
     routine = signal in {"maintenance", "announcement"}
     practical = signal in {"field report", "workflow", "tool"}
-    topical = signal == "security" or practical or "/releases/tag/" in item["url"] or AI.search(title)
+    topical = signal in {"security", "benchmark"} or practical or "/releases/tag/" in item["url"] or AI.search(title)
     relevant = topical or AI.search(text)
     useful = practical or PRACTICE.search(text)
     proxy = host(item["url"]) == "news.google.com"
@@ -287,7 +291,8 @@ def shortlist(items, headlines, limit, per_source):
     # Sorting is stable so publishers still rotate within this allocation.
     leads = [item for _, item in groups if item.get("discovery") == "security"]
     leads.sort(key=security_event, reverse=True)
-    protected = {item["url"]: index for index, item in enumerate(leads[:6])}
+    protected_items = leads[:6] + artificial_analysis.picks(item for _, item in groups if item.get("discovery") != "security")
+    protected = {item["url"]: index for index, item in enumerate(protected_items)}
     groups.sort(key=lambda pair: protected.get(pair[1]["url"], len(protected)))
     for index, (_, item) in enumerate(groups):
         entries[item["url"]]["decision"] = "shortlisted" if index < limit else "shortlist limit"

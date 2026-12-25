@@ -58,6 +58,18 @@ When a tool is available, explain what a reader could try and what to expect.
 Prefer specific inputs, numbers, limits or surprises over abstract significance.
 No hype, generic takeaways, question labels, obligatory tests or repeated teasers.
 
+## Model comparisons
+
+In Models & Platforms, use Artificial Analysis when a verified result helps
+readers choose a model for a familiar task. Explain one useful trade-off in
+both languages. Name the evaluator and link its retrieved article or model
+page. A changelog entry is a lead only. Separate independent tests from vendor
+claims. Compare like settings, including model variant, reasoning effort,
+provider, date and Index version. A new test method alone shows no model gain.
+Distinguish cost per task from input and output token prices, and time to first
+token from output speed. Omit unavailable measurements. Skip routine rankings
+and do not add a separate benchmark section.
+
 ## AI Security
 
 Give each verified AI security development one home in security, even if it

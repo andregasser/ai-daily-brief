@@ -18,13 +18,14 @@ from urllib.parse import urlsplit
 
 from jsonschema import Draft202012Validator, FormatChecker, ValidationError
 try:
-    from . import concept_plan, curation, newsletter, repair_context, update_intelligence
+    from . import artificial_analysis, concept_plan, curation, newsletter, repair_context, update_intelligence
     from .token_metrics import Monitor, format_usage, read_usage
     from .prepare_daily_context import canonical_url, recent_stories
     from .evidence_cache import retrieval_warnings
-    from .fetch_evidence import prefetch
+    from .fetch_evidence import article_excerpt, prefetch
     from .render_visuals import validate_readability, validate_visuals
 except ImportError:
+    import artificial_analysis
     import concept_plan
     import curation
     import newsletter
@@ -33,7 +34,7 @@ except ImportError:
     from token_metrics import Monitor, format_usage, read_usage
     from prepare_daily_context import canonical_url, recent_stories
     from evidence_cache import retrieval_warnings
-    from fetch_evidence import prefetch
+    from fetch_evidence import article_excerpt, prefetch
     from render_visuals import validate_readability, validate_visuals
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -177,6 +178,8 @@ def select_evidence(stage, pages, dossier, research, draft=None, *, review_check
         for item in research.get("candidates", []) + research.get("manual_checks", []):
             if {"journalism", "contrarian"}.intersection(item.get("roles") or [item.get("role")]):
                 protected.add(canonical_url(item["url"]))
+        if any(section["kind"] == "models" for section in draft.get("sections", [])):
+            protected.update(canonical_url(p["url"]) for p in research.get("benchmark_references", []))
         checks = draft["research_audit"].get("initial_review_source_checks", [])
         protected.update(canonical_url(check["url"]) for check in checks)
         protected.update(canonical_url(check["url"]) for check in review_checks)
@@ -238,6 +241,8 @@ def validate_draft(brief, run_date, evidence_urls, lesson=None, *, pages=None):
     unknown = {url for url in all_source_urls(brief) if canonical_url(url) not in retrieved}
     if unknown:
         raise ValueError("Unretrieved citation URLs: " + ", ".join(sorted(unknown))[:600])
+    for story in stories:
+        artificial_analysis.validate_story(story)
     if pages is not None:
         for story in stories:
             if "security_type" not in story:
@@ -310,6 +315,13 @@ one reversible action and an observable result grounded in cited primary documen
 Skip routine version bumps, hype, repeats, unrelated IT news and niche papers.
 """ + newsletter.SECTION_GUIDE + """
 Never add filler or empty-day notices.
+Check Artificial Analysis for significant model releases and new comparisons. Its changelog
+date marks a listing day only. Treat benchmark_references as context. Verify freshness,
+scores, tested variants and dates on retrieved direct pages. Use only the existing search
+budget for missing evidence. Prefer a practical comparison of quality with cost per task,
+output speed or latency. Separate vendor claims from independent tests. A material new
+Intelligence Index result or methodology change can itself lead in models. Avoid routine
+rankings. Cite the specific article or model page and record material gaps in coverage_gaps.
 Every day examine security leads across all feeds, even short patch releases. Prioritize
 observed attacks, exposed data, urgent advisories and effective mitigations affecting AI
 systems or involving documented material AI misuse. Cover significant AI-specific lab
@@ -398,6 +410,10 @@ Flag filler even on quiet days. Compare matches in dossier.previous_coverage aga
 current evidence. Require a dated material change explained to the reader for follow-ups.
 Check whether the title and first sentence convey the consequence, with essential numbers
 only. Flag numbers or conclusions repeated across prose, charts and captions without value.
+Check Artificial Analysis claims against the cited original measurement. Match model and
+effort setting, provider, units, test date and Intelligence Index version. Flag incomparable
+scores, a current score used as a launch result, or first-token latency confused with output
+speed. A changed method alone cannot establish a model improvement.
 Check material security events appear once in security. Verify the security_type against
 the sources. A lab demonstration or advisory alone cannot establish a real attack.
 Distinguish exposure, access and confirmed theft. Verify AI involvement, dates, affected
@@ -693,6 +709,8 @@ def research_excerpts(evidence, research):
     result = []
     for page in pages:
         cap = 500 if page["url"] in manual else limit
+        if cap >= 2000 and len(page.get("text", "")) > cap and artificial_analysis.is_report(page["url"]):
+            page = dict(page, text=article_excerpt(page["text"], benchmark=True, limit=cap), truncated=True)
         # Retain later patch and exposure details within the same character budget.
         if page["url"] in security and cap >= 2000 and len(page.get("text", "")) > cap:
             gap = " […] "

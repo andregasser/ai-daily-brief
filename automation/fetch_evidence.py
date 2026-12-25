@@ -13,9 +13,11 @@ from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 try:
+    from . import artificial_analysis
     from .curation import security_event
     from .evidence_cache import host, open_cache
 except ImportError:
+    import artificial_analysis
     from curation import security_event
     from evidence_cache import host, open_cache
 
@@ -39,27 +41,41 @@ SECURITY_PASSAGES = (
 )
 
 
-def article_excerpt(text: str, *, security=False) -> str:
-    """Keep the lead and up to two later passages, in order, with explicit gaps."""
-    if len(text) <= EXCERPT_CHARS:
+BENCHMARK_PASSAGES = (
+    r"intelligence index v(?:ersion )?\d",
+    r"cost per (?:intelligence index )?task|per (?:1M|million) (?:input|output) tokens",
+    r"time to first (?:answer )?token|output speed|tokens per second|tok/s",
+)
+
+
+def article_excerpt(text: str, *, security=False, benchmark=False, limit=EXCERPT_CHARS) -> str:
+    """Keep the lead and selected supporting passages in order with explicit gaps."""
+    if len(text) <= limit:
         return text
     gap = " […] "
-    width = 950
+    width = limit // 6 if benchmark else 950
+    lead = limit // 2 if benchmark else 3100
+    floor, before = (lead - 80, width // 3) if benchmark else (lead, 440)
     starts = []
     markers = SECURITY_PASSAGES + PASSAGE_MARKERS if security else PASSAGE_MARKERS
+    if benchmark:
+        markers = BENCHMARK_PASSAGES + PASSAGE_MARKERS
     for pattern in markers:
-        for match in re.compile(pattern, re.IGNORECASE).finditer(text, 3100):
-            start = min(len(text) - width, max(3100, match.start() - 440))
+        regex = re.compile(pattern, re.IGNORECASE)
+        if benchmark and regex.search(text, 0, lead):
+            continue
+        for match in regex.finditer(text, lead):
+            start = min(len(text) - width, max(floor, match.start() - before))
             if all(abs(start - old) >= width for old in starts):
                 starts.append(start)
                 break
-        if len(starts) == 2:
+        if len(starts) == (3 if benchmark else 2):
             break
     if not starts:
-        return text[:EXCERPT_CHARS]
+        return text[:limit]
     # Spend unused space on the introduction. Merge overlaps so a paragraph
     # is never repeated or presented as the continuation of an unrelated one.
-    end = EXCERPT_CHARS - len(starts) * (width + len(gap))
+    end = limit - len(starts) * (width + len(gap))
     spans = [(0, end)]
     for start in sorted(starts):
         if start <= spans[-1][1]:
@@ -146,7 +162,9 @@ def fetch_page(item: dict) -> dict:
             if len(text) < 150:
                 raise ValueError("No useful source text")
             result.update(status="ok", fetched_at=datetime.now(timezone.utc).isoformat(),
-                          final_url=response.url, text=article_excerpt(text, security=item.get("discovery") == "security"),
+                          final_url=response.url, text=article_excerpt(
+                              text, security=item.get("discovery") == "security",
+                              benchmark=artificial_analysis.is_report(response.url)),
                           truncated=len(text) > EXCERPT_CHARS)
     except HTTPError as exc:
         result["error"] = f"HTTP {exc.code}"
@@ -163,13 +181,17 @@ def fetch_page(item: dict) -> dict:
     return result
 
 
-def prefetch(candidates: list[dict], manual_checks: list[dict], checkpoint=None, *, references=(), backfill=False) -> list[dict]:
+def prefetch(candidates: list[dict], manual_checks: list[dict], checkpoint=None, *,
+             references=(), backfill=False, benchmark_references=()) -> list[dict]:
     # Preserve source variety and prefer highly ranked events within each round.
     references = list(references)
     with open_cache() as cache:
         warnings = cache.warnings() if cache else {}
         manual = [x for x in manual_checks if x.get("mandatory")]
-        saved = {item["url"]: cache.lookup(item) for item in candidates} if cache else {}
+        pages = {item["url"]: item for item in candidates}
+        for item in benchmark_references:
+            pages.setdefault(item["url"], item)
+        saved = {url: cache.lookup(item) for url, item in pages.items()} if cache else {}
         rounds = {}
         ranked = []
         for item in candidates:
@@ -225,6 +247,20 @@ def prefetch(candidates: list[dict], manual_checks: list[dict], checkpoint=None,
                     reserved.append(item)
                     used_hosts.add(domain)
                     break
+        # Matching model references and new reports share one allocation.
+        def available_benchmark(item):
+            hit = saved.get(item["url"])
+            return not (hit and hit.get("cooldown")) and (hit is not None or host(item["url"]) not in warnings)
+
+        reports = artificial_analysis.picks(
+            c for c in candidates if c.get("benchmark_kind") and available_benchmark(c))
+        slots = min(artificial_analysis.RESERVED, available - len(references) - len(reserved))
+        for item in [*benchmark_references, *reports]:
+            if slots <= 0:
+                break
+            if available_benchmark(item) and item["url"] not in {p["url"] for p in reserved}:
+                reserved.append(pages[item["url"]])
+                slots -= 1
         selected, urls = [], set()
         for item in manual + reserved + references + [item for _, item in ranked]:
             if item["url"] not in urls:

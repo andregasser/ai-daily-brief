@@ -12,12 +12,15 @@ run broad searches without a limit, update the repository or run tests itself.
 - Python scores feed entries before limiting discovery to 50 candidates.
   Check up to 36 pages initially, including mandatory checks, up to three
   independent or contrarian sources, up to four security sources, up to three
-  practical discoveries and the lesson references. Protect up to six AI
-  security leads within the 50 candidates. Return unused capacity to other
+  practical discoveries and the lesson references. Give up to two benchmark
+  pages priority within that budget. Protect up to six AI security leads
+  within the 50 candidates. Return unused capacity to other
   topics. Replace failed articles with up to six further requests,
   preferring alternate coverage before the next ranked event. Long excerpts
   combine the opening with up to two relevant passages
-  on methods, exclusions, results, exposure or fixes within 5,000 characters. The marker
+  on methods, exclusions, results, exposure or fixes. Artificial Analysis excerpts
+  can retain up to three passages on methodology, cost and speed. The same
+  5,000-character limit applies. The marker
   `[…]` separates passages. Record failures, truncation and missing context.
   The discovery window starts at the previous edition, with a two-day fallback.
 - Codex reviews up to 50 candidates, the compact continuity packet and
@@ -248,6 +251,20 @@ review checks both languages for topic mixing, unsupported implications,
 unexplained jargon, repetition and interrupted explanations.
 
 ### Benchmark hygiene and House Evals
+
+Check the Artificial Analysis changelog daily. It provides calendar dates only,
+so recheck the boundary day. The listing date alone cannot establish when a
+model launched or when a measurement was taken. Prioritise up to two fresh
+leads within the shortlist. Recent model pages visible in the changelog
+(up to 14 days old) may also supply context for matching release headlines.
+These references share the two priority page slots with fresh reports.
+
+Cite the retrieved article or model page in Models & Platforms. Distinguish
+launch snapshots from live results. Check variant, reasoning effort, provider,
+test date, units and Intelligence Index version before comparing scores.
+Explain what the difference means for one real task. Treat missing values as
+unknown and skip routine leaderboard changes.
+
 For important model/inference releases, distinguish vendor benchmarks from independent tests. Compare practical dimensions where available: quality, task success, latency, cost, context length, memory/VRAM, hardware, deployment/local availability and licensing. End-to-end task results are more valuable than isolated benchmark scores for agents.
 
 For materially important releases, the project may run small reproducible house evals defined in `config/evals.yaml`. Record methodology, pinned model/version/parameters, fixtures, raw failures where practical, latency and cost in `data/evals.json`. Never present house evals as universal truth. Never compare materially different harnesses without explicit qualification.

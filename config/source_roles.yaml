@@ -11,6 +11,10 @@ roles:
     purpose: "Authoritative original evidence for releases, technical claims, policy and project facts."
     sources: ["Microsoft Security", "GitHub Security", "AWS Security Bulletins", "UK NCSC", "OWASP GenAI", "Codex Releases", "Claude Code Releases", "Gemini CLI Releases", "Ollama Releases", "Open WebUI Releases", "llama.cpp Releases", "Docker AI", "OpenAI", "Anthropic", "Google DeepMind", "Google AI", "Google Research Blog", "Meta AI", "Meta AI Research", "Meta Engineering", "Microsoft AI", "Microsoft Research", "AWS Machine Learning", "AWS Machine Learning Blog", "NVIDIA AI", "NVIDIA Blog", "NVIDIA Developer Blog", "Hugging Face", "Mistral AI", "DeepSeek", "World Labs", "GitHub Blog AI and ML", "PyTorch Blog", "Ollama Blog", "European Commission Digital Strategy", "UK AI Security Institute"]
 
+  primary_benchmark:
+    purpose: "Original evidence for the publisher's own measurements and methodology."
+    sources: ["Artificial Analysis"]
+
   journalism:
     purpose: "Independent reporting, deal/regulatory context, contested-claim triangulation and market facts."
     sources: ["BleepingComputer", "SecurityWeek", "The Hacker News", "Reuters AI", "Financial Times AI", "TechCrunch AI", "Ars Technica AI", "MIT Technology Review AI", "IEEE Spectrum AI", "404 Media", "Platformer", "Wired AI", "The Verge AI", "CNBC Technology", "BBC Technology", "NYT Technology", "The Guardian AI", "heise online"]

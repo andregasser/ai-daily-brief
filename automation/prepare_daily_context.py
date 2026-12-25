@@ -28,11 +28,13 @@ from pathlib import Path
 from typing import Any
 
 try:
+    from . import artificial_analysis
     from . import concept_plan, curation
     from .curation import canonical_url
     from .evidence_cache import retrieval_warnings
     from .fetch_evidence import prefetch, PublicRedirect, public_url
 except ImportError:
+    import artificial_analysis
     import concept_plan, curation
     from curation import canonical_url
     from evidence_cache import retrieval_warnings
@@ -256,11 +258,15 @@ def fetch_feed(source: dict[str, Any], cutoff: datetime) -> dict[str, Any]:
     result: dict[str, Any] = {"source": source["name"], "url": source.get("feed"), "status": "ok", "items": []}
     request = urllib.request.Request(source["feed"], headers={"User-Agent": USER_AGENT, "Accept": "application/atom+xml, application/rss+xml, application/xml, text/xml"})
     trending = source["name"] == "GitHub Trending"
-    if trending:
+    benchmarks = source["name"] == artificial_analysis.NAME
+    if trending or benchmarks:
         request.add_header("Accept", "text/html")
     try:
         with urllib.request.urlopen(request, timeout=18, context=ssl.create_default_context()) as response:
             payload = response.read(3_000_000)
+        if benchmarks:
+            result["items"], result["model_pages"] = artificial_analysis.entries(payload, source, cutoff)
+            return result
         if trending:
             result["items"] = [dict(source=source["name"], source_url=source["url"],
                                     role=source["role"], roles=source["roles"], tier=source["tier"],
@@ -508,7 +514,10 @@ def build(run_date: str, output_dir: Path) -> None:
         if "link_error" in result:
             observation["link_error"] = result["link_error"]
         observations.append(observation)
+    models = [page for feed in feed_results for page in feed.get("model_pages", [])]
+    benchmarks = artificial_analysis.comparison_pages(candidates, models)
     research = {
+        "benchmark_references": benchmarks,
         "schema_version": 1,
         "run_date": run_date,
         "window_start": cutoff.isoformat(),
@@ -538,7 +547,8 @@ def build(run_date: str, output_dir: Path) -> None:
         temporary.replace(target)
     options, fallback = concept_plan.shortlist(ROOT)
     references = [{"url": item["url"], "name": item["name"]} for item in options]
-    evidence = prefetch(candidates, research["manual_checks"], checkpoint=checkpoint, references=references, backfill=True)
+    evidence = prefetch(candidates, research["manual_checks"], checkpoint=checkpoint,
+                        references=references, backfill=True, benchmark_references=benchmarks)
     outcomes = {page["url"]: page for page in evidence}
     for entry in selection:
         if entry["decision"] == "shortlisted" or entry["url"] in outcomes:

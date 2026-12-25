@@ -76,7 +76,10 @@ mandatory:
   independent_benchmarks:
     - name: Artificial Analysis
       url: "https://artificialanalysis.ai/"
+      feed: "https://artificialanalysis.ai/changelog"
+      feed_note: "Dated HTML index for discovery. Verify measurements on the linked article or model page."
       purpose: independent_benchmarking
+      tier: 1
 
   research:
     - name: arXiv AI
