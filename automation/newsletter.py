@@ -23,8 +23,29 @@ def check_order(counts):
         raise ValueError("Expected 4–16 verified stories")
 
 
+def validate_activity(brief):
+    activity = brief["try_today"]
+    story_urls = {s["url"] for section in brief["sections"] for story in section["stories"]
+                  for s in story["sources"]}
+    primary = {s["url"] for claim in brief["research_audit"]["claims"] for s in claim["support"]
+               if s["role"] == "primary" or s["role"].startswith("primary_")}
+    urls = {s["url"] for s in activity["sources"]}
+    if not urls.intersection(story_urls) or not urls <= primary:
+        raise ValueError("try_today requires primary claim support and a source shared with a news item")
+    for source in activity["sources"]:
+        link = urlsplit(source["url"])
+        if not source["label"].strip() or link.scheme not in {"http", "https"} or not link.hostname:
+            raise ValueError("try_today needs a labelled HTTP(S) link to the original instructions")
+    for lang in ("de", "en"):
+        parts = [activity[key][lang].strip() for key in ("title", "requires", "action", "result")]
+        if len(set(parts)) != len(parts) or sum(len(v.split()) for v in parts) > 80:
+            raise ValueError(f"try_today needs distinct steps within 80 words in {lang}")
+
+
 def validate(brief):
     check_order([(s["kind"], len(s["stories"])) for s in brief["sections"]])
+    if "try_today" in brief:
+        validate_activity(brief)
     issues = []
     for lang in ("de", "en"):
         topics = [part.strip().casefold() for part in brief["headline"][lang].split("·")]
@@ -44,6 +65,8 @@ def validate(brief):
                 title = " ".join(story["title"][lang].casefold().split()).rstrip(".!?")
                 if not title or title in titles:
                     issues.append(f"{path}.title.{lang} needs a distinct news title")
+                if len(title.split()) > 16:
+                    issues.append(f"{path}.title.{lang} needs a concrete headline in at most 16 words")
                 titles.add(title)
                 body = story["body"][lang]
                 text = " ".join(" ".join(body).casefold().split())

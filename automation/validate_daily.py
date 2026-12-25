@@ -88,8 +88,18 @@ def validate_newsletter(html: str, path: str):
     newsletter.check_order(counts)
     concept = '<section class="concept">'
     if (html.count(concept) != 1 or html.index(concept) < html.rindex('class="chapter news-')
-            or number != html.count('<article class="story">')):
+            or number != html.count('class="news-item"')):
         raise AssertionError(f"Expected news followed by a practical lesson: {path}")
+    activity = '<section class="chapter try-today">'
+    if activity in html:
+        start = html.index(activity)
+        block = html[start:].split("</section>", 1)[0]
+        if (html.count(activity) != 1 or not html.rindex('class="chapter news-') < start < html.index(concept)
+                or not re.search(r'<h3>[^<]+</h3>', block)
+                or len(re.findall(r'<p><strong>[^<]+</strong> · [^<]+</p>', block)) != 3
+                or not re.search(r'<div class="sources">.*?href="https?://', block)):
+            raise AssertionError(f"Incomplete or misplaced try_today: {path}")
+        counts.append(("try_today", 1))
     return counts
 
 

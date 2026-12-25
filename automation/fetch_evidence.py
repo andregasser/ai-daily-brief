@@ -172,7 +172,7 @@ def prefetch(candidates: list[dict], manual_checks: list[dict], checkpoint=None,
             group = (source, paused, unreliable, proxy)
             rank = rounds.get(group, 0)
             rounds[group] = rank + 1
-            ranked.append(((paused, unreliable, proxy, rank, -item.get("score", 0),
+            ranked.append(((paused, unreliable, proxy, item.get("low_priority", False), rank, -item.get("score", 0),
                             item.get("role") != "primary"), item))
         ranked.sort(key=lambda pair: pair[0])
         # Reserve up to a quarter of feed slots for different independent
@@ -188,16 +188,18 @@ def prefetch(candidates: list[dict], manual_checks: list[dict], checkpoint=None,
                     reserved.append(item)
                     used_hosts.add(domain)
                     break
-        # Hold two additional discovery slots for a hands-on tool or workflow.
-        discovery_limit = len(reserved) + 2
-        for (paused, unreliable, proxy, *_), item in ranked:
-            if len(reserved) >= discovery_limit or available <= len(references) + len(reserved):
+        # Look across all publishers for a usable tool and first-hand engineering.
+        # Stay within the existing page budget and preserve lesson references.
+        for discovery in ("tool", "field report", "workflow"):
+            if available <= len(references) + len(reserved):
                 break
-            domain = host(item["url"])
-            if (not (paused or unreliable or proxy) and domain not in used_hosts
-                    and item.get("score", 0) >= 50 and "builder_radar" in item.get("roles", [])):
-                reserved.append(item)
-                used_hosts.add(domain)
+            for (paused, unreliable, proxy, *_), item in ranked:
+                domain = host(item["url"])
+                if (item.get("discovery") == discovery and item.get("score", 0) >= 50
+                        and not (paused or unreliable or proxy) and domain not in used_hosts):
+                    reserved.append(item)
+                    used_hosts.add(domain)
+                    break
         selected, urls = [], set()
         for item in manual + reserved + references + [item for _, item in ranked]:
             if item["url"] not in urls:

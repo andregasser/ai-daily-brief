@@ -464,11 +464,12 @@ selection:
   deduplicate_same_event: true
   cluster_related_reports: true
   scoring:
-    engineering_relevance: 0.30
-    strategic_impact: 0.25
+    relevance: 0.25
     novelty: 0.20
-    evidence_quality: 0.15
-    durability_over_hype: 0.10
+    practical: 0.20
+    surprise: 0.15
+    impact: 0.10
+    quality: 0.10
   rules:
     - "Evaluate stories by significance and evidence, not by which source surfaced them."
     - "Ben's Bites, AI Weekly and catalog sources receive no ranking bonus and no editorial priority."

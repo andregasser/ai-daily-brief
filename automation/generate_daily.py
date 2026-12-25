@@ -18,19 +18,20 @@ from urllib.parse import urlsplit
 
 from jsonschema import Draft202012Validator, FormatChecker, ValidationError
 try:
-    from . import concept_plan, newsletter, repair_context, update_intelligence
+    from . import concept_plan, curation, newsletter, repair_context, update_intelligence
     from .token_metrics import Monitor, format_usage, read_usage
-    from .prepare_daily_context import canonical_url
+    from .prepare_daily_context import canonical_url, recent_stories
     from .evidence_cache import retrieval_warnings
     from .fetch_evidence import prefetch
     from .render_visuals import validate_readability, validate_visuals
 except ImportError:
     import concept_plan
+    import curation
     import newsletter
     import repair_context
     import update_intelligence
     from token_metrics import Monitor, format_usage, read_usage
-    from prepare_daily_context import canonical_url
+    from prepare_daily_context import canonical_url, recent_stories
     from evidence_cache import retrieval_warnings
     from fetch_evidence import prefetch
     from render_visuals import validate_readability, validate_visuals
@@ -271,17 +272,28 @@ If lesson.id is supplied, Python provides that separate lesson. Leave concept em
 The reference is teaching material, never a new event. Otherwise choose an evergreen skill
 in the requested area, grounded in a retrieved source. Give it a short lowercase slug id,
 title and an everyday question. Avoid paper-specific methods and repeats of past lessons.
-Select 4–16 distinct, verified developments since window_start. Aim for about twelve
-including quick links. Rank events again after verification, weighing everyday AI/IT relevance
+Pick only distinct, verified developments since window_start. Stop when the next item
+adds little. Four to sixteen including quick links is a guardrail, never a target.
+Six strong stories make a complete quiet day. No section needs filling.
+In why name a task readers can do, a decision that changes, a risk they should know,
+an unexpected result or a lesson they can reuse.
+Reject stories without one, including narrow fixes and corporate announcements unless
+they have broad, specific consequences. Record the strongest near misses and reasons.
+A candidate marked previous matches earlier coverage. Check dated evidence for a
+substantive change. Put that difference in the changed field. Skip unchanged coverage,
+including retitled reports and repeating announcements. Timestamps alone prove nothing.
+Rank events again after verification, weighing everyday AI/IT relevance
 25%, novelty 20%, practical value 20%, surprise 15%, impact 10%, source quality 10%.
 The feed score is an initial hint. Never trade evidence requirements for points.
 Combine coverage across languages and publishers, cite original sources, keep independent
 checks. Use newsletters, aggregators and popularity only for discovery. Follow leads to
 original announcements or documentation. Confirm dates for undated entries.
-Look for a mix of news, usable tools, open source, engineering techniques, accessible research,
-unexpected interviews and quick links. Seek something readers can actually try today, such
-as a local model, a Docker image or a workflow. Explain prerequisites and observable results
-where useful. Skip routine version bumps, hype, repeats, unrelated IT news and niche papers.
+Seek a discovery worth sharing. Prefer a runnable open project, local model, self-hosted
+service, developer tool, useful automation, surprising experiment or first-hand account
+of success or failure in production. Check availability and distinguish working tools
+from plans. For a worthwhile hands-on check use builder_action to specify a prerequisite,
+one reversible action and an observable result grounded in cited primary documentation.
+Skip routine version bumps, hype, repeats, unrelated IT news and niche papers.
 Categories in reading order: news, tools, engineering, research, reads, quick. Never add filler.
 Use successfully retrieved excerpts first. recent_fetch_problems lists hosts with repeated local
 failures or rate limits. Avoid failed URLs. Prefer accessible original publications, official documents
@@ -354,6 +366,14 @@ Read each item alone. Does the linked source support its title and key result? C
 retell what changed, what a tool does or what makes a link worth opening? Check for repeated
 events across sections, mixed subjects, vague teasers, filler, and unverified claims that
 a product is available or has been tested. The same event belongs in one section only.
+For each story identify a concrete decision, action, risk, surprise or reusable lesson.
+Flag filler even on quiet days. Compare matches in dossier.previous_coverage against the
+current evidence. Require a dated material change explained to the reader for follow-ups.
+Check whether the title and first sentence convey the consequence, with essential numbers
+only. Flag numbers or conclusions repeated across prose, charts and captions without value.
+If try_today exists, check the linked primary documentation for access, prerequisites,
+action and expected observation in both languages. It must add a practical check distinct
+from the lesson and news. If unsupported, request removal at $.draft.try_today.
 Record concrete findings on flow and repetition in readability.de/en.
 Treat material confusion as an issue. Do not require a test or separate analysis blocks.
 Check any outlook as plain language. Scoring details belong only in predictions.
@@ -713,6 +733,16 @@ def generate(run_date, output, client):
         if not isinstance(dossier.get("concept"), dict) or not dossier["concept"].get("sources"):
             raise ValueError("A new practical lesson requires retrieved sources")
         dossier["concept"]["area_label"] = lesson["area_label"]
+    # Recheck all selected stories, including web discoveries and revised citations.
+    # Pass only matches to the writer and reviewer, never the entire archive.
+    history = curation.coverage_index(recent_stories(run_date))
+    matches = {}
+    for story in dossier.get("stories", []):
+        prior = curation.prior_coverage(story, history, urls=sorted(all_source_urls(story)))
+        if prior:
+            matches[story["id"]] = prior
+    if matches:
+        dossier["previous_coverage"] = matches
     update_intelligence.prediction_review_pairs(dossier, context.get("predictions_due_or_near_due", []))
     schema = json.loads((ROOT / "config/daily_brief.schema.json").read_text())
     instructions = (ROOT / ".github/codex/prompts/publish-daily-brief.md").read_text() + """\nUse the supplied original evidence and measured coverage records.
@@ -724,8 +754,8 @@ Distinguish announcements of future availability from actual access.
 Treat inherited continuity statuses as historical unless current evidence supports reassessment.
 Role primary_<source type> denotes an original source; this does not establish that vendor claims are true.
 OUTPUT BUDGET: Target 35000 characters for the complete JSON, with at most 45000 characters.
-Aim for 700–900 reader-facing words per language, including the concept. Keep the concept substantial
-and preserve all material facts, useful numbers, attribution, limitations and bilingual equivalence.
+Let length follow the evidence. Stay near or below 900 reader-facing words per language including the concept.
+Keep the concept substantial and preserve all material facts, useful numbers, attribution, limitations and bilingual equivalence.
 Remove repetition rather than evidence. Use concise paragraphs.
 research_audit should contain only concise claim-level records. Do not repeat selection/rejections,
 counterevidence summaries, watch hits, builder actions, visual provenance, source coverage, retrieval logs,
@@ -840,7 +870,7 @@ remaining or newly discovered material issue and its exact paths. Never approve 
     stories = [(section["kind"], story) for section in brief["sections"] for story in section["stories"]]
     audit["selection"] = {
         "selected_stories": len(stories),
-        "items": [{"kind": kind, "title": story["title"], "url": story["sources"][0]["url"]}
+        "items": [curation.story_record(kind, story, audit["claims"], research.get("candidates", []))
                   for kind, story in stories],
         "rejections": dossier.get("rejected", []),
     }

@@ -20,7 +20,8 @@ For forecast criteria, use the same observation, cutoff and tie rule for both ou
 updates must not allow both outcomes. Missing evidence stays inconclusive. Preserve the forecast
 unless its prediction text is explicitly editable. Keep each what_next item at most 30 words.
 Keep scoring rules inside predictions. Preserve the three headline topics separated by ·.
-Keep one paragraph per story (40–80 words, quick links at most 30) and 120–180 words
+Use titles of at most 16 words and lead with the effect on a familiar task. Keep try_today within 80 words.
+Keep one concise paragraph per story (quick links at most 30 words) and 120–180 words
 per language in the lesson excluding the library summary. Do not add formulaic labels.
 For forecast_logic_only findings, reconcile the event, population and first/latest/any rule
 using only the supplied forecast and its criteria. Preserve the deadline and factual premises.
@@ -61,6 +62,8 @@ def text_locations(brief):
         for j, story in enumerate(section["stories"]):
             localized(f"/sections/{i}/stories/{j}", story,
                       ("title", "body"))
+    if "try_today" in brief:
+        localized("/try_today", brief["try_today"], ("title", "requires", "action", "result"))
     localized("/concept", brief["concept"],
               ("title", "summary", "intuition", "technical_depth", "example", "practical"))
     for i, claim in enumerate(brief["research_audit"]["claims"]):

@@ -125,6 +125,23 @@ def news_section(kind: str, stories: list, lang: str, start: int) -> str:
     ])
 
 
+def activity_html(activity, lang):
+    heading, needs, action, result = (
+        ("Heute ausprobieren", "Voraussetzung", "So geht’s", "Darauf achten") if lang == "de"
+        else ("Try it today", "What you need", "What to do", "What to look for"))
+    return "\n".join([
+        '<section class="chapter try-today">',
+        f'  <h2><span class="editorial-icon" aria-hidden="true">🧪</span>{heading}</h2>',
+        '  <div class="story">',
+        f'    <h3>{esc(activity["title"][lang])}</h3>',
+        *(f'    <p><strong>{label}</strong> · {esc(activity[key][lang])}</p>'
+          for key, label in (("requires", needs), ("action", action), ("result", result))),
+        "    " + source_links(activity["sources"], lang),
+        "  </div>",
+        "</section>",
+    ])
+
+
 def concept_html(concept: dict[str, Any], lang: str) -> str:
     pieces = [
         '<section class="concept">',
@@ -185,6 +202,8 @@ def render(brief: dict[str, Any], lang: str) -> str:
     for section in brief["sections"]:
         output.append(news_section(section["kind"], section["stories"], lang, start))
         start += len(section["stories"])
+    if "try_today" in brief:
+        output.append(activity_html(brief["try_today"], lang))
     output.extend([concept_html(brief["concept"], lang), forecast_history(brief, lang)])
     if brief["what_next"][lang]:
         output.extend([

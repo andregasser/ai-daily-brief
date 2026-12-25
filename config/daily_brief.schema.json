@@ -653,6 +653,39 @@
         },
         "additionalProperties": false
       }
+    },
+    "try_today": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "requires",
+        "action",
+        "result",
+        "sources"
+      ],
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/localized"
+        },
+        "requires": {
+          "$ref": "#/$defs/localized"
+        },
+        "action": {
+          "$ref": "#/$defs/localized"
+        },
+        "result": {
+          "$ref": "#/$defs/localized"
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        }
+      }
     }
   },
   "additionalProperties": false

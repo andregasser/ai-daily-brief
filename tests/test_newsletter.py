@@ -7,7 +7,7 @@ from unittest.mock import patch
 from jsonschema import ValidationError
 from automation import curation, fetch_evidence, generate_daily, newsletter, prepare_daily_context
 from automation import render_daily, validate_daily
-from pipeline_fixture import URL, brief
+from pipeline_fixture import URL, brief, localized
 
 
 def item(name, title, source="Example"):
@@ -19,6 +19,7 @@ class CurationTests(unittest.TestCase):
     def test_weights_and_prior_coverage(self):
         news = item("release", "First free Docker tool for local AI models")
         scores = curation.score(news, [])
+        self.assertEqual(curation.score(news, [curation.terms("Ollama opens chats")]), scores)
         self.assertEqual(scores, dict(relevance=25, novelty=20, practical=20,
                                       surprise=15, impact=10, quality=10))
         _, log = curation.shortlist([news], ["Another · " + news["title"] + " · Third"], 1, 1)
@@ -43,6 +44,68 @@ class CurationTests(unittest.TestCase):
         self.assertEqual(len(chosen), 3)
         self.assertEqual(sum(x["decision"] == "same event" for x in log), 2)
         self.assertEqual(sum(len(x.get("also_reported", [])) for x in chosen), 2)
+
+    def test_reader_value_beats_maintenance_and_staffing(self):
+        minor = item("releases/tag/v1.1", "Ollama v1.1", "A")
+        minor["summary"] = "Fix a typo"
+        security = dict(minor, url=minor["url"] + ".1", title="Ollama v1.1.1", summary="Fix data loss")
+        team = item("team", "AI company appoints new CEO", "B")
+        field = item("field", "How we built a coding agent for code review")
+        tool = item("tool", "Self-hosted AI tool for Docker")
+        chosen, log = curation.shortlist([minor, team, field, tool, security], [], 3, 3)
+        self.assertEqual({i["url"] for i in chosen}, {field["url"], tool["url"], security["url"]})
+        self.assertEqual([x["signal"] for x in log], ["maintenance", "announcement", "field report", "tool", ""])
+
+    @patch.object(fetch_evidence, "MAX_PAGES", 5)
+    @patch.object(fetch_evidence, "open_cache", return_value=nullcontext(None))
+    def test_practical_retrieval_keeps_mandatory_and_lesson_slots(self, _):
+        def candidate(key, **kw):
+            return dict(url=f"https://{key}.example/article", source=key, **kw)
+        items = [candidate("generic", score=99)]
+        items += [candidate(key, discovery=kind, score=65)
+                  for key, kind in zip("abc", ("tool", "field report", "workflow"))]
+        with patch.object(fetch_evidence, "fetch_page", side_effect=lambda x: dict(x, status="ok")):
+            pages = fetch_evidence.prefetch(items, [candidate("mandatory", mandatory=True)],
+                                             references=[candidate("lesson")])
+        self.assertEqual([p["source"] for p in pages], ["mandatory", "a", "b", "c", "lesson"])
+
+    def test_archive_records_sources_versions_and_uses_fourteen_previous_days(self):
+        draft = brief()
+        story = draft["sections"][0]["stories"][0]
+        story["sources"].append(dict(label="Manual", url=URL + "/manual"))
+        story["title"] = localized("Ollama speichert lokale Chats", "Ollama saves local chats")
+        draft["research_audit"]["claims"][0]["entities"] = ["Ollama"]
+        candidate = dict(item("release", "Ollama v1.2.3"), url=URL)
+        record = curation.story_record("tools", story, draft["research_audit"]["claims"], [candidate])
+        self.assertEqual(record["entities"], ["Ollama"])
+        self.assertEqual(record["versions"], ["v1.2.3"])
+        self.assertTrue(record["summary"])
+        data = {f"data/research/2026-12-{d}.json": {"selection": {"items": [record]}}
+                for d in (10, 11, 25, 26)}
+        with patch.object(prepare_daily_context, "load_json", side_effect=data.get):
+            history = list(prepare_daily_context.recent_stories("2026-12-25"))
+        self.assertEqual([r["date"] for r in history], ["2026-12-11"])
+        repeated = [
+            dict(item("a", "Reposted"), url=URL + "/manual/?utm_medium=email#install", published_at=None),
+            item("b", story["title"]["de"]), item("c", story["title"]["en"]),
+            item("d", "Ollama 1.2.3")]
+        later = item("e", "Ollama v1.2.4")
+        chosen, log = curation.shortlist(repeated + [later], history, 5, 5)
+        self.assertEqual(log[0]["decision"], "already covered")
+        self.assertEqual([r["points"]["novelty"] for r in log], [0, 0, 0, 0, 20])
+        self.assertEqual(chosen[0]["url"], later["url"])
+        self.assertEqual(chosen[1]["previous"]["date"], "2026-12-11")
+        upgrade = dict(later, url=URL, published_at=None)
+        self.assertEqual(curation.shortlist([upgrade], history, 1, 1)[0][0]["url"], URL)
+
+    def test_legacy_audit_and_updates_to_rolling_documents(self):
+        data = {"data/research/2026-12-24.json": {"claims": ["old-id", {"claim": "old fact",
+                "support": [{"url": URL}]}]}}
+        with patch.object(prepare_daily_context, "load_json", side_effect=data.get):
+            history = list(prepare_daily_context.recent_stories("2026-12-25"))
+        followup = dict(item("update", "The service now supports local AI"), url=URL)
+        chosen, _ = curation.shortlist([followup], history, 5, 5)
+        self.assertEqual(chosen[0]["previous"]["title"], "old fact")
 
     def test_discovery_extracts_originals(self):
         parser = prepare_daily_context.NewsletterLinks()
@@ -122,3 +185,73 @@ class NewsletterTests(unittest.TestCase):
         doc["sections"][1]["stories"][0]["body"]["de"] = ["Word " * 31]
         with self.assertRaisesRegex(ValueError, "at most 30"):
             generate_daily.validate_draft(doc, doc["date"], {URL})
+
+    def activity(self):
+        doc = brief()
+        doc["try_today"] = {
+            "title": localized("Zwei Testwerte vergleichen", "Compare two samples"),
+            "requires": localized("Testdaten", "Sample data"),
+            "action": localized("Öffnen Sie A & B.", "Open A & B."),
+            "result": localized("B ist halb so gross wie A.", "B is half as large as A."),
+            "sources": [dict(label="Manual", url=URL)],
+        }
+        return doc
+
+    def test_optional_activity_rendered_once_before_lesson_outside_news_count(self):
+        doc = self.activity()
+        generate_daily.validate_draft(doc, doc["date"], {URL})
+        for lang, label in (("de", "Heute ausprobieren"), ("en", "Try it today")):
+            output = render_daily.render(doc, lang)
+            self.assertIn("A &amp; B", output)
+            self.assertLess(output.index('id="story-4"'), output.index(label))
+            self.assertLess(output.index(label), output.index('<section class="concept">'))
+            self.assertEqual(validate_daily.validate_newsletter(output, lang)[-1], ("try_today", 1))
+            self.assertNotIn(label, render_daily.render(brief(), lang))
+            damaged = output.replace('<p><strong>', '<p>', 1)
+            with self.assertRaisesRegex(AssertionError, "try_today"):
+                validate_daily.validate_newsletter(damaged, lang)
+        doc["sections"][0]["stories"].pop()
+        with self.assertRaisesRegex(ValueError, "4–16"):
+            generate_daily.validate_draft(doc, doc["date"], {URL})
+
+    def test_activity_and_sunday_forecasts_do_not_count_as_extra_stories(self):
+        doc = self.activity()
+        doc["date"] = "2026-12-27"
+        doc["research_audit"]["prediction_scorecard"] = {
+            key: 0 for key in ("confirmed", "falsified", "progress", "open", "expired")}
+        for lang in ("de", "en"):
+            counts = validate_daily.validate_newsletter(render_daily.render(doc, lang), lang)
+            self.assertEqual(counts, [("news", 3), ("quick", 1), ("try_today", 1)])
+
+    def test_activity_requires_documentation_and_complete_translation(self):
+        doc = self.activity()
+        doc["try_today"]["sources"][0]["url"] = URL + "/other"
+        with self.assertRaisesRegex(ValueError, "primary claim"):
+            generate_daily.validate_draft(doc, doc["date"], {URL, URL + "/other"})
+        doc = self.activity()
+        for claim in doc["research_audit"]["claims"]:
+            claim["support"][0]["role"] = "journalism"
+        with self.assertRaisesRegex(ValueError, "primary claim"):
+            generate_daily.validate_draft(doc, doc["date"], {URL})
+        doc = self.activity()
+        del doc["try_today"]["action"]["en"]
+        with self.assertRaises(ValidationError):
+            generate_daily.validate_draft(doc, doc["date"], {URL})
+        doc = self.activity()
+        doc["try_today"]["action"]["en"] = "Long " * 81
+        with self.assertRaisesRegex(ValueError, "80 words"):
+            generate_daily.validate_draft(doc, doc["date"], {URL})
+
+    def test_activity_repair_keeps_its_sources_and_paired_language(self):
+        packet = generate_daily.repair_context.focused_inputs(
+            self.activity(), [{"paths": ["$.draft.try_today.action.de"]}],
+            [{"status": "ok", "url": URL, "text": "Manual"}], [])
+        self.assertEqual(set(packet["editable_paths"]), {"/try_today/action/de", "/try_today/action/en"})
+        self.assertEqual(packet["evidence"][0]["url"], URL)
+
+    def test_short_news_title_in_each_language(self):
+        for lang in ("de", "en"):
+            doc = brief()
+            doc["sections"][0]["stories"][0]["title"][lang] = "Word " * 17
+            with self.assertRaisesRegex(ValueError, "16 words"):
+                generate_daily.validate_draft(doc, doc["date"], {URL})

@@ -1,10 +1,23 @@
 """Cheap, auditable discovery signals. Only the research editor decides what is news."""
 from collections import Counter
 import re
+import urllib.parse
+
 try:
     from .evidence_cache import host
 except ImportError:
     from evidence_cache import host
+
+
+def canonical_url(value: str) -> str:
+    try:
+        parsed = urllib.parse.urlsplit(value)
+        query = urllib.parse.parse_qsl(parsed.query, keep_blank_values=True)
+        query = [(k, v) for k, v in query if not k.lower().startswith("utm_") and k.lower() not in {"ref", "source"}]
+        return urllib.parse.urlunsplit((parsed.scheme.lower(), parsed.netloc.lower(), parsed.path.rstrip("/"), urllib.parse.urlencode(query), ""))
+    except Exception:
+        return value
+
 
 AI = re.compile(r"\b(ai|ki|llms?|gpt\w*|chatgpt|claude|codex|gemini|copilot|deepseek|llama|ollama|"
                 r"code review|pull requests?|review bot|openai|anthropic|hugging face|mistral|rag|mcp|transformers?|inference|künstliche\w* intelligenz|"
@@ -31,12 +44,15 @@ STOP = set("the and for with how from its new this that now und der die das mit 
 
 def terms(title):
     text = title.casefold().replace("stop selling", "ban")
+    text = re.sub(r"\bv(?=\d+\.\d+)", "", text)
     return {ALIASES.get(w, w) for w in re.findall(r"\d+(?:\.\d+)+|\w+", text)
             if (len(w) >= 3 or w.isdigit()) and w not in STOP}
 
 
 def same_event(a, b):
     common = len(a & b)
+    if common < 3 and a != b:
+        return False
     # A product family alone does not equate two releases.
     def versions(keys):
         return {word for word in keys if any(c.isdigit() for c in word)}
@@ -46,41 +62,145 @@ def same_event(a, b):
     return bool(a) and (a == b or (common >= 3 and common >= 0.7 * min(len(a), len(b))))
 
 
-def score(item, previous):
+FIELD_REPORT = re.compile(
+    r"\b(how (?:we|i|\w+ (?:built|uses?|runs?))|what we learned|lessons? (?:from|learned)|"
+    r"postmortem|in production|case study|i (?:built|tried|tested)|our experience|"
+    r"wie (?:wir|ich)|erfahrungsbericht|selbstversuch|praxistest|im produktivbetrieb)\b")
+TOOL = re.compile(r"\b(self.host\w*|open.source|docker|local (?:model|llm|ai)|lokale\w* (?:ki|modelle?)|"
+                  r"cli|mcp server|plugin|extensions?|download|install(?:ing)?)\b")
+WORKFLOW = re.compile(r"\b(workflows?|automate[ds]?|automation|automatisier\w*|how to (?:build|run|use|test|deploy)|tutorial|step.by.step|walkthrough|anleitung|schritt für schritt)\b")
+MATERIAL = re.compile(r"\b(security|vulnerabilit\w*|cve|breaking|data loss|outage|privacy|"
+                      r"security fix|sicherheits\w*|datenverlust|migration|deprecat\w*|\d+x faster|adds? support|introduc\w*|new feature)\b")
+MINOR = re.compile(r"\b(fix(?:es|ed)?|bugfix\w*|typo|bump|chore|patch release|minor|maintenance|alpha|"
+                   r"more reliable|improved|behebt|fehlerkorrektur)\b")
+CORPORATE = re.compile(r"\b(new research team|new (?:ceo|cto)|appoints|joins the board|"
+                       r"neues forschungsteam|personalie|ernennt)\b")
+
+
+def signals(item):
     title = item["title"].casefold()
     summary = item.get("summary", "").casefold()
     release = "/releases/tag/" in item["url"]
     if release:
-        # Generated attestations and GitHub links do not describe the feature.
         summary = re.split(r"website:|assisted-by:|attestations:|signed-off-by:", summary)[0]
     text = title + " " + summary
-    relevant = release or AI.search(text)
-    useful = PRACTICE.search(text)
-    topical = release or AI.search(title)
+    if not MATERIAL.search(text):
+        if release and (len(summary.strip()) < 50 or MINOR.search(text)):
+            return "maintenance"
+        if CORPORATE.search(text):
+            return "announcement"
+    # A technique mentioned in an abstract is not necessarily available to try.
+    if host(item["url"]) == "arxiv.org" or item.get("source") == "HF Daily Papers":
+        return ""
+    if release or AI.search(text):
+        builder = "builder_radar" in item.get("roles", [])
+        if FIELD_REPORT.search(text) or (builder and re.search(
+                r"\b(we (?:built|use|ran|tried)|our (?:agent|team|system)|in.house|customers|self.improving)\b", text)):
+            return "field report"
+        if WORKFLOW.search(text):
+            return "workflow"
+        if TOOL.search(text) and (builder or re.search(
+                r"\b(tool\w*|run|install|docker|self.host\w*|cli|download|app|library|server)\b", text)):
+            return "tool"
+    return ""
+
+
+def score(item, previous=(), *, signal=None, covered=False):
+    title = item["title"].casefold()
+    text = title + " " + item.get("summary", "").casefold()
+    if signal is None:
+        signal = signals(item)
+    routine = signal in {"maintenance", "announcement"}
+    practical = signal in {"field report", "workflow", "tool"}
+    topical = practical or "/releases/tag/" in item["url"] or AI.search(title)
+    relevant = topical or AI.search(text)
+    useful = practical or PRACTICE.search(text)
     proxy = host(item["url"]) == "news.google.com"
-    routine = release and (len(summary) < 50 or "alpha" in title)
+    covered = covered or any(same_event(terms(title), t) for t in previous)
     # Each factor has a fixed point ceiling. A source's role is not a quality score.
     return {
-        "relevance": 25 if topical and useful else 20 if topical else 14 if relevant else 5,
-        "novelty": 0 if routine or any(same_event(terms(title), t) for t in previous)
+        "relevance": 10 if routine else 25 if topical and useful else 20 if topical else 14 if relevant else 5,
+        "novelty": 0 if routine or covered
                    else 20 if item.get("published_at") else 10,
-        "practical": 20 if useful and topical and not routine else 10 if useful and relevant else 0,
+        "practical": 0 if routine else 20 if practical else 10 if useful and relevant else 0,
         "surprise": 15 if SURPRISE.search(title) else 0,
         "impact": 10 if IMPACT.search(title) else 5 if IMPACT.search(text) else 0,
         "quality": 0 if proxy else {1: 10, 2: 7, 3: 4}.get(item.get("tier"), 2),
     }
 
 
+def story_record(kind, story, claims, candidates):
+    """Keep coverage in the existing daily audit, after the final editorial repair."""
+    urls = [s["url"] for s in story["sources"]]
+    keys = {canonical_url(url) for url in urls}
+    related = [c for c in claims if any(canonical_url(s["url"]) in keys for s in c["support"])]
+    entities = sorted({name for c in related for name in c.get("entities", [])})
+    text = story["body"]["en"][0]
+    originals = [c["title"] for c in candidates if canonical_url(c["url"]) in keys and c.get("title")]
+    names = " ".join([*story["title"].values(), *originals, *entities])
+    versions = set(re.findall(r"\bv?\d+(?:\.\d+){1,3}\b(?!%)", names))
+    versions.update(re.findall(r"\b(?:v\d+\.\d+|\d+\.\d+\.\d+)(?:\.\d+)*\b", text))
+    return dict(kind=kind, title=story["title"], url=urls[0], urls=urls, original_titles=originals,
+                entities=entities, versions=sorted(versions), summary=text[:240])
+
+
+def coverage_index(history):
+    by_url, titles = {}, []
+    for record in history:
+        if isinstance(record, str):  # Split legacy cover headlines.
+            for topic in record.split("·"):
+                titles.append((terms(topic), {"title": {"en": topic}}))
+            continue
+        for url in record.get("urls") or [record.get("url")]:
+            if url:
+                by_url.setdefault(canonical_url(url), record)
+        for title in [*record["title"].values(), *record.get("original_titles", [])]:
+            titles.append((terms(title), record))
+    return by_url, titles
+
+
+def prior_coverage(item, index, *, urls=None):
+    by_url, titles = index
+    keys = (canonical_url(url) for url in (urls if urls is not None else [item["url"]]))
+    record = next((by_url[key] for key in keys if key in by_url), None)
+    if record and record.get("versions"):
+        # Rolling release pages can cover successive versions at the same URL.
+        versions = {v.removeprefix("v") for v in record["versions"]}
+        current = set(re.findall(r"\bv?(\d+(?:\.\d+){1,3})\b(?!%)", item.get("title", "")))
+        if current and versions.isdisjoint(current):
+            record = None
+    if not record:
+        tokens = terms(item.get("title", ""))
+        record = next((r for keys, r in titles if same_event(tokens, keys)), None)
+    if record:
+        return {"date": record.get("date"), "title": record["title"].get("en"),
+                "summary": record.get("summary", ""), "versions": record.get("versions", [])}
+
+
 def shortlist(items, headlines, limit, per_source):
-    previous = [terms(topic) for title in headlines if title for topic in title.split("·")]
+    index = coverage_index(headlines)
     log, ranked = [], []
     for item in items:
-        points = score(item, previous)
+        prior = prior_coverage(item, index)
+        signal = signals(item)
+        points = score(item, covered=bool(prior), signal=signal)
         entry = dict(url=item["url"], title=item["title"], source=item["source"],
-                     points=points, score=sum(points.values()))
+                     signal=signal, points=points, score=sum(points.values()))
         log.append(entry)
+        if prior:
+            entry["previous"] = prior
+            # A new timestamp may indicate a substantive edit to a rolling page.
+            if prior["date"] and (item.get("published_at") or "")[:10] < prior["date"]:
+                entry["decision"] = "already covered"
+                continue
+            item = dict(item, previous=prior)
+        if signal in {"tool", "workflow", "field report"} and not prior:
+            item = dict(item, discovery=signal)
+        if prior or signal in {"maintenance", "announcement"}:
+            item = dict(item, low_priority=True)
         ranked.append((entry, item))
-    ranked.sort(key=lambda pair: (pair[0]["score"], pair[1].get("published_at") or ""), reverse=True)
+    ranked.sort(key=lambda pair: (not pair[1].get("low_priority"), pair[0]["score"],
+                                  pair[1].get("published_at") or ""), reverse=True)
     counts, groups, seen = Counter(), [], set()
     for entry, item in ranked:
         url, source = item["url"], item["source"]
@@ -112,9 +232,15 @@ def shortlist(items, headlines, limit, per_source):
         groups.append((tokens, candidate))
         counts[publisher] += 1
 
-    # Sample the strongest item from each publisher before taking second items.
+    # Sample one story per publisher in each priority group.
     entries = {entry["url"]: entry for entry in log if "source_round" in entry}
-    groups.sort(key=lambda pair: entries[pair[1]["url"]]["source_round"])
+
+    def priority(pair):
+        entry = entries[pair[1]["url"]]
+        # A minor release should not displace a stronger second story from another outlet.
+        return (pair[1].get("low_priority", False), entry["source_round"])
+
+    groups.sort(key=priority)
     for index, (_, item) in enumerate(groups):
         entries[item["url"]]["decision"] = "shortlisted" if index < limit else "shortlist limit"
     return [item for _, item in groups[:limit]], log

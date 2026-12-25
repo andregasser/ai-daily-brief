@@ -29,10 +29,12 @@ from typing import Any
 
 try:
     from . import concept_plan, curation
+    from .curation import canonical_url
     from .evidence_cache import retrieval_warnings
     from .fetch_evidence import prefetch, PublicRedirect, public_url
 except ImportError:
     import concept_plan, curation
+    from curation import canonical_url
     from evidence_cache import retrieval_warnings
     from fetch_evidence import prefetch, PublicRedirect, public_url
 
@@ -202,16 +204,6 @@ def entry_link(node: ET.Element) -> str:
         if child.text and child.text.strip().startswith("http"):
             return child.text.strip()
     return ""
-
-
-def canonical_url(value: str) -> str:
-    try:
-        parsed = urllib.parse.urlsplit(value)
-        query = urllib.parse.parse_qsl(parsed.query, keep_blank_values=True)
-        query = [(k, v) for k, v in query if not k.lower().startswith("utm_") and k.lower() not in {"ref", "source"}]
-        return urllib.parse.urlunsplit((parsed.scheme.lower(), parsed.netloc.lower(), parsed.path.rstrip("/"), urllib.parse.urlencode(query), ""))
-    except Exception:
-        return value
 
 
 def trending_projects(payload):
@@ -469,6 +461,31 @@ def editorial_packet(run_date: str) -> dict[str, Any]:
     return packet
 
 
+def recent_stories(run_date):
+    """Read the previous 14 calendar days from published audits, never today's rerun."""
+    headlines = {entry["date"]: entry.get("headline", {}) for entry in load_json("data/archive.json", [])}
+    for age in range(1, 15):
+        day = (date.fromisoformat(run_date) - timedelta(days=age)).isoformat()
+        audit = load_json(f"data/research/{day}.json", {})
+        selection = audit.get("selection", {})
+        items = selection.get("items") if isinstance(selection, dict) else None
+        if items:
+            for item in items:
+                yield dict(item, date=day)
+        else:
+            # Older editions recorded claim support but had no per-story index.
+            for title in headlines.get(day, {}).values():
+                for topic in title.split("·"):
+                    yield dict(date=day, title={"en": topic.strip()})
+            for claim in audit.get("claims", []):
+                if not isinstance(claim, dict) or not claim.get("claim"):
+                    continue
+                urls = [src["url"] for src in claim.get("support", [])
+                        if isinstance(src, dict) and src.get("url")]
+                if urls:
+                    yield dict(date=day, urls=urls, title={"en": claim["claim"][:180]})
+
+
 def build(run_date: str, output_dir: Path) -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
     sources = source_catalog()
@@ -479,10 +496,9 @@ def build(run_date: str, output_dir: Path) -> None:
     with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
         feed_results = list(pool.map(lambda source: fetch_feed(source, cutoff), feed_sources))
 
-    recent = [title for edition in load_json("data/archive.json", [])[:3]
-              for title in edition.get("headline", {}).values()]
+    history = list(recent_stories(run_date))
     candidates, selection = curation.shortlist(
-        (item for result in feed_results for item in result["items"]), recent, MAX_CANDIDATES, MAX_PER_SOURCE)
+        (item for result in feed_results for item in result["items"]), history, MAX_CANDIDATES, MAX_PER_SOURCE)
     log_path = output_dir / "selection.json"
     log_path.write_text(json.dumps(selection, ensure_ascii=False, indent=2) + "\n")
     failures = [{"source": result["source"], "feed": result["url"], "error": result.get("error")} for result in feed_results if result["status"] != "ok"]

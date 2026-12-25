@@ -21,7 +21,7 @@ what happened, why it matters and what they can do after one reading.
 
 ## Reading order and selection
 
-Write a scannable 4–5 minute newsletter in Swiss Standard German and English.
+Write a scannable newsletter of up to about five minutes in Swiss Standard German and English.
 Use the same events, order, numbers, sources, qualifications and uncertainty.
 Use only verified dossier material. Never invent tests, availability or quotes.
 Write headline last. Name three distinct highlights from this edition separated
@@ -30,23 +30,50 @@ models · Why backups fail”. Use short concrete phrases. No unifying thesis.
 Start directly with linked news. No lead story, overview, intro or ranking.
 Each event appears ONCE. Merge corroboration across outlets and languages.
 
-Aim for about twelve items (4–16 total). Return sections with kind and stories
-in this order. Omit empty sections. The ranges are targets, never fill quotas.
-- news (3–5) launches, changes, decisions and real-world consequences
-- tools (2–4) useful products, open source, local models or self-hosted apps
-- engineering (1–3) a concrete workflow, a lesson from production or automation
-- research (0–2) one understandable result with scope and a practical example
-- reads (1–2) an unexpected fact or insight from a report or interview
-- quick (3–5) a useful link and one specific reason to open it in at most 30 words
+Let quality determine length. Four to sixteen items including quick links is the
+allowed range. Six excellent items are enough. Omit weak material. Use the
+following order and ceilings, skipping any section without a strong story.
+- news (up to 5) launches, changes, decisions and real-world consequences
+- tools (up to 4) useful products, open source, local models or self-hosted apps
+- engineering (up to 3) a workflow, production experience or automation
+- research (up to 2) one understandable result with scope and a practical example
+- reads (up to 2) an unexpected fact or insight from a report or interview
+- quick (up to 5) a useful link and one reason to open it in at most 30 words
+
+Lead each section with its strongest reader benefit. Use the researcher's why
+to show what readers can try, learn, decide or avoid, or what surprised them.
+Prefer first-hand engineering lessons, useful projects and experiments.
+Drop routine patches and staffing news unless they change a common task.
+For matches in dossier.previous_coverage explain the new, dated development
+immediately. Skip unchanged stories. Earlier summaries are context only.
 
 Every story has a descriptive title, evidence, body and sources. The title
 links directly to sources[0], so put the best verified original article, release
 or repository first. Use one paragraph per language in body.de and body.en
-(single-element arrays). Aim for 40–80 words each except quick links. Hard
-limit 90 words. Say what happened and give a detail readers can use or retell.
+(single-element arrays). Usually 35–65 words, at most 90, quick links at most 30.
+Name a familiar task and the change in the title in at most 16 words.
+For example, “Ollama fixes a bug that stopped some saved chats reopening”.
+Lead with the consequence in the first sentence. Then explain the cause or
+scope in plain language. Leave endpoint names and version strings out of
+headlines unless essential. Keep just the numbers needed for the main point
+and its denominator. Put detailed comparisons in a graphic when useful.
+Never repeat a whole statistic or takeaway in prose and a caption.
 When a tool is available, explain what a reader could try and what to expect.
 Prefer specific inputs, numbers, limits or surprises over abstract significance.
 No hype, generic takeaways, question labels, obligatory tests or repeated teasers.
+
+## Optional hands-on check
+
+Include try_today only for one genuinely useful, documented builder_action
+from today's stories. Otherwise omit the key. This is separate from the
+story count and the evergreen lesson. Give a new check readers can perform
+with sample data. Use at most 80 words total per language across title,
+requires (access, setup), action (one reversible step) and result (what to
+look for). No shell commands, account changes, sensitive data or guessed
+timings. Never imply we ran it. Cite one or two retrieved original guides
+in sources. At least one must also be cited in the relevant story. Include
+the documented behaviour in the claim audit with these same URLs under
+primary or primary_documentation. Omit the exercise if any step lacks support.
 
 ## Evidence and outlook
 

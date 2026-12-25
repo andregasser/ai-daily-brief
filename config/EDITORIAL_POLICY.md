@@ -11,7 +11,7 @@ run broad searches without a limit, update the repository or run tests itself.
 
 - Python scores feed entries before limiting discovery to 50 candidates.
   Check up to 36 pages initially, including mandatory checks, up to three
-  independent or contrarian sources, up to two practical discoveries and the
+  independent or contrarian sources, up to three practical discoveries and the
   lesson references. Replace failed articles with up to six further requests,
   preferring alternate coverage before the next ranked event. Long excerpts
   combine the opening with up to two relevant passages
@@ -143,7 +143,16 @@ recent titles and source tiers give a preliminary estimate. Group similar
 titles and retain alternate sources. Take the strongest candidate per
 publisher before considering additional items. The editor reassesses each
 event using actual evidence. No score waives the verification rules.
-Seek a useful project or technique that a reader could try today.
+Ask what a reader can do, decide, avoid, learn or find surprising. Require a
+specific answer in the researcher's `why`. Prefer runnable open-source tools,
+self-hosted applications, reproducible workflows and first-hand production
+lessons, including failures. Routine fixes and staffing news need a concrete
+effect on a widely used task. Give each section's strongest item first place.
+
+Check the preceding 14 calendar days of daily audits. Compare individual
+headlines in both languages, original feed titles and normalized source links.
+A new article date or a rewritten headline alone gives no novelty credit.
+Keep possible follow-ups for verification. Show the new dated fact up front.
 Record discovery decisions locally in `selection.json` and editorial
 rejections with reasons in the research dossier.
 
@@ -166,14 +175,23 @@ Every edition is built from one canonical research set and then rendered in Germ
 
 - Name three distinct developments in the translated headline separated by
   middle dots. Open directly with linked news. Give each event one item.
-- Aim for about twelve items. Use these sections in order when warranted.
-  News and releases (3–5), tools and open source (2–4), engineering in
-  practice (1–3), accessible research (0–2), worthwhile reads (1–2)
-  and quick links (3–5). Allow fewer items on quiet days. Omit empty sections.
-- Link the title to the best verified original publication. Write one
-  self-contained paragraph of 40–80 words, with a hard limit of 90 words.
+- Use 4–16 verified stories including quick links with no target count.
+  Six strong items can make a complete quiet edition. Stop when reader value
+  runs out. Below four, retain the last edition. Keep this order and use
+  only worthwhile sections. Ceilings are five news items, four tools, three
+  engineering reports, two research findings, two reads and five quick links.
+- Link each title (up to 16 words) to the best verified original publication.
+  Open with the consequence for an everyday task. Write one self-contained
+  paragraph, usually 35–65 words with a hard limit of 90 words.
   Quick links have at most 30 words. Show a real change, a useful example
   or a surprising result. Keep caveats and attribution close to the claim.
+- Optionally follow the news with “Heute ausprobieren” / “Try it today”.
+  Use one documented check connected to a story, with prerequisites, a
+  reversible action on sample data and an observable result. The title and
+  steps together have at most 80 words per language. Cite retrieved primary
+  documentation in the claim audit and the exercise. Share at least one
+  source with the story. Omit unverified steps, shell commands and estimates.
+  This exercise is separate from the news count and the daily lesson.
 - Teach one practical concept independently of the news. Use an everyday task,
   a worked example, an observable mistake and a check the reader can try.
 - Preserve sourced forecast updates and Sunday totals. Add zero to three
@@ -197,8 +215,8 @@ paths. Only approve a clear edition. Sentence length alone is a writing aid.
 ### Headlines and reader value
 
 Name the actor, action and result in each news title where possible.
-Use Swiss Standard German and natural English. Target 700–900 words per
-language. Lead with developments that affect a familiar AI or IT task.
+Use Swiss Standard German and natural English. Aim for at most 900 words per language, with no minimum.
+Avoid repeating the same numbers in the story, chart and caption. Lead with developments that affect a familiar AI or IT task.
 Place niche research in brief unless the result changes such a task.
 Weave the actual development, relevance, limitation and attribution into
 the prose. Include a practical test only where useful. The independent
