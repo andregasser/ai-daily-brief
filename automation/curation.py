@@ -29,6 +29,8 @@ SURPRISE = re.compile(r"\b(first|unexpected|surpris\w*|instead|despite|fails?|wi
                       r"trotz|verb(ot|ietet)\w*|erstmals|gericht|ohne|überrasch\w*|scheitert)\b")
 IMPACT = re.compile(r"\b(cost\w*|preis\w*|pric\w*|cheaper|faster|kosten\w*|privacy|datenschutz|"
                     r"security|outage|ausfall|court|gericht|license|lizenz\w*|access|zugang|free|"
+                    r"acquisition|acquires?|merger|investment|funding round|legislation|regulations?|antitrust|"
+                    r"übernahme|übernimmt|fusion|investition\w*|finanzierungsrunde|gesetz\w*|regulierung\w*|kartell\w*|"
                     r"availability|verfügbar|shuts down|defaults?|deprecat\w*)\b|\d+\s*%")
 ALIASES = {word: group for group, words in {
     "meta": "metas",

@@ -120,7 +120,8 @@ def story_html(story: dict[str, Any], lang: str) -> str:
 def news_section(kind: str, stories: list, lang: str, start: int) -> str:
     marker = ' data-edition="newsletter"' if start == 1 else ""
     anchor = ' id="ai-security"' if kind == "security" else ""
-    icon, label = newsletter.SECTIONS[kind][1 if lang == "de" else 2].split(" ", 1)
+    section = newsletter.SECTIONS[kind]
+    icon, label = (section.de if lang == "de" else section.en).split(" ", 1)
     return "\n".join([
         f'<section class="chapter news-{kind}"{marker}>',
         f'  <h2{anchor}><span class="editorial-icon" aria-hidden="true">{icon}</span>{esc(label)}</h2>',

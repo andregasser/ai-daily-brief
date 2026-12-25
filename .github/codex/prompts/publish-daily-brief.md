@@ -30,16 +30,11 @@ models · Why backups fail”. Use short concrete phrases. No unifying thesis.
 Start directly with linked news. No lead story, overview, intro or ranking.
 Each event appears ONCE. Merge corroboration across outlets and languages.
 
-Let quality determine length. Four to sixteen items including quick links is the
-allowed range. Six excellent items are enough. Omit weak material. Use the
-following order and ceilings, skipping any section without a strong story.
-- news (up to 5) launches, changes, decisions and real-world consequences
-- security (up to 4) AI Security, ordered by impact on readers and urgency
-- tools (up to 4) useful products, open source, local models or self-hosted apps
-- engineering (up to 3) a workflow, production experience or automation
-- research (up to 2) one understandable result with scope and a practical example
-- reads (up to 2) an unexpected fact or insight from a report or interview
-- quick (up to 5) a useful link and one reason to open it in at most 30 words
+Select 4–16 verified items including quick links. Six excellent items are enough.
+Use the main point of each story to choose its section, even if an earlier dossier
+used a different category. Use only the following section keys.
+
+{{SECTION_GUIDE}}
 
 Lead each section with its strongest reader benefit. Use the researcher's why
 to show what readers can try, learn, decide or avoid, or what surprised them.

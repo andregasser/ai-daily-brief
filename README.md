@@ -55,16 +55,27 @@ Every run can combine several explicit passes:
 
 ## Editorial standards
 
-Daily editions open with the first relevant section below the date and reading time. Each development
-appears once, with its title linked to the best verified source. The seven
-optional sections cover releases, AI Security, tools and open source, engineering,
-accessible research, interesting reads and quick links. Select 4–16 verified
-events by reader value without a target count. Lead with a consequence that
+Daily editions open with the first relevant section below the date and reading time.
+Each development appears once, with its title linked to the best verified source.
+Choose the section by the main consequence for the reader. All eight are optional.
+
+| German | English | What belongs here |
+| --- | --- | --- |
+| Modelle & Plattformen | Models & Platforms | Models, platform features, API changes, access and prices |
+| AI Security | AI Security | Vulnerabilities, attacks, leaks, security research and mitigations |
+| Tools & Open Source | Tools & Open Source | Apps, developer tools and self-hosted projects |
+| Engineering & Praxis | Engineering in Practice | Deployment experience, architecture, workflows and automation |
+| Forschung | Research | Study results explained through practical examples |
+| Business & Politik | Business & Policy | Deals, investments, company strategy and regulation |
+| Lesenswert | Worth Reading | Perspectives from interviews, essays and reports |
+| Quick Links | Quick Links | Standalone resources that need only a short explanation |
+
+Select 4–16 verified events by reader value without a target count. Lead with a consequence that
 changes a familiar task or a result worth sharing. Use a title of at most
 16 words and one paragraph, usually 35–65 words, at most 90. Quick links
 have up to 30 words. Keep concrete examples, attribution and limitations together.
 
-**AI Security** appears after News & Releases, or first if that section is
+**AI Security** appears after Models & Platforms, or first if that section is
 absent. It contains up to four verified developments. Each item identifies
 a vulnerability, observed attack, data leak, mitigation or lab finding and
 explains who is affected and what they can do. Both languages use the same

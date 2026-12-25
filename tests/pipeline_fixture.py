@@ -32,7 +32,7 @@ def brief():
                "evidence_state": "confirmed_primary", "support": [{"role": "primary", "name": source["label"], "url": URL}],
                "entities": [], "storyline": None, "contradictions": []} for i in range(4)]
     result = {"date": "2026-09-30", "updated_at": "2026-09-30T07:00:00+02:00", "headline": localized("Recherche · Redaktion · Messung", "Research · Writing · Measurement"),
-              "sections": [{"kind": "news", "stories": stories[:3]}, {"kind": "quick", "stories": stories[3:]}],
+              "sections": [{"kind": "models", "stories": stories[:3]}, {"kind": "quick", "stories": stories[3:]}],
               "concept": {"id": "fixture-pipeline", "title": localized("Geprüfte Veröffentlichung", "Verified publishing"),
                           "summary": localized(de, en), "intuition": localized(de, en), "technical_depth": {"de": [de, de], "en": [en, en]},
                           "example": localized(de, en), "practical": localized(de, en), "sources": [source]},

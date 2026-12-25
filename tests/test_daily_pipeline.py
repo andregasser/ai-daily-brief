@@ -32,9 +32,9 @@ class DailyPipelineTests(unittest.TestCase):
     def test_renderer_produces_bilingual_editorial_contract(self) -> None:
         doc = brief()
         renderer.validate_brief(doc, doc["date"])
-        for lang, labels in (("de", ["News &amp; Releases",
+        for lang, labels in (("de", ["Modelle &amp; Plattformen",
                                     "Quick Links", "Konzept des Tages", "Was wir beobachten"]),
-                             ("en", ["News &amp; Releases",
+                             ("en", ["Models &amp; Platforms",
                                     "Quick Links", "Concept of the Day", "What we’re watching"])):
             output = renderer.render(doc, lang)
             validate_daily.validate_newsletter(output, lang)

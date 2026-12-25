@@ -1,17 +1,46 @@
 """Common rules for the bilingual newsletter draft and its rendered fragments."""
 import re
+from typing import NamedTuple
 from urllib.parse import urlsplit
 
-# Reading order and upper limits. Sparse editions can omit any section.
+
+class Section(NamedTuple):
+    limit: int
+    de: str
+    en: str
+    scope: str
+
+
+# Order, ceilings and editorial criteria are shared by research, writing and review.
 SECTIONS = {
-    "news": (5, "🚀 News & Releases", "🚀 News & Releases"),
-    "security": (4, "🛡️ AI Security", "🛡️ AI Security"),
-    "tools": (4, "🛠️ Tools & Open Source", "🛠️ Tools & Open Source"),
-    "engineering": (3, "⚙️ Engineering & Praxis", "⚙️ Engineering in practice"),
-    "research": (2, "🔬 Forschung verständlich erklärt", "🔬 Research explained"),
-    "reads": (2, "💡 Lesenswert & Überraschendes", "💡 Worth reading"),
-    "quick": (5, "⚡ Quick Links", "⚡ Quick Links"),
+    "models": Section(5, "🚀 Modelle & Plattformen", "🚀 Models & Platforms",
+                      "new models, platform features, API changes, pricing and access"),
+    "security": Section(4, "🛡️ AI Security", "🛡️ AI Security",
+                        "AI risks, incidents, leaks, attacks, security findings and fixes"),
+    "tools": Section(4, "🛠️ Tools & Open Source", "🛠️ Tools & Open Source",
+                     "standalone apps, developer tools, open-source projects and self-hosting software"),
+    "engineering": Section(3, "⚙️ Engineering & Praxis", "⚙️ Engineering in Practice",
+                           "how a team built, automated or operated something and what it learned"),
+    "research": Section(2, "🔬 Forschung", "🔬 Research",
+                        "a study's finding explained through a practical example and its limits"),
+    "business": Section(3, "💼 Business & Politik", "💼 Business & Policy",
+                        "acquisitions, investments, strategy, regulation and policy decisions affecting AI"),
+    "reads": Section(2, "💡 Lesenswert", "💡 Worth Reading",
+                     "a distinctive perspective from an interview, essay or report"),
+    "quick": Section(5, "⚡ Quick Links", "⚡ Quick Links",
+                     "a useful standalone link whose value fits in 30 words without losing context"),
 }
+
+SECTION_GUIDE = """Choose one category per event by its main consequence. Use these keys in order.
+Omit quiet sections. Limits are ceilings. Never repeat a story as a quick link.
+""" + "\n".join(f"- {kind} (up to {section.limit}) {section.scope}"
+               for kind, section in SECTIONS.items()) + """
+A model release belongs in models, a runner for that model in tools, a team's rollout in
+engineering. Security takes precedence for a vulnerability or mitigation even in a release
+or paper. An API price change goes in models, an acquisition in business. For business
+identify who is affected and distinguish proposals from enacted rules and announced deals
+from completed ones. Use original filings, decisions or announcements where available.
+"""
 
 
 SECURITY_LABELS = {
@@ -47,8 +76,8 @@ def check_order(counts):
     if kinds != [kind for kind in SECTIONS if kind in kinds]:
         raise ValueError("Use each section once in " + ", ".join(SECTIONS) + " order")
     for kind, count in counts:
-        if not 1 <= count <= SECTIONS[kind][0]:
-            raise ValueError(f"Expected 1–{SECTIONS[kind][0]} stories in {kind}")
+        if not 1 <= count <= SECTIONS[kind].limit:
+            raise ValueError(f"Expected 1–{SECTIONS[kind].limit} stories in {kind}")
     if not 4 <= sum(count for _, count in counts) <= 16:
         raise ValueError("Expected 4–16 verified stories")
 

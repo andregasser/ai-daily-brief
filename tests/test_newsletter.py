@@ -25,6 +25,12 @@ class CurationTests(unittest.TestCase):
         _, log = curation.shortlist([news], ["Another · " + news["title"] + " · Third"], 1, 1)
         self.assertEqual(log[0]["points"]["novelty"], 0)
 
+    def test_business_and_policy_events_contribute_to_impact(self):
+        for title in ("New AI regulation adopted", "KI-Firma übernimmt Modellanbieter",
+                      "AI startup announces funding round", "EU beschliesst KI-Gesetz"):
+            with self.subTest(title=title):
+                self.assertEqual(curation.score(item("policy", title))["impact"], 10)
+
     def test_evaluate_before_limiting_and_keep_variety(self):
         items = [item(str(i), f"Routine build {i}") for i in range(10)]
         items.extend([item("app", "Try this open source LLM tool"),
@@ -142,11 +148,11 @@ class CurationTests(unittest.TestCase):
 
 
 class NewsletterTests(unittest.TestCase):
-    def test_twelve_items_in_seven_sections_and_global_visual_numbering(self):
+    def test_twelve_items_in_eight_sections_and_global_visual_numbering(self):
         doc = brief()
         template = doc["sections"][0]["stories"][0]
         doc["sections"] = []
-        for kind, count in zip(newsletter.SECTIONS, (2, 2, 2, 1, 1, 1, 3)):
+        for kind, count in zip(newsletter.SECTIONS, (2, 2, 2, 1, 1, 1, 1, 2)):
             stories = []
             for i in range(count):
                 story = copy.deepcopy(template)
@@ -165,15 +171,46 @@ class NewsletterTests(unittest.TestCase):
             self.assertEqual([k for k, _ in counts], list(newsletter.SECTIONS))
             self.assertEqual(output.count('<h3><a href="https://'), 12)
             self.assertNotIn("news-lead", output)
+            self.assertNotIn("News &amp; Releases", output)
+            labels = (["Modelle &amp; Plattformen", "AI Security", "Tools &amp; Open Source",
+                       "Engineering &amp; Praxis", "Forschung", "Business &amp; Politik", "Lesenswert", "Quick Links"]
+                      if lang == "de" else
+                      ["Models &amp; Platforms", "AI Security", "Tools &amp; Open Source",
+                       "Engineering in Practice", "Research", "Business &amp; Policy", "Worth Reading", "Quick Links"])
+            positions = [output.index("</span>" + label + "</h2>") for label in labels]
+            self.assertEqual(positions, sorted(positions))
         doc["visuals"][1]["target"] = "story-13"
         with self.assertRaisesRegex(ValueError, "existing story"):
+            generate_daily.validate_draft(doc, doc["date"], {URL})
+
+    def test_business_can_open_and_has_a_three_story_limit(self):
+        doc = brief()
+        section, quick = doc["sections"]
+        section["kind"] = "business"
+        generate_daily.validate_draft(doc, doc["date"], {URL})
+        for lang in ("de", "en"):
+            output = render_daily.render(doc, lang)
+            self.assertEqual(validate_daily.validate_newsletter(output, lang), [("business", 3), ("quick", 1)])
+            self.assertNotIn("news-models", output)
+        section["stories"].extend(quick["stories"])
+        doc["sections"].pop()
+        with self.assertRaisesRegex(ValueError, "1–3 stories in business"):
+            generate_daily.validate_draft(doc, doc["date"], {URL})
+
+    def test_old_news_is_readable_in_archived_html_only(self):
+        doc = brief()
+        output = render_daily.render(doc, "de").replace("news-models", "news-news").replace(
+            "Modelle &amp; Plattformen", "News &amp; Releases")
+        self.assertEqual(validate_daily.validate_newsletter(output, "de")[0], ("news", 3))
+        doc["sections"][0]["kind"] = "news"
+        with self.assertRaises(ValidationError):
             generate_daily.validate_draft(doc, doc["date"], {URL})
 
     def test_optional_sections_may_start_with_tools(self):
         doc = brief()
         doc["sections"][0]["kind"] = "tools"
         generate_daily.validate_draft(doc, doc["date"], {URL})
-        for kind in ("tools", "news"):
+        for kind in ("tools", "models"):
             doc["sections"][1]["kind"] = kind
             with self.assertRaisesRegex(ValueError, "once"):
                 generate_daily.validate_draft(doc, doc["date"], {URL})
@@ -223,7 +260,7 @@ class NewsletterTests(unittest.TestCase):
             key: 0 for key in ("confirmed", "falsified", "progress", "open", "expired")}
         for lang in ("de", "en"):
             counts = validate_daily.validate_newsletter(render_daily.render(doc, lang), lang)
-            self.assertEqual(counts, [("news", 3), ("quick", 1), ("try_today", 1)])
+            self.assertEqual(counts, [("models", 3), ("quick", 1), ("try_today", 1)])
 
     def test_activity_requires_documentation_and_complete_translation(self):
         doc = self.activity()

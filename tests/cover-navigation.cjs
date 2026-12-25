@@ -27,6 +27,15 @@ const hasIllustration = !!covers[date]?.illustration;
           assert.match(await page.locator('#edition-label').textContent(), /Lesezeit|min read/);
           assert.equal(await page.locator('.cover-action').isVisible(), false);
           assert.equal(await page.locator('.executive, .news-lead, .section-intro').count(), 0);
+          for (const [kind, de, en] of [
+            ['models', 'Modelle & Plattformen', 'Models & Platforms'],
+            ['business', 'Business & Politik', 'Business & Policy'],
+          ]) {
+            const section = page.locator('.news-' + kind);
+            if (await section.count()) {
+              assert.equal(await section.locator('h2 .chapter-title').innerText(), lang === 'de' ? de : en);
+            }
+          }
           const security = page.locator('.news-security');
           assert.equal(await page.locator('h2#ai-security').count(), await security.count());
           if (await security.count()) {

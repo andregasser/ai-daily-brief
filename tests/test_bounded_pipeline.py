@@ -199,6 +199,23 @@ class PipelineTests(unittest.TestCase):
         (source / "draft.json").write_text('{"date":"2026-09-30"}')
         self.assertFalse(restore_checkpoint.restore(source, self.path / "mismatch", "2026-09-30"))
 
+    def test_legacy_news_checkpoint_reuses_research_and_recategorizes_the_draft(self):
+        self.prepare_inputs()
+        old = brief()
+        old["sections"][0]["kind"] = "news"
+        generate_daily.write(self.path / "research.json", {"publish": True})
+        generate_daily.write(self.path / "draft.json", old)
+        generate_daily.write(self.path / "checkpoint-restored.json", {"phases": ["research", "draft"]})
+        calls = []
+
+        class Client:
+            def call(_, stage, *args, **kwargs):
+                calls.append(stage)
+                return brief() if stage == "draft" else {"approved": True, "issues": [], "checks": ["Review"]}
+
+        generate_daily.generate("2026-09-30", self.path, Client())
+        self.assertEqual(calls, ["draft", "review"])
+
     def test_small_repairs_preserve_original_and_still_require_validation(self):
         doc = brief()
         fixed = generate_daily.apply_repairs(doc, {"changes": [
@@ -246,6 +263,8 @@ class PipelineTests(unittest.TestCase):
         class Client:
             evidence_urls = set()
             def call(_, stage, *args, **kwargs):
+                self.assertIn(generate_daily.newsletter.SECTION_GUIDE, args[0])
+                self.assertNotIn("{{SECTION_GUIDE}}", args[0])
                 if stage == "research": return {"publish": True, "stories": [], "continuity_reviews": []}
                 if stage == "draft": return brief()
                 self.assertTrue(kwargs["search"])
@@ -259,7 +278,7 @@ class PipelineTests(unittest.TestCase):
         self.assertTrue(output["research_audit"]["red_team_report"]["approved"])
         self.assertEqual(len(output["research_audit"]["visual_plan"]), 3)
         selected = output["research_audit"]["selection"]["items"]
-        self.assertEqual([item["kind"] for item in selected], ["news", "news", "news", "quick"])
+        self.assertEqual([item["kind"] for item in selected], ["models", "models", "models", "quick"])
         self.assertEqual(selected[-1]["url"], URL)
         for folder in ("automation", "config", "data"):
             shutil.copytree(ROOT / folder, self.path / folder, ignore=shutil.ignore_patterns("__pycache__"))

@@ -93,7 +93,9 @@ def validate_newsletter(html: str, path: str, language=None):
                 raise AssertionError(f"Invalid story body {number}: {path}")
             if anchor != str(number) or not title or not source or title[1] != source[1]:
                 raise AssertionError(f"Incomplete or unsourced item {number}: {path}")
-    newsletter.check_order(counts)
+    # Published newsletters used "news" for the first slot before the split.
+    # Keep their original labels and counts for the bilingual comparison.
+    newsletter.check_order([("models" if kind == "news" else kind, count) for kind, count in counts])
     concept = '<section class="concept">'
     if (html.count(concept) != 1 or html.index(concept) < html.rindex('class="chapter news-')
             or number != html.count('class="news-item"')):

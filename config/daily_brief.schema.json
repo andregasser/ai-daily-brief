@@ -133,7 +133,7 @@
     "sections": {
       "type": "array",
       "minItems": 1,
-      "maxItems": 7,
+      "maxItems": 8,
       "items": {
         "type": "object",
         "required": [
@@ -144,11 +144,12 @@
         "properties": {
           "kind": {
             "enum": [
-              "news",
+              "models",
               "security",
               "tools",
               "engineering",
               "research",
+              "business",
               "reads",
               "quick"
             ]

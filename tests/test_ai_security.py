@@ -108,7 +108,7 @@ class SecuritySectionTests(unittest.TestCase):
             for lang, label in labels.items():
                 html = render_daily.render(doc, lang)
                 self.assertIn(f'data-security-type="{category}">{label}', html)
-                self.assertLess(html.index("News &amp; Releases"), html.index('id="ai-security"'))
+                self.assertLess(html.index("news-models"), html.index('id="ai-security"'))
                 self.assertLess(html.index("AI Security"), html.index("Quick Links"))
                 validate_daily.validate_newsletter(html, lang, lang)
                 with self.assertRaises(AssertionError):
@@ -125,7 +125,7 @@ class SecuritySectionTests(unittest.TestCase):
             newsletter.check_order([("security", 2), ("security", 2)])
         for size in (0, 5):
             with self.assertRaises(ValueError):
-                newsletter.check_order([("news", 4), ("security", size)])
+                newsletter.check_order([("models", 4), ("security", size)])
 
     def test_type_mandatory_and_exclusive_to_security(self):
         doc = security_brief()

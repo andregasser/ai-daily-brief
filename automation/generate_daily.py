@@ -308,8 +308,8 @@ of success or failure in production. Check availability and distinguish working 
 from plans. For a worthwhile hands-on check use builder_action to specify a prerequisite,
 one reversible action and an observable result grounded in cited primary documentation.
 Skip routine version bumps, hype, repeats, unrelated IT news and niche papers.
-Reading order is news, security, tools, engineering, research, reads, quick.
-Omit any category with no material verified news. Never add filler or empty-day notices.
+""" + newsletter.SECTION_GUIDE + """
+Never add filler or empty-day notices.
 Every day examine security leads across all feeds, even short patch releases. Prioritize
 observed attacks, exposed data, urgent advisories and effective mitigations affecting AI
 systems or involving documented material AI misuse. Cover significant AI-specific lab
@@ -391,7 +391,8 @@ Check that the headline names three different events actually covered, with no h
 Read each item alone. Does the linked source support its title and key result? Can readers
 retell what changed, what a tool does or what makes a link worth opening? Check for repeated
 events across sections, mixed subjects, vague teasers, filler, and unverified claims that
-a product is available or has been tested. The same event belongs in one section only.
+a product is available or has been tested. Check section placement against the following rules.
+""" + newsletter.SECTION_GUIDE + """
 For each story identify a concrete decision, action, risk, surprise or reusable lesson.
 Flag filler even on quiet days. Compare matches in dossier.previous_coverage against the
 current evidence. Require a dated material change explained to the reader for follow-ups.
@@ -787,7 +788,8 @@ def generate(run_date, output, client):
         dossier["previous_coverage"] = matches
     update_intelligence.prediction_review_pairs(dossier, context.get("predictions_due_or_near_due", []))
     schema = json.loads((ROOT / "config/daily_brief.schema.json").read_text())
-    instructions = (ROOT / ".github/codex/prompts/publish-daily-brief.md").read_text() + """\nUse the supplied original evidence and measured coverage records.
+    instructions = (ROOT / ".github/codex/prompts/publish-daily-brief.md").read_text()
+    instructions = instructions.replace("{{SECTION_GUIDE}}", newsletter.SECTION_GUIDE) + """\nUse the supplied original evidence and measured coverage records.
 Predictions must name an observable event and deadline, with non-tautological confirmation/falsification
 criteria. Missing evidence is inconclusive. Do not promise an unspecified local experiment as a forecast.
 Keep what_next.de, what_next.en and predictions in the same order. Use the same qualifying event,
@@ -810,7 +812,8 @@ Copy every source URL verbatim from the supplied dossier or evidence."""
     brief = json.loads((output / "draft.json").read_text()) if "draft" in phases else None
     # An older checkpoint still has reusable research, but its story structure
     # cannot be converted by a targeted editorial correction.
-    if brief is None or "editorial_lead" in brief or "executive_summary" in brief:
+    if (brief is None or "editorial_lead" in brief or "executive_summary" in brief
+            or any(s.get("kind") == "news" for s in brief.get("sections", []))):
         excerpts = select_evidence("draft", evidence, dossier, research)
         brief = client.call("draft", instructions, {**draft_inputs, "evidence": excerpts}, seconds=960)
     # A schema repair consumes the normal repair slot. Only an editorial recheck

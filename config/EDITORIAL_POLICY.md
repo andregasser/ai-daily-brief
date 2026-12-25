@@ -181,8 +181,20 @@ Every edition is built from one canonical research set and then rendered in Germ
   Six strong items can make a complete quiet edition. Stop when reader value
   runs out. Below four, retain the last edition. Keep this order and use
   only worthwhile sections. Omit empty sections without a placeholder.
-  Ceilings are five news items, four AI Security items, four tools, three
-  engineering reports, two research findings, two reads and five quick links.
+  Use the order and limits in [the shared section guide](../automation/newsletter.py).
+  Research, writing and independent review use the same criteria.
+- Classify by the main change for readers. A new model, a platform feature
+  or a price change belongs in Models & Platforms. A program that runs the
+  model locally goes in Tools & Open Source. A team explaining its deployment
+  belongs in Engineering in Practice. Reserve Research for an accessible
+  finding with a practical example and a clear limitation.
+- Business & Policy covers material deals, investments, strategy and regulatory
+  decisions. Explain the consequences for the people affected. Check filings,
+  official decisions and announcements. Distinguish proposed rules from rules
+  in force and announced deals from completed transactions.
+- Use Worth Reading for the insight in an essay, report or interview. Quick
+  Links are standalone resources whose value fits into 30 words. Never repeat
+  an event in a shorter format.
 - Review security leads daily across all feeds. Include only material changes
   affecting AI systems or involving documented AI misuse. Report each event
   once in AI Security, in order of urgency and impact. Label the main finding
