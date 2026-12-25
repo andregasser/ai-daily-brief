@@ -1,111 +1,52 @@
 [
   {
-    "id": "scanner-proposals-and-patches",
-    "target": "story-1",
+    "id": "scanner-fix-rates",
     "kind": "bars",
+    "target": "story-3",
     "title": {
-      "de": "Korrekturvorschläge und behobene Probleme",
-      "en": "Proposed fixes and patched issues"
+      "de": "Behobene Probleme nach Schweregrad",
+      "en": "Fix rates by severity"
     },
     "question": {
-      "de": "Wie oft lag ein Korrekturvorschlag vor und wie oft war das gemeldete Problem behoben?",
-      "en": "How often did a report include a proposed fix, and how often was the issue patched?"
-    },
-    "caption": {
-      "de": "Basis sind dieselben 85’077 Meldungen aus 594 freiwillig teilnehmenden Projekten bis zum 15. Dezember. Die Gruppen können sich überschneiden. Anthropic nennt keine Übernahmequote für Claudes Code.",
-      "en": "Both figures use the same 85,077 reports from 594 participating projects through December 15. The groups can overlap. Anthropic supplies no adoption rate for Claude’s code."
-    },
-    "takeaway": {
-      "de": "Laut Anthropic enthielten 84 % der Meldungen einen Vorschlag von Claude, während die Teams bis zum Stichtag 25 % aller gemeldeten Probleme behoben hatten.",
-      "en": "Anthropic says 84% of reports included a Claude suggestion, while teams had patched 25% of all reported issues by the cutoff."
+      "de": "Wie gross war der Anteil der behobenen Probleme bei besonders ernsten Meldungen?",
+      "en": "What share of the most serious reports resulted in fixes?"
     },
     "unit": {
-      "de": "% aller Meldungen",
-      "en": "% of all reports"
+      "de": "% der Meldungen",
+      "en": "% of reports"
     },
     "items": [
       {
         "label": {
-          "de": "Mit Korrekturvorschlag",
-          "en": "Proposed fix included"
-        },
-        "value": 84
-      },
-      {
-        "label": {
-          "de": "Problem behoben",
-          "en": "Issue patched"
+          "de": "Alle Meldungen",
+          "en": "All reports"
         },
         "value": 25
-      }
-    ],
-    "sources": [
-      {
-        "label": "WIRED",
-        "url": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report"
-      }
-    ]
-  },
-  {
-    "id": "rag-expense-check",
-    "target": "concept",
-    "kind": "decision",
-    "example": true,
-    "title": {
-      "de": "Die Frist im Handbuch prüfen",
-      "en": "Checking the handbook deadline"
-    },
-    "question": {
-      "de": "Belegt die gefundene Textstelle die Frist für Ihre Spesenabrechnung?",
-      "en": "Does the retrieved passage establish your expense claim deadline?"
-    },
-    "caption": {
-      "de": "Erfundenes Beispiel. Auch ein korrekt zitiertes Dokument kann eine andere Frage beantworten.",
-      "en": "Illustrative example. Even an accurately quoted document can answer a different question."
-    },
-    "takeaway": {
-      "de": "Die Zahlungsfrist der Buchhaltung sagt nichts darüber aus, bis wann Mitarbeitende ihre Reisespesen einreichen müssen.",
-      "en": "The accounting department’s payment deadline does not tell employees when to submit travel expenses."
-    },
-    "input": {
-      "de": "Gefundener Satz: Die Buchhaltung bezahlt Lieferantenrechnungen innerhalb von 30 Tagen.",
-      "en": "Retrieved sentence: Accounting pays supplier invoices within 30 days."
-    },
-    "question_label": {
-      "de": "Geht es um Mitarbeitende, die Reisespesen einreichen?",
-      "en": "Is this about employees submitting travel expenses?"
-    },
-    "outcomes": [
-      {
-        "label": {
-          "de": "Ja",
-          "en": "Yes"
-        },
-        "detail": {
-          "de": "Frist und Bedingungen aus diesem Abschnitt prüfen.",
-          "en": "Check the deadline and conditions in this passage."
-        }
       },
       {
         "label": {
-          "de": "Nein",
-          "en": "No"
+          "de": "Hoch oder kritisch",
+          "en": "High or critical"
         },
-        "detail": {
-          "de": "Nach der Regel für das Einreichen von Reisespesen suchen.",
-          "en": "Search for the rule on submitting travel expenses."
-        }
+        "value": 36
       }
     ],
-    "selected": 1,
-    "result": {
-      "de": "Die Einreichungsfrist bleibt offen. Die 30 Tage betreffen eine andere Aufgabe.",
-      "en": "The submission deadline remains unknown. The 30 days apply to a different task."
+    "takeaway": {
+      "de": "Bei Meldungen mit hohem oder kritischem Schweregrad lag der Anteil der behobenen Probleme rund 11 Prozentpunkte über dem Gesamtdurchschnitt.",
+      "en": "The fix rate for high or critical reports was about 11 percentage points above the overall rate."
+    },
+    "caption": {
+      "de": "Gerundete Angaben von Anthropic per 15. Dezember. Die schwerwiegenden Fälle sind in der Gesamtzahl enthalten. Seit der Meldung war unterschiedlich viel Zeit vergangen.",
+      "en": "Rounded Anthropic figures as of December 15. The overall figure includes high and critical reports. Reports had different amounts of time for follow-up."
     },
     "sources": [
       {
-        "label": "Microsoft Learn — Retrieval-augmented generation (RAG)",
-        "url": "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview"
+        "label": "WIRED · Anthropic’s open-source patch report",
+        "url": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report"
+      },
+      {
+        "label": "The Hacker News · OSS Scanner",
+        "url": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html"
       }
     ]
   }

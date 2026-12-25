@@ -2,10 +2,10 @@
   "date": "2026-12-25",
   "de": "briefings/2026-12-25-de.html",
   "en": "briefings/2026-12-25-en.html",
-  "updated_at": "2026-12-25T18:15:40.000889+00:00",
+  "updated_at": "2026-12-25T21:08:18.897034+00:00",
   "layout": "newsletter",
   "headline": {
-    "de": "Claude liefert Korrekturvorschläge für 71’199 Sicherheitsmeldungen · Kamerabrillen verunsichern Passanten · GitHub lernt aus Datenbankabfragen",
-    "en": "Claude suggests fixes for 71,199 security reports · Smart glasses unsettle bystanders · GitHub learns from database queries"
+    "de": "ChatGPT durchsucht Finanzberichte · AWS schliesst Lücke beim Modellladen · GitHub nutzt frühere Datenbankabfragen",
+    "en": "ChatGPT searches financial filings · AWS fixes model loading flaw · GitHub reuses database queries"
   }
 }

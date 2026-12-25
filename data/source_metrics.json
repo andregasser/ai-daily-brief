@@ -435,10 +435,10 @@
         "primary",
         "research"
       ],
-      "observation_days": 25,
-      "last_observed": "2026-12-22",
+      "observation_days": 26,
+      "last_observed": "2026-12-25",
       "counters": {
-        "items_seen": 50,
+        "items_seen": 51,
         "candidates": 0,
         "shortlisted": 0,
         "published": 0,
@@ -1453,10 +1453,10 @@
     },
     "Hacker News AI 100+ points": {
       "counters": {
-        "items_seen": 119
+        "items_seen": 135
       },
-      "observation_days": 14,
-      "last_observed": "2026-12-22"
+      "observation_days": 15,
+      "last_observed": "2026-12-25"
     },
     "AWS Machine Learning Blog": {
       "counters": {
@@ -1530,7 +1530,7 @@
     },
     "GitHub Trending": {
       "counters": {
-        "items_seen": 14
+        "items_seen": 15
       },
       "observation_days": 1,
       "last_observed": "2026-12-25"
@@ -1578,6 +1578,83 @@
       "last_observed": "2026-12-25"
     },
     "Docker AI": {
+      "counters": {
+        "items_seen": 0
+      },
+      "observation_days": 1,
+      "last_observed": "2026-12-25"
+    },
+    "Microsoft Security": {
+      "counters": {
+        "items_seen": 4
+      },
+      "observation_days": 1,
+      "last_observed": "2026-12-25"
+    },
+    "GitHub Security": {
+      "counters": {
+        "items_seen": 1
+      },
+      "observation_days": 1,
+      "last_observed": "2026-12-25"
+    },
+    "AWS Security Bulletins": {
+      "counters": {
+        "items_seen": 1
+      },
+      "observation_days": 1,
+      "last_observed": "2026-12-25"
+    },
+    "UK NCSC": {
+      "counters": {
+        "items_seen": 0
+      },
+      "observation_days": 1,
+      "last_observed": "2026-12-25"
+    },
+    "OWASP GenAI": {
+      "counters": {
+        "items_seen": 0
+      },
+      "observation_days": 1,
+      "last_observed": "2026-12-25"
+    },
+    "Wiz Research": {
+      "counters": {
+        "items_seen": 2
+      },
+      "observation_days": 1,
+      "last_observed": "2026-12-25"
+    },
+    "Trail of Bits": {
+      "counters": {
+        "items_seen": 2
+      },
+      "observation_days": 1,
+      "last_observed": "2026-12-25"
+    },
+    "BleepingComputer": {
+      "counters": {
+        "items_seen": 15
+      },
+      "observation_days": 1,
+      "last_observed": "2026-12-25"
+    },
+    "SecurityWeek": {
+      "counters": {
+        "items_seen": 10
+      },
+      "observation_days": 1,
+      "last_observed": "2026-12-25"
+    },
+    "The Hacker News": {
+      "counters": {
+        "items_seen": 38
+      },
+      "observation_days": 1,
+      "last_observed": "2026-12-25"
+    },
+    "AI Incident Database": {
       "counters": {
         "items_seen": 0
       },
@@ -5962,8 +6039,8 @@
       },
       {
         "source": "Google DeepMind",
-        "status": "error",
-        "items_seen": 0
+        "status": "ok",
+        "items_seen": 1
       },
       {
         "source": "Google AI",
@@ -6183,7 +6260,7 @@
       {
         "source": "GitHub Trending",
         "status": "ok",
-        "items_seen": 14
+        "items_seen": 15
       },
       {
         "source": "TLDR AI",
@@ -6217,8 +6294,8 @@
       },
       {
         "source": "Hacker News AI 100+ points",
-        "status": "error",
-        "items_seen": 0
+        "status": "ok",
+        "items_seen": 16
       },
       {
         "source": "AWS Machine Learning Blog",
@@ -6277,6 +6354,61 @@
       },
       {
         "source": "Ollama Blog",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Microsoft Security",
+        "status": "ok",
+        "items_seen": 4
+      },
+      {
+        "source": "GitHub Security",
+        "status": "ok",
+        "items_seen": 1
+      },
+      {
+        "source": "AWS Security Bulletins",
+        "status": "ok",
+        "items_seen": 1
+      },
+      {
+        "source": "UK NCSC",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "OWASP GenAI",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Wiz Research",
+        "status": "ok",
+        "items_seen": 2
+      },
+      {
+        "source": "Trail of Bits",
+        "status": "ok",
+        "items_seen": 2
+      },
+      {
+        "source": "BleepingComputer",
+        "status": "ok",
+        "items_seen": 15
+      },
+      {
+        "source": "SecurityWeek",
+        "status": "ok",
+        "items_seen": 10
+      },
+      {
+        "source": "The Hacker News",
+        "status": "ok",
+        "items_seen": 38
+      },
+      {
+        "source": "AI Incident Database",
         "status": "ok",
         "items_seen": 0
       },

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 631.85" role="img" aria-labelledby="title desc">
+<title id="title">Behobene Probleme nach Schweregrad</title><desc id="desc">Wie gross war der Anteil der behobenen Probleme bei besonders ernsten Meldungen? % der Meldungen: Alle Meldungen 25; Hoch oder kritisch 36. Bei Meldungen mit hohem oder kritischem Schweregrad lag der Anteil der behobenen Probleme rund 11 Prozentpunkte über dem Gesamtdurchschnitt. Gerundete Angaben von Anthropic per 15. Dezember. Die schwerwiegenden Fälle sind in der Gesamtzahl enthalten. Seit der Meldung war unterschiedlich viel Zeit vergangen.</desc>
+<rect width="480" height="631.85" fill="#fffdf8"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="32" font-size="13" fill="#16786d" font-weight="700" text-anchor="start">DATENVERGLEICH</text>
+<text x="28" y="68" font-size="27" fill="#233548" font-weight="700" text-anchor="start">Behobene Probleme nach</text>
+<text x="28" y="104.45" font-size="27" fill="#233548" font-weight="700" text-anchor="start">Schweregrad</text>
+<text x="28" y="155.9" font-size="17" fill="#64748b" font-weight="400" text-anchor="start">% der Meldungen</text>
+<path d="M28 193.85 L28 372.85" stroke="#dce3e9" stroke-width="1" fill="none"/>
+<text x="28" y="397.85" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle">0</text>
+<path d="M125.5 193.85 L125.5 372.85" stroke="#dce3e9" stroke-width="1" fill="none"/>
+<text x="125.5" y="397.85" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle">9</text>
+<path d="M223 193.85 L223 372.85" stroke="#dce3e9" stroke-width="1" fill="none"/>
+<text x="223" y="397.85" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle">18</text>
+<path d="M320.5 193.85 L320.5 372.85" stroke="#dce3e9" stroke-width="1" fill="none"/>
+<text x="320.5" y="397.85" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle">27</text>
+<path d="M418 193.85 L418 372.85" stroke="#dce3e9" stroke-width="1" fill="none"/>
+<text x="418" y="397.85" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle">36</text>
+<text x="28" y="213.85" font-size="21" fill="#233548" font-weight="600" text-anchor="start">Alle Meldungen</text>
+<rect class="data-bar" data-value="25" x="28" y="247.2" width="270.833" height="19" rx="2" fill="#8b9bb0"/>
+<text x="450" y="213.85" font-size="24" fill="#8b9bb0" font-weight="700" text-anchor="end">25</text>
+<text x="28" y="305.85" font-size="21" fill="#233548" font-weight="600" text-anchor="start">Hoch oder kritisch</text>
+<rect class="data-bar" data-value="36" x="28" y="339.2" width="390" height="19" rx="2" fill="#16786d"/>
+<text x="450" y="305.85" font-size="24" fill="#16786d" font-weight="700" text-anchor="end">36</text>
+<path d="M28 437.85 L452 437.85" stroke="#16786d" stroke-width="2" fill="none"/>
+<text x="28" y="470.85" font-size="20" fill="#233548" font-weight="600" text-anchor="start">Bei Meldungen mit hohem oder</text>
+<text x="28" y="497.85" font-size="20" fill="#233548" font-weight="600" text-anchor="start">kritischem Schweregrad lag der</text>
+<text x="28" y="524.85" font-size="20" fill="#233548" font-weight="600" text-anchor="start">Anteil der behobenen Probleme rund</text>
+<text x="28" y="551.85" font-size="20" fill="#233548" font-weight="600" text-anchor="start">11 Prozentpunkte über dem</text>
+<text x="28" y="578.85" font-size="20" fill="#233548" font-weight="600" text-anchor="start">Gesamtdurchschnitt.</text>
+</g></svg>

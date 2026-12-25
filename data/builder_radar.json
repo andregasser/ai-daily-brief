@@ -86,7 +86,7 @@
         },
         {
           "date": "2026-12-25",
-          "note": "No new evidence addresses SageMaker instance preference ordering or capacity fallback.",
+          "note": "No new capacity or training placement evidence bears on instance preference lists.",
           "sources": []
         }
       ],
@@ -198,11 +198,11 @@
         },
         {
           "date": "2026-12-25",
-          "note": "AWS's documented denial on provider failure supplies a concrete additional test for externally enforced tool policies.",
+          "note": "The tool-selection preprint supports checking whether equivalent descriptions change routing while keeping authorization checks separate.",
           "sources": [
             {
-              "label": "AWS AgentCore",
-              "url": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore"
+              "label": "Ask2Attack",
+              "url": "https://arxiv.org/abs/2612.40575"
             }
           ]
         }
@@ -295,7 +295,7 @@
         },
         {
           "date": "2026-12-25",
-          "note": "Ollama's changes concern conversation handling and caching, with no new evidence on administrative mutation permissions.",
+          "note": "The DJL advisory concerns model ingestion and supplies no new evidence about administrative mutation endpoints.",
           "sources": []
         }
       ],
@@ -534,7 +534,7 @@
         },
         {
           "date": "2026-12-25",
-          "note": "The DeepSeek news endpoint failed and no dated alias-migration evidence supports changing the regression test.",
+          "note": "The DeepSeek news endpoint failed, leaving alias migration and regression behavior unverified.",
           "sources": []
         }
       ],
@@ -621,7 +621,7 @@
         },
         {
           "date": "2026-12-25",
-          "note": "Qubot offers a useful precedent for routing proposed persistent fixes through review, although its nightly query library follows a separate process.",
+          "note": "GitHub's weekly pull requests offer a practical review stage for proposed agent lessons, although the nightly query library follows a different path.",
           "sources": [
             {
               "label": "GitHub Qubot",
@@ -718,7 +718,7 @@
         },
         {
           "date": "2026-12-25",
-          "note": "AgentCore documents provider registration and policy enforcement but leaves delegated agent ownership and registry lifecycle unverified.",
+          "note": "AgentCore documents gateway enforcement and credential storage but leaves registry-level delegation unverified.",
           "sources": [
             {
               "label": "AWS AgentCore",
@@ -813,13 +813,8 @@
         },
         {
           "date": "2026-12-25",
-          "note": "The Windows auto-mode change makes implicit cleanup targets worth including in disposable repository checks, with isolation assessed separately.",
-          "sources": [
-            {
-              "label": "Claude Code release",
-              "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.358"
-            }
-          ]
+          "note": "The EIM1 follow-up lacks enough verified detail to change the isolation experiment.",
+          "sources": []
         }
       ],
       "last_reviewed": "2026-12-25"
@@ -1059,7 +1054,7 @@
         },
         {
           "date": "2026-12-25",
-          "note": "No retrieved implementation or benchmark permits reassessment of the proposed biomolecular optimization reproduction.",
+          "note": "No new independent reproduction or comparable performance measurements were retrieved.",
           "sources": []
         }
       ],

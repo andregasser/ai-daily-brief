@@ -7447,177 +7447,30 @@
       "date": "2026-12-22"
     },
     {
-      "id": "2026-12-25-d03567b3a9cd",
-      "claim": "Anthropic says 594 opt-in projects received 85,077 reports from October through December 15. Maintainers patched 21,337 (25%), including 36% of 12,253 high or critical reports.",
-      "evidence_state": "vendor_claim",
-      "entities": [
-        "Anthropic",
-        "OSS Scanner"
-      ],
-      "storyline": "agent-security",
-      "support": [
-        {
-          "role": "independent_reporting",
-          "name": "WIRED",
-          "url": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report"
-        }
-      ],
-      "contradictions": [
-        "Reports may include invalid findings. The participating projects are self-selected."
-      ],
-      "date": "2026-12-25"
-    },
-    {
-      "id": "2026-12-25-37494fb6c572",
-      "claim": "Anthropic says 71,199 reports (84%) included at least one patch generated and checked by Claude.",
-      "evidence_state": "vendor_claim",
-      "entities": [
-        "Anthropic",
-        "Claude"
-      ],
-      "storyline": "agent-security",
-      "support": [
-        {
-          "role": "independent_reporting",
-          "name": "WIRED",
-          "url": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report"
-        }
-      ],
-      "contradictions": [
-        "Patch adoption is unknown. The reported association with faster fixes does not establish causation."
-      ],
-      "date": "2026-12-25"
-    },
-    {
-      "id": "2026-12-25-ff0d754a7329",
-      "claim": "Cloudflare reports AI-assisted attackers targeting development, staging, test and quality-assurance systems where access controls, monitoring or patching often lag production.",
-      "evidence_state": "reported",
-      "entities": [
-        "Cloudflare"
-      ],
-      "storyline": "agent-security",
-      "support": [
-        {
-          "role": "independent_reporting",
-          "name": "TechCrunch",
-          "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off"
-        }
-      ],
-      "contradictions": [
-        "No representative environment breakdown, underlying call volumes or customer denominator establishes attack prevalence or AI's contribution."
-      ],
-      "date": "2026-12-25"
-    },
-    {
-      "id": "2026-12-25-6f9c242660c1",
-      "claim": "A December Ipsos survey of more than 2,100 adults in Great Britain found 60% uncomfortable around smart glasses and 33% comfortable with their use by neighbours, in local shops or by council workers.",
-      "evidence_state": "reported",
-      "entities": [
-        "Ipsos",
-        "The Guardian"
-      ],
-      "storyline": null,
-      "support": [
-        {
-          "role": "original_reporting",
-          "name": "The Guardian",
-          "url": "https://www.theguardian.com/world/2026/dec/25/most-britons-uncomfortable-over-use-of-smart-glasses-poll-finds"
-        }
-      ],
-      "contradictions": [
-        "Exact question bases, weighting and exclusions are unavailable. Acceptance varied by occupation. The survey covers smart glasses broadly."
-      ],
-      "date": "2026-12-25"
-    },
-    {
-      "id": "2026-12-25-c3f9d4be9d97",
-      "claim": "Meta says it blurs faces before AI content reaches its servers and uses audio processing intended to suppress speech from people other than the wearer.",
-      "evidence_state": "vendor_claim",
-      "entities": [
-        "Meta",
-        "Ray-Ban"
-      ],
-      "storyline": null,
-      "support": [
-        {
-          "role": "independent_reporting",
-          "name": "The Verge",
-          "url": "https://www.theverge.com/tech/1061155/meta-glasslighting-privacy-bystander-facial-audio-redaction-smart-glasses"
-        }
-      ],
-      "contradictions": [
-        "Filter accuracy and coverage across recording modes are unverified. The reporter found no earlier disclosure in her briefing records."
-      ],
-      "date": "2026-12-25"
-    },
-    {
-      "id": "2026-12-25-b0e2e1414455",
-      "claim": "Ollama v0.40.26 fixes chat completion errors for histories with empty tool arguments and retains the MLX prompt cache when clients edit replies before returning them.",
-      "evidence_state": "confirmed_primary",
-      "entities": [
-        "Ollama",
-        "MLX"
-      ],
-      "storyline": "agent-economics",
-      "support": [
-        {
-          "role": "primary_release",
-          "name": "Ollama v0.40.26",
-          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.26"
-        }
-      ],
-      "contradictions": [
-        "The GitHub release displays December 24 while the feed timestamps the entry December 25."
-      ],
-      "date": "2026-12-25"
-    },
-    {
-      "id": "2026-12-25-df2c6b2ee0b1",
-      "claim": "Ollama attributes faster Claude Code responses on the MLX runner to preserved cached work.",
-      "evidence_state": "vendor_claim",
-      "entities": [
-        "Ollama",
-        "Claude Code"
-      ],
-      "storyline": "agent-economics",
-      "support": [
-        {
-          "role": "primary_release",
-          "name": "Ollama v0.40.26",
-          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.26"
-        }
-      ],
-      "contradictions": [
-        "The release supplies no measured speedup."
-      ],
-      "date": "2026-12-25"
-    },
-    {
-      "id": "2026-12-25-4be54af0fc65",
-      "claim": "OpenAI announced Company Screeners, a revised financial search index, LSEG consensus estimates and Grata Intelligence private-company data for ChatGPT for Financial Services.",
+      "id": "2026-12-25-56ab3ccb2e1e",
+      "claim": "OpenAI announced Company Screeners and a rebuilt financial search index for ChatGPT for Financial Services on December 22.",
       "evidence_state": "confirmed_primary",
       "entities": [
         "OpenAI",
-        "LSEG",
-        "Grata Intelligence"
+        "ChatGPT for Financial Services"
       ],
       "storyline": null,
       "support": [
         {
-          "role": "primary_announcement",
-          "name": "OpenAI",
+          "role": "primary",
+          "name": "OpenAI financial services update",
           "url": "https://openai.com/index/chatgpt-financial-services-updates"
         }
       ],
       "contradictions": [
-        "The excerpt does not specify account, regional or data-entitlement restrictions."
+        "The excerpt does not establish subscription requirements, regional availability or licensing terms."
       ],
       "date": "2026-12-25"
     },
     {
-      "id": "2026-12-25-7f9da05f695a",
-      "claim": "OpenAI provided all necessary information to each model in its internal evaluation of 56 investment banking tasks.",
-      "evidence_state": "confirmed_primary",
+      "id": "2026-12-25-8733579bfd3b",
+      "claim": "OpenAI says advance processing and summarisation help surface disclosures such as refinancing footnotes. Its separate 56-task investment banking evaluation supplied all necessary information upfront.",
+      "evidence_state": "vendor_claim",
       "entities": [
         "OpenAI",
         "GPT-6.3 Astra"
@@ -7625,40 +7478,134 @@
       "storyline": "benchmark-integrity",
       "support": [
         {
-          "role": "primary_evaluation",
-          "name": "OpenAI",
+          "role": "primary",
+          "name": "OpenAI search description and internal evaluation",
           "url": "https://openai.com/index/chatgpt-financial-services-updates"
         }
       ],
       "contradictions": [
-        "The reasoning evaluation cannot establish retrieval reliability for the revised search index."
+        "The refinancing scenario is illustrative. The banking evaluation cannot establish retrieval accuracy, and no independent retrieval measurement was supplied."
       ],
       "date": "2026-12-25"
     },
     {
-      "id": "2026-12-25-eb432894e773",
-      "claim": "AWS documents denial of matching gateway requests when an external security provider is unavailable, times out, rejects credentials or returns an error. Enforced gateway tracing exposes decisions, determining policies and provider latency.",
+      "id": "2026-12-25-1c1db7208140",
+      "claim": "AWS disclosed CVE-2026-158040 on December 22. Deep Java Library versions >=0.7.0 and <0.39.0 can initialise bundled Java classes and potentially execute package-supplied code.",
       "evidence_state": "confirmed_primary",
       "entities": [
         "AWS",
-        "Amazon Bedrock AgentCore"
+        "Deep Java Library",
+        "CVE-2026-158040"
+      ],
+      "storyline": null,
+      "support": [
+        {
+          "role": "primary",
+          "name": "AWS Security Bulletin 2026-238-AWS",
+          "url": "https://aws.amazon.com/security/security-bulletins/2026-238-aws/"
+        }
+      ],
+      "contradictions": [
+        "The bulletin documents coordinated disclosure and supplies no incident date or evidence of exploitation in the wild."
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "id": "2026-12-25-fe4c2c178188",
+      "claim": "AWS fixed the issue in ai.djl:api 0.39.0 and advises updating forks. DJL_LOAD_BUNDLED_CLASSES restores the earlier behaviour and should be enabled only for trusted models.",
+      "evidence_state": "confirmed_primary",
+      "entities": [
+        "AWS",
+        "Deep Java Library"
+      ],
+      "storyline": null,
+      "support": [
+        {
+          "role": "primary",
+          "name": "AWS resolution and workarounds",
+          "url": "https://aws.amazon.com/security/security-bulletins/2026-238-aws/"
+        }
+      ],
+      "contradictions": [],
+      "date": "2026-12-25"
+    },
+    {
+      "id": "2026-12-25-4275e17313e0",
+      "claim": "Anthropic reports 21,337 fixes among 85,077 OSS Scanner reports across 594 enrolled projects from October through December 15, approximately 25%.",
+      "evidence_state": "vendor_claim",
+      "entities": [
+        "Anthropic",
+        "OSS Scanner"
+      ],
+      "storyline": null,
+      "support": [
+        {
+          "role": "independent_reporting",
+          "name": "WIRED reporting Anthropic's December figures",
+          "url": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report"
+        },
+        {
+          "role": "independent_reporting",
+          "name": "The Hacker News reporting OSS Scanner results",
+          "url": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html"
+        }
+      ],
+      "contradictions": [
+        "Both accounts rely on Anthropic's figures. Independent validation of every report and equal follow-up periods are not established.",
+        "The separate manually validated disclosure programme is excluded."
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "id": "2026-12-25-1593100c679f",
+      "claim": "Anthropic reports 4,378 fixes among 12,253 high or critical reports, approximately 36%, about 11 percentage points above the overall rate.",
+      "evidence_state": "vendor_claim",
+      "entities": [
+        "Anthropic",
+        "OSS Scanner"
+      ],
+      "storyline": null,
+      "support": [
+        {
+          "role": "independent_reporting",
+          "name": "The Hacker News quoting Anthropic's severity breakdown",
+          "url": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html"
+        },
+        {
+          "role": "independent_reporting",
+          "name": "WIRED severity breakdown",
+          "url": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report"
+        }
+      ],
+      "contradictions": [
+        "The high and critical subgroup is included in the overall denominator. The outstanding duplicate and disputed report counts are unknown."
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "id": "2026-12-25-99d6766b2448",
+      "claim": "The December 24 Ask2Attack preprint reports that neutral, fact-preserving description changes influenced selection between functionally equivalent tools across three benchmarks and six language models.",
+      "evidence_state": "reported",
+      "entities": [
+        "Zhiwei Xu",
+        "Ask2Attack"
       ],
       "storyline": "agent-security",
       "support": [
         {
-          "role": "primary_documentation",
-          "name": "AWS Machine Learning",
-          "url": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore"
+          "role": "primary_research",
+          "name": "Xu et al., Ask2Attack abstract",
+          "url": "https://arxiv.org/abs/2612.40575"
         }
       ],
       "contradictions": [
-        "Checks require gateway routing, a licensed provider and matching policy actions and data paths. Detection can be probabilistic. General availability preceded the walkthrough."
+        "The controlled study concerns selection. The abstract establishes no production compromise, permission bypass or successful tool execution and omits detailed trial denominators and exclusions."
       ],
       "date": "2026-12-25"
     },
     {
-      "id": "2026-12-25-8067533caeba",
-      "claim": "GitHub's internal Qubot nightly job curates successful human-written queries, removes near-duplicates and caps contributions by user and schema. A weekly job proposes fixes through pull requests.",
+      "id": "2026-12-25-33dcb039e652",
+      "claim": "GitHub's nightly Qubot process selects successful human-initiated analytical queries, filters automated workloads and groups queries differing in dates, literals or formatting into one pattern.",
       "evidence_state": "confirmed_primary",
       "entities": [
         "GitHub",
@@ -7667,19 +7614,19 @@
       "storyline": "agent-economics",
       "support": [
         {
-          "role": "primary_engineering",
-          "name": "GitHub Engineering",
+          "role": "primary",
+          "name": "GitHub Qubot query filtering and fingerprinting",
           "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream"
         }
       ],
       "contradictions": [
-        "Repeated use indicates popularity and can preserve incorrect query logic."
+        "Successful execution and frequent reuse do not guarantee a query is logically correct."
       ],
       "date": "2026-12-25"
     },
     {
-      "id": "2026-12-25-fce4f575c924",
-      "claim": "GitHub reports an internal accuracy gain of about 20 percentage points on hard questions with the query library enabled versus disabled.",
+      "id": "2026-12-25-31324703c6c9",
+      "claim": "GitHub reports that enabling its query library raised accuracy on hard questions by about 20 percentage points relative to a disabled-library baseline in an internal test.",
       "evidence_state": "vendor_claim",
       "entities": [
         "GitHub",
@@ -7688,160 +7635,120 @@
       "storyline": "benchmark-integrity",
       "support": [
         {
-          "role": "primary_evaluation",
-          "name": "GitHub Engineering",
+          "role": "primary",
+          "name": "GitHub Qubot internal evaluation",
           "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream"
         }
       ],
       "contradictions": [
-        "The supplied article excerpt includes this result but omits the hard-question sample size and absolute accuracy. The earlier threefold speed claim concerns a different change."
+        "The supplied excerpt contains the hard-question result but gives no subgroup size or absolute accuracy. It does not establish a production-wide improvement."
       ],
       "date": "2026-12-25"
     },
     {
-      "id": "2026-12-25-509a6b87ca29",
-      "claim": "LiveDraft checks an existing draft against new video observations in parallel, reuses valid text and revises contradicted content without additional training.",
+      "id": "2026-12-25-5a4482159aa2",
+      "claim": "GitHub reviews Qubot session logs weekly and proposes focused fixes through pull requests outside user-driven tasks.",
       "evidence_state": "confirmed_primary",
       "entities": [
-        "LiveDraft",
-        "Pengan Chen"
+        "GitHub",
+        "Qubot"
       ],
       "storyline": "agent-economics",
       "support": [
         {
-          "role": "primary_research",
-          "name": "Chen et al., LiveDraft",
-          "url": "https://arxiv.org/abs/2612.40183"
+          "role": "primary",
+          "name": "GitHub Qubot weekly automation",
+          "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream"
         }
       ],
       "contradictions": [
-        "The available evidence is a preprint abstract. The implementation and detailed methods were unavailable for assessment."
+        "The supplied excerpt does not establish measured benefits for the weekly process."
       ],
       "date": "2026-12-25"
     },
     {
-      "id": "2026-12-25-add92d3180ad",
-      "claim": "The LiveDraft authors report a 2.7–4.4× speedup for streaming video commentary across three model backbones against their selected baseline at matched event coverage.",
-      "evidence_state": "early_signal",
+      "id": "2026-12-25-7e137b56d3ee",
+      "claim": "Ben Newton documents a direct backend call to VitalWall's MCP tool after a cleared payment without a model call. Its server returns plain JSON and keeps no sessions.",
+      "evidence_state": "confirmed_primary",
       "entities": [
-        "LiveDraft"
+        "Ben Newton",
+        "VitalWall",
+        "Model Context Protocol"
       ],
-      "storyline": "benchmark-integrity",
+      "storyline": "agent-economics",
       "support": [
         {
-          "role": "primary_research",
-          "name": "Chen et al., LiveDraft",
-          "url": "https://arxiv.org/abs/2612.40183"
+          "role": "primary",
+          "name": "Ben Newton's VitalWall implementation",
+          "url": "https://benenewton.com/blog/call-mcp-server-from-server-code"
         }
       ],
       "contradictions": [
-        "Hardware, dataset exclusions and timing boundaries are absent from the abstract. The range does not establish general video processing performance."
+        "Other servers may require initialisation, sessions or streamed responses. The author recommends an existing REST API when it already supports the operation."
       ],
       "date": "2026-12-25"
     },
     {
-      "id": "2026-12-25-59ed732dba6f",
-      "claim": "Latent Space describes customers authorizing automated merges before Greptile did internally, connecting reviews to coding agents and Gupta weighing billing changes when delegating approval.",
+      "id": "2026-12-25-57ee68194e36",
+      "claim": "Newton documents that VitalWall can return HTTP 200 with isError set to true for a failed tool action, making HTTP-only success logs unreliable.",
+      "evidence_state": "confirmed_primary",
+      "entities": [
+        "VitalWall",
+        "Model Context Protocol"
+      ],
+      "storyline": "agent-security",
+      "support": [
+        {
+          "role": "primary",
+          "name": "Ben Newton's MCP error handling example",
+          "url": "https://benenewton.com/blog/call-mcp-server-from-server-code"
+        }
+      ],
+      "contradictions": [
+        "This is the developer's implementation account. No independent execution is established."
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "id": "2026-12-25-41a23149745c",
+      "claim": "The December 24 Latent Space interview describes Greptile customers automating review, coding fixes and repeat reviews, with some allowing merges. Gupta discusses billing changes and unnecessary agent rewrites.",
       "evidence_state": "reported",
       "entities": [
         "Greptile",
         "Daksh Gupta",
         "Latent Space"
       ],
-      "storyline": "agent-security",
+      "storyline": "agent-economics",
       "support": [
         {
-          "role": "primary_interview",
+          "role": "first_hand_interview",
           "name": "Latent Space interview with Daksh Gupta",
           "url": "https://latent.space/p/greptile"
         }
       ],
       "contradictions": [
-        "Episode notes and chapters supply customer anecdotes. Weak comments can trigger unnecessary edits. General merge safety remains unestablished."
+        "The episode notes provide customer anecdotes and the vendor's perspective. They establish no adoption rate or independent evidence of safer merges."
       ],
       "date": "2026-12-25"
     },
     {
-      "id": "2026-12-25-f172f316fe74",
-      "claim": "Claude Code v2.1.358 changes Windows auto mode to assess Git Bash rm commands with implicit targets, including wildcard cleanup after changing directories, where it previously asked or refused.",
+      "id": "2026-12-25-c6cee242317a",
+      "claim": "Retrieval-augmented generation supplies a language model with relevant document passages. The system must enforce document permissions when retrieving them. Search may combine keyword and meaning-based matching. Missing context can limit the answer.",
       "evidence_state": "confirmed_primary",
       "entities": [
-        "Anthropic",
-        "Claude Code",
-        "Windows"
-      ],
-      "storyline": "agent-security",
-      "support": [
-        {
-          "role": "primary_release",
-          "name": "Claude Code v2.1.358",
-          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.358"
-        }
-      ],
-      "contradictions": [
-        "The release does not specify all directory-level decisions or establish improved safety."
-      ],
-      "date": "2026-12-25"
-    },
-    {
-      "id": "2026-12-25-5cff1b7b4387",
-      "claim": "Mistral introduced Discovery as a team of a dozen scientists working on areas including physical simulations, with plans for open models and research tools.",
-      "evidence_state": "confirmed_primary",
-      "entities": [
-        "Mistral AI",
-        "Mistral Discovery"
-      ],
-      "storyline": "ai-rd-automation",
-      "support": [
-        {
-          "role": "primary_announcement",
-          "name": "Mistral AI",
-          "url": "https://mistral.ai/news/mistral-discovery"
-        }
-      ],
-      "contradictions": [
-        "The announcement does not establish a newly downloadable Discovery model."
-      ],
-      "date": "2026-12-25"
-    },
-    {
-      "id": "2026-12-25-69ad99a351e6",
-      "claim": "Retrieval-augmented generation supplies selected passages to a language model. Implementers must configure access controls to restrict retrieval to authorized documents. Search can combine keyword and meaning-based matching and may miss relevant passages.",
-      "evidence_state": "confirmed_primary",
-      "entities": [
-        "Microsoft",
+        "Microsoft Learn",
         "Retrieval-augmented generation"
       ],
       "storyline": null,
       "support": [
         {
           "role": "primary_documentation",
-          "name": "Microsoft Learn",
+          "name": "Microsoft Learn RAG overview",
           "url": "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview"
         }
       ],
       "contradictions": [
-        "The expense and supplier-payment example is illustrative. Retrieval and citations alone cannot guarantee correctness."
-      ],
-      "date": "2026-12-25"
-    },
-    {
-      "id": "2026-12-25-1bf4f6895319",
-      "claim": "The Guardian reports that Norway's parliament is expected to consider proposals in January for a temporary nationwide ban on smart glasses and similar wearable devices capable of covert surveillance.",
-      "evidence_state": "reported",
-      "entities": [
-        "Norwegian Parliament"
-      ],
-      "storyline": null,
-      "support": [
-        {
-          "role": "original_reporting",
-          "name": "The Guardian",
-          "url": "https://www.theguardian.com/world/2026/dec/25/most-britons-uncomfortable-over-use-of-smart-glasses-poll-finds"
-        }
-      ],
-      "contradictions": [
-        "The reported plan does not establish parliamentary consideration, a vote or enactment. No official timetable appears in the excerpt."
+        "The holiday entitlement figures and chatbot response are illustrative and do not describe a measured system or an actual employer policy."
       ],
       "date": "2026-12-25"
     }

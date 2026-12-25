@@ -1,117 +1,86 @@
-<section class="chapter news-news" data-edition="newsletter">
-  <h2><span class="editorial-icon" aria-hidden="true">🚀</span>News &amp; Releases</h2>
+<section class="chapter news-models" data-edition="newsletter">
+  <h2><span class="editorial-icon" aria-hidden="true">🚀</span>Models &amp; Platforms</h2>
   <div id="story-1" class="news-item">
   <article class="story">
-    <h3><a href="https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report">Open-source teams patch a quarter of the issues Anthropic reported</a></h3>
-    <p>Anthropic says 594 projects that opted into its OSS Scanner received 85,077 security reports since October. Claude generated and checked at least one proposed fix for 71,199 reports (84%). By December 15, maintainers had patched 21,337 reported issues (25%). Among the 12,253 reports rated high or critical, they had patched 36%. The figures leave open how often maintainers used Claude’s code. Some reports may be false alarms.</p>
-<figure class="editorial-visual visual-editorial-data visual-data-visualization" data-visual-id="scanner-proposals-and-patches"><img src="assets/illustrations/2026-12-25-scanner-proposals-and-patches-en.svg" alt="% of all reports: Proposed fix included 84; Issue patched 25. Anthropic says 84% of reports included a Claude suggestion, while teams had patched 25% of all reported issues by the cutoff." loading="lazy"><figcaption><strong class="visual-question">How often did a report include a proposed fix, and how often was the issue patched?</strong> Anthropic says 84% of reports included a Claude suggestion, while teams had patched 25% of all reported issues by the cutoff. Both figures use the same 85,077 reports from 594 participating projects through December 15. The groups can overlap. Anthropic supplies no adoption rate for Claude’s code.<span class="visual-sources">AI Daily Brief · Original graphic · <a href="https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report">WIRED</a></span></figcaption></figure>
-    <div class="sources"><strong>Vendor claim:</strong> <a href="https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report">WIRED</a></div>
+    <h3><a href="https://openai.com/index/chatgpt-financial-services-updates">ChatGPT adds company filters and refines searches across financial filings</a></h3>
+    <p>Analysts using ChatGPT for Financial Services can filter companies by investment criteria and look for subsequent changes to their debt. OpenAI says its new search system summarises documents in advance to help find details such as refinancing disclosures in footnotes. Retrieval accuracy remains unclear. OpenAI supplied all necessary information upfront in its 56 internal investment banking tasks.</p>
+    <div class="sources"><strong>Primary source:</strong> <a href="https://openai.com/index/chatgpt-financial-services-updates">OpenAI · ChatGPT for Financial Services</a></div>
   </article>
   </div>
+</section>
+<section class="chapter news-security">
+  <h2 id="ai-security"><span class="editorial-icon" aria-hidden="true">🛡️</span>AI Security</h2>
   <div id="story-2" class="news-item">
   <article class="story">
-    <h3><a href="https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off">Cloudflare warns of attacks on publicly accessible test sites</a></h3>
-    <p>When you publish a website preview, check who can sign in. Cloudflare says attackers using AI tools increasingly target development and test systems. These often lack the monitoring, security updates or access controls used in production. Teams can compare their public test sites against the company’s sign-in policies. Cloudflare provides no representative breakdown of attacks by environment or evidence quantifying AI’s contribution.</p>
-    <div class="sources"><strong>Reported:</strong> <a href="https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off">TechCrunch</a></div>
+    <h3><a href="https://aws.amazon.com/security/security-bulletins/2026-238-aws/">AWS fixes a flaw that could run untrusted Java code when loading AI models</a></h3>
+    <p><strong data-security-type="vulnerability">Vulnerability</strong> · Applications loading models with Deep Java Library versions from 0.7.0 up to 0.39.0 exclusive could execute code supplied by the package provider. AWS disclosed CVE-2026-158040 on December 22. The bulletin does not say whether anyone has exploited the flaw in the wild. Upgrade ai.djl:api to at least 0.39.0 and patch any forks. Enable DJL_LOAD_BUNDLED_CLASSES only for trusted models. This setting restores the previous behaviour.</p>
+    <div class="sources"><strong>Primary source:</strong> <a href="https://aws.amazon.com/security/security-bulletins/2026-238-aws/">AWS · Security Bulletin 2026-238-AWS</a></div>
   </article>
   </div>
   <div id="story-3" class="news-item">
   <article class="story">
-    <h3><a href="https://www.theguardian.com/world/2026/dec/25/most-britons-uncomfortable-over-use-of-smart-glasses-poll-finds">60% feel uncomfortable around smart glasses in British poll</a></h3>
-    <p>Ipsos surveyed more than 2,100 adults in Great Britain for the Guardian in December. 60% felt uncomfortable around smart glasses. 33% felt comfortable with their use by neighbours, in local shops or by council workers. Meta told The Verge its glasses blur faces before content for AI queries reaches its servers. An audio filter aims to suppress other people’s speech. How reliably the filters work and which recording modes they cover remain unclear.</p>
-    <div class="sources"><strong>Independent reporting:</strong> <a href="https://www.theguardian.com/world/2026/dec/25/most-britons-uncomfortable-over-use-of-smart-glasses-poll-finds">The Guardian / Ipsos</a> · <a href="https://www.theverge.com/tech/1061155/meta-glasslighting-privacy-bystander-facial-audio-redaction-smart-glasses">The Verge</a></div>
+    <h3><a href="https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report">Open-source teams fix a quarter of the issues flagged by Anthropic’s AI scanner</a></h3>
+    <p><strong data-security-type="defense">Mitigation</strong> · Teams adopting an AI scanner should budget time to review its findings. Anthropic says 594 participating open-source projects had fixed 21,337 of the 85,077 issues reported since October by December 15. Maintainers fixed 4,378 of 12,253 reports rated high or critical. The number of outstanding reports that are duplicates or disputed remains unclear.</p>
+<figure class="editorial-visual visual-editorial-data visual-data-visualization" data-visual-id="scanner-fix-rates"><img src="assets/illustrations/2026-12-25-scanner-fix-rates-en.svg" alt="% of reports: All reports 25; High or critical 36. The fix rate for high or critical reports was about 11 percentage points above the overall rate." loading="lazy"><figcaption><strong class="visual-question">What share of the most serious reports resulted in fixes?</strong> The fix rate for high or critical reports was about 11 percentage points above the overall rate. Rounded Anthropic figures as of December 15. The overall figure includes high and critical reports. Reports had different amounts of time for follow-up.<span class="visual-sources">AI Daily Brief · Original graphic · <a href="https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report">WIRED · Anthropic’s open-source patch report</a> · <a href="https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html">The Hacker News · OSS Scanner</a></span></figcaption></figure>
+    <div class="sources"><strong>Vendor claim:</strong> <a href="https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report">WIRED · Anthropic’s open-source patch report</a> · <a href="https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html">The Hacker News · OSS Scanner</a></div>
   </article>
   </div>
-</section>
-<section class="chapter news-tools">
-  <h2><span class="editorial-icon" aria-hidden="true">🛠️</span>Tools &amp; Open Source</h2>
   <div id="story-4" class="news-item">
   <article class="story">
-    <h3><a href="https://github.com/ollama/ollama/releases/tag/v0.40.26">Ollama accepts earlier tool calls with empty arguments</a></h3>
-    <p>If a saved chat failed when you resumed it locally, try replaying it with Ollama 0.40.26. The /v1/chat/completions endpoint should now accept a conversation containing an earlier tool call with no input values. On Apple’s MLX, Ollama also keeps previously processed text in memory when a client edits a reply before sending it back. Ollama says this speeds up Claude Code but supplies no measurements.</p>
-    <div class="sources"><strong>Primary source:</strong> <a href="https://github.com/ollama/ollama/releases/tag/v0.40.26">Ollama v0.40.26</a></div>
-  </article>
-  </div>
-  <div id="story-5" class="news-item">
-  <article class="story">
-    <h3><a href="https://openai.com/index/chatgpt-financial-services-updates">ChatGPT for Financial Services adds company filters and data sources</a></h3>
-    <p>OpenAI announced investment filters, consensus analyst estimates from LSEG and private-company data from Grata Intelligence. If you have access, try the revised search on a known refinancing. Does it find both the original repayment date and the subsequent amendment? OpenAI’s internal evaluation of 56 investment banking tasks cannot answer that question. The models received all the necessary information upfront. Account eligibility remains unclear.</p>
-    <div class="sources"><strong>Primary source:</strong> <a href="https://openai.com/index/chatgpt-financial-services-updates">OpenAI</a></div>
+    <h3><a href="https://arxiv.org/abs/2612.40575">Neutral wording changes can steer which tool an AI assistant chooses</a></h3>
+    <p><strong data-security-type="lab">Lab finding</strong> · When several providers offer the same function, the description alone can influence which service an AI assistant chooses. Xu and colleagues observed this across three test suites and six language models. The rewritten descriptions remained factually accurate. The December 24 preprint establishes neither a bypass of access controls nor successful execution of the selected tool.</p>
+    <div class="sources"><strong>Reported:</strong> <a href="https://arxiv.org/abs/2612.40575">Xu et al. · Ask2Attack, arXiv</a></div>
   </article>
   </div>
 </section>
 <section class="chapter news-engineering">
-  <h2><span class="editorial-icon" aria-hidden="true">⚙️</span>Engineering in practice</h2>
+  <h2><span class="editorial-icon" aria-hidden="true">⚙️</span>Engineering in Practice</h2>
+  <div id="story-5" class="news-item">
+  <article class="story">
+    <h3><a href="https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream">GitHub teaches its analytics assistant to reuse earlier database queries</a></h3>
+    <p>GitHub’s internal assistant Qubot can draw on successful employee queries to answer difficult data questions. Each night, GitHub groups near-identical queries and filters out automated ones. In an internal test, enabling this library raised accuracy on difficult questions by about 20 percentage points. A separate weekly process proposes fixes for recurring mistakes and submits them for review.</p>
+    <div class="sources"><strong>Primary source:</strong> <a href="https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream">GitHub · Qubot season two</a></div>
+  </article>
+  </div>
   <div id="story-6" class="news-item">
   <article class="story">
-    <h3><a href="https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore">AWS AgentCore blocks requests when an external security check fails</a></h3>
-    <p>A security provider outage can interrupt customer requests. AWS shows how Bedrock AgentCore sends selected content to a licensed provider for inspection. If the provider times out, rejects credentials or returns an error, AgentCore denies the request. This applies only to requests routed through the gateway whose actions and data fields match the policy. With enforcement and gateway tracing enabled, operators can see the decision, the relevant policies and each provider’s response time.</p>
-    <div class="sources"><strong>Primary source:</strong> <a href="https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore">AWS Machine Learning</a></div>
-  </article>
-  </div>
-  <div id="story-7" class="news-item">
-  <article class="story">
-    <h3><a href="https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream">GitHub builds a library of useful database queries for Qubot overnight</a></h3>
-    <p>GitHub’s internal analytics assistant Qubot can use past database queries as templates. A nightly job selects successful queries written by staff, combines variants with different dates and limits contributions per person and database schema. GitHub says the library raised accuracy on difficult questions by about 20 percentage points in an internal test. A separate weekly job submits proposed fixes for recurring mistakes for review. A popular query can still encode a mistake.</p>
-    <div class="sources"><strong>Primary source:</strong> <a href="https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream">GitHub Engineering</a></div>
-  </article>
-  </div>
-</section>
-<section class="chapter news-research">
-  <h2><span class="editorial-icon" aria-hidden="true">🔬</span>Research explained</h2>
-  <div id="story-8" class="news-item">
-  <article class="story">
-    <h3><a href="https://arxiv.org/abs/2612.40183">LiveDraft revises live video descriptions as the scene changes</a></h3>
-    <p>While a car stays in view, a video model can reuse parts of its last description. When the car moves off, it needs to revise the text. LiveDraft checks its draft against new frames without additional training. In a preprint, the authors report 2.7–4.4 times faster live commentary across three models than with their chosen comparison method. Both covered the same share of events. The abstract omits hardware and precise timing details.</p>
-    <div class="sources"><strong>Preliminary finding:</strong> <a href="https://arxiv.org/abs/2612.40183">Chen et al. — LiveDraft</a></div>
+    <h3><a href="https://benenewton.com/blog/call-mcp-server-from-server-code">VitalWall shows how a server can post payment updates without calling an AI model</a></h3>
+    <p>When a cleared payment determines the next action, server code can trigger it directly. VitalWall developer Ben Newton demonstrates this with the Model Context Protocol (MCP), an interface for AI tools. Check the isError field before logging success. An action can fail despite an HTTP 200 response. Other MCP servers may require an initial session or return a stream of data.</p>
+    <div class="sources"><strong>Primary source:</strong> <a href="https://benenewton.com/blog/call-mcp-server-from-server-code">Ben Newton · Calling an MCP server from application code</a></div>
   </article>
   </div>
 </section>
 <section class="chapter news-reads">
-  <h2><span class="editorial-icon" aria-hidden="true">💡</span>Worth reading</h2>
-  <div id="story-9" class="news-item">
+  <h2><span class="editorial-icon" aria-hidden="true">💡</span>Worth Reading</h2>
+  <div id="story-7" class="news-item">
   <article class="story">
-    <h3><a href="https://latent.space/p/greptile">Greptile customers let the bot merge code before Greptile did</a></h3>
-    <p>A human reviewer can dismiss a nitpick. A coding assistant might rewrite working code because of it. In a Latent Space interview, Greptile CEO Daksh Gupta describes how customers connected automated reviews directly to coding assistants. His own willingness to delegate approval depends heavily on whether a change affects billing. Teams considering automatic approval can count unnecessary edits alongside genuine bugs caught.</p>
-    <div class="sources"><strong>Reported:</strong> <a href="https://latent.space/p/greptile">Latent Space — Daksh Gupta</a></div>
+    <h3><a href="https://latent.space/p/greptile">How a poor review comment can prompt an AI assistant to rewrite working code</a></h3>
+    <p>An unnecessary code review comment can create extra work when a coding assistant acts on every suggestion. In a Latent Space interview, Greptile CEO Daksh Gupta describes how customers automated fixes and repeat reviews. Some even allowed automatic merges. One factor in Gupta’s own decision to approve a change is whether it touches billing.</p>
+    <div class="sources"><strong>Reported:</strong> <a href="https://latent.space/p/greptile">Latent Space · Daksh Gupta, Greptile</a></div>
   </article>
   </div>
 </section>
-<section class="chapter news-quick">
-  <h2><span class="editorial-icon" aria-hidden="true">⚡</span>Quick Links</h2>
-  <div id="story-10" class="news-item">
-  <article class="story">
-    <h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.358">Claude Code changes deletion checks on Windows</a></h3>
-    <p>In version 2.1.358, auto mode now evaluates Git Bash rm commands that use wildcards after changing directories. Previously, it asked for approval or refused.</p>
-    <div class="sources"><strong>Primary source:</strong> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.358">Claude Code v2.1.358</a></div>
-  </article>
-  </div>
-  <div id="story-11" class="news-item">
-  <article class="story">
-    <h3><a href="https://mistral.ai/news/mistral-discovery">Mistral introduces its Discovery research team</a></h3>
-    <p>Mistral says a dozen scientists are working on projects including physics simulations. The team plans open models and tools. The announcement offers no new downloadable Discovery model.</p>
-    <div class="sources"><strong>Primary source:</strong> <a href="https://mistral.ai/news/mistral-discovery">Mistral AI</a></div>
-  </article>
+<section class="chapter try-today">
+  <h2><span class="editorial-icon" aria-hidden="true">🧪</span>Try it today</h2>
+  <div class="story">
+    <h3>How many distinct database queries remain?</h3>
+    <p><strong>What you need</strong> · A small, sanitised sample of successful SQL queries, including the same query for different months.</p>
+    <p><strong>What to do</strong> · In a temporary copy, group queries that differ only in dates, fixed values or formatting.</p>
+    <p><strong>What to look for</strong> · Compare the group count with the original query count. The monthly variants should form one group. Discard the copy afterwards.</p>
+    <div class="sources"><strong>Sources:</strong> <a href="https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream">GitHub · Qubot query fingerprinting</a></div>
   </div>
 </section>
 <section class="concept">
   <div class="section-kicker">🧠 Concept of the Day</div>
   <h2 class="concept-heading">Retrieval-augmented generation (RAG) – How can a chatbot answer from our handbook?</h2>
   <h3>What is it?</h3>
-  <p>You need to know when to submit an expense claim. Your chatbot might know common deadlines, but your employer has its own rules. With RAG, the assistant consults the internal handbook before answering.</p>
+  <p>You want to know how many days of annual leave you get in your first year. A chatbot may know common policies. What matters is the rule in your employer’s current handbook.</p>
   <h3>How does it work?</h3>
-    <p>The system must be configured to search only documents you have permission to read. It can look for exact words and similar meanings. That helps it find a rule about expenses under a heading such as “Reimbursements”.</p>
-    <p>The language model then receives your question alongside selected passages. It uses that information to compose an answer. A source reference helps you check the decisive passage yourself.</p>
+    <p>A RAG system must enforce document permissions when retrieving passages. Search can match words and their meaning. A search for “holiday” can therefore find a section called “annual leave”.</p>
+    <p>The system passes the most relevant passages to the language model alongside your question. The model uses them to compose an answer. If those passages omit an important exception, the answer can be wrong.</p>
   <h3>An everyday example</h3>
-  <p>In an illustrative example, you ask about the deadline for a business trip claim. The chatbot says 30 days. The linked paragraph actually says that accounting pays supplier invoices within 30 days.</p>
+  <p>Consider an illustrative handbook that allows 25 days per year. A separate paragraph grants half that allowance to July starters. Asked about a July start, the chatbot answers 25 days. Its cited passage contains only the annual rule.</p>
   <h3>Try it yourself</h3>
-  <p>Ask the chatbot to quote the sentence about submitting travel expenses. Check who must do what under that rule. If the search missed the relevant passage, even a convincing answer can be wrong.</p>
-<figure class="editorial-visual visual-editorial-data visual-explanatory-diagram" data-visual-id="rag-expense-check"><img src="assets/illustrations/2026-12-25-rag-expense-check-en.svg" alt="Retrieved sentence: Accounting pays supplier invoices within 30 days. Is this about employees submitting travel expenses? Yes — Check the deadline and conditions in this passage.; No — Search for the rule on submitting travel expenses.. Selected in this example: No. The submission deadline remains unknown. The 30 days apply to a different task.. The accounting department’s payment deadline does not tell employees when to submit travel expenses." loading="lazy"><figcaption><strong class="visual-question">Does the retrieved passage establish your expense claim deadline?</strong> The accounting department’s payment deadline does not tell employees when to submit travel expenses. Illustrative example. Even an accurately quoted document can answer a different question.<span class="visual-sources">AI Daily Brief · Original graphic · <a href="https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview">Microsoft Learn — Retrieval-augmented generation (RAG)</a></span></figcaption></figure>
-  <div class="sources"><strong>Sources:</strong> <a href="https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview">Microsoft Learn — Retrieval-augmented generation (RAG)</a></div>
-</section>
-<section class="chapter digest-outlook">
-  <h2>What we’re watching</h2>
-  <ul>
-    <li>By January 31, Norway’s parliament is expected to consider a temporary nationwide ban on smart glasses and similar devices capable of covert surveillance.</li>
-  </ul>
+  <p>Compare the answer and cited passage with the full handbook. Find the July rule. It shows that the 25-day answer lacks support. To tell whether retrieval or generation failed, you need to inspect the passages actually sent to the model.</p>
+  <div class="sources"><strong>Sources:</strong> <a href="https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview">Microsoft Learn · Retrieval-augmented generation (RAG)</a></div>
 </section>

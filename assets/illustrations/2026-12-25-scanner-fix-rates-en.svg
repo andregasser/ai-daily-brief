@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 541.4" role="img" aria-labelledby="title desc">
+<title id="title">Fix rates by severity</title><desc id="desc">What share of the most serious reports resulted in fixes? % of reports: All reports 25; High or critical 36. The fix rate for high or critical reports was about 11 percentage points above the overall rate. Rounded Anthropic figures as of December 15. The overall figure includes high and critical reports. Reports had different amounts of time for follow-up.</desc>
+<rect width="480" height="541.4" fill="#fffdf8"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="32" font-size="13" fill="#16786d" font-weight="700" text-anchor="start">DATA COMPARISON</text>
+<text x="28" y="68" font-size="27" fill="#233548" font-weight="700" text-anchor="start">Fix rates by severity</text>
+<text x="28" y="119.45" font-size="17" fill="#64748b" font-weight="400" text-anchor="start">% of reports</text>
+<path d="M28 157.4 L28 336.4" stroke="#dce3e9" stroke-width="1" fill="none"/>
+<text x="28" y="361.4" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle">0</text>
+<path d="M125.5 157.4 L125.5 336.4" stroke="#dce3e9" stroke-width="1" fill="none"/>
+<text x="125.5" y="361.4" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle">9</text>
+<path d="M223 157.4 L223 336.4" stroke="#dce3e9" stroke-width="1" fill="none"/>
+<text x="223" y="361.4" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle">18</text>
+<path d="M320.5 157.4 L320.5 336.4" stroke="#dce3e9" stroke-width="1" fill="none"/>
+<text x="320.5" y="361.4" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle">27</text>
+<path d="M418 157.4 L418 336.4" stroke="#dce3e9" stroke-width="1" fill="none"/>
+<text x="418" y="361.4" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle">36</text>
+<text x="28" y="177.4" font-size="21" fill="#233548" font-weight="600" text-anchor="start">All reports</text>
+<rect class="data-bar" data-value="25" x="28" y="210.75" width="270.833" height="19" rx="2" fill="#8b9bb0"/>
+<text x="450" y="177.4" font-size="24" fill="#8b9bb0" font-weight="700" text-anchor="end">25</text>
+<text x="28" y="269.4" font-size="21" fill="#233548" font-weight="600" text-anchor="start">High or critical</text>
+<rect class="data-bar" data-value="36" x="28" y="302.75" width="390" height="19" rx="2" fill="#16786d"/>
+<text x="450" y="269.4" font-size="24" fill="#16786d" font-weight="700" text-anchor="end">36</text>
+<path d="M28 401.4 L452 401.4" stroke="#16786d" stroke-width="2" fill="none"/>
+<text x="28" y="434.4" font-size="20" fill="#233548" font-weight="600" text-anchor="start">The fix rate for high or critical</text>
+<text x="28" y="461.4" font-size="20" fill="#233548" font-weight="600" text-anchor="start">reports was about 11 percentage</text>
+<text x="28" y="488.4" font-size="20" fill="#233548" font-weight="600" text-anchor="start">points above the overall rate.</text>
+</g></svg>

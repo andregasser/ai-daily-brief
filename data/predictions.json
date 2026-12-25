@@ -1393,7 +1393,7 @@
       "reviews": [
         {
           "date": "2026-12-25",
-          "note": "No retrieved experimental follow-up establishes independent replication or a clearer biological function for ART by October 31.",
+          "note": "No retrieved experimental follow-up establishes independent replication or material clarification of ART's function by October 31.",
           "sources": []
         }
       ],
@@ -1507,7 +1507,7 @@
       "reviews": [
         {
           "date": "2026-12-25",
-          "note": "The reviewed evidence cannot establish what signed US accord or implementation text specified about auditor powers by October 30.",
+          "note": "No retrieved signed US accord or implementation document resolves external auditors' powers by October 30.",
           "sources": []
         }
       ],
@@ -1530,7 +1530,7 @@
       "reviews": [
         {
           "date": "2026-12-25",
-          "note": "No retrieved protocol, held-out comparison or replication resolves the status of Quine's pancreatic-cancer cell-state result by October 31.",
+          "note": "The reviewed material provides no dated protocol, held-out comparison or replication for Quine's pancreatic-cancer result by October 31.",
           "sources": []
         }
       ],
@@ -1554,7 +1554,7 @@
       "reviews": [
         {
           "date": "2026-12-25",
-          "note": "No Google notice establishes paid Argon API access outside the initial tester group or continued exclusivity through October 31.",
+          "note": "No official evidence resolves whether Google expanded paid Argon API access beyond the initial testers by October 31.",
           "sources": []
         }
       ],
@@ -1578,7 +1578,7 @@
       "reviews": [
         {
           "date": "2026-12-25",
-          "note": "No evidence establishes service of a formal FTC demand, scheduled compelled testimony or an explicit postponement by October 31.",
+          "note": "No evidence establishes service of a formal FTC demand, scheduled compelled testimony or explicit postponement by October 31.",
           "sources": []
         }
       ],
@@ -1618,7 +1618,7 @@
       "reviews": [
         {
           "date": "2026-12-25",
-          "note": "No qualifying quantitative SynthID Bio assessment or explicit deferral was retrieved for the October 31 deadline.",
+          "note": "No qualifying quantitative SynthID Bio robustness or false-positive evaluation dated by October 31 was available.",
           "sources": []
         }
       ],
@@ -1658,7 +1658,7 @@
       "reviews": [
         {
           "date": "2026-12-25",
-          "note": "No dated evidence establishes a named partner accepting regular 64GB DGX Spark orders with stock or delivery information by October 23, or an explicit delay.",
+          "note": "No dated partner listing establishes regular 64GB DGX Spark ordering with stock or delivery information by October 23, and no qualifying delay statement was retrieved.",
           "sources": []
         }
       ],
@@ -1988,7 +1988,7 @@
       "reviews": [
         {
           "date": "2026-12-25",
-          "note": "No dated Google documentation establishes an Argon-specific operating limit or explicit deferral by October 28.",
+          "note": "No Google document establishes an Argon-specific operating limit or explicit deferral by October 28.",
           "sources": []
         }
       ],
@@ -2346,29 +2346,13 @@
       "created": "2026-12-22",
       "status": "open",
       "evidence": []
-    },
-    {
-      "prediction": "By January 31, 2027, Norway's parliament will formally consider at least one proposal for a temporary nationwide ban on smart glasses and similar wearable devices capable of covert surveillance.",
-      "review_after": "2027-02-01",
-      "confirmation_criteria": [
-        "An official parliamentary record or credible dated reporting establishes that a Norwegian parliamentary committee or plenary session actually considered at least one qualifying temporary nationwide ban proposal between December 25, 2026 and January 31, 2027 inclusive. Scheduling alone does not qualify."
-      ],
-      "falsification_criteria": [
-        "An official parliamentary record or credible dated reporting establishes that no qualifying proposal received committee or plenary consideration between December 25, 2026 and January 31, 2027 inclusive, because all such consideration was cancelled, withdrawn or deferred beyond January 31.",
-        "Missing records, an inaccessible agenda or an unconfirmed scheduled meeting leave the prediction inconclusive."
-      ],
-      "confidence": "medium",
-      "id": "pred-2026-12-25-ae213e0ff25a",
-      "created": "2026-12-25",
-      "status": "open",
-      "evidence": []
     }
   ],
   "scorecard": {
     "confirmed": 2,
     "falsified": 3,
     "expired": 0,
-    "open": 68,
+    "open": 67,
     "progress": 1
   },
   "last_daily_review": "2026-12-25",

@@ -1,117 +1,86 @@
-<section class="chapter news-news" data-edition="newsletter">
-  <h2><span class="editorial-icon" aria-hidden="true">🚀</span>News &amp; Releases</h2>
+<section class="chapter news-models" data-edition="newsletter">
+  <h2><span class="editorial-icon" aria-hidden="true">🚀</span>Modelle &amp; Plattformen</h2>
   <div id="story-1" class="news-item">
   <article class="story">
-    <h3><a href="https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report">Open-Source-Teams beheben ein Viertel der von Anthropic gemeldeten Probleme</a></h3>
-    <p>Seit Oktober erhielten 594 freiwillig teilnehmende Projekte laut Anthropic 85’077 Sicherheitsmeldungen vom OSS Scanner. Bei 71’199 Meldungen (84 %) lieferte Claude mindestens einen selbst erstellten und geprüften Korrekturvorschlag mit. Bis zum 15. Dezember hatten die Teams 21’337 gemeldete Probleme behoben (25 %). Bei den 12’253 Meldungen mit hohem oder kritischem Schweregrad waren es 36 %. Wie oft die Teams Claudes Code übernahmen, bleibt offen. Einzelne Meldungen könnten Fehlalarme sein.</p>
-<figure class="editorial-visual visual-editorial-data visual-data-visualization" data-visual-id="scanner-proposals-and-patches"><img src="assets/illustrations/2026-12-25-scanner-proposals-and-patches-de.svg" alt="% aller Meldungen: Mit Korrekturvorschlag 84; Problem behoben 25. Laut Anthropic enthielten 84 % der Meldungen einen Vorschlag von Claude, während die Teams bis zum Stichtag 25 % aller gemeldeten Probleme behoben hatten." loading="lazy"><figcaption><strong class="visual-question">Wie oft lag ein Korrekturvorschlag vor und wie oft war das gemeldete Problem behoben?</strong> Laut Anthropic enthielten 84 % der Meldungen einen Vorschlag von Claude, während die Teams bis zum Stichtag 25 % aller gemeldeten Probleme behoben hatten. Basis sind dieselben 85’077 Meldungen aus 594 freiwillig teilnehmenden Projekten bis zum 15. Dezember. Die Gruppen können sich überschneiden. Anthropic nennt keine Übernahmequote für Claudes Code.<span class="visual-sources">AI Daily Brief · Eigene Grafik · <a href="https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report">WIRED</a></span></figcaption></figure>
-    <div class="sources"><strong>Angabe des Anbieters:</strong> <a href="https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report">WIRED</a></div>
+    <h3><a href="https://openai.com/index/chatgpt-financial-services-updates">ChatGPT filtert Firmen nach Anlagekriterien und durchsucht Finanzberichte gezielter</a></h3>
+    <p>Mit ChatGPT for Financial Services können Analysten Firmen nach Anlagekriterien filtern und nach späteren Änderungen ihrer Schulden suchen. Laut OpenAI fasst die neue Suche Dokumente bereits vor der Anfrage zusammen, damit sie etwa Hinweise auf eine Refinanzierung in Fussnoten findet. Wie zuverlässig das gelingt, bleibt offen. Bei 56 internen Bankaufgaben erhielt das Modell alle nötigen Informationen vorab.</p>
+    <div class="sources"><strong>Originalquelle:</strong> <a href="https://openai.com/index/chatgpt-financial-services-updates">OpenAI · ChatGPT for Financial Services</a></div>
   </article>
   </div>
+</section>
+<section class="chapter news-security">
+  <h2 id="ai-security"><span class="editorial-icon" aria-hidden="true">🛡️</span>AI Security</h2>
   <div id="story-2" class="news-item">
   <article class="story">
-    <h3><a href="https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off">Cloudflare warnt vor Angriffen auf öffentlich erreichbare Testseiten</a></h3>
-    <p>Wer eine Vorschau seiner Website veröffentlicht, sollte auch dort die Anmeldung prüfen. Laut Cloudflare nehmen Angreifer mit KI-Werkzeugen zunehmend Entwicklungs- und Testsysteme ins Visier. Dort fehlen oft Sicherheitsupdates, Überwachung oder Zugangskontrollen, die im regulären Betrieb üblich sind. Teams können ihre öffentlichen Testseiten mit den Anmelderegeln des Unternehmens abgleichen. Cloudflare nennt keine repräsentativen Zahlen dazu, wie häufig Angriffe die einzelnen Umgebungen treffen oder welchen Anteil KI daran hat.</p>
-    <div class="sources"><strong>Medienbericht:</strong> <a href="https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off">TechCrunch</a></div>
+    <h3><a href="https://aws.amazon.com/security/security-bulletins/2026-238-aws/">AWS behebt eine Lücke, die beim Laden von KI-Modellen fremden Java-Code ausführen kann</a></h3>
+    <p><strong data-security-type="vulnerability">Schwachstelle</strong> · Wer mit der Deep Java Library ab 0.7.0 und vor 0.39.0 Modelle lädt, könnte dabei Code des Paketlieferanten ausführen. AWS veröffentlichte die Lücke CVE-2026-158040 am 22. Dezember. Das Bulletin macht keine Angaben dazu, ob die Lücke bereits ausgenutzt wurde. Aktualisieren Sie ai.djl:api auf mindestens 0.39.0 und übernehmen Sie den Fix auch in eigene Varianten. Aktivieren Sie DJL_LOAD_BUNDLED_CLASSES nur für vertrauenswürdige Modelle. Die Einstellung stellt das frühere Verhalten wieder her.</p>
+    <div class="sources"><strong>Originalquelle:</strong> <a href="https://aws.amazon.com/security/security-bulletins/2026-238-aws/">AWS · Security Bulletin 2026-238-AWS</a></div>
   </article>
   </div>
   <div id="story-3" class="news-item">
   <article class="story">
-    <h3><a href="https://www.theguardian.com/world/2026/dec/25/most-britons-uncomfortable-over-use-of-smart-glasses-poll-finds">60 % fühlen sich in der Nähe von Kamerabrillen unwohl</a></h3>
-    <p>Ipsos befragte im Dezember für den Guardian über 2’100 Erwachsene in Grossbritannien. 60 % fühlten sich in der Nähe von Kamerabrillen unwohl. 33 % fühlten sich wohl, wenn die Brillen von Nachbarn, in lokalen Geschäften oder von Gemeindeangestellten genutzt werden. Meta erklärte gegenüber The Verge, seine Brillen verwischten Gesichter, bevor Inhalte für KI-Anfragen die Server erreichen. Ein Tonfilter soll Stimmen anderer Personen unterdrücken. Wie zuverlässig das funktioniert und für welche Aufnahmemodi es gilt, bleibt offen.</p>
-    <div class="sources"><strong>Unabhängig berichtet:</strong> <a href="https://www.theguardian.com/world/2026/dec/25/most-britons-uncomfortable-over-use-of-smart-glasses-poll-finds">The Guardian / Ipsos</a> · <a href="https://www.theverge.com/tech/1061155/meta-glasslighting-privacy-bystander-facial-audio-redaction-smart-glasses">The Verge</a></div>
+    <h3><a href="https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report">Open-Source-Teams beheben ein Viertel der von Anthropics KI-Scanner gemeldeten Probleme</a></h3>
+    <p><strong data-security-type="defense">Schutzmassnahme</strong> · Wer einen KI-Scanner einsetzt, sollte Zeit für die Prüfung der Meldungen einplanen. Laut Anthropic behoben 594 freiwillig teilnehmende Projekte bis zum 15. Dezember 21’337 von 85’077 seit Oktober gemeldeten Problemen. Bei schwerwiegenden oder kritischen Meldungen waren es 4’378 von 12’253. Wie viele offene Meldungen doppelt oder strittig sind, bleibt unklar.</p>
+<figure class="editorial-visual visual-editorial-data visual-data-visualization" data-visual-id="scanner-fix-rates"><img src="assets/illustrations/2026-12-25-scanner-fix-rates-de.svg" alt="% der Meldungen: Alle Meldungen 25; Hoch oder kritisch 36. Bei Meldungen mit hohem oder kritischem Schweregrad lag der Anteil der behobenen Probleme rund 11 Prozentpunkte über dem Gesamtdurchschnitt." loading="lazy"><figcaption><strong class="visual-question">Wie gross war der Anteil der behobenen Probleme bei besonders ernsten Meldungen?</strong> Bei Meldungen mit hohem oder kritischem Schweregrad lag der Anteil der behobenen Probleme rund 11 Prozentpunkte über dem Gesamtdurchschnitt. Gerundete Angaben von Anthropic per 15. Dezember. Die schwerwiegenden Fälle sind in der Gesamtzahl enthalten. Seit der Meldung war unterschiedlich viel Zeit vergangen.<span class="visual-sources">AI Daily Brief · Eigene Grafik · <a href="https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report">WIRED · Anthropic’s open-source patch report</a> · <a href="https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html">The Hacker News · OSS Scanner</a></span></figcaption></figure>
+    <div class="sources"><strong>Angabe des Anbieters:</strong> <a href="https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report">WIRED · Anthropic’s open-source patch report</a> · <a href="https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html">The Hacker News · OSS Scanner</a></div>
   </article>
   </div>
-</section>
-<section class="chapter news-tools">
-  <h2><span class="editorial-icon" aria-hidden="true">🛠️</span>Tools &amp; Open Source</h2>
   <div id="story-4" class="news-item">
   <article class="story">
-    <h3><a href="https://github.com/ollama/ollama/releases/tag/v0.40.26">Ollama akzeptiert ältere Werkzeugaufrufe ohne Argumente</a></h3>
-    <p>Wer einen gespeicherten Chat lokal fortsetzt, kann mit Ollama 0.40.26 einen bisherigen Fehler überprüfen. Enthält der Verlauf einen früheren Werkzeugaufruf ohne Eingabewerte, sollte die Schnittstelle /v1/chat/completions ihn jetzt akzeptieren. Auf Apples MLX behält Ollama zudem bereits verarbeitete Texte im Zwischenspeicher, wenn ein Programm eine Antwort vor dem Zurücksenden bearbeitet. Das beschleunigt laut Ollama Claude Code. Messwerte fehlen.</p>
-    <div class="sources"><strong>Originalquelle:</strong> <a href="https://github.com/ollama/ollama/releases/tag/v0.40.26">Ollama v0.40.26</a></div>
-  </article>
-  </div>
-  <div id="story-5" class="news-item">
-  <article class="story">
-    <h3><a href="https://openai.com/index/chatgpt-financial-services-updates">ChatGPT für Finanzteams erhält Firmenfilter und neue Datenquellen</a></h3>
-    <p>OpenAI kündigt Filter nach Anlagekriterien, gebündelte Analystenschätzungen von LSEG und Daten zu Privatunternehmen von Grata Intelligence an. Wer Zugang hat, kann die überarbeitete Suche an einer bekannten Refinanzierung prüfen. Findet sie neben dem ursprünglichen Rückzahlungstermin auch die spätere Vertragsänderung? OpenAIs interner Test mit 56 Aufgaben aus dem Investmentbanking beantwortet das nicht. Die Modelle erhielten alle nötigen Informationen vorab. Welche Konten Zugriff haben, bleibt offen.</p>
-    <div class="sources"><strong>Originalquelle:</strong> <a href="https://openai.com/index/chatgpt-financial-services-updates">OpenAI</a></div>
+    <h3><a href="https://arxiv.org/abs/2612.40575">Schon eine sachliche Umformulierung kann die Werkzeugwahl eines KI-Assistenten verändern</a></h3>
+    <p><strong data-security-type="lab">Laborbefund</strong> · Wenn mehrere Anbieter dieselbe Funktion anbieten, kann schon die Beschreibung beeinflussen, welchen Dienst ein KI-Assistent auswählt. Xu und Kollegen beobachteten das in drei Testreihen mit sechs Sprachmodellen. Die umformulierten Beschreibungen blieben sachlich korrekt. Der Vorabdruck vom 24. Dezember belegt weder eine Umgehung von Zugriffsrechten noch einen erfolgreichen Aufruf des gewählten Werkzeugs.</p>
+    <div class="sources"><strong>Medienbericht:</strong> <a href="https://arxiv.org/abs/2612.40575">Xu et al. · Ask2Attack, arXiv</a></div>
   </article>
   </div>
 </section>
 <section class="chapter news-engineering">
   <h2><span class="editorial-icon" aria-hidden="true">⚙️</span>Engineering &amp; Praxis</h2>
+  <div id="story-5" class="news-item">
+  <article class="story">
+    <h3><a href="https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream">GitHub lässt seinen Analyseassistenten frühere Datenbankabfragen wiederverwenden</a></h3>
+    <p>GitHubs interner Assistent Qubot kann für schwierige Datenfragen auf erfolgreiche Abfragen von Mitarbeitenden zurückgreifen. Jede Nacht fasst GitHub fast identische Abfragen zusammen und entfernt automatisch erzeugte Einträge. Im internen Test stieg der Anteil richtiger Antworten auf schwierige Fragen mit dieser Sammlung um rund 20 Prozentpunkte. Wöchentlich schlägt ein weiterer Prozess Korrekturen für wiederkehrende Fehler zur Prüfung vor.</p>
+    <div class="sources"><strong>Originalquelle:</strong> <a href="https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream">GitHub · Qubot season two</a></div>
+  </article>
+  </div>
   <div id="story-6" class="news-item">
   <article class="story">
-    <h3><a href="https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore">AWS AgentCore blockiert Anfragen, wenn die externe Sicherheitsprüfung ausfällt</a></h3>
-    <p>Ein Ausfall des Sicherheitsdienstes kann auch Kundenanfragen stoppen. AWS zeigt, wie Bedrock AgentCore ausgewählte Inhalte an einen lizenzierten Prüfdienst weiterleitet. Antwortet dieser zu spät, lehnt er die Zugangsdaten ab oder meldet er einen Fehler, blockiert AgentCore die Anfrage. Das gilt nur für Anfragen über das Gateway, deren Aktionen und Datenfelder unter die Regel fallen. Bei aktiver Durchsetzung und Protokollierung sehen Betreiber die Entscheidung, die massgeblichen Regeln und die Wartezeit je Anbieter.</p>
-    <div class="sources"><strong>Originalquelle:</strong> <a href="https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore">AWS Machine Learning</a></div>
-  </article>
-  </div>
-  <div id="story-7" class="news-item">
-  <article class="story">
-    <h3><a href="https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream">GitHub sammelt nachts nützliche Datenbankabfragen für Qubot</a></h3>
-    <p>GitHubs interner Analyseassistent Qubot kann frühere Datenbankabfragen als Vorlage verwenden. Jede Nacht wählt ein Programm erfolgreiche Abfragen von Mitarbeitenden aus. Es fasst Varianten mit anderen Datumsangaben zusammen und begrenzt die Beiträge pro Person und Datenbankschema. Mit der Bibliothek stieg die Trefferquote bei schwierigen Fragen laut GitHubs internem Test um rund 20 Prozentpunkte. Wöchentlich schlägt ein zweites Programm Korrekturen für wiederkehrende Fehler zur Prüfung vor. Auch eine beliebte Abfrage kann fachlich falsch sein.</p>
-    <div class="sources"><strong>Originalquelle:</strong> <a href="https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream">GitHub Engineering</a></div>
-  </article>
-  </div>
-</section>
-<section class="chapter news-research">
-  <h2><span class="editorial-icon" aria-hidden="true">🔬</span>Forschung verständlich erklärt</h2>
-  <div id="story-8" class="news-item">
-  <article class="story">
-    <h3><a href="https://arxiv.org/abs/2612.40183">LiveDraft korrigiert laufende Videobeschreibungen bei einem Szenenwechsel</a></h3>
-    <p>Bleibt ein Auto im Bild, kann ein Videomodell Teile seiner letzten Beschreibung weiterverwenden. Fährt es los, muss das Modell den Text korrigieren. LiveDraft prüft dazu den bisherigen Entwurf anhand neuer Bilder und benötigt kein zusätzliches Training. In einem Vorabdruck berichten die Autoren bei drei Modellen über 2,7- bis 4,4-mal schnellere Live-Kommentare als mit ihrem Vergleichsverfahren. Beide erfassten gleich viele Ereignisse. Angaben zur Hardware und zur genauen Zeitmessung fehlen in der Zusammenfassung.</p>
-    <div class="sources"><strong>Vorläufiger Befund:</strong> <a href="https://arxiv.org/abs/2612.40183">Chen et al. — LiveDraft</a></div>
+    <h3><a href="https://benenewton.com/blog/call-mcp-server-from-server-code">VitalWall zeigt, wie Server Zahlungseingänge ohne KI-Aufruf veröffentlichen können</a></h3>
+    <p>Steht nach einem Zahlungseingang die nächste Aktion fest, kann der Server sie direkt auslösen. VitalWall-Entwickler Ben Newton zeigt das mit dem Model Context Protocol (MCP), einer Schnittstelle für KI-Werkzeuge. Wichtig für die Protokolle ist das Feld isError. Trotz HTTP-Status 200 kann die Aktion scheitern. Andere MCP-Server verlangen möglicherweise zuerst einen Sitzungsaufbau oder liefern Daten als fortlaufenden Strom.</p>
+    <div class="sources"><strong>Originalquelle:</strong> <a href="https://benenewton.com/blog/call-mcp-server-from-server-code">Ben Newton · Calling an MCP server from application code</a></div>
   </article>
   </div>
 </section>
 <section class="chapter news-reads">
-  <h2><span class="editorial-icon" aria-hidden="true">💡</span>Lesenswert &amp; Überraschendes</h2>
-  <div id="story-9" class="news-item">
+  <h2><span class="editorial-icon" aria-hidden="true">💡</span>Lesenswert</h2>
+  <div id="story-7" class="news-item">
   <article class="story">
-    <h3><a href="https://latent.space/p/greptile">Greptile-Kunden liessen den Bot früher Code übernehmen als Greptile selbst</a></h3>
-    <p>Ein Mensch kann einen kleinlichen Kommentar bei der Codeprüfung ignorieren. Ein Programmierassistent schreibt deswegen womöglich funktionierenden Code um. Im Gespräch mit Latent Space erklärt Greptile-Chef Daksh Gupta, wie Kunden die automatische Prüfung direkt mit ihrem Programmierassistenten verbanden. Ob er selbst eine Änderung automatisch freigeben würde, hängt stark davon ab, ob sie die Abrechnung betrifft. Wer solche Freigaben erwägt, kann neben gefundenen Fehlern auch unnötige Änderungen zählen.</p>
-    <div class="sources"><strong>Medienbericht:</strong> <a href="https://latent.space/p/greptile">Latent Space — Daksh Gupta</a></div>
+    <h3><a href="https://latent.space/p/greptile">Wie ein schlechter Prüfkommentar einen KI-Assistenten dazu bringt, funktionierenden Code umzuschreiben</a></h3>
+    <p>Ein unnötiger Kommentar bei der Codeprüfung kann zusätzliche Arbeit auslösen, wenn ein KI-Assistent jeden Vorschlag umsetzt. Im Interview mit Latent Space beschreibt Greptile-Chef Daksh Gupta, wie Kunden Korrekturen und erneute Prüfungen automatisierten. Manche erlaubten sogar das automatische Zusammenführen von Änderungen. Gupta macht seine eigene Freigabe unter anderem davon abhängig, ob eine Änderung die Abrechnung betrifft.</p>
+    <div class="sources"><strong>Medienbericht:</strong> <a href="https://latent.space/p/greptile">Latent Space · Daksh Gupta, Greptile</a></div>
   </article>
   </div>
 </section>
-<section class="chapter news-quick">
-  <h2><span class="editorial-icon" aria-hidden="true">⚡</span>Quick Links</h2>
-  <div id="story-10" class="news-item">
-  <article class="story">
-    <h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.358">Claude Code prüft Löschbefehle unter Windows anders</a></h3>
-    <p>Seit Version 2.1.358 prüft der Automatikmodus in Git Bash auch rm mit Platzhaltern nach einem Verzeichniswechsel. Bisher fragte er nach oder lehnte den Befehl ab.</p>
-    <div class="sources"><strong>Originalquelle:</strong> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.358">Claude Code v2.1.358</a></div>
-  </article>
-  </div>
-  <div id="story-11" class="news-item">
-  <article class="story">
-    <h3><a href="https://mistral.ai/news/mistral-discovery">Mistral stellt sein Forschungsteam Discovery vor</a></h3>
-    <p>Ein Dutzend Forschende arbeitet laut Mistral unter anderem an physikalischen Simulationen. Das Team plant offene Modelle und Werkzeuge. Ein neues Discovery-Modell zum Herunterladen kündigt es nicht an.</p>
-    <div class="sources"><strong>Originalquelle:</strong> <a href="https://mistral.ai/news/mistral-discovery">Mistral AI</a></div>
-  </article>
+<section class="chapter try-today">
+  <h2><span class="editorial-icon" aria-hidden="true">🧪</span>Heute ausprobieren</h2>
+  <div class="story">
+    <h3>Wie viele verschiedene Datenbankabfragen bleiben übrig?</h3>
+    <p><strong>Voraussetzung</strong> · Eine kleine, anonymisierte Auswahl erfolgreicher SQL-Abfragen, darunter dieselbe Abfrage für verschiedene Monate.</p>
+    <p><strong>So geht’s</strong> · Gruppieren Sie in einer temporären Kopie Abfragen, die sich nur bei Datumsangaben, festen Werten oder Formatierung unterscheiden.</p>
+    <p><strong>Darauf achten</strong> · Vergleichen Sie die Zahl der Gruppen mit der ursprünglichen Anzahl Abfragen. Die Monatsvarianten sollten eine Gruppe bilden. Verwerfen Sie anschliessend die Kopie.</p>
+    <div class="sources"><strong>Quellen:</strong> <a href="https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream">GitHub · Qubot query fingerprinting</a></div>
   </div>
 </section>
 <section class="concept">
   <div class="section-kicker">🧠 Konzept des Tages</div>
   <h2 class="concept-heading">Retrieval-Augmented Generation (RAG) – Wie antwortet ein Chatbot aus unserem Handbuch?</h2>
   <h3>Worum geht es?</h3>
-  <p>Sie möchten wissen, bis wann Sie eine Spesenabrechnung einreichen müssen. Ihr Chatbot kennt vielleicht übliche Fristen, doch Ihre Firma hat eigene Regeln. Bei RAG schlägt der Assistent vor der Antwort im internen Handbuch nach.</p>
+  <p>Sie möchten wissen, wie viele Ferientage Ihnen im ersten Arbeitsjahr zustehen. Ein Chatbot kennt vielleicht die üblichen Regeln. Entscheidend ist aber, was im aktuellen Personalhandbuch Ihres Arbeitgebers steht.</p>
   <h3>Wie funktioniert das?</h3>
-    <p>Das System muss so eingerichtet sein, dass es nur Dokumente durchsucht, die Sie lesen dürfen. Die Suche kann genaue Wörter und ähnliche Bedeutungen berücksichtigen. So findet sie etwa unter «Auslagen» eine Regel zu Spesen.</p>
-    <p>Dann erhält das Sprachmodell Ihre Frage zusammen mit ausgewählten Abschnitten. Aus diesen Informationen formuliert es die Antwort. Eine Quellenangabe hilft Ihnen, die entscheidende Stelle selbst zu prüfen.</p>
+    <p>Bei RAG muss das System beim Abrufen von Textstellen die Zugriffsrechte für jedes Dokument durchsetzen. Die Suche kann Wörter und ihre Bedeutung berücksichtigen. So kann sie unter «Ferien» auch einen Abschnitt über «Urlaubsanspruch» finden.</p>
+    <p>Das System übergibt die relevantesten Abschnitte zusammen mit Ihrer Frage an das Sprachmodell. Dieses formuliert daraus eine Antwort. Fehlt eine wichtige Ausnahme in den ausgewählten Abschnitten, kann die Antwort falsch sein.</p>
   <h3>Ein Beispiel aus dem Alltag</h3>
-  <p>Ein erfundenes Beispiel: Sie fragen nach der Frist für eine Dienstreise. Der Chatbot nennt 30 Tage. Im verlinkten Absatz steht allerdings, dass die Buchhaltung Rechnungen von Lieferanten innerhalb von 30 Tagen bezahlt.</p>
+  <p>Ein Beispiel mit erfundenen Angaben. Das Handbuch nennt 25 Ferientage pro Jahr. Ein weiterer Absatz sieht bei Eintritt im Juli die Hälfte vor. Auf die Frage nach einem Stellenantritt im Juli antwortet der Chatbot mit 25 Tagen. Die angezeigte Quelle enthält nur die Jahresregel.</p>
   <h3>Selbst ausprobieren</h3>
-  <p>Bitten Sie den Chatbot, den Satz zur Einreichungsfrist für Reisespesen zu zitieren. Prüfen Sie, wer laut diesem Satz was tun muss. Fehlt die passende Regel im Suchergebnis, kann auch eine überzeugende Antwort falsch sein.</p>
-<figure class="editorial-visual visual-editorial-data visual-explanatory-diagram" data-visual-id="rag-expense-check"><img src="assets/illustrations/2026-12-25-rag-expense-check-de.svg" alt="Gefundener Satz: Die Buchhaltung bezahlt Lieferantenrechnungen innerhalb von 30 Tagen. Geht es um Mitarbeitende, die Reisespesen einreichen? Ja — Frist und Bedingungen aus diesem Abschnitt prüfen.; Nein — Nach der Regel für das Einreichen von Reisespesen suchen.. Im Beispiel gewählt: Nein. Die Einreichungsfrist bleibt offen. Die 30 Tage betreffen eine andere Aufgabe.. Die Zahlungsfrist der Buchhaltung sagt nichts darüber aus, bis wann Mitarbeitende ihre Reisespesen einreichen müssen." loading="lazy"><figcaption><strong class="visual-question">Belegt die gefundene Textstelle die Frist für Ihre Spesenabrechnung?</strong> Die Zahlungsfrist der Buchhaltung sagt nichts darüber aus, bis wann Mitarbeitende ihre Reisespesen einreichen müssen. Erfundenes Beispiel. Auch ein korrekt zitiertes Dokument kann eine andere Frage beantworten.<span class="visual-sources">AI Daily Brief · Eigene Grafik · <a href="https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview">Microsoft Learn — Retrieval-augmented generation (RAG)</a></span></figcaption></figure>
-  <div class="sources"><strong>Quellen:</strong> <a href="https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview">Microsoft Learn — Retrieval-augmented generation (RAG)</a></div>
-</section>
-<section class="chapter digest-outlook">
-  <h2>Was wir beobachten</h2>
-  <ul>
-    <li>Bis zum 31. Januar dürfte Norwegens Parlament über ein befristetes landesweites Verbot von Kamerabrillen und ähnlichen Geräten zur heimlichen Überwachung beraten.</li>
-  </ul>
+  <p>Vergleichen Sie Antwort und Zitat mit dem Handbuch. Die Juliregel widerspricht den 25 Tagen. Ob der Fehler bei der Suche oder beim Antworten lag, zeigt erst ein Blick auf die Textstellen, die das Modell tatsächlich erhielt.</p>
+  <div class="sources"><strong>Quellen:</strong> <a href="https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview">Microsoft Learn · Retrieval-augmented generation (RAG)</a></div>
 </section>
