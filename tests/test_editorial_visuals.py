@@ -17,8 +17,8 @@ class EditorialVisualTests(unittest.TestCase):
     def test_no_illustration_is_a_valid_editorial_choice(self):
         doc = brief()
         doc['visuals'] = []
-        doc['cover'] = {'illustration': {'src': 'stale.svg'}}
         generate_daily.validate_draft(doc, doc['date'], {URL})
+        doc['cover'] = {'illustration': {'src': 'stale.svg'}}
         with tempfile.TemporaryDirectory() as temp:
             render_visuals.materialize(doc, Path(temp))
             self.assertEqual(json.loads((Path(temp)/'data/visuals/2026-09-30.json').read_text()), [])

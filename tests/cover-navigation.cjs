@@ -6,6 +6,7 @@ const path = require('node:path');
 const base = process.env.BRIEF_URL || 'http://127.0.0.1:8766/';
 const date = process.env.BRIEF_DATE || '2026-09-24';
 const covers = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/covers.json'), 'utf8'));
+const digest = covers[date]?.layout === 'digest';
 const hasIllustration = !!covers[date]?.illustration;
 (async () => {
   const browser = await chromium.launch({headless:true});
@@ -18,7 +19,25 @@ const hasIllustration = !!covers[date]?.illustration;
       for (const lang of ['de','en']) {
         await page.goto(`${base}?date=${date}&lang=${lang}#brief`);
         await page.waitForSelector('#brief-content[aria-busy="false"] .story');
-        if (hasIllustration) {
+        if (digest) {
+          assert.equal(await page.locator('#cover-title').textContent(), 'AI Daily Brief');
+          assert.equal(await page.locator('.cover-action').isVisible(), false);
+          assert.equal(await page.locator('.digest-content .section-intro, .briefing-intro, .editorial-callout').count(), 0);
+          assert.equal(await page.locator('.news-lead .story').count(), 1);
+          if (hasIllustration) {
+            await page.waitForFunction(() => document.querySelector('.news-lead .lead-illustration img')?.naturalWidth > 0);
+          }
+          const links = page.locator('.executive a');
+          assert.ok([3, 4].includes(await links.count()));
+          for (let i = 0; i < await links.count(); i++) {
+            await links.nth(i).click();
+            assert.equal(new URL(page.url()).hash, '#story-' + (i + 1));
+            await page.waitForFunction(() => {
+              const rect = document.querySelector(':target .story h3')?.getBoundingClientRect();
+              return rect?.top >= document.querySelector('.topbar').getBoundingClientRect().bottom && rect.top < innerHeight;
+            });
+          }
+        } else if (hasIllustration) {
           await page.waitForFunction(() => document.querySelector('.lead-illustration img')?.naturalWidth > 0);
           assert.ok(await page.locator('#back-to-cover').isVisible());
           await page.locator('#back-to-cover').click();
@@ -31,8 +50,10 @@ const hasIllustration = !!covers[date]?.illustration;
           assert.equal(await page.locator('#back-to-cover').isVisible(), false);
           await page.locator('.topbar a[href="#edition"]').click();
         }
-        await page.locator('.cover-action').click();
-        assert.equal(new URL(page.url()).hash, '#brief');
+        if (!digest) {
+          await page.locator('.cover-action').click();
+          assert.equal(new URL(page.url()).hash, '#brief');
+        }
         await page.locator('.topbar a[href="#edition"]').click();
         await page.waitForFunction(() => location.hash === '#edition' && document.querySelector('#edition').getBoundingClientRect().top >= 0);
         await page.locator('.topbar a[href*="archive.html"]').click();

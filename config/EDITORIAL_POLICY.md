@@ -18,7 +18,7 @@ run broad searches without a limit, update the repository or run tests itself.
   The discovery window starts at the previous edition, with a two-day fallback.
 - Codex reviews up to 50 candidates, the compact continuity packet and
   evidence excerpts. Research and independent review may each request one
-  batched web search for unresolved material gaps. Research selects 4–7
+  batched web search for unresolved material gaps. Research selects 4–9
   supported stories from at most 12 events. Coverage gaps must be disclosed;
   incomplete feed or excerpt coverage must never be reported as a complete sweep.
   The internal dossier targets 1,200 words, with an upper bound of 1,800 words
@@ -97,7 +97,7 @@ Do not manufacture trends from coincidental keywords. Prefer 2–4 concrete obse
 #### 2. Contrarian Evidence
 For every strong market narrative or major vendor claim, actively search for credible disconfirming or complicating evidence before publication. Prefer empirical measurements, postmortems, independent benchmarks, production reports, regulatory filings, reproducible experiments and credible reporting. Do not elevate weak criticism merely to create artificial balance.
 
-Material stories should include a **Signal vs. Hype** judgment informed by both supporting and disconfirming evidence.
+Place credible conflicting evidence beside the claim it qualifies. Keep the full assessment in the audit.
 
 #### 3. Builder Radar
 Maintain a practical builder-facing watch for tools, releases, techniques and papers worth trying now or in the coming week. Each item must answer: what it is, why now, what to try, what success/failure looks like, and maturity/risk.
@@ -152,11 +152,22 @@ Before final ranking, explicitly ask:
 ## 5. Editorial format
 Every edition is built from one canonical research set and then rendered in German and English. Both editions contain the same facts, prioritization, visuals and sources.
 
-### Fixed editorial pillars — required in every edition
-1. **Business & Strategie / Business & Strategy** — separate article group.
-2. **Modelle, Agents & Engineering / Models, Agents & Engineering** — separate article group.
-3. **🔬 Konzept des Tages / Concept of the Day** — a practical lesson readers can use independently of the news.
-4. **Was als Nächstes wichtig wird / What comes next** — 3–5 specific forward-looking, preferably testable developments or open questions. Never just repeat headlines.
+### Reading order
+
+- Begin with three or four self-contained news items in at most 130 words
+  per language. Give each a named subject, a specific development and a useful
+  consequence, number or limitation. Link to the corresponding stories in order.
+- One lead (200–300 words) follows a familiar problem through a single example.
+  State the news early, explain the mechanism and show where the result stops.
+- Follow with two or three further stories (80–150 words each), then three to
+  five short items (30–60 words each). Allow one or two short items on quiet
+  days. Use a single paragraph per short item. Combine coverage of one event.
+  Never combine unrelated news or pad an edition to meet a target.
+- Teach one practical concept independently of the news. Use an everyday task,
+  a worked example, an observable mistake and a check the reader can try.
+- Preserve sourced forecast updates and Sunday totals. Add zero to three
+  developments to watch in plain language, each in at most 30 words. Keep
+  technical scoring rules in the ledger. Omit an empty outlook.
 
 ### Audience and readability
 
@@ -167,35 +178,21 @@ Prefer one thought per sentence, active verbs and concrete actions. Aim for
 12–20 words in ordinary sentences. Keep important limits, dates and evidence.
 
 The independent review must record what it checked in each language, in the
-lesson and in the graphics. Consider the cover, overview, stories, analysis,
+lesson and in the graphics. Consider the overview, lead, stories,
 outlook and weekly review. A reader should know what happened, why it matters
 and what they can do. Report material obstacles to understanding with exact
 paths. Only approve a clear edition. Sentence length alone is a writing aid.
 
 ### Headlines and reader value
 
-The first story leads the edition. Its headline names the actor or product,
-action and verifiable result in roughly 8–16 words. It must work on its own
-in the archive. Keep scope, attribution and denominators accurate. Use the
-deck for a concrete detail or limitation of that same story. The analysis
-adds a consequence. Use the 60-second overview for three or four distinct
-developments in up to about 130 words per language.
-
-Write natural Swiss German and English with equivalent facts. Target 1,200–1,550
-words per language, including the concept. Give each story a distinct title,
-short paragraphs, a dated development, a decision affected, a practical check
-and the strongest caveat. Include an experiment with a comparison, metric and
-decision rule for the lead. Distinguish proposals from measured results.
-The independent review checks these requirements in both languages.
-
-### Required intelligence enhancements
-For material stories, add when applicable:
-- Evidence label.
-- **Builder Action**: `Jetzt testen / Test now`, `Beobachten / Watch`, or `Abwarten / Wait`.
-- Quantitative context.
-- Contrarian evidence.
-- Emerging signal.
-- Links to prior concepts/storylines when they improve understanding.
+Write a verifiable archive headline naming the actor, action and result.
+Use Swiss Standard German and natural English. Target 850–1,200 words per
+language. Lead with developments that affect a familiar AI or IT task.
+Place niche research in brief unless the result changes such a task.
+Weave the actual development, relevance, limitation and attribution into
+the prose. Include a practical test only where useful. The independent
+review checks both languages for topic mixing, unsupported implications,
+unexplained jargon, repetition and interrupted explanations.
 
 ### Benchmark hygiene and House Evals
 For important model/inference releases, distinguish vendor benchmarks from independent tests. Compare practical dimensions where available: quality, task success, latency, cost, context length, memory/VRAM, hardware, deployment/local availability and licensing. End-to-end task results are more valuable than isolated benchmark scores for agents.
@@ -204,23 +201,12 @@ For materially important releases, the project may run small reproducible house 
 
 When comparable, highlight meaningful deltas between vendor claims, independent benchmarks and house results.
 
-### Research Digest
-Include a compact **Research Digest** when 1–2 new papers/research results have credible practical potential. Do not fill this section on quiet research days.
+### Internal analysis
 
-### Open Source Radar
-Include a compact **Open Source Radar** when projects/releases have meaningful momentum or practical value. Evaluate more than stars: release activity, maintainer quality, adoption signals, documentation, reproducibility and production readiness.
-
-### Builder Radar
-Include **Builder Radar** when at least one item clears the practical-action threshold. Prefer 1–3 high-value actions over a long list. Follow up lifecycle items when evidence changes.
-
-### Emerging Signals
-Include an **Emerging Signal** callout/section when multiple current observations support a credible early trend. State evidence chain, confidence and what future evidence would strengthen or falsify it.
-
-### Original analysis
-At least one major edition theme should synthesize multiple developments into an original, evidence-grounded conclusion rather than merely summarizing sources. Clearly distinguish analysis from reported fact.
-
-### Six-month thesis
-For genuinely structural developments only, optionally include **6-Monats-These / Six-month thesis**: concise falsifiable prediction, confidence, rationale and invalidation evidence. Store active theses in `data/theses.json` and revisit them when evidence changes or the review date arrives.
+Assess relevant research, open source projects, builder experiments, emerging
+signals and long-term theses for the audit and continuity records. Include
+material findings in the relevant story, with clear attribution. Never force
+a common theme or add a separate rubric for each pass.
 
 ## 6. Intelligence memory
 Maintain a small structured memory rather than relying on prose archives alone:
@@ -314,27 +300,27 @@ Media preference order: suitable official media; clearly reusable/licensed techn
 Every third-party visual must include a visible organization/author credit linked to the original source plus license/reuse status where relevant. Publication-created charts and diagrams must be labeled `AI Daily Brief · Original graphic` and cite the underlying source or dataset. Every image requires meaningful alt text; diagrams need an adjacent text summary or semantic labels. Visual meaning must not rely on color alone.
 
 ### Approved presentation — starting with the 2026-09-25 edition
-The approved default is the modern illustrated layout in `index.html`, `assets/editorial.css`, `assets/editorial.js` and `assets/library.css`: prominent Space Grotesk headings, Inter reading copy, graphite/navy reading surfaces, ice-blue navigation and mint actions, violet knowledge accents, an open typographic cover, compact summary cards and consistently aligned prose. Keep **In 60 Sekunden / In 60 Seconds** prominent and before the long editorial introduction. New daily editions supply content fragments; do not regenerate the site shell or restore older light/pastel, neon or serif-led presentation.
+The approved default is the modern illustrated layout in `index.html`, `assets/editorial.css`, `assets/editorial.js` and `assets/library.css`: prominent Space Grotesk headings, Inter reading copy, graphite/navy reading surfaces, ice-blue navigation and mint actions, violet knowledge accents, an open typographic cover, compact summary cards and consistently aligned prose. Keep **In 60 Sekunden / In 60 Seconds** prominent and before the lead. New daily editions supply content fragments; do not regenerate the site shell or restore older light/pastel, neon or serif-led presentation.
 
 For the next edition, **2026-09-25**, and subsequent editions:
 
 - Generate both language fragments using the rendering contract below. Shared styles automatically apply the approved layout to each new edition.
 - Select an edition-specific quantitative comparison, aligned comparison matrix or worked decision example only when it adds information. Every specification supplies a question, takeaway and sources. Bar charts share a unit and zero baseline; matrices compare the same dimensions; decision examples show alternatives and identify the illustrated route. A cover can highlight a concrete finding from the edition. No slot requires an illustration.
-- Store original vector assets in `assets/illustrations/`. Register the date in `data/covers.json` with translated `kicker` and `deck`, and, when a cover graphic is selected, `illustration: {src, alt: {de, en}, caption: {de, en}, sources: [{label, href}]}`. Use repo-relative paths, meaningful alternative text and original source links. The September 24 entry is a schema/style reference, not artwork to reuse for an unrelated story.
-- Keep “What changed?” and “Why it matters” visually distinct from narrative paragraphs: explicit labels, decorative emojis, a contrasting background and an accent rule. Use chapter emojis as orientation cues; preserve existing editorial icons. Icons supplement text and do not replace labels or count toward the graphic budget.
+- Store original vector assets in `assets/illustrations/`. Register the date in `data/covers.json` with `layout: "digest"`, and, when a cover graphic is selected, `illustration: {src, alt: {de, en}, caption: {de, en}, sources: [{label, href}]}`. Use repo-relative paths, meaningful alternative text and original source links. The September 24 entry is a schema/style reference, not artwork to reuse for an unrelated story.
+- Place any cover illustration at the end of the lead. Keep legacy cover titles, decks and analysis callouts on historical editions.
 - Include the cover metadata and illustration assets in the publication, together with the briefings and research audit. Record the visual plan and provenance in the edition audit. The publishing runner stages `assets/illustrations` alongside `briefings`, `weekly` and `data`.
 - Keep “Archiv / Archive” for dated briefs. Register concepts with stable IDs and `briefing.de` / `briefing.en` paths; link concepts to `concept.html?id=<id>&lang=<language>`, not to an old edition. Place the complete explanation and its graphics inside `.concept` so the dedicated page includes them.
-- Verify DE/EN at desktop and 320 px: title illustration loads, navigation opens the cover via `#edition`, summary and article remain readable, and the concept detail page retains the explanation, diagrams and sources.
+- Verify DE/EN at desktop and 320 px: title illustration loads, navigation opens the edition via `#edition`, summary and article remain readable, and the concept detail page retains the explanation, diagrams and sources.
 
 ### Rendering contract
-- The daily heading hierarchy uses Space Grotesk bold for display titles and Inter bold for subsections and callout labels with fixed editorial roles (desktop / mobile): edition headline 56 / 34 px; chapter headings 32 / 26 px; story, emerging-signal and concept topics 28 / 24 px; concept subsections and compact summary/outlook card titles 20 / 18 px; callout labels 16 / 15 px. Shared variables in `assets/editorial.css` own these sizes; do not add edition-specific typography overrides.
+- Use Space Grotesk for headings and Inter for reading copy. Keep a compact masthead, linked overview, prominent lead, smaller short-news titles and clear spacing between stories. Preserve historical typography on archived pages.
 - Use the shared graphite/navy dark theme in `assets/editorial.css`: ice-blue links, mint actions, violet knowledge panels and restrained warm evidence accents. Keep the cover open, with generous typography and a subtle rule rather than a bright boxed hero. All companion pages share this system. Keep diagrams and their labels readable against their authored canvas; avoid edition-specific light/pastel themes. Fonts are served locally.
 - All daily chapters, including the quick overview and Emerging Signal, use the same emoji/title/rule header. Do not display chapter numbers or an edition contents menu. Keep existing chapter anchor IDs compatible with previously shared links.
 - Place the Emerging Signal and Concept of the Day chapter headings above their panels. Feature panels share 24 px desktop / 20 px mobile inner padding. Chapter spacing is 48 px desktop / 36 px mobile, with 8 px between title and rule and 24 px before the following content; an optional section introduction sits between the rule and content.
 - Concept topics use `h3`; their real subsections (what it is, how it works, an example and a practical check) use `h4`, rather than inline bold prefixes. Callout labels and evidence badges retain their separate visual roles.
 - Do not display story priority badges such as “Focus” or “On the radar”: selecting a story already establishes its relevance. Preserve evidence and provenance labels; internal ranking and audit metadata remain available.
 - Prefer concise, self-contained story titles. When a long title contains a second clause, a smaller deck may carry that clause, including its limitations. Never truncate a title, hide a caveat or drop wording to achieve a line limit. The daily normalizer can split an existing long title at a spaced dash while preserving emphasis and links.
-- Keep chapter headings separate from chapter contents: use `h2.chapter` for the heading and `h3` for story titles. If grouping content in `section.chapter`, supply a direct `.section-kicker` label; the renderer converts it into the chapter heading without flattening the section.
+- Keep chapter headings separate from chapter contents: use `h2.chapter` for the heading and `h3` for story titles. If grouping content in `section.chapter`, supply a direct `h2` or `.section-kicker` label; the renderer converts it into the chapter heading without flattening the section.
 - Separate signal-card titles from explanation text: use `h3.signal-title` and `p`, with optional `strong.signal-label` metadata. Do not put body text in a heading or rely on line breaks for typographic hierarchy.
 - Display fonts belong to headings; paragraphs, evidence explanations and callouts use the body font. Verify DE and EN at desktop and 320 px, including that story paragraphs, source links and chapter anchors survive rendering.
 - Use `<figure class="editorial-visual visual-{class}">` with a `figcaption` containing the visual class, provenance and source.

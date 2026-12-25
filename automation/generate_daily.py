@@ -231,8 +231,8 @@ def validate_draft(brief, run_date, evidence_urls, lesson=None):
     if brief["date"] != run_date:
         raise ValueError("Model changed the workflow run date")
     stories = [s for section in brief["sections"] for s in section["stories"]]
-    if not 4 <= len(stories) <= 7:
-        raise ValueError("Expected 4–7 verified stories")
+    if not 4 <= len(stories) <= 9:
+        raise ValueError("Expected 4–9 verified stories")
     unknown = {url for url in all_source_urls(brief) if canonical_url(url) not in {canonical_url(x) for x in evidence_urls}}
     if unknown:
         raise ValueError("Unretrieved citation URLs: " + ", ".join(sorted(unknown))[:600])
@@ -243,15 +243,41 @@ def validate_draft(brief, run_date, evidence_urls, lesson=None):
     validate_readability(brief["visuals"])
     if len({v["id"] for v in brief["visuals"]}) != len(brief["visuals"]):
         raise ValueError("Duplicate visual ids")
-    if any(int(t.split("-")[1]) > len(stories) for t in targets if t.startswith("story-")):
-        raise ValueError("Diagram references a nonexistent story")
+    if any(int(t.split("-")[1]) > len(brief["sections"][0]["stories"]) for t in targets if t.startswith("story-")):
+        raise ValueError("Diagram must reference a lead or further news story")
     for lang in ("de", "en"):
         titles = [story["title"][lang] for story in stories]
         normalized = [" ".join(t.casefold().split()).rstrip(".!?") for t in titles]
         if not all(normalized) or len(set(normalized)) != len(normalized):
             raise ValueError(f"Each {lang} story needs a distinct, concrete news title")
-        if brief["headline"][lang].strip().casefold() == brief["dek"][lang].strip().casefold():
-            raise ValueError(f"The {lang} dek must add information to the lead headline")
+        overview = brief["executive_summary"]
+        summary_titles = [item["title"][lang].strip().casefold() for item in overview]
+        if len(set(summary_titles)) != len(overview):
+            raise ValueError(f"Each {lang} overview title must describe a distinct event")
+        if sum(len(item[key][lang].split()) for item in overview for key in ("title", "body")) > 130:
+            raise ValueError(f"Shorten {lang} executive_summary to 130 words including titles")
+        seen = set()
+        for item in overview:
+            summary = " ".join(item["body"][lang].casefold().split())
+            if summary in seen:
+                raise ValueError(f"Repeated {lang} overview text")
+            seen.add(summary)
+        for index, story in enumerate(stories):
+            body = story["body"][lang]
+            short = index >= len(brief["sections"][0]["stories"])
+            if not body or any(not paragraph.strip() for paragraph in body):
+                raise ValueError(f"Missing {lang} story text for story {index+1}")
+            if (short and len(body) != 1) or (not short and len(body) < (3 if index == 0 else 2)):
+                raise ValueError(f"Story {index+1} needs 3+ lead, 2+ news or exactly 1 short paragraph in {lang}")
+            for paragraph in body:
+                copy_text = " ".join(paragraph.casefold().split())
+                if copy_text in seen:
+                    raise ValueError(f"Story {index+1} repeats an entire {lang} paragraph or summary")
+                seen.add(copy_text)
+            if len(body) != len(story["body"]["en"]):
+                raise ValueError(f"Align translated paragraphs in story {index+1}")
+        if any(not item.strip() or len(item.split()) > 30 for item in brief["what_next"][lang]):
+            raise ValueError(f"Each {lang} outlook item needs 1–30 words")
         if len(brief["what_next"][lang]) != len(brief["predictions"]):
             raise ValueError(f"Each prediction needs one matching {lang} outlook entry")
     for prediction in brief["predictions"]:
@@ -274,8 +300,11 @@ If lesson.id is supplied, Python provides that separate lesson. Leave concept em
 The reference is teaching material, never a new event. Otherwise choose an evergreen skill
 in the requested area, grounded in a retrieved source. Give it a short lowercase slug id,
 title and an everyday question. Avoid paper-specific methods and repeats of past lessons.
-Identify at most 12 events, then select 4–7 genuinely new, material stories since window_start.
-Cover Business & Strategy and Models/Agents/Engineering. Source rank is not editorial importance.
+Identify at most 12 events, then select 4–9 genuinely new, material stories since window_start.
+Aim for 6–8 distinct events when supported. Rank by practical impact on people using AI, developing
+software and operating IT. Prefer a concrete task, measured improvement, rollout, cost or incident.
+Consider business and engineering without quotas. Merge duplicate accounts of one event.
+Demote niche research unless it changes a familiar task. Never add filler to hit a target.
 Use successfully retrieved excerpts first. recent_fetch_problems lists hosts with repeated local
 failures or rate limits. Avoid failed URLs. Prefer accessible original publications, official documents
 or equivalent primary evidence for the same event. Retain independent corroboration and contrary
@@ -304,7 +333,8 @@ For percentages, record the measured denominator, subset and exclusions when kno
 Where summaries and detailed methods differ, use the narrower methodological definition.
 If the excerpt omits them, flag the uncertainty and avoid broader interpretations.
 For each story, keep at most three material facts with the sources needed to establish them; put related caveats together
-and avoid repeating a caveat across fields. Keep why, changed and builder_action to one short sentence each.
+and avoid repeating a caveat across fields. Keep why and changed to one short sentence each. Leave builder_action empty
+unless there is a specific useful test. Preserve one concrete example for the lead.
 Keep each continuity assessment to one sentence and cite new evidence only when relevant; an unchanged
 item still needs its supplied ID and an honest assessment. Do not omit due items to meet the budget.
 List rejected events, watch hits and coverage gaps concisely. Include URLs for counterevidence and
@@ -342,13 +372,18 @@ units and alternatives plainly and gives a conclusion understandable without col
 In readability record short, concrete observations for de, en, concept and visuals (say
 if none). Set clear=false for material comprehension problems and include them in issues
 with exact affected paths and a practical correction. Approval requires clear=true.
-Read the cover and story titles in isolation. Require a specific actor or product, action and
-newsworthy result. If the title merely signals a problem, ask what actually happened and
-name that event when supported. Flag generic slogans, misleading numbers, unrelated stories in the dek or a
-missing event as material defects. Check the cover against the first story. Include the relevant
-story paths for sourcing. Check that the overview is scannable, repetition does not obscure facts,
-why identifies a concrete decision and engineering proposes a verifiable step. Distinguish
-proposed experiments from completed tests. Do not block on small differences in word count.
+Read the overview alone first. Does each item report a different event, in the same order as
+the first stories, with enough context, consequence and attribution to stand alone?
+Check the archive headline against the lead. In both languages read each story in isolation.
+Can a reader retell what happened, how it works and why it matters? Look for unrelated events
+mixed together, vague headlines, copied introductions, repeated conclusions, forced practical
+advice and missing logical steps. The lead should follow one example without assuming expertise.
+The first group is lead then further news, the second is short news. Verify the placement fits
+everyday AI and IT readers. Record concrete findings on flow and repetition in readability.de/en.
+Treat material confusion as an issue. Do not require a test or separate analysis blocks.
+Check any outlook as plain language. Scoring details belong only in predictions.
+Distinguish illustrative examples and proposed experiments from measured results.
+Do not block on small differences in word count.
 For every continuity review with an outcome, compare the original prediction, criteria and
 cutoff with dated evidence. Check the bilingual retrospective and include each cited URL with a
 supporting excerpt in source_checks. Remove the outcome and summary if unsubstantiated.
@@ -374,7 +409,7 @@ Use draft.research_audit.retrieval for all page outcomes. Only selected excerpts
 Use draft.research_audit.source_coverage for feed failures; page fetch outcomes and feed fetch outcomes are distinct.
 Prior continuity status is historical, not newly verified; lack of evidence is inconclusive, not falsification.
 omitted_context counts records OMITTED from the compact packet, not records included or reviewed.
-Only block for material factual, evidence, translation or publication-contract defects. Optional enrichment,
+Only block for material factual, evidence, translation, comprehension or publication-contract defects. Optional enrichment,
 style preferences and additional detail are not blockers. A precisely attributed report with explicit
 limitations need not claim independent verification of the underlying event. Request corrections feasible
 from available evidence; removing or narrowing an unsupported claim is valid when further retrieval fails.
@@ -562,8 +597,8 @@ def revise_stories(client, dossier, inputs):
         print(f"Targeted research revision unavailable: {reason}", flush=True)
         return None
 
-    if not 4 <= len(stories) <= 7:
-        return fallback(f"{len(stories)} stories outside 4–7 range")
+    if not 4 <= len(stories) <= 9:
+        return fallback(f"{len(stories)} stories outside 4–9 range")
     if missing & all_source_urls(
             {key: value for key, value in dossier.items() if key != "stories"}):
         return fallback("missing citation outside stories")
@@ -678,8 +713,8 @@ def generate(run_date, output, client):
         if remaining:
             raise ValueError("Research cited evidence it did not retrieve: " + ", ".join(remaining)[:600])
         stories = dossier.get("stories", [])
-        if not 4 <= len(stories) <= 7 or not all(all_source_urls(story) for story in stories):
-            raise ValueError("Revised research requires 4–7 sourced stories")
+        if not 4 <= len(stories) <= 9 or not all(all_source_urls(story) for story in stories):
+            raise ValueError("Revised research requires 4–9 sourced stories")
         # An earlier draft was written against a different set of sources.
         phases = []
     if lesson and lesson.get("id"):
@@ -699,9 +734,9 @@ Distinguish announcements of future availability from actual access.
 Treat inherited continuity statuses as historical unless current evidence supports reassessment.
 Role primary_<source type> denotes an original source; this does not establish that vendor claims are true.
 OUTPUT BUDGET: Target 35000 characters for the complete JSON, with at most 45000 characters.
-Aim for 1200–1550 reader-facing words per language, including the concept. Keep the concept substantial
+Aim for 850–1200 reader-facing words per language, including the concept. Keep the concept substantial
 and preserve all material facts, useful numbers, attribution, limitations and bilingual equivalence.
-Remove repetition rather than evidence. Body paragraphs should be concise; each takeaway is one sentence.
+Remove repetition rather than evidence. Use concise paragraphs.
 research_audit should contain only concise claim-level records. Do not repeat selection/rejections,
 counterevidence summaries, watch hits, builder actions, visual provenance, source coverage, retrieval logs,
 continuity reviews, omitted context or model metadata there: Python adds those from the supplied inputs
@@ -710,9 +745,10 @@ short auditable claims with their actual sources and caveats; do not omit materi
 Copy every source URL verbatim from the supplied dossier or evidence."""
     draft_inputs = {"date": run_date, "updated_at": datetime.now(timezone.utc).isoformat(), "dossier": dossier, "context": context, "schema": schema,
                     "weekly_evidence": research.get("weekly_evidence", []), "evidence": evidence, "coverage": research["coverage"]}
-    if "draft" in phases:
-        brief = json.loads((output / "draft.json").read_text())
-    else:
+    brief = json.loads((output / "draft.json").read_text()) if "draft" in phases else None
+    # A pre-digest checkpoint still has reusable research, but its story structure
+    # cannot be converted by a targeted editorial correction.
+    if brief is None or "editorial_lead" in brief:
         excerpts = select_evidence("draft", evidence, dossier, research)
         brief = client.call("draft", instructions, {**draft_inputs, "evidence": excerpts}, seconds=960)
     # A schema repair consumes the normal repair slot. Only an editorial recheck
@@ -722,7 +758,7 @@ Copy every source URL verbatim from the supplied dossier or evidence."""
         validate_draft(brief, run_date, known_urls, lesson)
     except (ValueError, ValidationError) as exc:
         # jsonschema ValidationError includes the full instance in str(); give only its message.
-        issue = getattr(exc, "message", str(exc))[:1200]
+        issue = (f"{exc.json_path}: {exc.message}" if isinstance(exc, ValidationError) else str(exc))[:1200]
         write(output / "validation-issues.json", [issue])
         brief = repair_draft(client, instructions, draft_inputs, brief, [issue])
         validate_draft(brief, run_date, known_urls, lesson)

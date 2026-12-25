@@ -59,23 +59,33 @@ def slug(value: str) -> str:
 
 LABELS = {
     "de": {
-        "overview": "In 60 Sekunden", "lead": "Einordnung", "changed": "Was ist neu?",
-        "why": "Warum relevant?", "engineering": "Praxistest", "hype": "Signal vs. Hype",
+        "overview": "In 60 Sekunden", "lead": "Die Geschichte des Tages",
+        "news": "Weitere Nachrichten", "short": "Kurz gemeldet",
         "sources": "Quellen", "concept": "🔬 Konzept des Tages", "intuition": "Worum geht es?",
         "technical": "Wie funktioniert das?", "example": "Ein Beispiel aus dem Alltag", "practical": "Selbst ausprobieren",
-        "next": "Was als Nächstes wichtig wird", "confidence": "Confidence", "falsifiable": "Falsifizierbar",
+        "next": "Was wir beobachten",
     },
     "en": {
-        "overview": "In 60 Seconds", "lead": "Analysis", "changed": "What changed?",
-        "why": "Why it matters", "engineering": "Practical check", "hype": "Signal vs. Hype",
+        "overview": "In 60 Seconds", "lead": "Story of the day",
+        "news": "More news", "short": "In brief",
         "sources": "Sources", "concept": "🔬 Concept of the Day", "intuition": "What is it?",
         "technical": "How does it work?", "example": "An everyday example", "practical": "Try it yourself",
-        "next": "What comes next", "confidence": "Confidence", "falsifiable": "Falsifiable",
+        "next": "What we’re watching",
     },
 }
 
 
-def source_links(sources: Any, lang: str) -> str:
+EVIDENCE_LABELS = {
+    "confirmed_primary": {"de": "Originalquelle", "en": "Primary source"},
+    "confirmed_multiple": {"de": "Mehrfach belegt", "en": "Multiple sources"},
+    "independent_reporting": {"de": "Unabhängig berichtet", "en": "Independent reporting"},
+    "reported": {"de": "Medienbericht", "en": "Reported"},
+    "vendor_claim": {"de": "Angabe des Anbieters", "en": "Vendor claim"},
+    "early_signal": {"de": "Vorläufiger Befund", "en": "Preliminary finding"},
+}
+
+
+def source_links(sources: Any, lang: str, evidence: str | None = None) -> str:
     if not isinstance(sources, list) or not sources:
         return ""
     links = []
@@ -83,7 +93,10 @@ def source_links(sources: Any, lang: str) -> str:
         if not isinstance(source, dict) or not source.get("url"):
             continue
         links.append(f'<a href="{esc(source["url"])}">{esc(source.get("label") or source["url"])}</a>')
-    return f'<div class="sources"><strong>{LABELS[lang]["sources"]}:</strong> ' + " · ".join(links) + "</div>" if links else ""
+    if not links:
+        return ""
+    label = EVIDENCE_LABELS[evidence][lang] if evidence else LABELS[lang]["sources"]
+    return f'<div class="sources"><strong>{label}:</strong> ' + " · ".join(links) + "</div>"
 
 
 def paragraphs(values: Any) -> str:
@@ -93,49 +106,22 @@ def paragraphs(values: Any) -> str:
 
 
 def story_html(story: dict[str, Any], lang: str) -> str:
-    priority = esc(story.get("priority", "HIGH").upper())
-    evidence = esc(story.get("evidence", "REPORTED").upper())
-    pieces = [
-        '  <article class="story">',
-        f'    <div class="story-meta"><span class="priority high">{priority}</span><span class="evidence reported">{evidence}</span></div>',
-        f"    <h2>{esc(loc(story.get('title'), lang, 'story.title'))}</h2>",
-        paragraphs(story.get("body", {}).get(lang, []) if isinstance(story.get("body"), dict) else []),
-    ]
-    for field, css_name in (("changed", "changed"), ("why", "why"), ("engineering", "engineering"), ("signal_hype", "signal-hype")):
-        value = optional_loc(story.get(field), lang)
-        if value:
-            icon = {"changed": "✨", "why": "🎯", "engineering": "🛠️", "signal_hype": "⚖️"}[field]
-            label = LABELS[lang]["hype" if field == "signal_hype" else field]
-            punctuation = "" if label.endswith("?") else ":"
-            pieces.append(f'    <p class="{css_name}"><strong><span class="editorial-icon" aria-hidden="true">{icon}</span>{label}{punctuation}</strong> {esc(value)}</p>')
-    pieces.extend(render_visuals.figure(v, lang) for v in story.get("_visuals", []))
-    pieces.append("    " + source_links(story.get("sources"), lang))
-    pieces.append("  </article>")
-    return "\n".join(piece for piece in pieces if piece.strip())
-
-
-def chapter_html(section: dict[str, Any], lang: str) -> str:
-    title = loc(section.get("title"), lang, "section.title")
-    stories = section.get("stories")
-    if not isinstance(stories, list) or not stories:
-        raise ValueError(f"Section {title!r} has no stories")
     return "\n".join([
-        '<section class="chapter">',
-        f'  <div class="section-kicker">{esc(title)}</div>',
-        *(story_html(story, lang) for story in stories),
-        "</section>",
+        '  <article class="story">',
+        f'    <h3>{esc(loc(story["title"], lang, "story.title"))}</h3>',
+        paragraphs(story["body"][lang]),
+        *(render_visuals.figure(v, lang) for v in story.get("_visuals", [])),
+        "    " + source_links(story["sources"], lang, story["evidence"]),
+        "  </article>",
     ])
 
 
-def callout_html(callout: Any, lang: str) -> str:
-    if not isinstance(callout, dict) or not optional_loc(callout.get("title"), lang):
-        return ""
+def news_section(kind: str, stories: list, lang: str, start: int) -> str:
     return "\n".join([
-        '<section class="signal-box emerging-callout">',
-        '  <div class="section-kicker">Emerging Signal</div>',
-        f"  <h2>{esc(loc(callout['title'], lang, 'emerging_signal.title'))}</h2>",
-        f'  <p><strong>{LABELS[lang]["confidence"]}: {esc(callout.get("confidence", "Medium"))}.</strong> {esc(loc(callout.get("analysis"), lang, "emerging_signal.analysis"))}</p>',
-        f'  <p><strong>{LABELS[lang]["falsifiable"]}:</strong> {esc(loc(callout.get("falsifiable"), lang, "emerging_signal.falsifiable"))}</p>',
+        f'<section class="chapter news-{kind}">',
+        f'  <h2>{LABELS[lang][kind]}</h2>',
+        *(f'  <div id="story-{index}" class="news-item">\n{story_html(story, lang)}\n  </div>'
+          for index, story in enumerate(stories, start)),
         "</section>",
     ])
 
@@ -194,39 +180,37 @@ def forecast_history(brief, lang):
 
 
 def render(brief: dict[str, Any], lang: str) -> str:
-    run_date = brief["date"]
-    executive = brief.get("executive_summary")
-    if not isinstance(executive, list) or len(executive) < 3:
-        raise ValueError("executive_summary must contain at least three signals")
-    sections = brief.get("sections")
-    if not isinstance(sections, list) or len(sections) < 2:
-        raise ValueError("sections must contain at least Business and Engineering")
-
+    main, shorts = (section["stories"] for section in brief["sections"])
+    labels = LABELS[lang]
+    cards = []
+    for index, item in enumerate(brief["executive_summary"], 1):
+        title = esc(loc(item["title"], lang, "executive.title"))
+        body = esc(loc(item["body"], lang, "executive.body"))
+        cards.append(f'<div><h3 class="signal-title"><a href="#story-{index}">{title}</a></h3>'
+                     f'<p>{body}</p></div>')
     output = [
-        '<section class="briefing-intro">',
-        f'  <div class="brief-label">AI Daily Brief · {esc(date.fromisoformat(run_date).strftime("%d.%m.%Y"))}</div>',
-        f"  <h1>{esc(loc(brief.get('headline'), lang, 'headline'))}</h1>",
-        f'  <p class="dek">{esc(loc(brief.get("dek"), lang, "dek"))}</p>',
-        f'  <p><strong>{LABELS[lang]["lead"]}:</strong> {esc(loc(brief.get("editorial_lead"), lang, "editorial_lead"))}</p>',
-        "</section>",
-        '<section class="executive">',
-        f'  <div class="section-kicker">{LABELS[lang]["overview"]}</div>',
+        '<section class="executive" data-edition="digest">',
+        f'  <h2>{labels["overview"]}</h2>',
         '  <div class="signal-grid">',
-        *(f'    <div><strong>{esc(loc(item.get("title"), lang, "executive.title"))}</strong><br>{esc(loc(item.get("body"), lang, "executive.body"))}</div>' for item in executive[:4]),
-        "  </div>",
-        "</section>",
-        *(chapter_html(section, lang) for section in sections),
-        callout_html(brief.get("emerging_signal"), lang),
+        *cards,
+        '  </div>',
+        '</section>',
+        news_section("lead", main[:1], lang, 1),
+        news_section("news", main[1:], lang, 2),
+        news_section("short", shorts, lang, len(main) + 1),
         concept_html(brief["concept"], lang),
         forecast_history(brief, lang),
-        '<section class="chapter">',
-        f'  <div class="section-kicker">{LABELS[lang]["next"]}</div>',
-        '  <article class="story"><ul>',
-        *(f"    <li>{esc(item)}</li>" for item in brief.get("what_next", {}).get(lang, [])),
-        "  </ul></article>",
-        "</section>",
     ]
-    return "\n\n".join(part for part in output if part and str(part).strip()) + "\n"
+    if brief["what_next"][lang]:
+        output.extend([
+            '<section class="chapter digest-outlook">',
+            f'  <h2>{labels["next"]}</h2>',
+            '  <ul>',
+            *(f"    <li>{esc(item)}</li>" for item in brief["what_next"][lang]),
+            '  </ul>',
+            '</section>',
+        ])
+    return "\n".join(part for part in output if part) + "\n"
 
 
 def render_weekly(review: dict[str, Any], lang: str) -> str:
@@ -258,9 +242,8 @@ def validate_brief(brief: dict[str, Any], expected_date: str | None) -> None:
     date.fromisoformat(run_date)
     if expected_date and run_date != expected_date:
         raise ValueError(f"Brief date {run_date} does not match expected {expected_date}")
-    for field in ("headline", "dek", "editorial_lead"):
-        loc(brief.get(field), "de", field)
-        loc(brief.get(field), "en", field)
+    for lang in ("de", "en"):
+        loc(brief.get("headline"), lang, "headline")
     if not isinstance(brief.get("concept"), dict):
         raise ValueError("Missing concept")
     if not isinstance(brief.get("tags"), list) or len(brief["tags"]) < 3:
@@ -274,7 +257,7 @@ def update_metadata(brief: dict[str, Any]) -> None:
     de_path = f"briefings/{run_date}-de.html"
     en_path = f"briefings/{run_date}-en.html"
     updated_at = brief.get("updated_at") or datetime.now().astimezone().isoformat(timespec="seconds")
-    write_json(ROOT / "data/latest.json", {"date": run_date, "de": de_path, "en": en_path, "updated_at": updated_at, "layout": "v4-visual-intelligence"})
+    write_json(ROOT / "data/latest.json", {"date": run_date, "de": de_path, "en": en_path, "updated_at": updated_at, "layout": "digest", "headline": brief["headline"]})
 
     archive_path = ROOT / "data/archive.json"
     archive = load(archive_path)
@@ -289,10 +272,7 @@ def update_metadata(brief: dict[str, Any]) -> None:
     covers_path = ROOT / "data/covers.json"
     covers = load(covers_path)
     cover = brief.get("cover") or {}
-    covers[run_date] = {
-        "kicker": cover.get("kicker") or {"de": "Die Leitgeschichte", "en": "The lead story"},
-        "deck": brief["dek"],
-    }
+    covers[run_date] = {"layout": "digest"}
     if isinstance(cover.get("illustration"), dict):
         covers[run_date]["illustration"] = cover["illustration"]
     write_json(covers_path, covers)

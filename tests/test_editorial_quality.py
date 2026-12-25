@@ -10,26 +10,52 @@ from pipeline_fixture import URL, brief
 
 
 class EditorialTests(unittest.TestCase):
-    def test_distinct_headlines_and_dek_in_both_languages(self):
+    def test_distinct_headlines_in_both_languages(self):
         for lang in ("de", "en"):
             doc = brief()
             stories = doc["sections"][0]["stories"]
             stories[1]["title"][lang] = "  " + stories[0]["title"][lang].upper() + "!"
             with self.assertRaisesRegex(ValueError, "distinct"):
                 generate_daily.validate_draft(doc, doc["date"], {URL})
-            doc = brief()
-            doc["dek"][lang] = doc["headline"][lang]
-            with self.assertRaisesRegex(ValueError, "dek"):
-                generate_daily.validate_draft(doc, doc["date"], {URL})
 
-    def test_require_development_and_practical_check(self):
-        for key in ("engineering", "changed"):
-            doc = brief()
-            del doc["sections"][0]["stories"][0][key]
-            with self.assertRaises(ValidationError):
-                generate_daily.validate_draft(doc, doc["date"], {URL})
-        for lang, label in (("de", "Praxistest"), ("en", "Practical check")):
-            self.assertEqual(render_daily.render(brief(), lang).count(label), 4)
+    def test_news_does_not_use_boilerplate(self):
+        doc = brief()
+        for lang in ("de", "en"):
+            html = render_daily.render(doc, lang)
+            for label in ("Praxistest", "Practical check", "Signal vs. Hype", "confirmed_primary"):
+                self.assertNotIn(label, html)
+        doc["sections"][0]["stories"][0]["engineering"] = doc["headline"]
+        with self.assertRaises(ValidationError):
+            generate_daily.validate_draft(doc, doc["date"], {URL})
+
+    def test_reading_budgets_and_formats(self):
+        for lang in ("de", "en"):
+            for field in ("overview", "outlook", "short", "lead"):
+                with self.subTest(lang=lang, field=field):
+                    doc = brief()
+                    if field == "overview":
+                        doc["executive_summary"][0]["body"][lang] = "Word " * 130
+                    if field == "outlook":
+                        doc["what_next"][lang][0] = "Word " * 31
+                    if field == "short":
+                        doc["sections"][1]["stories"][0]["body"][lang].append("Extra paragraph")
+                    if field == "lead":
+                        doc["sections"][0]["stories"][0]["body"][lang].pop()
+                    with self.assertRaises(ValueError):
+                        generate_daily.validate_draft(doc, doc["date"], {URL})
+
+    def test_story_cannot_copy_an_overview_paragraph(self):
+        doc = brief()
+        doc["sections"][0]["stories"][0]["body"]["de"][0] = doc["executive_summary"][0]["body"]["de"]
+        with self.assertRaisesRegex(ValueError, "repeats"):
+            generate_daily.validate_draft(doc, doc["date"], {URL})
+
+    def test_no_forecasts_required_on_quiet_days(self):
+        doc = brief()
+        doc.update(predictions=[], what_next={"de": [], "en": []}, visuals=[])
+        generate_daily.validate_draft(doc, doc["date"], {URL})
+        for lang in ("de", "en"):
+            self.assertNotIn("digest-outlook", render_daily.render(doc, lang))
 
     def test_outlook_and_predictions_correspond(self):
         doc = brief()

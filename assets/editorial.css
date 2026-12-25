@@ -283,3 +283,36 @@ footer>a:last-child{color:var(--muted);text-decoration:none}
 .visual-sources{display:block;margin-top:8px;font-size:11px}
 .lead-illustration img{max-height:none;object-fit:contain}
 @media(max-width:760px){.visual-editorial-data{padding:0;margin:26px 0}.visual-editorial-data figcaption{padding:16px}.lead-illustration{width:100%}.lead-illustration img{max-height:none}}
+
+/* Digest editions begin with a linked overview. Historical covers retain their layout. */
+.edition-cover.digest-cover{padding:0 0 18px;scroll-margin-top:190px}
+.digest-cover :is(#cover-kicker,#cover-deck,.cover-action){display:none}
+.digest-cover #cover-title.long-title{font-size:clamp(28px,4vw,40px);margin:0}
+#brief-content.digest-content .signal-grid{display:block;border-bottom:1px solid var(--line);margin-top:0}
+#brief-content.digest-content .signal-grid>div{
+  display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 12px;
+  padding:18px 0;border:0;border-radius:0;box-shadow:none;background:none;
+}
+#brief-content.digest-content .signal-grid>div+div{border-top:1px solid var(--line)}
+#brief-content.digest-content .signal-grid>div::before{grid-row:1/3;color:var(--accent);margin:0}
+.digest-content .signal-grid .signal-title{margin:0}
+.digest-content .signal-title a{color:var(--text);text-decoration:none}
+.digest-content .signal-title a::after{content:" ↓";color:var(--accent)}
+.digest-content .signal-title a:hover{text-decoration:underline}
+.digest-content .signal-grid p{grid-column:2;max-width:82ch}
+#brief-content.digest-content .news-item{max-width:76ch;overflow-wrap:anywhere}
+#brief-content .news-lead .story>h3{font-size:clamp(30px,3.3vw,38px)!important;line-height:1.18!important}
+#brief-content .news-lead .story>p:first-of-type{font-size:clamp(18px,2vw,20px);line-height:1.65}
+#brief-content .news-short .story{padding:18px 0!important}
+#brief-content .news-short .story>h3{font-size:var(--card-title-size)!important;margin-bottom:6px!important}
+#brief-content .news-short .story>p{margin:0;line-height:1.65}
+#brief-content .news-short .sources{margin-top:8px}
+.digest-content .digest-outlook ul{padding-left:1.2em;max-width:76ch}
+.digest-content .digest-outlook li{margin-block:14px}
+.digest-content .digest-outlook li::marker{color:var(--accent)}
+.digest-content .lead-illustration{margin:24px auto 0;max-width:620px}
+@media(max-width:540px){
+  #brief-content.digest-content .signal-grid>div{grid-template-columns:22px minmax(0,1fr);gap:6px}
+  #brief-content.digest-content .signal-grid>div::before{grid-row:1}
+  .digest-content .signal-grid p{grid-column:1/-1}
+}

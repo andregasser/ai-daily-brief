@@ -12,6 +12,7 @@ const concepts = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/concep
     const page = await browser.newPage();
     const routes = ['?date=2026-10-01', '?date=2026-09-30', '?date=2026-09-24', '?date=2026-09-02',
       'archive.html?', 'concepts.html?', `concept.html?id=${concepts.at(-1).id}`, 'weekly/?'];
+    if (process.env.BRIEF_DATE) routes.push('?date=' + process.env.BRIEF_DATE);
     for (const route of routes) {
       for (const language of ['de', 'en']) {
         for (const width of [1440, 320]) {

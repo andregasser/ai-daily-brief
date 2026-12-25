@@ -138,6 +138,10 @@ function extractHeadingTail(heading, offset) {
 function normalizeHeadingHierarchy(article, retag) {
   const de = document.documentElement.lang === 'de';
   const sections = [
+    [/^(?:die geschichte des tages|story of the day)$/i, de ? 'Die Geschichte des Tages' : 'Story of the day', '📰', 'lead'],
+    [/^(?:weitere nachrichten|more news)$/i, de ? 'Weitere Nachrichten' : 'More news', '🗞️', 'news'],
+    [/^(?:kurz gemeldet|in brief)$/i, de ? 'Kurz gemeldet' : 'In brief', '📌', 'short'],
+    [/^(?:was wir beobachten|what we’re watching)$/i, de ? 'Was wir beobachten' : 'What we’re watching', '🔭', 'watch'],
     [/^in 60 (?:sekunden|seconds)$/i, de ? 'In 60 Sekunden' : 'In 60 Seconds', '⚡', 'overview'],
     [/^business\s*(?:&|und|and)\s*(?:strategie|strategy)$/i, de ? 'Business & Strategie' : 'Business & Strategy', '💼', 'business'],
     [/^(?:modelle|models),?\s*agents\s*(?:&|und|and)\s*engineering$/i, de ? 'Modelle, Agents & Engineering' : 'Models, Agents & Engineering', '🛠️', 'engineering'],
@@ -454,7 +458,8 @@ function renderEditionCover(article, meta, language, covers) {
   const intro = article.querySelector('.briefing-intro');
   const heading = intro?.querySelector('h2')?.textContent || meta.headline?.[language] || 'AI Daily Brief';
   title.classList.add('long-title');
-  title.textContent = heading;
+  const digest = article.querySelector('[data-edition="digest"]');
+  title.textContent = digest ? 'AI Daily Brief' : heading;
   document.getElementById('cover-kicker').textContent = cover?.kicker?.[language] || (de ? 'Die Leitgeschichte / ' : 'The lead story / ') + meta.date;
   const text = intro?.querySelector('p')?.textContent || '';
   const excerpt = text.length > 230 ? text.slice(0, 230).replace(/\s+\S*$/, '') + ' …' : text;
@@ -463,10 +468,16 @@ function renderEditionCover(article, meta, language, covers) {
   document.title = `${heading} — AI Daily Brief`;
 
   const coverElement = document.querySelector('.edition-cover');
+  coverElement.classList.toggle('digest-cover', !!digest);
+  if (digest) {
+    const words = article.textContent.trim().split(/\s+/).length;
+    const minutes = Math.max(1, Math.ceil(words / 200));
+    document.getElementById('edition-label').textContent = de ? 'Etwa ' + minutes + ' Min. Lesezeit' : minutes + ' min read';
+  }
   coverElement.querySelector('.lead-illustration')?.remove();
   const illustration = cover?.illustration;
-  coverElement.classList.toggle('with-illustration', !!illustration);
-  document.getElementById('back-to-cover').hidden = !illustration;
+  coverElement.classList.toggle('with-illustration', !!illustration && !digest);
+  document.getElementById('back-to-cover').hidden = !illustration || !!digest;
   if (illustration) {
     const visualClass = illustration.visual_class === 'data-visualization' ? 'data-visualization' : 'explanatory-diagram';
     const figure = editorialNode('figure', 'lead-illustration visual-' + visualClass);
@@ -487,7 +498,11 @@ function renderEditionCover(article, meta, language, covers) {
       if (i) sources.append(document.createTextNode(' / '));
       const link = editorialNode('a', '', source.label); link.href = source.href; sources.append(link);
     });
-    caption.append(sources); figure.append(img, caption); coverElement.append(figure);
+    caption.append(sources);
+    figure.append(img, caption);
+    const host = digest ? article.querySelector('.news-lead .story') : coverElement;
+    host.querySelector('.lead-illustration')?.remove();
+    host.append(figure);
   }
   coverElement.setAttribute('aria-busy', 'false');
 

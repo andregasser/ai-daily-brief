@@ -14,8 +14,8 @@ class RepairContextTests(unittest.TestCase):
             self.doc["concept"]["technical_depth"][language] *= 4
         self.paths = [
             f"$.draft.{field.format(language)}"
-            for field in ("editorial_lead.{}", "sections[1].stories[0].title.{}",
-                          "sections[1].stories[0].body.{}[1]", "concept.technical_depth.{}[3]")
+            for field in ("headline.{}", "sections[1].stories[0].title.{}",
+                          "sections[1].stories[0].body.{}[0]", "concept.technical_depth.{}[3]")
             for language in ("de", "en")
         ] + ["$.draft.research_audit.claims[1].claim", "$.draft.research_audit.claims[1].contradictions[0]"]
         self.issues = [{"paths": self.paths, "issue": "51% of what?", "correction": "Specify attempts"}]
@@ -36,7 +36,7 @@ class RepairContextTests(unittest.TestCase):
         _, prompt, data = client.call.call_args.args
         self.assertNotIn("Write a full edition", prompt)
         self.assertEqual(len(data["editable_paths"]), 10)
-        self.assertIn("/sections/1/stories/0/body/en/1", data["editable_paths"])
+        self.assertIn("/sections/1/stories/0/body/en/0", data["editable_paths"])
         self.assertIn("/concept/technical_depth/de/3", data["editable_paths"])
         self.assertNotIn("Unrelated", json.dumps(data))
         self.assertNotIn("/sections/0/stories/0", data["draft_blocks"])

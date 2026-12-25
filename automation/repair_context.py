@@ -18,7 +18,9 @@ Use 1–40 distinct paths from editable_paths. The keys of draft_blocks are abso
 Pointer prefixes for the original draft. Replace individual strings, never parent objects or lists.
 For forecast criteria, use the same observation, cutoff and tie rule for both outcomes. Multiple
 updates must not allow both outcomes. Missing evidence stays inconclusive. Preserve the forecast
-unless its prediction text is explicitly editable. Keep the bilingual outlook consistent.
+unless its prediction text is explicitly editable. Keep each what_next item at most 30 words.
+Keep scoring rules inside predictions. Preserve overview order and the 130-word total per language.
+Do not copy summary paragraphs into stories or add formulaic labels.
 For forecast_logic_only findings, reconcile the event, population and first/latest/any rule
 using only the supplied forecast and its criteria. Preserve the deadline and factual premises.
 Do not introduce new facts or treat a hypothetical outcome as an observed event.
@@ -53,13 +55,13 @@ def text_locations(brief):
                 for path in paths:
                     locations[path] = (root or f"/{field}", block if root else pair, paths)
 
-    localized("", brief, ("headline", "dek", "editorial_lead", "what_next"))
+    localized("", brief, ("headline", "what_next"))
     for i, item in enumerate(brief["executive_summary"]):
         localized(f"/executive_summary/{i}", item, ("title", "body"))
     for i, section in enumerate(brief["sections"]):
         for j, story in enumerate(section["stories"]):
             localized(f"/sections/{i}/stories/{j}", story,
-                      ("title", "body", "changed", "why", "engineering", "signal_hype"))
+                      ("title", "body"))
     localized("/concept", brief["concept"],
               ("title", "summary", "intuition", "technical_depth", "example", "practical"))
     for i, claim in enumerate(brief["research_audit"]["claims"]):
@@ -252,12 +254,12 @@ def second_round_inputs(original, brief, previous, review, evidence, checks, dos
         old_block, new_block = before[path][1], after[path][1]
         if old_block == new_block:
             continue
-        # A corrected body may expose a separate contradiction in the untouched
-        # assessment. Require the same headline and all original sources.
-        if not (path.startswith("/sections/") and "/signal_hype/" in path
-                and old_block["signal_hype"] == new_block["signal_hype"]
-                and old_block["title"] == new_block["title"]
-                and source_urls(old_block) and source_urls(old_block) <= source_urls(new_block)):
+        # A new, untouched paragraph may qualify after a different paragraph
+        # was corrected. Preserve the title, sourcing and both translations.
+        match = re.fullmatch(r"/sections/\d+/stories/\d+/body/(de|en)/(\d+)", path)
+        if not (match and old_block["title"] == new_block["title"]
+                and source_urls(old_block) and source_urls(old_block) <= source_urls(new_block)
+                and old_block["body"][match[1]][int(match[2])] == new_block["body"][match[1]][int(match[2])]):
             return None
     for issue in previous:
         if not isinstance(issue, dict) or not issue.get("paths"):

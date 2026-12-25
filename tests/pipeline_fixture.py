@@ -14,9 +14,10 @@ def brief():
     en = "In this synthetic test the system separates research, writing and technical validation. The measurement applies only to these test data and says nothing about real models."
     stories = []
     for index in range(4):
-        stories.append({"priority": "high", "evidence": "confirmed primary", "title": localized(f"Testgeschichte {index + 1}", f"Fixture story {index + 1}"),
-                        "body": {"de": [de * 3, de * 2], "en": [en * 3, en * 2]}, "changed": localized(de, en),
-                        "why": localized(de, en), "engineering": localized(de, en), "signal_hype": localized(de, en), "sources": [source]})
+        paragraphs = 3 if index == 0 else 2 if index < 3 else 1
+        stories.append({"evidence": "confirmed_primary", "title": localized(f"Testgeschichte {index + 1}", f"Fixture story {index + 1}"),
+                        "body": {lang: [f"{index+1}.{n} {text}" for n in range(paragraphs)]
+                                 for lang, text in (("de", de), ("en", en))}, "sources": [source]})
     visuals = []
     for target in ("cover", "story-1", "concept"):
         visuals.append({"id": "fixture-" + target, "target": target, "kind": "bars",
@@ -31,10 +32,8 @@ def brief():
                "evidence_state": "confirmed_primary", "support": [{"role": "primary", "name": source["label"], "url": URL}],
                "entities": [], "storyline": None, "contradictions": []} for i in range(4)]
     result = {"date": "2026-09-30", "updated_at": "2026-09-30T07:00:00+02:00", "headline": localized("Synthetischer Pipeline-Test", "Synthetic pipeline test"),
-              "dek": localized(de, en), "editorial_lead": localized(de, en),
-              "executive_summary": [{"title": localized(f"Signal {i}"), "body": localized(de, en)} for i in range(3)],
-              "sections": [{"title": localized("Business & Strategie", "Business & Strategy"), "stories": stories[:2]},
-                           {"title": localized("Modelle, Agents & Engineering", "Models, Agents & Engineering"), "stories": stories[2:]}],
+              "executive_summary": [{"title": localized(f"Signal {i}"), "body": localized(f"{i}. {de}", f"{i}. {en}")} for i in range(3)],
+              "sections": [{"stories": stories[:3]}, {"stories": stories[3:]}],
               "concept": {"id": "fixture-pipeline", "title": localized("Geprüfte Veröffentlichung", "Verified publishing"),
                           "summary": localized(de, en), "intuition": localized(de, en), "technical_depth": {"de": [de], "en": [en]},
                           "example": localized(de, en), "practical": localized(de, en), "sources": [source]},

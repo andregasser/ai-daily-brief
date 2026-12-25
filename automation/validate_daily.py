@@ -33,13 +33,44 @@ def contains_path(value, expected: str) -> bool:
     return False
 
 
+def validate_digest(html: str, path: str) -> None:
+    """Check the rendered news order and sourcing, independent of markup size."""
+    if not html.startswith('<section class="executive" data-edition="digest">'):
+        raise AssertionError(f"Overview must come first: {path}")
+    overview = html.split("</section>", 1)[0]
+    links = re.findall(r'href="#story-(\d+)"', overview)
+    if (links not in (["1", "2", "3"], ["1", "2", "3", "4"])
+            or len(links) != overview.count('<h3 class="signal-title">')):
+        raise AssertionError(f"Missing or unordered summary links: {path}")
+    sections = re.findall(r'<section class="chapter news-(\w+)">(.*?)</section>', html, re.S)
+    if [kind for kind, _ in sections] != ["lead", "news", "short"]:
+        raise AssertionError(f"Missing or unordered news sections: {path}")
+    number = 0
+    for (kind, section), allowed in zip(sections, ((1,), (2, 3), range(1, 6))):
+        stories = re.findall(r'<div id="story-(\d+)" class="news-item">\s*'
+                             r'<article class="story">(.*?)</article>', section, re.S)
+        if len(stories) not in allowed:
+            raise AssertionError(f"Wrong number of {kind} stories: {path}")
+        for anchor, story in stories:
+            number += 1
+            if (anchor != str(number) or not re.search(r'<h3>[^<]+</h3>', story)
+                    or not re.search(r'<p>[^<]+</p>', story)
+                    or not re.search(r'<div class="sources">.*?href="https?://', story)):
+                raise AssertionError(f"Incomplete or unsourced story {number}: {path}")
+    concept = '<section class="concept">'
+    if html.count(concept) != 1 or html.index(concept) < html.index('class="chapter news-short"'):
+        raise AssertionError(f"Expected one practical lesson: {path}")
+
+
 def validate_html(relative_path: str, language: str) -> None:
     path = ROOT / relative_path
     if not path.is_file():
         raise AssertionError(f"Missing briefing: {relative_path}")
 
     html = path.read_text(encoding="utf-8")
-    if len(html) < 8_000:
+    if 'data-edition="digest"' in html:
+        validate_digest(html, relative_path)
+    elif len(html) < 8_000:
         raise AssertionError(f"Briefing is unexpectedly short: {relative_path}")
     if re.search(r"(?:TODO|TBD|PLACEHOLDER)", html, re.IGNORECASE):
         raise AssertionError(f"Placeholder text found in {relative_path}")

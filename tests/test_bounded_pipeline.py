@@ -287,7 +287,7 @@ class PipelineTests(unittest.TestCase):
                         {"paths": ["$.draft.sections[0].stories[0].body.de[0]",
                                    "$.draft.research_audit.counterevidence[0].assessment"],
                          "issue": "Conflicting reports", "correction": "Disclose the discrepancy"},
-                        {"paths": ["$.draft.sections[1].stories[0].signal_hype.en"],
+                        {"paths": ["$.draft.sections[1].stories[0].body.en[0]"],
                          "issue": "Additional benchmark", "correction": "Add corroboration"}]}
                 if stage == "repair":
                     self.assertEqual(set(inputs["allowed_citation_urls"]), {URL, discovered})

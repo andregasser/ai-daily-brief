@@ -65,13 +65,15 @@ const widths = process.env.BRIEF_WIDTHS?.split(',').map(Number) || [1440, 768, 3
               })),
               titleFont: getComputedStyle(current[0].querySelector('h3')).fontFamily,
               coverTitle: document.querySelector('#cover-title').textContent,
-              sourceTitle: original.querySelector('.briefing-intro h1, .briefing-intro h2').textContent,
+              digest: !!original.querySelector('[data-edition="digest"]'),
+              sourceTitle: original.querySelector('.briefing-intro h1, .briefing-intro h2')?.textContent,
               hasStoryPriority: !!rendered.querySelector('.story .priority, .story-priority'),
               hasEditionNavigation: !!document.querySelector('#edition-navigation, #chapter-links'),
               chaptersUnnumbered: [...rendered.querySelectorAll('h2.chapter, h3.chapter')].every(h => ['none', 'normal'].includes(getComputedStyle(h, '::before').content)),
               headingRoles: ['section', 'topic', 'subtitle', 'card', 'label'].map(role => ({
                 role,
                 headings: [...rendered.querySelectorAll(`.brief-${role === 'subtitle' ? 'subtitle' : role + '-title'}`)].map(h => ({
+                  scope: h.closest('.news-lead') ? 'lead' : h.closest('.news-short') ? 'short' : '',
                   tag: h.tagName, size: parseFloat(getComputedStyle(h).fontSize),
                   font: getComputedStyle(h).fontFamily, weight: getComputedStyle(h).fontWeight
                 }))
@@ -113,7 +115,11 @@ const widths = process.env.BRIEF_WIDTHS?.split(',').map(Number) || [1440, 768, 3
           const sizes = width <= 760 ? {section:26, topic:24, subtitle:18, card:18, label:15} : {section:32, topic:28, subtitle:20, card:20, label:16};
           for (const {role, headings} of result.headingRoles) {
             for (const h of headings) {
-              assert.equal(h.size, sizes[role], `${context}/${role}`);
+              if (role === 'topic' && h.scope === 'lead') {
+                assert.ok(h.size > sizes.topic && h.size <= 38, context);
+              } else {
+                assert.equal(h.size, h.scope === 'short' && role === 'topic' ? sizes.card : sizes[role], `${context}/${role}`);
+              }
               assert.match(h.font, ['section', 'topic', 'card'].includes(role) ? /Space Grotesk/ : /Inter/, context);
               assert.equal(h.weight, '700', context);
               if (role === 'section') assert.equal(h.tag, 'H2', context);
@@ -129,7 +135,7 @@ const widths = process.env.BRIEF_WIDTHS?.split(',').map(Number) || [1440, 768, 3
           assert.ok(result.callouts, context);
           assert.equal(result.archiveLabel, language === 'de' ? 'Archiv' : 'Archive', context);
           if (date >= '2026-09-23') {
-            assert.equal(result.coverTitle, result.sourceTitle, context);
+            assert.equal(result.coverTitle, result.digest ? 'AI Daily Brief' : result.sourceTitle, context);
 
           }
           if (date === '2026-09-24' && language === 'de' && [1440, 320].includes(width)) {

@@ -55,11 +55,18 @@ Every run can combine several explicit passes:
 
 ## Editorial standards
 
-The cover leads with one verifiable event. The headline names who did what,
-and the deck adds a detail or limitation. Other developments belong in the
-60-second overview. The writer and independent reviewer check both languages,
-including Swiss spelling, numeric scope, concise paragraphs and a practical
-check for each story. The lead proposes a small reproducible experiment.
+Daily editions open with a linked 60-second overview. Its three or four
+items report distinct developments in reading order, in at most 130 words
+per language. A single uninterrupted lead precedes two or three other
+stories and up to five short items. Put the news, practical effect, attribution
+and caveats in the prose. Include a test only when it helps the reader.
+The practical lesson stands alone. Close with up to three short developments
+to watch when the evidence warrants them. Scoring rules stay in the ledger.
+
+The [editorial policy](config/EDITORIAL_POLICY.md#5-editorial-format) explains
+selection, length targets, readability review and the bilingual contract.
+The [writer instructions](.github/codex/prompts/publish-daily-brief.md)
+and [schema](config/daily_brief.schema.json) implement the same reading order.
 
 The 18,000-character context prioritizes the newest claims and concepts.
 It rotates unresolved forecasts due within 14 days or earlier, keeping their
@@ -148,7 +155,7 @@ Before editorial repair, Python fetches previously unseen URLs from the first re
 
 For internal forecast conflicts, the reviewer marks each finding with `forecast_logic_only: true`. Python checks that the flagged paths cover one prediction with at least one criterion. Any flagged bilingual outlook must have the same index and matching list lengths. These corrections use the structured prediction, both outcome rules and the bilingual outlook without article excerpts. The repair can change only flagged text and translation counterparts. Deadlines and factual premises must be preserved. Factual findings still require linked evidence for targeted repair. The full corrected draft goes back through independent review.
 
-A second repair is possible only after an editorial recheck explicitly confirms resolution of all first-round issues and finds new issues in untouched blocks. One exception allows an unchanged bilingual signal/hype assessment after a body correction if the headline is unchanged and all original source URLs remain. Counterevidence and builder action corrections also receive successful supplementary review excerpts. All findings must have precise paths and qualify for targeted repair. There is no full-context fallback or third attempt. The separate `repair_second` and `review_final` stages use no web search and share the same editorial deadline. The final review checks the entire corrected draft against both sets of findings. Missing approval, unresolved issues or an invalid patch stop publication.
+A second repair is possible only after an editorial recheck explicitly confirms resolution of all first-round issues and finds new issues in untouched blocks. A different untouched paragraph may qualify after a body correction if both translations of that paragraph and the title are unchanged and the original sources remain. Counterevidence and builder action corrections also receive successful supplementary review excerpts. All findings must have precise paths and qualify for targeted repair. There is no full-context fallback or third attempt. The separate `repair_second` and `review_final` stages use no web search and share the same editorial deadline. The final review checks the entire corrected draft against both sets of findings. Missing approval, unresolved issues or an invalid patch stop publication.
 
 ### Daily submission
 
@@ -171,15 +178,17 @@ Daily editions include zero to three graphics, with no compulsory cover or conce
 
 ## Editorial presentation
 
-The reading layout is implemented in `assets/editorial.css` and `assets/editorial.js`, on top of the existing briefing and visual styles. It uses a cool light background, rounded surfaces and restrained sky-blue, sage, lavender and sand accents. DM Sans is served locally from `assets/fonts/` for both prominent headlines and body copy. The overview uses softly tinted cards; prose keeps a consistent left edge. Companion library pages share the presentation through `assets/library.css`.
+The dark theme uses Space Grotesk headings, Inter reading copy, graphite/navy
+surfaces and ice-blue links. A compact masthead shows the date and estimated
+reading time (200 words per minute). The first section carries
+`data-edition="digest"`. Its links point directly to the corresponding
+`#story-N` anchors. The first section of the draft holds the lead followed
+by further news. The second holds the short items. Story numbering spans both.
+The archive and browser tab use the translated `headline`.
 
-The daily headline is followed by the prominent “In 60 Sekunden” / “In 60 seconds” overview, then the full editorial introduction and news. Story headings, paragraphs and source rows share a consistent left edge. Daily fragments may use standalone `h2.chapter` headings or `section.chapter` containers with a direct `.section-kicker`. The renderer normalizes these without removing articles, paragraphs, links or visuals. Story `h2` headings become `h3`; executive section labels become real `h2` headings. Both historical `strong` + `span` + `p` signal cards and newer `strong` + `br` + text cards are supported.
-
-The shared dark theme uses Space Grotesk headings, Inter reading copy, graphite/navy surfaces and ice-blue/mint accents. Fonts are served locally; daily, archive, concept and weekly routes share the same visual system.
-
-The homepage derives its headline from the selected DE/EN briefing. `data/covers.json` optionally supplies a date-specific translated `kicker` and `deck`; historical art-direction fields remain stored. An optional `illustration` object supplies `src` (a historical path string or a `{de, en}` path map for language-specific diagrams), translated `alt` and `caption`, and linked `sources` for an edition-specific lead illustration. It is never reused automatically for other dates. The complete editorial introduction remains in the article. The “Archiv” / “Archive” navigation opens the separate `archive.html` page, which loads past editions from `data/archive.json`; the daily page does not include the archive listing. Legacy `#archive` links redirect to this page. “Konzepte” / “Concepts” leads to the separate knowledge library.
-
-Story takeaways use prominent labeled callouts: ✨ what changed, 🎯 why it matters, 🛠️ engineering implications and ⚖️ signal versus hype. Chapter emojis restore visual orientation. The browser adds missing decorative icons to archived editions without changing their copy; repeated processing preserves existing icons and links.
+`assets/editorial.js` puts any illustration from `data/covers.json` with
+the lead. Historical editions retain their opening covers, links, decks and
+callouts. Archive links open the chosen language at `#edition`.
 
 Concept cards link to `concept.html?id=<concept-id>&lang=de|en`. `assets/concepts.js` resolves the selected record from `data/concepts.json`, loads its language-specific `briefing` path and renders only the `.concept` explanation (or historical `.concept-story` section) on the dedicated page. Paragraphs, diagrams, code and source links are preserved; daily briefing chrome and unrelated news are excluded. Future concepts need a unique ID, translated title/summary and `briefing.de` / `briefing.en` paths to fragments containing one `.concept` section. Explicit URL language takes precedence over saved preferences. Unknown IDs and load failures show recoverable states.
 
@@ -189,7 +198,7 @@ With Playwright and Chromium available, run `node tests/typography.cjs` against 
 
 The September 24 edition includes an original SVG lead illustration, a common-scale SPACE bypass chart (0/108, 0/54, 11/54, with the post-fix caveat kept outside the scale), and an illustrated network-authority chain reused on its concept detail page. Sources and provenance accompany each visual. New editions should use the same visual classes with their own evidence and date-specific art.
 
-Edition menu and archive links open `#edition` so the cover remains visible. `#brief` remains the deliberate shortcut to the quick overview; editions with a title illustration offer a return link there. Cover metadata bypasses browser cache so newly added art appears on reload. Run `node tests/cover-navigation.cjs` to check image loading and both entry paths at desktop and mobile widths. `node tests/archive.cjs` verifies the separate archive route, all edition links, language preservation, legacy anchors, empty-state handling and retry after loading errors.
+Edition menu and archive links open `#edition` at the masthead. `#brief` opens the quick overview. Historical editions with a title illustration retain their return link. Cover metadata bypasses browser cache so newly added art appears on reload. Run `node tests/cover-navigation.cjs` to check image loading and both entry paths at desktop and mobile widths. `node tests/archive.cjs` verifies the separate archive route, all edition links, language preservation, legacy anchors, empty-state handling and retry after loading errors.
 
 ## Commit messages
 

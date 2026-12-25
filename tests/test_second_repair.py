@@ -55,7 +55,7 @@ class SecondRepairTests(unittest.TestCase):
         return self.responses[stage]
 
     @patch("automation.generate_daily.prefetch")
-    def test_distinct_signal_and_counterevidence_after_body_repair(self, fetch):
+    def test_distinct_paragraph_and_counterevidence_after_body_repair(self, fetch):
         help_url = "https://example.org/help"
         fetch.return_value = [{"url": help_url, "status": "ok", "text": "Shortcut minimizes"}]
         self.responses["research"]["stories"] = [
@@ -65,13 +65,13 @@ class SecondRepairTests(unittest.TestCase):
         self.first["paths"] = [root + "/body/de/0", "/what_next/de/0", "/predictions/0/prediction"]
         self.responses["repair"] = replace(root + "/body/de/0", "Neue Angaben. " * 25)
         assessment = "/research_audit/counterevidence/0/assessment"
-        self.new["paths"] = [root + "/signal_hype/de", assessment]
+        self.new["paths"] = [root + "/body/de/1", assessment]
         self.responses["repair_second"] = replace(assessment, "Conflicting shortcut instructions")
         generate_daily.generate(self.date, self.output, self)
         self.assertIn(help_url, self.calls["repair"]["allowed_citation_urls"])
         packet = self.calls["repair_second"]
         self.assertEqual(set(packet["editable_paths"]), {
-            root + "/signal_hype/de", root + "/signal_hype/en", assessment})
+            root + "/body/de/1", root + "/body/en/1", assessment})
         self.assertEqual({page["url"] for page in packet["evidence"]}, {URL, help_url})
         self.assertEqual(self.calls["review_final"]["draft"]["research_audit"]["counterevidence"][0],
                          {"story_id": "launch", "assessment": "Conflicting shortcut instructions"})

@@ -19,59 +19,62 @@ what happened, why it matters and what they can do after one reading.
   review. Write idiomatic German with Swiss spelling and natural English.
   Keep important numbers, conditions, uncertainty and attribution intact.
 
-## News desk
+## Reading order and selection
 
-- Lead with the strongest verified development in the first story. Write the
-  main headline as a standalone news sentence naming the actor or product,
-  a specific action and its object or result. A reader scanning the archive
-  must know what happened. Avoid generic AI theses, teaser questions, slogans,
-  "When ..." fragments and unsupported superlatives. Prefer about 8–16 words.
-  Before writing, compare a concrete incident and a measured finding. Pick
-  the strongest supported news angle that stands alone. Avoid hiding the
-  event behind words like "finds gaps" or "raises questions". State what
-  went wrong, who gained access or what was measured. For a single case,
-  say so. Do not turn one example into a general claim.
-- Keep the dek on that one story. Add a concrete example, the scale or a key
-  limitation in one or two sentences. Do not list unrelated companies here.
-  Explain the incident in the first story itself, including the two most
-  useful details. Check that simplifying a technical term keeps its meaning.
-  Leave cover.deck unset. Use the editorial lead for a short interpretation
-  that adds a consequence. Do not repeat the dek or preview every section.
-- Write each story title as a distinct, specific news item. The first can
-  explain a second finding from the lead story. Attribute vendor claims,
-  distinguish previews from releases and local tests from production results.
-  A precise verb beats "examines", "shifts", "changes everything" or "AI needs".
-- Write natural, equivalent German and English headlines independently.
-  Use numbers only when scope and baseline are defensible. In the 60-second
-  overview give 3–4 different developments with named subjects, compact titles
-  and one useful sentence each. Target at most 130 words per language total.
+Write one edition in natural Swiss Standard German and English. Readers
+can stop after the overview or read the complete brief in 5–7 minutes.
+Keep the same events, order, paragraph boundaries, sources, dates, numbers,
+qualifications and uncertainty in both languages. Translate meaning idiomatically.
+Use only supplied verified material. Never invent availability, tests, quotes,
+numbers or attribution. Mark an illustrative example as such.
 
-## Evidence and editorial quality
+- Rank events by what changes for people using AI, writing software or running
+  systems. Prefer a documented incident, a tool people can use or a measured
+  result with a real task. Put specialist research with no immediate use in
+  short news or omit it. Merge duplicate coverage. Give each event one story.
+- headline is the archive and browser title for the first story. In about
+  8–16 words name who did what and what changed. Avoid vague theses,
+  teaser questions and unsupported superlatives. The first story title may match.
+- Return exactly two sections, each containing only stories. No section titles,
+  deck, editorial introduction, rankings or repeated analysis fields.
+  Each story has title, evidence, body and sources. Body holds parallel de/en
+  paragraph lists. Use a precise news title. Keep each story on one subject.
+- sections[0].stories[0] is the single lead (200–300 words, 4–6 paragraphs).
+  Explain the event and the reader's problem at the start. Carry one familiar
+  example through the explanation. Show what changed, how it works, a concrete
+  consequence and what is still unknown. Introduce technical detail only when
+  needed. A short practical check is welcome if genuinely useful.
+- The remaining 2–3 stories in sections[0] are further news (80–150 words
+  each, 2–3 paragraphs). Start with the event, explain its effect and limits.
+- sections[1] holds short news (one paragraph of 30–60 words per item).
+  Aim for 3–5 items. Use 1–2 when evidence is sparse. Never pad the edition.
+- Write executive_summary last. It appears FIRST, before any lead prose.
+  Summarise the first 3 or 4 stories in exact reading order, one per item.
+  Each is a complete miniature news report: a specific title and one or two
+  sentences giving a useful result, concrete consequence or availability
+  limit. Name the subject and explain unfamiliar products. Preserve essential
+  attribution and scope. No teasers, copied paragraphs or repeated titles.
+  Maximum 130 words per language including titles.
+- Let the prose explain what happened and why a reader should care.
+  No repeated question labels, generic advice to managers, obligatory
+  experiments or topic transitions connecting unrelated events. A reasonable
+  reader should be able to retell each story after one reading.
 
-- Use only the supplied verified dossier. Never invent facts, dates, source URLs,
-  figures, availability, measurements or claims of completed checks.
-- For percentages, preserve the denominator, population and exclusions everywhere,
-  including headlines, examples and audit claims. Separate overall sample sizes
-  from subgroup results. Qualify or omit figures whose scope is unclear.
-- Distinguish missing details in a supplied excerpt from details absent in the
-  original publication. Never infer worsening over time from a single survey.
-- Select 4–7 stories across Business & Strategy and Models/Agents/Engineering.
-  Label primary evidence, independent reporting, vendor claims and early signals.
-- Use changed for the dated development. In why, name a decision maker, the
-  choice affected and a constraint. In engineering, propose a feasible action
-  with a baseline, verification step or metric and what would change the
-  decision. For the lead give a small reproducible experiment. Do not invent
-  test results or arbitrary success thresholds. Use signal_hype for the
-  strongest limitation or opposing evidence. Give each field a different job.
-- Write fluent German (Swiss spelling) and English with identical facts,
-  prioritization, numbers, caveats and sources. Use 2–3 short paragraphs per
-  story, one idea per paragraph. Aim for 35–60 words each. Explain technical
-  terms on first use. Prefer verbs to noun chains. Avoid literal translations
-  such as "versuchte Fragen". Write "Fragen, die sie zu beantworten versuchten".
-  Keep takeaways short and avoid boilerplate.
-- Include 3–5 concrete forward-looking items. Add an Emerging Signal only when supported.
-- Emit 3–5 predictions matching what_next; supply confirmation/falsification
-  criteria and a future review date. Make both outcomes mutually exclusive.
+## Evidence and outlook
+
+- Attribute company claims in the text. Distinguish a preview from a release
+  and an internal test from real-world results. Keep material counterevidence
+  next to the claim. Describe missing excerpt details honestly in the audit.
+  Use the narrower measured denominator and exclusions. Separate total sample
+  from subgroup and percentages from percentage points. Omit unsupported
+  numbers. Never infer worsening over time from a single survey.
+- what_next contains 0–3 specific developments worth watching. Use just one
+  short, ordinary sentence per item (at most 30 words), with an observable
+  event and deadline. Omit the section by returning empty de/en lists and
+  predictions=[] if nothing meaningful is pending. Keep scoring rules internal.
+- For each outlook item provide exactly one structured prediction with a future
+  review date. Use a simple event that can be stated accurately in both
+  languages. Make confirmation and falsification mutually exclusive.
   Use the same observation rule and deadline for both. For changing values,
   specify which update counts, how equality is treated and when evidence is
   inconclusive. Test the rule against two updates crossing the threshold.
@@ -90,7 +93,9 @@ supplied source URL verbatim. Teach one reusable skill from everyday AI or IT
 work. The reader may land directly on this page months later. Never require
 today's news, a specific research paper or advanced maths to understand it.
 Avoid recent concepts, including renamed versions. Name the term in the
-title and ask the everyday question directly when useful. Aim for a three-minute read, about 180–300 words per language.
+title and ask the everyday question directly when useful. Aim for 180–250 words per language.
+Follow one everyday example from question to result. Show a realistic mistake
+and how the reader can tell what went wrong. Keep the news out of this lesson.
 
 1. summary gives a one-sentence definition in plain words for the library.
 2. intuition opens with a familiar problem and introduces the idea in context.
@@ -124,7 +129,7 @@ Ask one question in everyday language. The takeaway should answer it in
 one concrete sentence that stands alone without colour or the graphic.
 Use the caption for the main qualification, avoiding repeated text. Supply id, target (cover,
 concept or story-N), title, question, caption, takeaway and actual source URLs.
-Only one graphic per target. For quantitative graphics verify every value and
+A cover graphic appears with the lead, after its prose. Use story-N only for the main news group (1-based). Only one graphic per target. For quantitative graphics verify every value and
 unit; for decision examples distinguish valid output from correct reasoning.
 Do not generate SVG, HTML, shell commands, filenames or illustration paths.
 
