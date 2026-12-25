@@ -1,0 +1,75 @@
+[
+  {
+    "id": "rag-handbook-check",
+    "target": "concept",
+    "kind": "decision",
+    "example": true,
+    "title": {
+      "de": "Die Fehlerquelle im Handbuch-Chat finden",
+      "en": "Finding the source of a handbook chatbot error"
+    },
+    "question": {
+      "de": "Wo sollte das Team nachsehen, wenn der Chatbot die falsche Person bestellen lässt?",
+      "en": "Where should the team look when the chatbot tells the wrong person to order?"
+    },
+    "caption": {
+      "de": "Fiktiver Fall mit einer bekannten Regel. Eine lesbare Antwort mit einer echten Fundstelle kann die Zuständigkeit trotzdem falsch wiedergeben.",
+      "en": "Illustrative case with a known rule. A readable answer with a genuine citation can still assign responsibility incorrectly."
+    },
+    "takeaway": {
+      "de": "Wenn die richtige Regel bereits vorliegt, prüfen Sie zuerst, wie der Chatbot sie zusammenfasst.",
+      "en": "When the right rule is already present, check how the chatbot summarizes it first."
+    },
+    "input": {
+      "de": "Das Handbuch weist die Bestellung dem IT-Service zu. Der Chatbot sagt, ich solle selbst bestellen.",
+      "en": "The handbook assigns ordering to IT support. The chatbot tells me to order the phone myself."
+    },
+    "question_label": {
+      "de": "Welche Textstelle erhielt das Modell?",
+      "en": "Which passage did the model receive?"
+    },
+    "outcomes": [
+      {
+        "label": {
+          "de": "Keine passende Regel",
+          "en": "No relevant rule"
+        },
+        "detail": {
+          "de": "Suchbegriffe und auffindbare Dokumente prüfen.",
+          "en": "Check search terms and searchable documents."
+        }
+      },
+      {
+        "label": {
+          "de": "Die richtige Regel",
+          "en": "The correct rule"
+        },
+        "detail": {
+          "de": "Die genannte Zuständigkeit mit der Antwort vergleichen.",
+          "en": "Compare the assigned responsibility with the answer."
+        }
+      },
+      {
+        "label": {
+          "de": "Widersprüchliche Regeln",
+          "en": "Conflicting rules"
+        },
+        "detail": {
+          "de": "Gültigkeit und Anwendungsbereich der Dokumente klären.",
+          "en": "Check which documents apply and are current."
+        }
+      }
+    ],
+    "selected": 1,
+    "result": {
+      "de": "Im Beispiel erhielt das Modell die gültige Regel. Beim Formulieren vertauschte es die Zuständigkeit.",
+      "en": "In this example, the model received the current rule and reversed the responsibility in its answer."
+    },
+    "sources": [
+      {
+        "label": "Microsoft Learn — Retrieval-augmented generation (RAG)",
+        "url": "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview"
+      }
+    ]
+  }
+]

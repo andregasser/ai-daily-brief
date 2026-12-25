@@ -1178,6 +1178,40 @@
         "de": "briefings/2026-12-22-de.html",
         "en": "briefings/2026-12-22-en.html"
       }
+    },
+    {
+      "id": "rag",
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "title": {
+        "de": "Retrieval-augmented Generation (RAG) – wie antwortet ein Chatbot aus unserem Handbuch?",
+        "en": "Retrieval-augmented generation (RAG) – how can a chatbot answer from our handbook?"
+      },
+      "summary": {
+        "de": "Bei RAG sucht ein System zur Frage passende Textstellen und gibt sie einem Sprachmodell als Grundlage für die Antwort mit.",
+        "en": "RAG retrieves passages relevant to a question and gives them to a language model to use when composing its answer."
+      },
+      "tags": [
+        "rag",
+        "search",
+        "knowledge-management"
+      ],
+      "storylines": [
+        "agent-economics"
+      ],
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview"
+      ],
+      "related_concepts": [],
+      "area": "applications",
+      "area_label": {
+        "de": "KI-Anwendungen",
+        "en": "AI applications"
+      },
+      "briefing": {
+        "de": "briefings/2026-12-25-de.html",
+        "en": "briefings/2026-12-25-en.html"
+      }
     }
   ]
 }

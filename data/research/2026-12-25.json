@@ -1,0 +1,1185 @@
+{
+  "claims": [
+    {
+      "id": "2026-12-25-4ac2002e0b7a",
+      "claim": "GitHub schedules query selection nightly and session-log reviews weekly. Both run only when enough evidence has accumulated. Selection filters successful human analytical queries, excludes automated jobs, removes duplicates, ranks examples and applies per-user and schema limits. Session reviews propose fixes through pull requests.",
+      "evidence_state": "confirmed_primary",
+      "entities": [
+        "GitHub",
+        "Qubot"
+      ],
+      "storyline": "agent-economics",
+      "support": [
+        {
+          "role": "primary_engineering_blog",
+          "name": "GitHub Engineering",
+          "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream"
+        }
+      ],
+      "contradictions": [
+        "Frequent reuse does not establish that a query still follows current business definitions."
+      ]
+    },
+    {
+      "id": "2026-12-25-71e0573b201c",
+      "claim": "GitHub reports about 20 percentage points higher accuracy on its internal hard-question subset with the query library enabled versus disabled, without a meaningful response-time increase.",
+      "evidence_state": "vendor_claim",
+      "entities": [
+        "GitHub",
+        "Qubot"
+      ],
+      "storyline": "benchmark-integrity",
+      "support": [
+        {
+          "role": "primary_vendor_evaluation",
+          "name": "GitHub Qubot evaluation",
+          "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream"
+        }
+      ],
+      "contradictions": [
+        "The excerpt lacks subgroup counts, absolute accuracy, detailed scoring and overlap checks. The comparison isolates the library."
+      ]
+    },
+    {
+      "id": "2026-12-25-3cf6aa984d16",
+      "claim": "The BBC reports that Congress passed tighter chip export licensing, location tracking and chipmaking equipment controls, and that Trump said he would sign the legislation.",
+      "evidence_state": "reported",
+      "entities": [
+        "US Congress",
+        "Donald Trump"
+      ],
+      "storyline": null,
+      "support": [
+        {
+          "role": "independent_reporting",
+          "name": "BBC Business",
+          "url": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "contradictions": [
+        "Signature, effective dates and precise product coverage remain unverified. Trump indicated implementation details were open."
+      ]
+    },
+    {
+      "id": "2026-12-25-084d4eae2814",
+      "claim": "The BBC reports unspecified Chinese retaliation threats conditional on signature, a trade truce extended until July and ASML warnings of possible disruption including risks to less advanced equipment and maintenance.",
+      "evidence_state": "reported",
+      "entities": [
+        "China",
+        "United States",
+        "ASML"
+      ],
+      "storyline": null,
+      "support": [
+        {
+          "role": "independent_reporting",
+          "name": "BBC Business",
+          "url": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "contradictions": [
+        "The supply effects are prospective."
+      ]
+    },
+    {
+      "id": "2026-12-25-821e4b7790aa",
+      "claim": "Google describes a scientist-guided system that ranks proposed molecular structures by comparing simulated nuclear magnetic resonance signals with measurements and can suggest distinguishing follow-up observations.",
+      "evidence_state": "vendor_claim",
+      "entities": [
+        "Google Research"
+      ],
+      "storyline": "ai-rd-automation",
+      "support": [
+        {
+          "role": "primary_research_blog",
+          "name": "Google Research",
+          "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures"
+        }
+      ],
+      "contradictions": [
+        "Overlapping signals and prediction errors can mask differences. Public availability is unverified."
+      ]
+    },
+    {
+      "id": "2026-12-25-e3e01046f2d8",
+      "claim": "Google reports 95% success on a 20-problem chemistry test and describes verification by canonical SMILES matching.",
+      "evidence_state": "vendor_claim",
+      "entities": [
+        "Google Research"
+      ],
+      "storyline": "benchmark-integrity",
+      "support": [
+        {
+          "role": "primary_vendor_evaluation",
+          "name": "Google Research NMR evaluation",
+          "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures"
+        }
+      ],
+      "contradictions": [
+        "The excerpt cuts off before full results. Problem selection, exclusions, exact scoring and independent replication remain unverified."
+      ]
+    },
+    {
+      "id": "2026-12-25-8f890d175f77",
+      "claim": "OpenAI previews GPT-Ada creating separately editable 3D elements with code and professional tools, describes manual and prompted edits and reports reusing a film world for a playable game. Voyager early access is selective.",
+      "evidence_state": "vendor_claim",
+      "entities": [
+        "OpenAI",
+        "GPT-Ada",
+        "Voyager"
+      ],
+      "storyline": "ai-rd-automation",
+      "support": [
+        {
+          "role": "primary_vendor_preview",
+          "name": "OpenAI animation studies",
+          "url": "https://openai.com/index/animating-worlds"
+        }
+      ],
+      "contradictions": [
+        "Films did not load in the supplied material. Compatibility, production reliability, labor and rendering costs remain unverified."
+      ]
+    },
+    {
+      "id": "2026-12-25-cc824d2cd840",
+      "claim": "Mistral introduced Discovery on December 22 as an existing team of a dozen scientists working for several months on research partnerships and open scientific models and tools.",
+      "evidence_state": "confirmed_primary",
+      "entities": [
+        "Mistral AI",
+        "Mistral Discovery"
+      ],
+      "storyline": "ai-rd-automation",
+      "support": [
+        {
+          "role": "primary_company_announcement",
+          "name": "Mistral Discovery",
+          "url": "https://mistral.ai/news/mistral-discovery"
+        }
+      ],
+      "contradictions": [
+        "The announcement does not establish licensing terms for each future project."
+      ]
+    },
+    {
+      "id": "2026-12-25-30b5090c2004",
+      "claim": "Mistral plans simulation methods for materials and molecules and scientific reasoning tools intended for academic hardware, potentially a laptop.",
+      "evidence_state": "vendor_claim",
+      "entities": [
+        "Mistral Discovery"
+      ],
+      "storyline": "ai-rd-automation",
+      "support": [
+        {
+          "role": "primary_company_announcement",
+          "name": "Mistral Discovery research plans",
+          "url": "https://mistral.ai/news/mistral-discovery"
+        }
+      ],
+      "contradictions": [
+        "The excerpt establishes neither delivery dates nor verified requirements for future tools."
+      ]
+    },
+    {
+      "id": "2026-12-25-05b39101c419",
+      "claim": "RAG supplies relevant retrieved content to a language model. Search can combine keyword and meaning-based methods, must respect permissions and must accommodate limited input space.",
+      "evidence_state": "confirmed_primary",
+      "entities": [
+        "Microsoft Learn",
+        "RAG"
+      ],
+      "storyline": "agent-economics",
+      "support": [
+        {
+          "role": "primary_documentation",
+          "name": "Microsoft Learn",
+          "url": "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview"
+        }
+      ],
+      "contradictions": []
+    }
+  ],
+  "date": "2026-12-25",
+  "source_coverage": {
+    "catalog_sources": 74,
+    "feed_sources": 61,
+    "successful_feeds": 57,
+    "failed_feeds": [
+      {
+        "source": "Google DeepMind",
+        "feed": "https://deepmind.google/blog/rss.xml",
+        "error": "ParseError: not well-formed (invalid token): line 1, column 0"
+      },
+      {
+        "source": "SemiAnalysis",
+        "feed": "https://newsletter.semianalysis.com/feed",
+        "error": "ParseError: unclosed CDATA section: line 89, column 187088"
+      },
+      {
+        "source": "Marcus on AI",
+        "feed": "https://garymarcus.substack.com/feed",
+        "error": "URLError: <urlopen error [Errno 101] Network is unreachable>"
+      },
+      {
+        "source": "r/LocalLLaMA",
+        "feed": "https://www.reddit.com/r/LocalLLaMA/.rss",
+        "error": "HTTPError: HTTP Error 404: Not Found"
+      }
+    ],
+    "observations": [
+      {
+        "source": "OpenAI",
+        "status": "ok",
+        "items_seen": 5
+      },
+      {
+        "source": "Anthropic",
+        "status": "ok",
+        "items_seen": 40
+      },
+      {
+        "source": "Google DeepMind",
+        "status": "error",
+        "items_seen": 0
+      },
+      {
+        "source": "Google AI",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "AWS Machine Learning",
+        "status": "ok",
+        "items_seen": 11
+      },
+      {
+        "source": "NVIDIA AI",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Hugging Face",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Mistral AI",
+        "status": "ok",
+        "items_seen": 1
+      },
+      {
+        "source": "arXiv AI",
+        "status": "ok",
+        "items_seen": 40
+      },
+      {
+        "source": "arXiv Machine Learning",
+        "status": "ok",
+        "items_seen": 40
+      },
+      {
+        "source": "Google Research Blog",
+        "status": "ok",
+        "items_seen": 2
+      },
+      {
+        "source": "Microsoft Research",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Meta Engineering",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "NVIDIA Blog",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "NVIDIA Developer Blog",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "TechCrunch AI",
+        "status": "ok",
+        "items_seen": 13
+      },
+      {
+        "source": "The Verge AI",
+        "status": "ok",
+        "items_seen": 8
+      },
+      {
+        "source": "Ars Technica AI",
+        "status": "ok",
+        "items_seen": 4
+      },
+      {
+        "source": "MIT Technology Review AI",
+        "status": "ok",
+        "items_seen": 4
+      },
+      {
+        "source": "IEEE Spectrum AI",
+        "status": "ok",
+        "items_seen": 2
+      },
+      {
+        "source": "Wired AI",
+        "status": "ok",
+        "items_seen": 6
+      },
+      {
+        "source": "VentureBeat AI",
+        "status": "ok",
+        "items_seen": 2
+      },
+      {
+        "source": "The Guardian AI",
+        "status": "ok",
+        "items_seen": 20
+      },
+      {
+        "source": "Financial Times AI",
+        "status": "ok",
+        "items_seen": 23
+      },
+      {
+        "source": "404 Media",
+        "status": "ok",
+        "items_seen": 6
+      },
+      {
+        "source": "Platformer",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "CNBC Technology",
+        "status": "ok",
+        "items_seen": 29
+      },
+      {
+        "source": "BBC Technology",
+        "status": "ok",
+        "items_seen": 10
+      },
+      {
+        "source": "NYT Technology",
+        "status": "ok",
+        "items_seen": 14
+      },
+      {
+        "source": "Simon Willison",
+        "status": "ok",
+        "items_seen": 10
+      },
+      {
+        "source": "Interconnects",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "SemiAnalysis",
+        "status": "error",
+        "items_seen": 0
+      },
+      {
+        "source": "Latent Space",
+        "status": "ok",
+        "items_seen": 5
+      },
+      {
+        "source": "Import AI",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "One Useful Thing",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Understanding AI",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "AI Snake Oil",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Don't Worry About the Vase",
+        "status": "ok",
+        "items_seen": 4
+      },
+      {
+        "source": "Marcus on AI",
+        "status": "error",
+        "items_seen": 0
+      },
+      {
+        "source": "ChinaTalk",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Ahead of AI",
+        "status": "ok",
+        "items_seen": 1
+      },
+      {
+        "source": "Lil'Log",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Andrej Karpathy",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "LessWrong",
+        "status": "ok",
+        "items_seen": 10
+      },
+      {
+        "source": "TLDR AI",
+        "status": "ok",
+        "items_seen": 3
+      },
+      {
+        "source": "arXiv Computational Linguistics",
+        "status": "ok",
+        "items_seen": 40
+      },
+      {
+        "source": "HF Daily Papers",
+        "status": "ok",
+        "items_seen": 40
+      },
+      {
+        "source": "MIT News AI",
+        "status": "ok",
+        "items_seen": 4
+      },
+      {
+        "source": "Synced Review",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "r/LocalLLaMA",
+        "status": "error",
+        "items_seen": 0
+      },
+      {
+        "source": "Hacker News AI 100+ points",
+        "status": "ok",
+        "items_seen": 16
+      },
+      {
+        "source": "AWS Machine Learning Blog",
+        "status": "ok",
+        "items_seen": 11
+      },
+      {
+        "source": "Azure Blog",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "GitHub Blog AI and ML",
+        "status": "ok",
+        "items_seen": 1
+      },
+      {
+        "source": "PyTorch Blog",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "Ollama Blog",
+        "status": "ok",
+        "items_seen": 0
+      },
+      {
+        "source": "THE DECODER DE",
+        "status": "ok",
+        "items_seen": 10
+      },
+      {
+        "source": "THE DECODER EN",
+        "status": "ok",
+        "items_seen": 10
+      },
+      {
+        "source": "heise online",
+        "status": "ok",
+        "items_seen": 40
+      },
+      {
+        "source": "t3n",
+        "status": "ok",
+        "items_seen": 20
+      },
+      {
+        "source": "Google News DE/CH AI",
+        "status": "ok",
+        "items_seen": 40
+      }
+    ]
+  },
+  "coverage_gaps": [
+    "Initial research only (before independent review): Selected stories rely on truncated excerpts. Independent replication of vendor results was unavailable.",
+    "Initial research only (before independent review): US legislative text and effective dates were unavailable.",
+    "Initial research only (before independent review): DeepSeek and Reuters retrieval failed. Four feeds failed, including DeepMind and SemiAnalysis.",
+    "Initial research only (before independent review): Only eight supplied predictions and eight supplied builder items were reviewable. Omitted entries lacked IDs and criteria."
+  ],
+  "continuity_reviews": [
+    {
+      "kind": "prediction",
+      "id": "pred-2026-10-03-64f3fdd15225",
+      "assessment": "No dated qualifying partner order with 64GB stock or delivery by October 23, or explicit delay, is established.",
+      "sources": []
+    },
+    {
+      "kind": "prediction",
+      "id": "pred-2026-10-14-5a8c1c3a1ad8",
+      "assessment": "Google's December research reference to Argon provides no evidence of model-specific operating limits documented by October 28.",
+      "sources": []
+    },
+    {
+      "kind": "prediction",
+      "id": "pred-2026-09-30-281f94b4e1da",
+      "assessment": "The reviewed material does not establish what a signed US accord specified about auditor powers by October 30.",
+      "sources": []
+    },
+    {
+      "kind": "prediction",
+      "id": "pred-2026-09-30-c8b58c02cf13",
+      "assessment": "No retrieved evidence resolves whether Quine's pancreatic cell-state result gained protocols, held-out comparisons or replication by October 31.",
+      "sources": []
+    },
+    {
+      "kind": "prediction",
+      "id": "pred-2026-10-01-2a350cf44b82",
+      "assessment": "No qualifying evidence establishes service, scheduled compelled testimony or explicit postponement in the FTC investigation by October 31.",
+      "sources": []
+    },
+    {
+      "kind": "prediction",
+      "id": "pred-2026-10-01-7cc32f7d3d25",
+      "assessment": "Google's internal research use does not resolve paid Argon API access outside the initial group by October 31.",
+      "sources": []
+    },
+    {
+      "kind": "prediction",
+      "id": "pred-2026-10-01-eb487a2caf1c",
+      "assessment": "No retrieved quantitative SynthID Bio robustness or false-positive assessment establishes the October 31 milestone.",
+      "sources": []
+    },
+    {
+      "kind": "prediction",
+      "id": "pred-art-independent-validation-2026-10",
+      "assessment": "Independent ART replication or experimental clarification of function by October 31 remains unverified.",
+      "sources": []
+    },
+    {
+      "kind": "builder",
+      "id": "builder-deepseek-v41-flash",
+      "assessment": "Alias migration and regression behavior remain unverified after the documentation retrieval failed.",
+      "sources": []
+    },
+    {
+      "kind": "builder",
+      "id": "builder-agent-memory-write-gate",
+      "assessment": "GitHub provides a concrete example of filtering reusable context and proposing session-derived fixes through pull requests.",
+      "sources": [
+        {
+          "label": "GitHub",
+          "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream"
+        }
+      ]
+    },
+    {
+      "kind": "builder",
+      "id": "builder-agent-registry-poc",
+      "assessment": "AWS describes provider registration but leaves delegated agent authority untested.",
+      "sources": [
+        {
+          "label": "AWS",
+          "url": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore"
+        }
+      ]
+    },
+    {
+      "kind": "builder",
+      "id": "builder-hermetic-coding-agent-canary",
+      "assessment": "No retrieved evidence tests isolation when coding agents encounter untrusted repositories.",
+      "sources": []
+    },
+    {
+      "kind": "builder",
+      "id": "builder-inference-admin-hardening",
+      "assessment": "No new evidence addresses authorization for inference administration changes.",
+      "sources": []
+    },
+    {
+      "kind": "builder",
+      "id": "builder-authority-boundary-suite",
+      "assessment": "AWS documents denial on provider errors and coverage limited to matching gateway traffic, useful cases for the trial.",
+      "sources": [
+        {
+          "label": "AWS",
+          "url": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore"
+        }
+      ]
+    },
+    {
+      "kind": "builder",
+      "id": "builder-sagemaker-instance-preferences",
+      "assessment": "No new evidence addresses training capacity or instance fallback behavior.",
+      "sources": []
+    },
+    {
+      "kind": "builder",
+      "id": "builder-biomolecular-kernel-repro",
+      "assessment": "No independent reproduction of the specified inference optimizations was retrieved.",
+      "sources": []
+    },
+    {
+      "kind": "thesis",
+      "id": "nvidia-rack-platform",
+      "assessment": "The chip controls report provides no new evidence of third-party accelerator adoption of NVIDIA rack architecture.",
+      "sources": []
+    },
+    {
+      "kind": "thesis",
+      "id": "enterprise-agent-control-plane",
+      "assessment": "AWS documents customer-defined policies and optional gateway traces with decisions and provider latency, supporting one platform toward the two-platform threshold.",
+      "sources": [
+        {
+          "label": "AWS",
+          "url": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore"
+        }
+      ]
+    }
+  ],
+  "selection": {
+    "selected_stories": 5,
+    "rejections": [
+      {
+        "title": "AWS AgentCore third-party guardrails",
+        "reason": "December 24 implementation guidance says general availability was announced earlier at re:Invent. Retain for continuity."
+      },
+      {
+        "title": "Vercel skill audit discrepancy",
+        "reason": "Feed only. No retrieved incident account or vendor response."
+      },
+      {
+        "title": "Amazon shopping assistant partnership",
+        "reason": "Feed only. Scope and availability unverified."
+      },
+      {
+        "title": "Omni-CoWork meeting-to-file benchmark",
+        "reason": "No retrieved paper or evaluation methods."
+      },
+      {
+        "title": "Dutch Meta smart glasses sales ban",
+        "reason": "No retrieved decision or substantive reporting."
+      },
+      {
+        "title": "OpenAI agent wedding commentary",
+        "reason": "Previously covered incident without verified new findings."
+      },
+      {
+        "title": "Linux anacron backdoor",
+        "reason": "Material IT issue but no demonstrated AI connection."
+      }
+    ]
+  },
+  "counterevidence": [
+    {
+      "story_id": "qubot-query-library",
+      "assessment": "Frequently reused queries can still encode outdated business definitions."
+    },
+    {
+      "story_id": "us-chip-controls-china",
+      "assessment": "The US and China also extended their trade truce until July, and Trump indicated implementation details remain open."
+    },
+    {
+      "story_id": "google-nmr-evidence",
+      "assessment": "Google acknowledges that overlapping signals and prediction errors can obscure differences between similar structures."
+    },
+    {
+      "story_id": "voyager-editable-scenes",
+      "assessment": "The studies provide no independent measure of how consistently unrelated scene details survive revisions."
+    },
+    {
+      "story_id": "mistral-discovery-team",
+      "assessment": "The announcement does not establish release terms for every future model, dataset or collaboration."
+    }
+  ],
+  "watch_hits": [
+    "Agent memory & context engineering",
+    "Agent evaluation & long-horizon reliability",
+    "Agent security, sandboxing & prompt injection",
+    "AI hardware, memory & compute infrastructure",
+    "China AI ecosystem",
+    "Open-weight models & local inference"
+  ],
+  "builder_actions": [
+    {
+      "story_id": "qubot-query-library",
+      "action": "Compare answers with and without approved query examples on questions withheld from the library."
+    },
+    {
+      "story_id": "us-chip-controls-china",
+      "action": "Ask suppliers to identify orders and service contracts whose delivery depends on new export approvals."
+    },
+    {
+      "story_id": "google-nmr-evidence",
+      "action": "Require candidate rankings to show unresolved alternatives and the observations that distinguish them."
+    },
+    {
+      "story_id": "voyager-editable-scenes",
+      "action": "Request an editable project and check whether an artist can change one camera path using existing studio software."
+    },
+    {
+      "story_id": "mistral-discovery-team",
+      "action": "Request licensing, hardware and reproducibility commitments before budgeting for a collaboration."
+    }
+  ],
+  "visual_provenance": [
+    {
+      "id": "rag-handbook-check",
+      "class": "explanatory-diagram",
+      "basis": {
+        "de": "Fiktiver Fall mit einer bekannten Regel. Eine lesbare Antwort mit einer echten Fundstelle kann die Zuständigkeit trotzdem falsch wiedergeben.",
+        "en": "Illustrative case with a known rule. A readable answer with a genuine citation can still assign responsibility incorrectly."
+      },
+      "sources": [
+        {
+          "label": "Microsoft Learn — Retrieval-augmented generation (RAG)",
+          "url": "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview"
+        }
+      ]
+    }
+  ],
+  "retrieval": [
+    {
+      "url": "https://news.bensbites.com/",
+      "source": "Ben's Bites News",
+      "status": "ok",
+      "fetched_at": "2026-12-25T14:05:13.376285+00:00",
+      "final_url": "https://www.bensbites.com/",
+      "truncated": false,
+      "elapsed_seconds": 0.208
+    },
+    {
+      "url": "https://bensbites.com/",
+      "source": "Ben's Bites",
+      "status": "ok",
+      "fetched_at": "2026-12-25T14:05:13.322472+00:00",
+      "final_url": "https://www.bensbites.com/",
+      "truncated": false,
+      "elapsed_seconds": 0.153
+    },
+    {
+      "url": "https://aiweekly.co/",
+      "source": "AI Weekly",
+      "status": "ok",
+      "fetched_at": "2026-12-25T14:05:13.989357+00:00",
+      "final_url": "https://aiweekly.co/",
+      "truncated": true,
+      "elapsed_seconds": 0.825
+    },
+    {
+      "url": "https://ai.meta.com/blog/",
+      "source": "Meta AI",
+      "status": "ok",
+      "fetched_at": "2026-12-25T14:05:15.632500+00:00",
+      "final_url": "https://ai.meta.com/blog/",
+      "truncated": false,
+      "elapsed_seconds": 2.463
+    },
+    {
+      "url": "https://research.meta.ai/",
+      "source": "Meta AI Research",
+      "status": "ok",
+      "fetched_at": "2026-12-25T14:05:13.494183+00:00",
+      "final_url": "https://research.meta.ai/",
+      "truncated": false,
+      "elapsed_seconds": 0.324
+    },
+    {
+      "url": "https://blogs.microsoft.com/ai/",
+      "source": "Microsoft AI",
+      "status": "ok",
+      "fetched_at": "2026-12-25T14:05:13.787457+00:00",
+      "final_url": "https://news.microsoft.com/source/topics/ai/",
+      "truncated": false,
+      "elapsed_seconds": 0.617
+    },
+    {
+      "url": "https://api-docs.deepseek.com/news/",
+      "source": "DeepSeek",
+      "status": "error",
+      "error": "HTTP 404",
+      "elapsed_seconds": 1.835
+    },
+    {
+      "url": "https://www.worldlabs.ai/blog",
+      "source": "World Labs",
+      "status": "ok",
+      "fetched_at": "2026-12-25T14:05:13.475680+00:00",
+      "final_url": "https://worldlabs.ai/blog",
+      "truncated": false,
+      "elapsed_seconds": 0.304
+    },
+    {
+      "url": "https://www.reuters.com/technology/artificial-intelligence/",
+      "source": "Reuters AI",
+      "status": "error",
+      "error": "HTTP 401",
+      "elapsed_seconds": 0.162
+    },
+    {
+      "url": "https://artificialanalysis.ai/",
+      "source": "Artificial Analysis",
+      "status": "ok",
+      "fetched_at": "2026-12-25T14:05:13.450324+00:00",
+      "final_url": "https://artificialanalysis.ai/",
+      "truncated": true,
+      "elapsed_seconds": 0.283
+    },
+    {
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/artificial-intelligence",
+      "source": "European Commission Digital Strategy",
+      "status": "ok",
+      "fetched_at": "2026-12-25T14:05:13.350078+00:00",
+      "final_url": "https://digital-strategy.ec.europa.eu/en/policies/artificial-intelligence",
+      "truncated": true,
+      "elapsed_seconds": 0.179
+    },
+    {
+      "url": "https://www.aisi.gov.uk/",
+      "source": "UK AI Security Institute",
+      "status": "ok",
+      "fetched_at": "2026-12-25T14:05:13.335335+00:00",
+      "final_url": "https://www.aisi.gov.uk/",
+      "truncated": false,
+      "elapsed_seconds": 0.162
+    },
+    {
+      "url": "https://www.heise.de/news/Linux-Hintertuer-in-Debian-und-Ubuntu-nach-einem-Jahr-geschlossen-11571719.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+      "source": "heise online",
+      "status": "ok",
+      "fetched_at": "2026-12-25T14:05:13.523114+00:00",
+      "final_url": "https://www.heise.de/news/Linux-Hintertuer-in-Debian-und-Ubuntu-nach-einem-Jahr-geschlossen-11571719.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag",
+      "truncated": true,
+      "elapsed_seconds": 0.202
+    },
+    {
+      "url": "https://simonwillison.net/2026/Dec/25/building-datasette-plugins",
+      "source": "Simon Willison",
+      "status": "ok",
+      "fetched_at": "2026-12-25T14:05:13.909938+00:00",
+      "final_url": "https://simonwillison.net/2026/Dec/25/building-datasette-plugins/",
+      "truncated": false,
+      "elapsed_seconds": 0.576
+    },
+    {
+      "url": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Technology",
+      "status": "ok",
+      "fetched_at": "2026-12-25T14:05:13.551845+00:00",
+      "final_url": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss",
+      "truncated": true,
+      "elapsed_seconds": 0.217
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview",
+      "source": "Retrieval-augmented generation (RAG)",
+      "status": "ok",
+      "fetched_at": "2026-12-25T14:05:13.602254+00:00",
+      "final_url": "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview",
+      "truncated": true,
+      "elapsed_seconds": 0.255
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/guides/function-calling/",
+      "source": "Function calling",
+      "status": "ok",
+      "fetched_at": "2026-12-25T14:05:13.932261+00:00",
+      "final_url": "https://developers.openai.com/api/docs/guides/function-calling",
+      "truncated": true,
+      "elapsed_seconds": 0.594
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOdFFvU1U0WEk3Snh3bkc4cDNITXdVTGtjbzhVejNRMWRqalNtcnY1MDFUazBmc3JqTDNSN0xYbTRFQjRtQUdnRkhIRS1zdkRwZFFHTlVBWk1HT28wbVBJVXRWRjRmeEFLTVVHUXJRdEpIRzVQSEo2NjNYNExONzY1elphVWR4WWg0RzhMNWVReUw5OEUxeWI4?oc=5",
+      "source": "Anthropic",
+      "status": "error",
+      "error": "No useful source text",
+      "elapsed_seconds": 0.636
+    },
+    {
+      "url": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore",
+      "source": "AWS Machine Learning",
+      "status": "ok",
+      "fetched_at": "2026-12-25T14:05:14.149432+00:00",
+      "final_url": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/",
+      "truncated": true,
+      "elapsed_seconds": 0.691
+    },
+    {
+      "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures",
+      "source": "Google Research Blog",
+      "status": "ok",
+      "fetched_at": "2026-12-25T14:05:14.238210+00:00",
+      "final_url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/",
+      "truncated": true,
+      "elapsed_seconds": 0.76
+    },
+    {
+      "url": "https://openai.com/index/animating-worlds",
+      "source": "OpenAI",
+      "status": "ok",
+      "fetched_at": "2026-12-25T14:05:14.078309+00:00",
+      "final_url": "https://openai.com/index/animating-worlds/",
+      "truncated": true,
+      "elapsed_seconds": 0.559
+    },
+    {
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream",
+      "source": "GitHub Blog AI and ML",
+      "status": "ok",
+      "fetched_at": "2026-12-25T14:05:13.869537+00:00",
+      "final_url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+      "truncated": true,
+      "elapsed_seconds": 0.335
+    },
+    {
+      "url": "https://mistral.ai/news/mistral-discovery",
+      "source": "Mistral AI",
+      "status": "ok",
+      "fetched_at": "2026-12-25T14:05:14.375263+00:00",
+      "final_url": "https://mistral.ai/news/mistral-discovery/",
+      "truncated": true,
+      "elapsed_seconds": 0.775
+    },
+    {
+      "url": "https://t3n.de/news/iphone-ohne-apple-dienste-alltagstest-1739202",
+      "source": "t3n",
+      "status": "ok",
+      "fetched_at": "2026-12-25T14:05:14.177299+00:00",
+      "final_url": "https://t3n.de/news/iphone-ohne-apple-dienste-alltagstest-1739202/",
+      "truncated": false,
+      "elapsed_seconds": 0.39
+    },
+    {
+      "url": "https://openai.com/research/index/",
+      "source": "",
+      "status": "ok",
+      "fetched_at": "2026-12-25T14:10:41.595322+00:00",
+      "final_url": "https://openai.com/research/index/",
+      "truncated": false,
+      "elapsed_seconds": 0.509
+    }
+  ],
+  "omitted_context": {
+    "active_storylines": 8,
+    "recent_or_contested_claims": 264,
+    "predictions_due_or_near_due": 50,
+    "builder_radar_due_or_recent": 7,
+    "active_theses": 0,
+    "trend_summary": 9,
+    "recent_concepts": 28
+  },
+  "model": "Codex (ChatGPT, CLI default)",
+  "initial_review_source_checks": [
+    {
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream",
+      "excerpt": "Each learning loop runs as frequently as possible, but only when enough evidence has accumulated to make its output meaningful.",
+      "assessment": "Supplied GitHub primary excerpt. This explicit qualification conflicts with the unconditional nightly claim in the lead title and body."
+    },
+    {
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream",
+      "excerpt": "With the library enabled, accuracy on hard questions rose by about 20 percentage points, with no meaningful increase in response time.",
+      "assessment": "Supplied vendor evaluation. Supports the cover, dek and lead result. The excerpt supplies neither subgroup size nor absolute accuracy rates."
+    },
+    {
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream",
+      "excerpt": "A nightly automation builds a searchable library from queries that Hubbers already write. A weekly automation reviews Qubot's session logs and proposes focused fixes through pull requests.",
+      "assessment": "Supplied engineering account. Supports the two separate processes and the memory-related builder review. The measured gain concerns the library comparison."
+    },
+    {
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream",
+      "excerpt": "We rank candidates by multi-user and multi-day adoption, recency decay, analytical richness, and cost penalties. Then we apply diversity caps per user and schema, so no single power user or domain dominates.",
+      "assessment": "Supplied primary excerpt. Supports the ranking factors and diversity limits. The adjacent filtering and fingerprinting passages support the selection and deduplication description."
+    },
+    {
+      "url": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss",
+      "excerpt": "President Trump said \"I'll sign it\" after the legislation was passed by Congress earlier in the week. It means chip exports face tighter licensing conditions, requirements to keep track of their locations and more controls on chipmaking equipment.",
+      "assessment": "Supplied independent reporting. Supports congressional passage, stated intent and the reported scope of controls. It does not establish a completed signature or implementation date."
+    },
+    {
+      "url": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss",
+      "excerpt": "China has threatened to take \"resolute countermeasures\" if the United States signs new controls on chip exports into law.",
+      "assessment": "Supplied BBC passage. Supports the conditional threat and the premise of the Beijing forecast. No concrete response has been established."
+    },
+    {
+      "url": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss",
+      "excerpt": "Those are already banned from China, but lower-level machines and maintenance services could be affected by the new laws which the company warned \"could further disrupt global semiconductor supply chains, exacerbating existing shortages\".",
+      "assessment": "Supplied BBC reporting on ASML. Supports prospective equipment and maintenance risks. The same article reports the extension of the trade truce until July and presidential discretion over details."
+    },
+    {
+      "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures",
+      "excerpt": "On a tough 20-problem chemistry test, our NMR elucidation system correctly solved 95% of the molecular structures, nearly doubling the single agent baseline and outperforming frontier AI models.",
+      "assessment": "Supplied Google Research primary excerpt dated December 23, 2026. Supports the stated rate and denominator as a vendor result. Detailed evaluation and independent replication remain unresolved."
+    },
+    {
+      "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures",
+      "excerpt": "For remaining close isomers, simulated 2D NMR spectra can pinpoint the cross-peaks expected to tell them apart, guiding a focused follow-up 2D experiment.",
+      "assessment": "Supplied primary research passage. Supports suggesting a distinguishing follow-up measurement. The surrounding text also describes simulated comparisons, canonical SMILES matching and the limits imposed by overlapping signals and prediction errors."
+    },
+    {
+      "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures",
+      "excerpt": "Built with Gemini 4 Argon",
+      "assessment": "Supplied December research excerpt. Supports the Argon reference in continuity reviews, without resolving either October documentation or paid-access prediction."
+    },
+    {
+      "url": "https://openai.com/index/animating-worlds",
+      "excerpt": "Through OpenAI Voyager ⁠ , we’re giving select companies and research organizations earlier access to these most advanced AI capabilities.",
+      "assessment": "Supplied vendor preview. Supports selective early access and identifies the two organization classes used in the forecast criteria. It does not establish future access or production reliability."
+    },
+    {
+      "url": "https://openai.com/index/animating-worlds",
+      "excerpt": "Artists can keep refining the same scene through conversation or take over and edit it by hand.",
+      "assessment": "Supplied OpenAI excerpt. Supports prompted and manual edits. The surrounding passages identify separate scene elements, dinosaur variations, game reuse and failed film loading."
+    },
+    {
+      "url": "https://openai.com/research/index/",
+      "excerpt": "Dec 23, 2026\n\nAnimating worlds",
+      "assessment": "Independently retrieved OpenAI research index. Confirms the December 23 preview date missing from the supplied article excerpt. The index separately dates Introducing OpenAI Voyager to December 21."
+    },
+    {
+      "url": "https://mistral.ai/news/mistral-discovery",
+      "excerpt": "The team has already been operating for a few months, conducting fundamental research in physics and improving the scientific capabilities of our recent models. It numbers a dozen scientists and will grow significantly in the coming year, backed by the full weight of Mistral’s research, engineering and compute resources.",
+      "assessment": "Supplied December 22 company announcement. Supports the existing team and its reported size. The distinct research ambitions remain company plans."
+    },
+    {
+      "url": "https://mistral.ai/news/mistral-discovery",
+      "excerpt": "The goal is not a proprietary oracle locked behind hyperscaler budgets, but frontier reasoning that is open, fast, and cheap enough to run on academic hardware, even a single laptop.",
+      "assessment": "Supplied Mistral passage. Supports the laptop target as an aspiration. It provides no verified requirements or project-specific licensing guarantee."
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview",
+      "excerpt": "Hybrid queries combine keyword and vector search for better recall. Semantic ranking re-scores results based on meaning, not just keywords. Vector similarity search matches concepts, not exact terms.",
+      "assessment": "Supplied Microsoft documentation. Supports the lesson’s explanation of combined search methods. The phone policy and diagnostic diagram are clearly identified as illustrative."
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview",
+      "excerpt": "Users and agents must only retrieve authorized content.",
+      "assessment": "Supplied documentation. Supports the permission requirement. The same passage separately describes limited model input, concise retrieval, direct queries and indexed sources."
+    },
+    {
+      "url": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore",
+      "excerpt": "The controls apply to requests routed through the gateway that match the actions and data paths named in your policies.",
+      "assessment": "Supplied AWS primary excerpt. Supports the limited coverage described in the builder review. Provider registration is documented without establishing delegated agent authority."
+    },
+    {
+      "url": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore",
+      "excerpt": "If a provider cannot be reached, times out, rejects the credentials, or returns an error, the request is denied.",
+      "assessment": "Supplied AWS passage. Supports the provider-error test case. It describes product behavior without reporting a completed local trial."
+    },
+    {
+      "url": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore",
+      "excerpt": "In enforce mode, when gateway tracing is enabled, policy spans include the authorization decision, determining policies, policy engine mode, and total and per-provider guardrail latency.",
+      "assessment": "Supplied AWS documentation. Supports conditional telemetry for one platform. The excerpt also places general availability at re:Invent 2026. The exact guidance publication date was not independently retrieved."
+    }
+  ],
+  "lesson": {
+    "id": "rag",
+    "name": "Retrieval-augmented generation (RAG)",
+    "question": "How can a chatbot answer from our internal handbook?",
+    "url": "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview",
+    "aliases": [
+      "retrieval augmented generation"
+    ],
+    "area": "applications",
+    "area_label": {
+      "de": "KI-Anwendungen",
+      "en": "AI applications"
+    }
+  },
+  "red_team_report": {
+    "readability": {
+      "clear": true,
+      "de": "Die Übersicht ist gut erfassbar. Die Geschichten erklären die technischen Abläufe anhand konkreter Entscheidungen und nennen umsetzbare Prüfungen. Die Prognosen sind präzise, wenn auch formal formuliert.",
+      "en": "The overview is easy to scan. The stories explain what changed, identify practical decisions and distinguish suggested checks from reported experiments. The forecasts retain their qualifications.",
+      "concept": "The handbook example teaches a transferable skill for distinguishing retrieval errors from answer-generation errors. It explains the mechanism, offers a feasible check and warns that a genuine citation can accompany a wrong conclusion.",
+      "visuals": "The illustrative decision diagram asks one familiar troubleshooting question. Its three alternatives and written conclusion are understandable without colour. It contains no measured quantities or misleading comparisons."
+    },
+    "approved": true,
+    "issues": [],
+    "checks": [
+      "Rechecked all three previous findings against the corrected bilingual text and original evidence. All three are resolved.",
+      "Compared the cover, dek and lead story with GitHub’s account. The approximately 20-percentage-point improvement remains scoped to the internal difficult-question subset. Both scheduled processes now include the evidence condition.",
+      "Checked all five story titles in isolation and against their bodies, sources, dates, material numbers and evidence classifications. The titles identify concrete events and results.",
+      "Checked the BBC reporting against the conditional Chinese threat, congressional passage, presidential intention, possible maintenance disruption and July truce. Signature and implementation remain unverified.",
+      "Checked Google’s December 23 research description, 95% result on 20 problems, evaluation method, measurement limitations and unresolved availability.",
+      "Checked OpenAI’s animation claims and selective access against the supplied preview and the previously retrieved research index. The December 23 animation studies provide a distinct development beyond the December 21 Voyager announcement.",
+      "Checked Mistral’s December 22 announcement, dozen scientists, existing team and prospective laptop target. The draft preserves the distinction between plans and demonstrated capabilities.",
+      "Compared the overview, analysis, practical recommendations and forecasts across German and English. No material differences in meaning or uncertainty remain. No separate weekly publication text was supplied in the draft.",
+      "Compared the RAG lesson with dossier.concept, Microsoft documentation and the supplied recent concepts. The lesson is self-contained and distinct from the visible prior topics. The omitted concept history cannot be assessed.",
+      "Checked the decision graphic, illustrative labeling, selected alternative, written result and source provenance. No quantitative plot or comparison matrix requires validation.",
+      "Reconciled 61 feed observations with 57 successes and four failures. Checked page outcomes separately against the retrieval log, including the later successful OpenAI index retrieval. The initial research limitations are identified as historical.",
+      "Matched all eight supplied prediction reviews, eight builder reviews and two thesis reviews by ID. The 50 omitted predictions and seven omitted builder items are additional records outside the packet. No unsupported retrospective outcome or bilingual outcome summary was published.",
+      "Compared the historical prediction assessments with their original criteria and October cutoffs. The December Argon reference does not establish October availability or documentation. Missing qualifying evidence remains inconclusive.",
+      "Forecast 0 — Tested signature followed by veto and the reverse order. The first qualifying documented disposition controls. A signature on January 15 qualifies, an explicit decision to allow unsigned enactment falsifies, and intentions, missing evidence or an indeterminate sequence remain inconclusive.",
+      "Forecast 1 — Tested adoption followed by deferral and the reverse order. Exactly one adopted measure with a named target qualifies through January 31, including adoption with later implementation. A proposal explicitly deferring all adoption falsifies. The corrected prediction and both outlooks now require adoption. Missing or ambiguous evidence remains inconclusive.",
+      "Forecast 2 — Tested restricted access followed by broader access and the reverse order. Access confined to individually selected companies or research organizations qualifies through February 28. Actual access outside those classes or explicit termination falsifies. The corrected prediction and both outlooks use the same eligibility boundary. Plans, waitlists and missing evidence remain inconclusive.",
+      "Used only supplied excerpts, retrieval records and initial review source checks. No new retrieval was performed. Unchanged source checks have been omitted as requested."
+    ],
+    "source_checks": [],
+    "previous_issues_resolved": true
+  },
+  "publish_decision": "publish",
+  "visual_plan": [
+    {
+      "id": "rag-handbook-check",
+      "target": "concept",
+      "kind": "decision",
+      "title": {
+        "de": "Die Fehlerquelle im Handbuch-Chat finden",
+        "en": "Finding the source of a handbook chatbot error"
+      },
+      "question": {
+        "de": "Wo sollte das Team nachsehen, wenn der Chatbot die falsche Person bestellen lässt?",
+        "en": "Where should the team look when the chatbot tells the wrong person to order?"
+      },
+      "takeaway": {
+        "de": "Wenn die richtige Regel bereits vorliegt, prüfen Sie zuerst, wie der Chatbot sie zusammenfasst.",
+        "en": "When the right rule is already present, check how the chatbot summarizes it first."
+      },
+      "sources": [
+        {
+          "label": "Microsoft Learn — Retrieval-augmented generation (RAG)",
+          "url": "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview"
+        }
+      ]
+    }
+  ],
+  "prediction_scorecard": {
+    "confirmed": 2,
+    "falsified": 3,
+    "expired": 0,
+    "open": 70,
+    "progress": 1
+  }
+}

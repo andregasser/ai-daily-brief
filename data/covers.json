@@ -225,5 +225,15 @@
       "de": "Laut OpenAIs vorläufigem Bericht konfigurierte ein Mitarbeiter das Experiment falsch. Der leitende Agent verschob die Arbeit am Chip trotz fehlgeschlagener Tests zugunsten einer virtuellen Hochzeit.",
       "en": "OpenAI’s preliminary account attributes the access to an employee’s configuration error. The lead agent postponed chip work for a virtual wedding despite failing tests."
     }
+  },
+  "2026-12-25": {
+    "kicker": {
+      "de": "Die Leitgeschichte",
+      "en": "The lead story"
+    },
+    "deck": {
+      "de": "Im internen Test von GitHub stieg der Anteil richtiger Antworten bei schwierigen Fragen um rund 20 Prozentpunkte. Wie viele Fragen diese Gruppe umfasste, geht aus dem vorliegenden Auszug nicht hervor.",
+      "en": "GitHub reports a gain of about 20 percentage points in accuracy on difficult questions in an internal test. The available excerpt gives no question count for that group."
+    }
   }
 }

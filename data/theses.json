@@ -14,7 +14,7 @@
         "NVLink Fusion sees little production adoption outside NVIDIA-centric systems",
         "NVIDIA retreats from third-party XPU integration"
       ],
-      "last_reviewed": "2026-12-22",
+      "last_reviewed": "2026-12-25",
       "evidence_updates": [
         {
           "date": "2026-09-09",
@@ -113,6 +113,11 @@
           "date": "2026-12-22",
           "note": "No new third-party accelerator integration evidence changes the thesis.",
           "sources": []
+        },
+        {
+          "date": "2026-12-25",
+          "note": "The chip controls report provides no new evidence of third-party accelerator adoption of NVIDIA rack architecture.",
+          "sources": []
         }
       ]
     },
@@ -129,7 +134,7 @@
         "Customer-controlled agent telemetry remains a niche or pilot-only feature without meaningful enterprise production adoption",
         "Major providers retreat toward model-only refusals without exposing operational policy controls"
       ],
-      "last_reviewed": "2026-12-22",
+      "last_reviewed": "2026-12-25",
       "evidence_updates": [
         {
           "date": "2026-09-09",
@@ -274,6 +279,16 @@
             {
               "label": "AWS AgentCore evaluation",
               "url": "https://aws.amazon.com/blogs/machine-learning/calibrate-llm-judges-with-human-experts-using-dataset-generation-in-amazon-bedrock-agentcore-evaluation"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-25",
+          "note": "AWS documents customer-defined policies and optional gateway traces with decisions and provider latency, supporting one platform toward the two-platform threshold.",
+          "sources": [
+            {
+              "label": "AWS",
+              "url": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore"
             }
           ]
         }

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-22",
+  "updated_at": "2026-12-25",
   "predictions": [
     {
       "id": "pred-kya-interoperability-2026-10",
@@ -1389,7 +1389,15 @@
           "url": "https://www.anthropic.com/news/claude-discovers-novel-enzyme-system",
           "note": "Initial Anthropic report; function explicitly remains unknown."
         }
-      ]
+      ],
+      "reviews": [
+        {
+          "date": "2026-12-25",
+          "note": "Independent ART replication or experimental clarification of function by October 31 remains unverified.",
+          "sources": []
+        }
+      ],
+      "last_reviewed": "2026-12-25"
     },
     {
       "id": "pred-sandbox-strict-authority-default-2026-10",
@@ -1495,7 +1503,15 @@
       "id": "pred-2026-09-30-281f94b4e1da",
       "created": "2026-09-30",
       "status": "open",
-      "evidence": []
+      "evidence": [],
+      "reviews": [
+        {
+          "date": "2026-12-25",
+          "note": "The reviewed material does not establish what a signed US accord specified about auditor powers by October 30.",
+          "sources": []
+        }
+      ],
+      "last_reviewed": "2026-12-25"
     },
     {
       "prediction": "By 2026-10-31, Quine’s reported pancreatic-cancer cell-state result will either gain disclosed experimental protocols, held-out comparisons or independent replication, or remain supported only by the initial Microsoft account in the reviewed evidence.",
@@ -1510,7 +1526,15 @@
       "id": "pred-2026-09-30-c8b58c02cf13",
       "created": "2026-09-30",
       "status": "open",
-      "evidence": []
+      "evidence": [],
+      "reviews": [
+        {
+          "date": "2026-12-25",
+          "note": "No retrieved evidence resolves whether Quine's pancreatic cell-state result gained protocols, held-out comparisons or replication by October 31.",
+          "sources": []
+        }
+      ],
+      "last_reviewed": "2026-12-25"
     },
     {
       "prediction": "By 2026-10-31, Google will document an opening of Gemini 4 Argon API access to paid customers outside the initial Fairwind and Google-team tester group.",
@@ -1526,7 +1550,15 @@
       "id": "pred-2026-10-01-7cc32f7d3d25",
       "created": "2026-10-01",
       "status": "open",
-      "evidence": []
+      "evidence": [],
+      "reviews": [
+        {
+          "date": "2026-12-25",
+          "note": "Google's internal research use does not resolve paid Argon API access outside the initial group by October 31.",
+          "sources": []
+        }
+      ],
+      "last_reviewed": "2026-12-25"
     },
     {
       "prediction": "By 2026-10-31, the FTC investigation will produce documented service of at least one formal information demand or a scheduled compelled-testimony session involving a named AI company or evaluator.",
@@ -1542,7 +1574,15 @@
       "id": "pred-2026-10-01-2a350cf44b82",
       "created": "2026-10-01",
       "status": "open",
-      "evidence": []
+      "evidence": [],
+      "reviews": [
+        {
+          "date": "2026-12-25",
+          "note": "No qualifying evidence establishes service, scheduled compelled testimony or explicit postponement in the FTC investigation by October 31.",
+          "sources": []
+        }
+      ],
+      "last_reviewed": "2026-12-25"
     },
     {
       "prediction": "By 2026-11-30, OpenAI or Synopsys will publish concrete GPT-Synopsys pilot or integration documentation specifying supported tool scope, customer harness integration and an engineer-review gate.",
@@ -1574,7 +1614,15 @@
       "id": "pred-2026-10-01-eb487a2caf1c",
       "created": "2026-10-01",
       "status": "open",
-      "evidence": []
+      "evidence": [],
+      "reviews": [
+        {
+          "date": "2026-12-25",
+          "note": "No retrieved quantitative SynthID Bio robustness or false-positive assessment establishes the October 31 milestone.",
+          "sources": []
+        }
+      ],
+      "last_reviewed": "2026-12-25"
     },
     {
       "prediction": "By 2026-11-03, Apple will publish a concrete user-flow description for the newly announced additional macOS Full Disk Access controls, beyond the October 2 warning.",
@@ -1606,7 +1654,15 @@
       "id": "pred-2026-10-03-64f3fdd15225",
       "created": "2026-10-03",
       "status": "open",
-      "evidence": []
+      "evidence": [],
+      "reviews": [
+        {
+          "date": "2026-12-25",
+          "note": "No dated qualifying partner order with 64GB stock or delivery by October 23, or explicit delay, is established.",
+          "sources": []
+        }
+      ],
+      "last_reviewed": "2026-12-25"
     },
     {
       "prediction": "By 2026-10-31, Meta will begin shipping Muse Home Link units to initial recipients.",
@@ -1928,7 +1984,15 @@
       "id": "pred-2026-10-14-5a8c1c3a1ad8",
       "created": "2026-10-14",
       "status": "open",
-      "evidence": []
+      "evidence": [],
+      "reviews": [
+        {
+          "date": "2026-12-25",
+          "note": "Google's December research reference to Argon provides no evidence of model-specific operating limits documented by October 28.",
+          "sources": []
+        }
+      ],
+      "last_reviewed": "2026-12-25"
     },
     {
       "prediction": "By 2026-11-14, at least one independent evaluation will compare Muse Wonder with an existing frontier-model candidate and report a named task set, harness, task-success metric and actual token consumption or cost.",
@@ -2282,15 +2346,60 @@
       "created": "2026-12-22",
       "status": "open",
       "evidence": []
+    },
+    {
+      "prediction": "By January 15, 2027, the first officially documented US presidential decision after December 25, 2026, on the chip export bill passed by Congress will be a signature.",
+      "review_after": "2027-01-16",
+      "confirmation_criteria": [
+        "The first official US presidential disposition of this bill documented from December 26, 2026, through January 15, 2027, inclusive, records that the president signed it."
+      ],
+      "falsification_criteria": [
+        "The first official US presidential disposition of this bill documented from December 26, 2026, through January 15, 2027, inclusive, records a veto or an explicit decision to allow enactment without signature. Intentions, missing evidence or an indeterminate sequence are inconclusive."
+      ],
+      "confidence": "high",
+      "id": "pred-2026-12-25-61a2c10a404f",
+      "created": "2026-12-25",
+      "status": "open",
+      "evidence": []
+    },
+    {
+      "prediction": "By January 31, 2027, Beijing’s first formal decision published after December 25, 2026, on its response to this US chip export bill will adopt at least one specific countermeasure and name the affected products, entities or activities.",
+      "review_after": "2027-02-01",
+      "confirmation_criteria": [
+        "The first formal Chinese government decision published from December 26, 2026, through January 31, 2027, inclusive, resolving its response to this bill adopts at least one specific countermeasure and names the affected products, entities or activities. Adoption counts even if implementation starts later."
+      ],
+      "falsification_criteria": [
+        "The first formal Chinese government decision published from December 26, 2026, through January 31, 2027, inclusive, resolving its response to this bill explicitly rules out countermeasures or defers adoption of all measures, even if it names a proposed restriction and its targets. General threats, unclear adoption status or targets of an adopted measure, missing evidence or an indeterminate sequence are inconclusive."
+      ],
+      "confidence": "medium",
+      "id": "pred-2026-12-25-d7bd67b4b35a",
+      "created": "2026-12-25",
+      "status": "open",
+      "evidence": []
+    },
+    {
+      "prediction": "By February 28, 2027, OpenAI’s first published update after December 25, 2026, specifying current GPT-Ada access through Voyager will confirm that access remains restricted to individually selected companies or research organizations.",
+      "review_after": "2027-03-01",
+      "confirmation_criteria": [
+        "The first OpenAI update published from December 26, 2026, through February 28, 2027, inclusive, that explicitly defines current GPT-Ada access through Voyager states that only individually selected companies or research organizations can use it."
+      ],
+      "falsification_criteria": [
+        "The first OpenAI update published from December 26, 2026, through February 28, 2027, inclusive, that explicitly defines current GPT-Ada access through Voyager documents actual access beyond individually selected companies or research organizations, or explicitly ends all such access. Future plans, waitlists, missing evidence or an indeterminate sequence are inconclusive."
+      ],
+      "confidence": "medium",
+      "id": "pred-2026-12-25-c758b9fd98f0",
+      "created": "2026-12-25",
+      "status": "open",
+      "evidence": []
     }
   ],
   "scorecard": {
     "confirmed": 2,
     "falsified": 3,
     "expired": 0,
-    "open": 67,
+    "open": 70,
     "progress": 1
   },
-  "last_daily_review": "2026-12-22",
+  "last_daily_review": "2026-12-25",
   "last_daily_review_note": "Reviewed 8 forecasts. Missing evidence leaves status unchanged."
 }

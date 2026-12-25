@@ -1,5 +1,28 @@
 [
   {
+    "date": "2026-12-25",
+    "de": "briefings/2026-12-25-de.html",
+    "en": "briefings/2026-12-25-en.html",
+    "headline": {
+      "de": "GitHubs KI-Assistent beantwortet mit früheren Datenbankabfragen mehr schwierige Fragen richtig",
+      "en": "GitHub’s AI assistant answers more difficult questions correctly using past database queries"
+    },
+    "tags": [
+      "GitHub",
+      "Qubot",
+      "AI agents",
+      "chip export controls",
+      "Google Research",
+      "OpenAI Voyager",
+      "Mistral Discovery",
+      "RAG"
+    ],
+    "concept": {
+      "de": "Retrieval-augmented Generation (RAG) – wie antwortet ein Chatbot aus unserem Handbuch?",
+      "en": "Retrieval-augmented generation (RAG) – how can a chatbot answer from our handbook?"
+    }
+  },
+  {
     "date": "2026-12-22",
     "de": "briefings/2026-12-22-de.html",
     "en": "briefings/2026-12-22-en.html",

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-22",
+  "updated_at": "2026-12-25",
   "claims": [
     {
       "id": "2026-09-10-kya-joint-framework",
@@ -7445,6 +7445,213 @@
       ],
       "contradictions": [],
       "date": "2026-12-22"
+    },
+    {
+      "id": "2026-12-25-4ac2002e0b7a",
+      "claim": "GitHub schedules query selection nightly and session-log reviews weekly. Both run only when enough evidence has accumulated. Selection filters successful human analytical queries, excludes automated jobs, removes duplicates, ranks examples and applies per-user and schema limits. Session reviews propose fixes through pull requests.",
+      "evidence_state": "confirmed_primary",
+      "entities": [
+        "GitHub",
+        "Qubot"
+      ],
+      "storyline": "agent-economics",
+      "support": [
+        {
+          "role": "primary_engineering_blog",
+          "name": "GitHub Engineering",
+          "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream"
+        }
+      ],
+      "contradictions": [
+        "Frequent reuse does not establish that a query still follows current business definitions."
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "id": "2026-12-25-71e0573b201c",
+      "claim": "GitHub reports about 20 percentage points higher accuracy on its internal hard-question subset with the query library enabled versus disabled, without a meaningful response-time increase.",
+      "evidence_state": "vendor_claim",
+      "entities": [
+        "GitHub",
+        "Qubot"
+      ],
+      "storyline": "benchmark-integrity",
+      "support": [
+        {
+          "role": "primary_vendor_evaluation",
+          "name": "GitHub Qubot evaluation",
+          "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream"
+        }
+      ],
+      "contradictions": [
+        "The excerpt lacks subgroup counts, absolute accuracy, detailed scoring and overlap checks. The comparison isolates the library."
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "id": "2026-12-25-3cf6aa984d16",
+      "claim": "The BBC reports that Congress passed tighter chip export licensing, location tracking and chipmaking equipment controls, and that Trump said he would sign the legislation.",
+      "evidence_state": "reported",
+      "entities": [
+        "US Congress",
+        "Donald Trump"
+      ],
+      "storyline": null,
+      "support": [
+        {
+          "role": "independent_reporting",
+          "name": "BBC Business",
+          "url": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "contradictions": [
+        "Signature, effective dates and precise product coverage remain unverified. Trump indicated implementation details were open."
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "id": "2026-12-25-084d4eae2814",
+      "claim": "The BBC reports unspecified Chinese retaliation threats conditional on signature, a trade truce extended until July and ASML warnings of possible disruption including risks to less advanced equipment and maintenance.",
+      "evidence_state": "reported",
+      "entities": [
+        "China",
+        "United States",
+        "ASML"
+      ],
+      "storyline": null,
+      "support": [
+        {
+          "role": "independent_reporting",
+          "name": "BBC Business",
+          "url": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "contradictions": [
+        "The supply effects are prospective."
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "id": "2026-12-25-821e4b7790aa",
+      "claim": "Google describes a scientist-guided system that ranks proposed molecular structures by comparing simulated nuclear magnetic resonance signals with measurements and can suggest distinguishing follow-up observations.",
+      "evidence_state": "vendor_claim",
+      "entities": [
+        "Google Research"
+      ],
+      "storyline": "ai-rd-automation",
+      "support": [
+        {
+          "role": "primary_research_blog",
+          "name": "Google Research",
+          "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures"
+        }
+      ],
+      "contradictions": [
+        "Overlapping signals and prediction errors can mask differences. Public availability is unverified."
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "id": "2026-12-25-e3e01046f2d8",
+      "claim": "Google reports 95% success on a 20-problem chemistry test and describes verification by canonical SMILES matching.",
+      "evidence_state": "vendor_claim",
+      "entities": [
+        "Google Research"
+      ],
+      "storyline": "benchmark-integrity",
+      "support": [
+        {
+          "role": "primary_vendor_evaluation",
+          "name": "Google Research NMR evaluation",
+          "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures"
+        }
+      ],
+      "contradictions": [
+        "The excerpt cuts off before full results. Problem selection, exclusions, exact scoring and independent replication remain unverified."
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "id": "2026-12-25-8f890d175f77",
+      "claim": "OpenAI previews GPT-Ada creating separately editable 3D elements with code and professional tools, describes manual and prompted edits and reports reusing a film world for a playable game. Voyager early access is selective.",
+      "evidence_state": "vendor_claim",
+      "entities": [
+        "OpenAI",
+        "GPT-Ada",
+        "Voyager"
+      ],
+      "storyline": "ai-rd-automation",
+      "support": [
+        {
+          "role": "primary_vendor_preview",
+          "name": "OpenAI animation studies",
+          "url": "https://openai.com/index/animating-worlds"
+        }
+      ],
+      "contradictions": [
+        "Films did not load in the supplied material. Compatibility, production reliability, labor and rendering costs remain unverified."
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "id": "2026-12-25-cc824d2cd840",
+      "claim": "Mistral introduced Discovery on December 22 as an existing team of a dozen scientists working for several months on research partnerships and open scientific models and tools.",
+      "evidence_state": "confirmed_primary",
+      "entities": [
+        "Mistral AI",
+        "Mistral Discovery"
+      ],
+      "storyline": "ai-rd-automation",
+      "support": [
+        {
+          "role": "primary_company_announcement",
+          "name": "Mistral Discovery",
+          "url": "https://mistral.ai/news/mistral-discovery"
+        }
+      ],
+      "contradictions": [
+        "The announcement does not establish licensing terms for each future project."
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "id": "2026-12-25-30b5090c2004",
+      "claim": "Mistral plans simulation methods for materials and molecules and scientific reasoning tools intended for academic hardware, potentially a laptop.",
+      "evidence_state": "vendor_claim",
+      "entities": [
+        "Mistral Discovery"
+      ],
+      "storyline": "ai-rd-automation",
+      "support": [
+        {
+          "role": "primary_company_announcement",
+          "name": "Mistral Discovery research plans",
+          "url": "https://mistral.ai/news/mistral-discovery"
+        }
+      ],
+      "contradictions": [
+        "The excerpt establishes neither delivery dates nor verified requirements for future tools."
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "id": "2026-12-25-05b39101c419",
+      "claim": "RAG supplies relevant retrieved content to a language model. Search can combine keyword and meaning-based methods, must respect permissions and must accommodate limited input space.",
+      "evidence_state": "confirmed_primary",
+      "entities": [
+        "Microsoft Learn",
+        "RAG"
+      ],
+      "storyline": "agent-economics",
+      "support": [
+        {
+          "role": "primary_documentation",
+          "name": "Microsoft Learn",
+          "url": "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview"
+        }
+      ],
+      "contradictions": [],
+      "date": "2026-12-25"
     }
   ]
 }
