@@ -1,52 +1,84 @@
 [
   {
-    "id": "scanner-fix-rates",
-    "kind": "bars",
-    "target": "story-3",
+    "id": "deeprsi-cost-performance",
+    "target": "story-1",
+    "kind": "matrix",
     "title": {
-      "de": "Behobene Probleme nach Schweregrad",
-      "en": "Fix rates by severity"
+      "de": "Kosten und Ergebnis bei langen Forschungsaufgaben",
+      "en": "Cost and performance on long research tasks"
     },
     "question": {
-      "de": "Wie gross war der Anteil der behobenen Probleme bei besonders ernsten Meldungen?",
-      "en": "What share of the most serious reports resulted in fixes?"
+      "de": "Wie viel kostet eine Aufgabe mit jedem Modell und wie gut schneidet es ab?",
+      "en": "How much does each model cost per task, and how well does it perform?"
     },
-    "unit": {
-      "de": "% der Meldungen",
-      "en": "% of reports"
-    },
-    "items": [
+    "columns": [
+      {
+        "de": "Claude Opus 5.6",
+        "en": "Claude Opus 5.6"
+      },
+      {
+        "de": "GPT-6.3 Astra",
+        "en": "GPT-6.3 Astra"
+      },
+      {
+        "de": "Claude Opus 5.5",
+        "en": "Claude Opus 5.5"
+      }
+    ],
+    "rows": [
       {
         "label": {
-          "de": "Alle Meldungen",
-          "en": "All reports"
+          "de": "Tokenkosten pro Aufgabe",
+          "en": "Token cost per task"
         },
-        "value": 25
+        "cells": [
+          {
+            "de": "150 US-Dollar",
+            "en": "$150"
+          },
+          {
+            "de": "790 US-Dollar",
+            "en": "$790"
+          },
+          {
+            "de": "114 US-Dollar",
+            "en": "$114"
+          }
+        ]
       },
       {
         "label": {
-          "de": "Hoch oder kritisch",
-          "en": "High or critical"
+          "de": "Relative Bewertung in Elo-Punkten",
+          "en": "Relative rating in Elo points"
         },
-        "value": 36
+        "cells": [
+          {
+            "de": "1’987",
+            "en": "1,987"
+          },
+          {
+            "de": "1’794",
+            "en": "1,794"
+          },
+          {
+            "de": "1’694",
+            "en": "1,694"
+          }
+        ]
       }
     ],
-    "takeaway": {
-      "de": "Bei Meldungen mit hohem oder kritischem Schweregrad lag der Anteil der behobenen Probleme rund 11 Prozentpunkte über dem Gesamtdurchschnitt.",
-      "en": "The fix rate for high or critical reports was about 11 percentage points above the overall rate."
-    },
     "caption": {
-      "de": "Gerundete Angaben von Anthropic per 15. Dezember. Die schwerwiegenden Fälle sind in der Gesamtzahl enthalten. Seit der Meldung war unterschiedlich viel Zeit vergangen.",
-      "en": "Rounded Anthropic figures as of December 15. The overall figure includes high and critical reports. Reports had different amounts of time for follow-up."
+      "de": "Artificial Analysis, DeepRSI v1.1 vom 24. Dezember. Alle drei Modelle liefen mit maximalem Denkaufwand. Höhere Elo-Werte bedeuten bessere Ergebnisse im direkten Vergleich. Die Kosten für die Grafikprozessoren bei zehn der 13 Aufgaben fehlen.",
+      "en": "Artificial Analysis, DeepRSI v1.1, December 24. All three models used maximum reasoning effort. Higher Elo ratings mean better head-to-head results. Costs exclude the graphics processors used on ten of the 13 tasks."
+    },
+    "takeaway": {
+      "de": "Opus 5.5 hatte die niedrigsten Tokenkosten, während Opus 5.6 für 36 US-Dollar mehr pro Aufgabe die höchste Bewertung erreichte.",
+      "en": "Opus 5.5 had the lowest token cost, while Opus 5.6 earned the highest rating for an extra $36 per task."
     },
     "sources": [
       {
-        "label": "WIRED · Anthropic’s open-source patch report",
-        "url": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report"
-      },
-      {
-        "label": "The Hacker News · OSS Scanner",
-        "url": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html"
+        "label": "Artificial Analysis — DeepRSI v1.1",
+        "url": "https://artificialanalysis.ai/articles/deeprsi-v1-1"
       }
     ]
   }

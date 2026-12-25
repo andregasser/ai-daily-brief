@@ -4,18 +4,16 @@
     "de": "briefings/2026-12-25-de.html",
     "en": "briefings/2026-12-25-en.html",
     "headline": {
-      "de": "ChatGPT durchsucht Finanzberichte · AWS schliesst Lücke beim Modellladen · GitHub nutzt frühere Datenbankabfragen",
-      "en": "ChatGPT searches financial filings · AWS fixes model loading flaw · GitHub reuses database queries"
+      "de": "Opus führt im 48-Stunden-Test · Deep Java Library schliesst Lücke beim Modellimport · GitHub nutzt frühere Datenbankabfragen",
+      "en": "Opus leads a 48-hour test · Deep Java Library fixes model import flaw · GitHub reuses database queries"
     },
     "tags": [
-      "ChatGPT",
-      "AI security",
-      "Deep Java Library",
-      "Anthropic",
-      "GitHub",
-      "MCP",
-      "code review",
-      "RAG"
+      "ai-agents",
+      "model-evaluation",
+      "ai-security",
+      "software-engineering",
+      "code-review",
+      "rag"
     ],
     "concept": {
       "de": "Retrieval-Augmented Generation (RAG) – Wie antwortet ein Chatbot aus unserem Handbuch?",

@@ -1189,12 +1189,12 @@
       },
       "summary": {
         "de": "Bei RAG sucht ein System zuerst passende Textstellen und gibt sie einem Sprachmodell als Grundlage für seine Antwort.",
-        "en": "RAG lets a system find relevant passages and give them to a language model as the basis for its answer."
+        "en": "RAG is a method that finds relevant passages and gives them to a language model as the basis for its answer."
       },
       "tags": [
         "rag",
-        "information-retrieval",
-        "enterprise-search"
+        "search",
+        "knowledge-management"
       ],
       "storylines": [],
       "sources": [

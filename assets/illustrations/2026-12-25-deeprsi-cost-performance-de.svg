@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 618.1" role="img" aria-labelledby="title desc">
+<title id="title">Kosten und Ergebnis bei langen Forschungsaufgaben</title><desc id="desc">Wie viel kostet eine Aufgabe mit jedem Modell und wie gut schneidet es ab? Tokenkosten pro Aufgabe: Claude Opus 5.6 — 150 US-Dollar, GPT-6.3 Astra — 790 US-Dollar, Claude Opus 5.5 — 114 US-Dollar; Relative Bewertung in Elo-Punkten: Claude Opus 5.6 — 1’987, GPT-6.3 Astra — 1’794, Claude Opus 5.5 — 1’694. Opus 5.5 hatte die niedrigsten Tokenkosten, während Opus 5.6 für 36 US-Dollar mehr pro Aufgabe die höchste Bewertung erreichte. Artificial Analysis, DeepRSI v1.1 vom 24. Dezember. Alle drei Modelle liefen mit maximalem Denkaufwand. Höhere Elo-Werte bedeuten bessere Ergebnisse im direkten Vergleich. Die Kosten für die Grafikprozessoren bei zehn der 13 Aufgaben fehlen.</desc>
+<rect width="480" height="618.1" fill="#fffdf8"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="32" font-size="13" fill="#16786d" font-weight="700" text-anchor="start">IM VERGLEICH</text>
+<text x="28" y="68" font-size="27" fill="#233548" font-weight="700" text-anchor="start">Kosten und Ergebnis bei langen</text>
+<text x="28" y="104.45" font-size="27" fill="#233548" font-weight="700" text-anchor="start">Forschungsaufgaben</text>
+<text x="28" y="155.9" font-size="20" fill="#233548" font-weight="700" text-anchor="start">Claude Opus</text>
+<text x="28" y="182.9" font-size="20" fill="#233548" font-weight="700" text-anchor="start">5.6</text>
+<text x="169.333" y="155.9" font-size="20" fill="#233548" font-weight="700" text-anchor="start">GPT-6.3</text>
+<text x="169.333" y="182.9" font-size="20" fill="#233548" font-weight="700" text-anchor="start">Astra</text>
+<text x="310.667" y="155.9" font-size="20" fill="#233548" font-weight="700" text-anchor="start">Claude Opus</text>
+<text x="310.667" y="182.9" font-size="20" fill="#233548" font-weight="700" text-anchor="start">5.5</text>
+<path d="M28 227.9 L452 227.9" stroke="#dce3e9" stroke-width="1" fill="none"/>
+<text x="28" y="255.9" font-size="17" fill="#16786d" font-weight="700" text-anchor="start">Tokenkosten pro Aufgabe</text>
+<text x="28" y="288.85" font-size="19" fill="#233548" font-weight="400" text-anchor="start">150 US-Dollar</text>
+<text x="169.333" y="288.85" font-size="19" fill="#233548" font-weight="400" text-anchor="start">790 US-Dollar</text>
+<text x="310.667" y="288.85" font-size="19" fill="#233548" font-weight="400" text-anchor="start">114 US-Dollar</text>
+<path d="M28 339.5 L452 339.5" stroke="#dce3e9" stroke-width="1" fill="none"/>
+<text x="28" y="367.5" font-size="17" fill="#16786d" font-weight="700" text-anchor="start">Relative Bewertung in Elo-Punkten</text>
+<text x="28" y="400.45" font-size="19" fill="#233548" font-weight="400" text-anchor="start">1’987</text>
+<text x="169.333" y="400.45" font-size="19" fill="#233548" font-weight="400" text-anchor="start">1’794</text>
+<text x="310.667" y="400.45" font-size="19" fill="#233548" font-weight="400" text-anchor="start">1’694</text>
+<path d="M28 451.1 L452 451.1" stroke="#16786d" stroke-width="2" fill="none"/>
+<text x="28" y="484.1" font-size="20" fill="#233548" font-weight="600" text-anchor="start">Opus 5.5 hatte die niedrigsten</text>
+<text x="28" y="511.1" font-size="20" fill="#233548" font-weight="600" text-anchor="start">Tokenkosten, während Opus 5.6 für 36</text>
+<text x="28" y="538.1" font-size="20" fill="#233548" font-weight="600" text-anchor="start">US-Dollar mehr pro Aufgabe die</text>
+<text x="28" y="565.1" font-size="20" fill="#233548" font-weight="600" text-anchor="start">höchste Bewertung erreichte.</text>
+</g></svg>

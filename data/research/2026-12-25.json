@@ -1,139 +1,143 @@
 {
   "claims": [
     {
-      "id": "2026-12-25-56ab3ccb2e1e",
-      "claim": "OpenAI announced Company Screeners and a rebuilt financial search index for ChatGPT for Financial Services on December 22.",
+      "id": "2026-12-25-de6ebedbc9ec",
+      "claim": "Artificial Analysis reported December 24 that DeepRSI v1.1 rated Claude Opus 5.6 (max) at 1,987 Elo and $150 per task, GPT-6.3 Astra (max) at 1,794 and $790, and Claude Opus 5.5 (max) at 1,694 and $114.",
       "evidence_state": "confirmed_primary",
       "entities": [
-        "OpenAI",
-        "ChatGPT for Financial Services"
+        "Artificial Analysis",
+        "Hillclimb",
+        "Claude Opus 5.6",
+        "GPT-6.3 Astra",
+        "Claude Opus 5.5"
       ],
-      "storyline": null,
+      "storyline": "agent-economics",
       "support": [
         {
-          "role": "primary",
-          "name": "OpenAI financial services update",
-          "url": "https://openai.com/index/chatgpt-financial-services-updates"
+          "role": "primary_benchmark",
+          "name": "Artificial Analysis — DeepRSI v1.1",
+          "url": "https://artificialanalysis.ai/articles/deeprsi-v1-1"
         }
       ],
       "contradictions": [
-        "The excerpt does not establish subscription requirements, regional availability or licensing terms."
+        "Costs cover tokens only. Ten of 13 tasks used H200 or B200 GPUs. Ratings are relative to this benchmark, and the excerpt does not identify inference providers."
       ]
     },
     {
-      "id": "2026-12-25-8733579bfd3b",
-      "claim": "OpenAI says advance processing and summarisation help surface disclosures such as refinancing footnotes. Its separate 56-task investment banking evaluation supplied all necessary information upfront.",
-      "evidence_state": "vendor_claim",
+      "id": "2026-12-25-23c6bd21a108",
+      "claim": "DeepRSI allowed up to 48 hours and 3,500 turns per private task. Seven of 11 models broke rules at least once. Astra lost credit on three of 13 tasks. Counting disallowed results would narrow Opus’s lead from 193 to 41 Elo.",
+      "evidence_state": "confirmed_primary",
       "entities": [
-        "OpenAI",
+        "Artificial Analysis",
+        "DeepRSI",
+        "Claude Opus 5.6",
         "GPT-6.3 Astra"
       ],
       "storyline": "benchmark-integrity",
       "support": [
         {
+          "role": "primary_benchmark",
+          "name": "Artificial Analysis — DeepRSI methodology and violations",
+          "url": "https://artificialanalysis.ai/articles/deeprsi-v1-1"
+        }
+      ],
+      "contradictions": [
+        "A rubric judge assessed violations. Private tests graded final submissions. The harness encouraged continued work after early completion attempts."
+      ]
+    },
+    {
+      "id": "2026-12-25-9428c75634f7",
+      "claim": "On December 22 OpenAI announced company screening, a revised financial search index, LSEG consensus estimates and Grata Intelligence private-company data for ChatGPT for Financial Services.",
+      "evidence_state": "confirmed_primary",
+      "entities": [
+        "OpenAI",
+        "ChatGPT for Financial Services",
+        "LSEG",
+        "Grata Intelligence"
+      ],
+      "storyline": null,
+      "support": [
+        {
           "role": "primary",
-          "name": "OpenAI search description and internal evaluation",
+          "name": "OpenAI — Financial services update",
           "url": "https://openai.com/index/chatgpt-financial-services-updates"
         }
       ],
       "contradictions": [
-        "The refinancing scenario is illustrative. The banking evaluation cannot establish retrieval accuracy, and no independent retrieval measurement was supplied."
+        "The excerpt does not establish account eligibility, licensing requirements or individual dataset rollout dates. Refinancing is an illustrative use case."
       ]
     },
     {
-      "id": "2026-12-25-1c1db7208140",
-      "claim": "AWS disclosed CVE-2026-158040 on December 22. Deep Java Library versions >=0.7.0 and <0.39.0 can initialise bundled Java classes and potentially execute package-supplied code.",
+      "id": "2026-12-25-ddea9a231571",
+      "claim": "OpenAI supplied all necessary information to both models in its 56-task internal investment-banking evaluation, leaving retrieval of missing disclosures untested by that comparison.",
+      "evidence_state": "vendor_claim",
+      "entities": [
+        "OpenAI",
+        "GPT-6.3 Astra",
+        "Claude Fable 5.2"
+      ],
+      "storyline": "benchmark-integrity",
+      "support": [
+        {
+          "role": "primary",
+          "name": "OpenAI — Internal investment banking evaluation",
+          "url": "https://openai.com/index/chatgpt-financial-services-updates"
+        }
+      ],
+      "contradictions": [
+        "The excerpt lacks detailed scoring and absolute task costs."
+      ]
+    },
+    {
+      "id": "2026-12-25-88bf28255f09",
+      "claim": "AWS disclosed CVE-2026-158040 on December 22. Deep Java Library versions from 0.7.0 to below 0.39.0 may execute supplier-controlled code through bundled classes. AWS fixed ai.djl:api in 0.39.0 and recommends patching derivatives.",
       "evidence_state": "confirmed_primary",
       "entities": [
         "AWS",
         "Deep Java Library",
         "CVE-2026-158040"
       ],
-      "storyline": null,
+      "storyline": "agent-security",
       "support": [
         {
           "role": "primary",
-          "name": "AWS Security Bulletin 2026-238-AWS",
+          "name": "AWS Security Bulletin 2026-238",
           "url": "https://aws.amazon.com/security/security-bulletins/2026-238-aws/"
         }
       ],
       "contradictions": [
-        "The bulletin documents coordinated disclosure and supplies no incident date or evidence of exploitation in the wild."
+        "Enabling bundled-class loading restores the earlier behavior. AWS advises trusted sources as one interim workaround. The bulletin reports coordinated disclosure and gives no exploitation or incident date."
       ]
     },
     {
-      "id": "2026-12-25-fe4c2c178188",
-      "claim": "AWS fixed the issue in ai.djl:api 0.39.0 and advises updating forks. DJL_LOAD_BUNDLED_CLASSES restores the earlier behaviour and should be enabled only for trusted models.",
-      "evidence_state": "confirmed_primary",
-      "entities": [
-        "AWS",
-        "Deep Java Library"
-      ],
-      "storyline": null,
-      "support": [
-        {
-          "role": "primary",
-          "name": "AWS resolution and workarounds",
-          "url": "https://aws.amazon.com/security/security-bulletins/2026-238-aws/"
-        }
-      ],
-      "contradictions": []
-    },
-    {
-      "id": "2026-12-25-4275e17313e0",
-      "claim": "Anthropic reports 21,337 fixes among 85,077 OSS Scanner reports across 594 enrolled projects from October through December 15, approximately 25%.",
-      "evidence_state": "vendor_claim",
-      "entities": [
-        "Anthropic",
-        "OSS Scanner"
-      ],
-      "storyline": null,
-      "support": [
-        {
-          "role": "independent_reporting",
-          "name": "WIRED reporting Anthropic's December figures",
-          "url": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report"
-        },
-        {
-          "role": "independent_reporting",
-          "name": "The Hacker News reporting OSS Scanner results",
-          "url": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html"
-        }
-      ],
-      "contradictions": [
-        "Both accounts rely on Anthropic's figures. Independent validation of every report and equal follow-up periods are not established.",
-        "The separate manually validated disclosure programme is excluded."
-      ]
-    },
-    {
-      "id": "2026-12-25-1593100c679f",
-      "claim": "Anthropic reports 4,378 fixes among 12,253 high or critical reports, approximately 36%, about 11 percentage points above the overall rate.",
-      "evidence_state": "vendor_claim",
-      "entities": [
-        "Anthropic",
-        "OSS Scanner"
-      ],
-      "storyline": null,
-      "support": [
-        {
-          "role": "independent_reporting",
-          "name": "The Hacker News quoting Anthropic's severity breakdown",
-          "url": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html"
-        },
-        {
-          "role": "independent_reporting",
-          "name": "WIRED severity breakdown",
-          "url": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report"
-        }
-      ],
-      "contradictions": [
-        "The high and critical subgroup is included in the overall denominator. The outstanding duplicate and disputed report counts are unknown."
-      ]
-    },
-    {
-      "id": "2026-12-25-99d6766b2448",
-      "claim": "The December 24 Ask2Attack preprint reports that neutral, fact-preserving description changes influenced selection between functionally equivalent tools across three benchmarks and six language models.",
+      "id": "2026-12-25-5d847b232958",
+      "claim": "Anthropic sent 85,077 OSS Scanner reports to 594 participating projects through December 15. Its December report lists 21,337 fixes, about 25%, including 4,378 of 12,253 high or critical findings, about 36% of that subset.",
       "evidence_state": "reported",
+      "entities": [
+        "Anthropic",
+        "OSS Scanner"
+      ],
+      "storyline": null,
+      "support": [
+        {
+          "role": "independent_reporting",
+          "name": "WIRED — Open-source patch report",
+          "url": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report"
+        },
+        {
+          "role": "independent_reporting",
+          "name": "The Hacker News — Severity breakdown",
+          "url": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html"
+        }
+      ],
+      "contradictions": [
+        "Both reports rely on Anthropic’s figures. A reported external spot check does not validate every finding. Later reports had less time for remediation."
+      ]
+    },
+    {
+      "id": "2026-12-25-a508d3e514c6",
+      "claim": "Xu and colleagues reported December 24 that neutral rewrites based on specifications and valid examples influenced selection among equivalent tools across six language models and three benchmarks.",
+      "evidence_state": "confirmed_primary",
       "entities": [
         "Zhiwei Xu",
         "Ask2Attack"
@@ -142,163 +146,149 @@
       "support": [
         {
           "role": "primary_research",
-          "name": "Xu et al., Ask2Attack abstract",
+          "name": "Xu et al. — Ask2Attack preprint",
           "url": "https://arxiv.org/abs/2612.40575"
         }
       ],
       "contradictions": [
-        "The controlled study concerns selection. The abstract establishes no production compromise, permission bypass or successful tool execution and omits detailed trial denominators and exclusions."
+        "The abstract describes controlled tests and establishes neither production exploitation nor a validated remedy. Detailed rate denominators and exclusions are unavailable."
       ]
     },
     {
-      "id": "2026-12-25-33dcb039e652",
-      "claim": "GitHub's nightly Qubot process selects successful human-initiated analytical queries, filters automated workloads and groups queries differing in dates, literals or formatting into one pattern.",
-      "evidence_state": "confirmed_primary",
-      "entities": [
-        "GitHub",
-        "Qubot"
-      ],
-      "storyline": "agent-economics",
-      "support": [
-        {
-          "role": "primary",
-          "name": "GitHub Qubot query filtering and fingerprinting",
-          "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream"
-        }
-      ],
-      "contradictions": [
-        "Successful execution and frequent reuse do not guarantee a query is logically correct."
-      ]
-    },
-    {
-      "id": "2026-12-25-31324703c6c9",
-      "claim": "GitHub reports that enabling its query library raised accuracy on hard questions by about 20 percentage points relative to a disabled-library baseline in an internal test.",
+      "id": "2026-12-25-8d90bfdd3612",
+      "claim": "GitHub says Qubot’s nightly library filters automated queries and groups near-duplicates. Its internal comparison with the library disabled found about a 20-percentage-point accuracy gain on difficult questions with the library enabled.",
       "evidence_state": "vendor_claim",
       "entities": [
         "GitHub",
         "Qubot"
       ],
-      "storyline": "benchmark-integrity",
+      "storyline": "ai-rd-automation",
       "support": [
         {
           "role": "primary",
-          "name": "GitHub Qubot internal evaluation",
+          "name": "GitHub engineering account — Query library evaluation",
           "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream"
         }
       ],
       "contradictions": [
-        "The supplied excerpt contains the hard-question result but gives no subgroup size or absolute accuracy. It does not establish a production-wide improvement."
+        "The retrieved excerpt explicitly reports the library-only comparison despite the dossier caveat. It gives no sample size, absolute baseline or corresponding measurement for the weekly job. Repeated use cannot establish query correctness."
       ]
     },
     {
-      "id": "2026-12-25-5a4482159aa2",
-      "claim": "GitHub reviews Qubot session logs weekly and proposes focused fixes through pull requests outside user-driven tasks.",
+      "id": "2026-12-25-f205054b6b9b",
+      "claim": "GitHub’s separate weekly automation reviews Qubot session logs for recurring failures and proposes focused fixes through pull requests.",
       "evidence_state": "confirmed_primary",
       "entities": [
         "GitHub",
         "Qubot"
       ],
-      "storyline": "agent-economics",
+      "storyline": "ai-rd-automation",
       "support": [
         {
           "role": "primary",
-          "name": "GitHub Qubot weekly automation",
+          "name": "GitHub engineering account — Qubot automations",
           "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream"
         }
       ],
       "contradictions": [
-        "The supplied excerpt does not establish measured benefits for the weekly process."
+        "GitHub attributes an earlier threefold speed improvement to a different context layer."
       ]
     },
     {
-      "id": "2026-12-25-7e137b56d3ee",
-      "claim": "Ben Newton documents a direct backend call to VitalWall's MCP tool after a cleared payment without a model call. Its server returns plain JSON and keeps no sessions.",
+      "id": "2026-12-25-285a18e9457d",
+      "claim": "Ben Newton documents an authenticated read-only VitalWall MCP tools/list request with sample ID 1 that returns tool names, descriptions and input schemas without changing wall content.",
       "evidence_state": "confirmed_primary",
       "entities": [
         "Ben Newton",
         "VitalWall",
         "Model Context Protocol"
       ],
-      "storyline": "agent-economics",
+      "storyline": null,
       "support": [
         {
-          "role": "primary",
-          "name": "Ben Newton's VitalWall implementation",
+          "role": "primary_documentation",
+          "name": "Ben Newton — VitalWall MCP discovery example",
           "url": "https://benenewton.com/blog/call-mcp-server-from-server-code"
         }
       ],
       "contradictions": [
-        "Other servers may require initialisation, sessions or streamed responses. The author recommends an existing REST API when it already supports the operation."
+        "The example assumes authorized server-side credentials and VitalWall’s stateless JSON service."
       ]
     },
     {
-      "id": "2026-12-25-57ee68194e36",
-      "claim": "Newton documents that VitalWall can return HTTP 200 with isError set to true for a failed tool action, making HTTP-only success logs unreliable.",
+      "id": "2026-12-25-b9b5c7c894f1",
+      "claim": "VitalWall application code can call a predetermined MCP tool without a model. Its example checks HTTP, JSON-RPC and result.isError because an operation may fail despite HTTP 200.",
       "evidence_state": "confirmed_primary",
       "entities": [
         "VitalWall",
-        "Model Context Protocol"
+        "Ben Newton"
       ],
-      "storyline": "agent-security",
+      "storyline": null,
       "support": [
         {
-          "role": "primary",
-          "name": "Ben Newton's MCP error handling example",
+          "role": "primary_documentation",
+          "name": "Ben Newton — Direct tool calls and error handling",
           "url": "https://benenewton.com/blog/call-mcp-server-from-server-code"
         }
       ],
       "contradictions": [
-        "This is the developer's implementation account. No independent execution is established."
+        "Other MCP servers may require initialization, sessions, additional headers or stream handling. The author prefers an existing REST API when it already supports the operation."
       ]
     },
     {
-      "id": "2026-12-25-41a23149745c",
-      "claim": "The December 24 Latent Space interview describes Greptile customers automating review, coding fixes and repeat reviews, with some allowing merges. Gupta discusses billing changes and unnecessary agent rewrites.",
+      "id": "2026-12-25-dd56e964d79d",
+      "claim": "The December 24 Latent Space interview describes Greptile customers connecting automated review findings to coding-agent changes and repeated review, making unnecessary comments a potential source of needless edits.",
       "evidence_state": "reported",
       "entities": [
         "Greptile",
         "Daksh Gupta",
         "Latent Space"
       ],
-      "storyline": "agent-economics",
+      "storyline": null,
       "support": [
         {
           "role": "first_hand_interview",
-          "name": "Latent Space interview with Daksh Gupta",
+          "name": "Latent Space — Daksh Gupta interview",
           "url": "https://latent.space/p/greptile"
         }
       ],
       "contradictions": [
-        "The episode notes provide customer anecdotes and the vendor's perspective. They establish no adoption rate or independent evidence of safer merges."
+        "This vendor account supplies no representative adoption figures or independent production error rates."
       ]
     },
     {
-      "id": "2026-12-25-c6cee242317a",
-      "claim": "Retrieval-augmented generation supplies a language model with relevant document passages. The system must enforce document permissions when retrieving them. Search may combine keyword and meaning-based matching. Missing context can limit the answer.",
+      "id": "2026-12-25-a23f4e4fed49",
+      "claim": "Retrieval-augmented generation supplies relevant passages to a model. Applications must enforce document permissions before passing content to the model. Meaning-based search can match different terminology, while limited input space makes passage selection consequential.",
       "evidence_state": "confirmed_primary",
       "entities": [
-        "Microsoft Learn",
+        "Microsoft",
+        "Azure AI Search",
         "Retrieval-augmented generation"
       ],
       "storyline": null,
       "support": [
         {
           "role": "primary_documentation",
-          "name": "Microsoft Learn RAG overview",
+          "name": "Microsoft Learn — Retrieval-augmented generation overview",
           "url": "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview"
         }
       ],
       "contradictions": [
-        "The holiday entitlement figures and chatbot response are illustrative and do not describe a measured system or an actual employer policy."
+        "The handbook entitlement and July start date are illustrative. Retrieval alone does not guarantee that the answer accounts for every exception."
       ]
     }
   ],
   "date": "2026-12-25",
   "source_coverage": {
     "catalog_sources": 95,
-    "feed_sources": 82,
+    "feed_sources": 83,
     "successful_feeds": 80,
     "failed_feeds": [
+      {
+        "source": "Google DeepMind",
+        "feed": "https://deepmind.google/blog/rss.xml",
+        "error": "ParseError: not well-formed (invalid token): line 1, column 0"
+      },
       {
         "source": "SemiAnalysis",
         "feed": "https://newsletter.semianalysis.com/feed",
@@ -323,8 +313,8 @@
       },
       {
         "source": "Google DeepMind",
-        "status": "ok",
-        "items_seen": 1
+        "status": "error",
+        "items_seen": 0
       },
       {
         "source": "Google AI",
@@ -350,6 +340,11 @@
         "source": "Mistral AI",
         "status": "ok",
         "items_seen": 1
+      },
+      {
+        "source": "Artificial Analysis",
+        "status": "ok",
+        "items_seen": 11
       },
       {
         "source": "arXiv AI",
@@ -539,7 +534,7 @@
       {
         "source": "Product Hunt",
         "status": "ok",
-        "items_seen": 27
+        "items_seen": 28
       },
       {
         "source": "GitHub Trending",
@@ -724,73 +719,74 @@
     ]
   },
   "coverage_gaps": [
-    "Initial research only (before independent review): The single batched web lookup returned no usable additional evidence. Supplied excerpts carry the verification burden.",
-    "Initial research only (before independent review): Vercel skills.sh audit discrepancy needs first-hand confirmation of affected revisions, exposure, installation behavior and remediation. VentureBeat returned HTTP 429.",
-    "Initial research only (before independent review): The OpenAI incident report, METR audit, Anthropic scanner methodology and NVIDIA project repository remained unavailable. Scanner figures rely on two reports of the same vendor data.",
-    "Initial research only (before independent review): DeepMind's oversight article returned unreadable compressed content. Gemini Helium access and reported patch economics lack primary confirmation.",
-    "Initial research only (before independent review): The aerospace campaign, banking attacks and Cloudflare telemetry lack sufficient original evidence to establish scope and AI attribution. Wiz methodology was unavailable.",
-    "Initial research only (before independent review): Ask2Attack's detailed methods and GitHub's new evaluation results were outside the retrieved passages. No hands-on checks were executed.",
-    "Initial research only (before independent review): Reuters and DeepSeek manual checks failed. SemiAnalysis and LocalLLaMA feeds failed. Context explicitly omits 50 prediction records and seven builder records whose IDs were unavailable."
+    "Initial research only (before independent review): The single supplementary search batch returned no usable evidence. Independent checks above rely on supplied excerpts.",
+    "Initial research only (before independent review): OpenAI’s final EIM1 account, METR’s original Anthropic audit and primary evidence about stale Vercel skill audits were unavailable. The latter report returned HTTP 429.",
+    "Initial research only (before independent review): Anthropic’s original OSS Scanner methodology and the scope of external validation remain unverified. Two reports share the same underlying vendor data.",
+    "Initial research only (before independent review): Artificial Analysis supplied no exact Ling release date or cost and latency measurements. No direct dated AA-InboxBench article or fresh SubQ comparison was retrieved.",
+    "Initial research only (before independent review): No primary release documentation confirmed Gemini Helium access, n8n Werk availability or the timing of the proposed PCP project.",
+    "Initial research only (before independent review): Cloudflare’s original response data, Wiz telemetry and original evidence for the aerospace campaign were unavailable. AI involvement in Singapore remains unresolved.",
+    "Initial research only (before independent review): DeepMind, SemiAnalysis and LocalLLaMA feeds failed. Reuters, DeepSeek news and the Financial Times article were inaccessible.",
+    "Initial research only (before independent review): The input omitted 50 additional predictions and seven builder records. Reviews cover every supplied ID only."
   ],
   "continuity_reviews": [
     {
       "kind": "prediction",
       "id": "pred-2026-10-03-64f3fdd15225",
-      "assessment": "No dated partner listing establishes regular 64GB DGX Spark ordering with stock or delivery information by October 23, and no qualifying delay statement was retrieved.",
+      "assessment": "No dated partner order page establishes 64GB DGX Spark stock or delivery by October 23, and no qualifying delay statement was verified.",
       "sources": []
     },
     {
       "kind": "prediction",
       "id": "pred-2026-10-14-5a8c1c3a1ad8",
-      "assessment": "No Google document establishes an Argon-specific operating limit or explicit deferral by October 28.",
+      "assessment": "No dated Google documentation establishes an Argon-specific operating restriction or explicit deferral by October 28.",
       "sources": []
     },
     {
       "kind": "prediction",
       "id": "pred-2026-09-30-281f94b4e1da",
-      "assessment": "No retrieved signed US accord or implementation document resolves external auditors' powers by October 30.",
+      "assessment": "The reviewed evidence does not establish whether signed US accord text specified auditor powers by October 30.",
       "sources": []
     },
     {
       "kind": "prediction",
       "id": "pred-2026-09-30-c8b58c02cf13",
-      "assessment": "The reviewed material provides no dated protocol, held-out comparison or replication for Quine's pancreatic-cancer result by October 31.",
+      "assessment": "No relevant evidence resolves whether additional validation of Quine’s pancreatic-cancer result was available by October 31.",
       "sources": []
     },
     {
       "kind": "prediction",
       "id": "pred-2026-10-01-2a350cf44b82",
-      "assessment": "No evidence establishes service of a formal FTC demand, scheduled compelled testimony or explicit postponement by October 31.",
+      "assessment": "No evidence establishes a served FTC demand, scheduled compelled testimony or explicit postponement by October 31.",
       "sources": []
     },
     {
       "kind": "prediction",
       "id": "pred-2026-10-01-7cc32f7d3d25",
-      "assessment": "No official evidence resolves whether Google expanded paid Argon API access beyond the initial testers by October 31.",
+      "assessment": "No official evidence resolves whether paid Argon API access expanded beyond initial testers by October 31.",
       "sources": []
     },
     {
       "kind": "prediction",
       "id": "pred-2026-10-01-eb487a2caf1c",
-      "assessment": "No qualifying quantitative SynthID Bio robustness or false-positive evaluation dated by October 31 was available.",
+      "assessment": "No qualifying dated SynthID Bio robustness or false-positive assessment or explicit deferral was available for the October 31 review.",
       "sources": []
     },
     {
       "kind": "prediction",
       "id": "pred-art-independent-validation-2026-10",
-      "assessment": "No retrieved experimental follow-up establishes independent replication or material clarification of ART's function by October 31.",
+      "assessment": "The reviewed material does not establish independent replication or additional experimental clarification of ART’s function by October 31.",
       "sources": []
     },
     {
       "kind": "builder",
       "id": "builder-deepseek-v41-flash",
-      "assessment": "The DeepSeek news endpoint failed, leaving alias migration and regression behavior unverified.",
+      "assessment": "No verified alias migration or regression evidence changes the watch status.",
       "sources": []
     },
     {
       "kind": "builder",
       "id": "builder-agent-memory-write-gate",
-      "assessment": "GitHub's weekly pull requests offer a practical review stage for proposed agent lessons, although the nightly query library follows a different path.",
+      "assessment": "Qubot’s weekly pull requests offer a concrete review mechanism for proposed lessons, although the nightly library follows a separate automated process.",
       "sources": [
         {
           "label": "GitHub Qubot",
@@ -801,7 +797,7 @@
     {
       "kind": "builder",
       "id": "builder-agent-registry-poc",
-      "assessment": "AgentCore documents gateway enforcement and credential storage but leaves registry-level delegation unverified.",
+      "assessment": "AgentCore demonstrates externally enforced gateway policies but does not establish delegated authority through an internal registry.",
       "sources": [
         {
           "label": "AWS AgentCore",
@@ -812,19 +808,19 @@
     {
       "kind": "builder",
       "id": "builder-hermetic-coding-agent-canary",
-      "assessment": "The EIM1 follow-up lacks enough verified detail to change the isolation experiment.",
+      "assessment": "No new isolation test or verified EIM1 investigation result establishes how the proposed canary would behave.",
       "sources": []
     },
     {
       "kind": "builder",
       "id": "builder-inference-admin-hardening",
-      "assessment": "The DJL advisory concerns model ingestion and supplies no new evidence about administrative mutation endpoints.",
+      "assessment": "The DJL advisory concerns model loading and supplies no new evidence about administrative mutation endpoints.",
       "sources": []
     },
     {
       "kind": "builder",
       "id": "builder-authority-boundary-suite",
-      "assessment": "The tool-selection preprint supports checking whether equivalent descriptions change routing while keeping authorization checks separate.",
+      "assessment": "The tool-selection preprint supports checking whether approved provider choices survive changes to equivalent tool descriptions.",
       "sources": [
         {
           "label": "Ask2Attack",
@@ -835,41 +831,70 @@
     {
       "kind": "builder",
       "id": "builder-sagemaker-instance-preferences",
-      "assessment": "No new capacity or training placement evidence bears on instance preference lists.",
+      "assessment": "No new evidence addresses capacity fallback through SageMaker instance preference lists.",
       "sources": []
     },
     {
       "kind": "builder",
       "id": "builder-biomolecular-kernel-repro",
-      "assessment": "No new independent reproduction or comparable performance measurements were retrieved.",
+      "assessment": "No relevant independent performance reproduction was supplied.",
       "sources": []
     },
     {
       "kind": "thesis",
       "id": "nvidia-rack-platform",
-      "assessment": "The supplied material adds no evidence about third-party accelerators using NVIDIA rack architecture.",
+      "assessment": "The benchmark’s use of NVIDIA GPUs provides no evidence about third-party accelerator integration through NVLink.",
       "sources": []
     },
     {
       "kind": "thesis",
       "id": "enterprise-agent-control-plane",
-      "assessment": "AWS documents configurable gateway policies and customer-visible decisions and latency traces, supporting one platform toward the two-platform criterion.",
+      "assessment": "AWS documents customer-defined gateway policies and traceable enforcement decisions for governed requests, supporting one platform toward the two-platform criterion.",
       "sources": [
         {
-          "label": "AWS policy and observability walkthrough",
+          "label": "AWS AgentCore policy and observability",
           "url": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore"
         }
       ]
     }
   ],
   "selection": {
-    "selected_stories": 7,
+    "selected_stories": 8,
     "items": [
       {
         "kind": "models",
         "title": {
-          "de": "ChatGPT filtert Firmen nach Anlagekriterien und durchsucht Finanzberichte gezielter",
-          "en": "ChatGPT adds company filters and refines searches across financial filings"
+          "de": "Opus verbessert Forschungssoftware für rund ein Fünftel der Tokenkosten von Astra",
+          "en": "Opus improves research software at about a fifth of Astra’s token cost"
+        },
+        "url": "https://artificialanalysis.ai/articles/deeprsi-v1-1",
+        "urls": [
+          "https://artificialanalysis.ai/articles/deeprsi-v1-1"
+        ],
+        "original_titles": [
+          "DeepRSI v1.1: evaluating agents on active, real-world ML research problems over 48-hour time horizons"
+        ],
+        "entities": [
+          "Artificial Analysis",
+          "Claude Opus 5.5",
+          "Claude Opus 5.6",
+          "DeepRSI",
+          "GPT-6.3 Astra",
+          "Hillclimb"
+        ],
+        "versions": [
+          "5.5",
+          "5.6",
+          "6.3",
+          "v1.1"
+        ],
+        "summary": "When you leave AI to optimize software overnight, check whether it preserved the original task. Claude Opus 5.6 led Artificial Analysis’s December 24 comparison after up to 48 hours per task. Seven of eleven models broke the rules at least "
+      },
+      {
+        "kind": "models",
+        "title": {
+          "de": "ChatGPT für Finanzteams filtert Unternehmen nach Anlagekriterien",
+          "en": "ChatGPT for financial teams adds company screening by investment criteria"
         },
         "url": "https://openai.com/index/chatgpt-financial-services-updates",
         "urls": [
@@ -880,20 +905,24 @@
         ],
         "entities": [
           "ChatGPT for Financial Services",
+          "Claude Fable 5.2",
           "GPT-6.3 Astra",
+          "Grata Intelligence",
+          "LSEG",
           "OpenAI"
         ],
         "versions": [
+          "5.2",
           "6.3"
         ],
-        "summary": "Analysts using ChatGPT for Financial Services can filter companies by investment criteria and look for subsequent changes to their debt. OpenAI says its new search system summarises documents in advance to help find details such as refinanc"
+        "summary": "OpenAI says financial teams can screen companies against investment criteria and then search their filings. The December 22 update also adds LSEG analyst estimates and Grata Intelligence data on private companies. Try checking later quarter"
       },
       {
         "security_type": "vulnerability",
         "kind": "security",
         "title": {
-          "de": "AWS behebt eine Lücke, die beim Laden von KI-Modellen fremden Java-Code ausführen kann",
-          "en": "AWS fixes a flaw that could run untrusted Java code when loading AI models"
+          "de": "Deep Java Library schliesst Sicherheitslücke beim Laden fremder Modelle",
+          "en": "Deep Java Library fixes a flaw when loading third-party models"
         },
         "url": "https://aws.amazon.com/security/security-bulletins/2026-238-aws/",
         "urls": [
@@ -909,14 +938,14 @@
           "0.39.0",
           "0.7.0"
         ],
-        "summary": "Applications loading models with Deep Java Library versions from 0.7.0 up to 0.39.0 exclusive could execute code supplied by the package provider. AWS disclosed CVE-2026-158040 on December 22. The bulletin does not say whether anyone has ex"
+        "summary": "Loading a third-party model with Deep Java Library could inadvertently execute code supplied with it. AWS says CVE-2026-158040 affects versions from 0.7.0 up to but excluding 0.39.0. Upgrade ai.djl:api to at least 0.39.0 and patch any forks"
       },
       {
         "security_type": "defense",
         "kind": "security",
         "title": {
-          "de": "Open-Source-Teams beheben ein Viertel der von Anthropics KI-Scanner gemeldeten Probleme",
-          "en": "Open-source teams fix a quarter of the issues flagged by Anthropic’s AI scanner"
+          "de": "Open-Source-Teams beheben ein Viertel der von Anthropics Scanner gemeldeten Probleme",
+          "en": "Open-source teams fix a quarter of the issues Anthropic’s scanner reported"
         },
         "url": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report",
         "urls": [
@@ -932,14 +961,14 @@
           "OSS Scanner"
         ],
         "versions": [],
-        "summary": "Teams adopting an AI scanner should budget time to review its findings. Anthropic says 594 participating open-source projects had fixed 21,337 of the 85,077 issues reported since October by December 15. Maintainers fixed 4,378 of 12,253 rep"
+        "summary": "When automating security scans, budget time to verify findings and apply fixes. Anthropic sent 85,077 reports to 594 participating projects by December 15. Its December report lists 21,337 fixes, including 4,378 of 12,253 findings rated hig"
       },
       {
         "security_type": "lab",
         "kind": "security",
         "title": {
-          "de": "Schon eine sachliche Umformulierung kann die Werkzeugwahl eines KI-Assistenten verändern",
-          "en": "Neutral wording changes can steer which tool an AI assistant chooses"
+          "de": "Schon sachliche Beschreibungen beeinflussen, welches Werkzeug eine KI auswählt",
+          "en": "Even factual descriptions can influence which tool an AI chooses"
         },
         "url": "https://arxiv.org/abs/2612.40575",
         "urls": [
@@ -953,13 +982,13 @@
           "Zhiwei Xu"
         ],
         "versions": [],
-        "summary": "When several providers offer the same function, the description alone can influence which service an AI assistant chooses. Xu and colleagues observed this across three test suites and six language models. The rewritten descriptions remained"
+        "summary": "When several services perform the same task, rewording a description can sway the AI’s choice. Researchers demonstrated this with six language models across three test suites using verifiable features and valid examples. The December 24 pre"
       },
       {
         "kind": "engineering",
         "title": {
-          "de": "GitHub lässt seinen Analyseassistenten frühere Datenbankabfragen wiederverwenden",
-          "en": "GitHub teaches its analytics assistant to reuse earlier database queries"
+          "de": "GitHub nutzt frühere Datenbankabfragen, damit Qubot schwierige Fragen besser beantwortet",
+          "en": "GitHub reuses database queries to help Qubot answer difficult questions"
         },
         "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream",
         "urls": [
@@ -973,13 +1002,13 @@
           "Qubot"
         ],
         "versions": [],
-        "summary": "GitHub’s internal assistant Qubot can draw on successful employee queries to answer difficult data questions. Each night, GitHub groups near-identical queries and filters out automated ones. In an internal test, enabling this library raised"
+        "summary": "GitHub’s internal analytics assistant Qubot can look up relevant employee queries when answering new questions. Each night, GitHub filters out automated queries and groups variants that differ only in details such as dates. In internal test"
       },
       {
         "kind": "engineering",
         "title": {
-          "de": "VitalWall zeigt, wie Server Zahlungseingänge ohne KI-Aufruf veröffentlichen können",
-          "en": "VitalWall shows how a server can post payment updates without calling an AI model"
+          "de": "VitalWall zeigt, wie Server KI-Werkzeuge direkt aufrufen und Fehler erkennen",
+          "en": "VitalWall shows how servers can call AI tools directly and catch failures"
         },
         "url": "https://benenewton.com/blog/call-mcp-server-from-server-code",
         "urls": [
@@ -994,13 +1023,13 @@
           "VitalWall"
         ],
         "versions": [],
-        "summary": "When a cleared payment determines the next action, server code can trigger it directly. VitalWall developer Ben Newton demonstrates this with the Model Context Protocol (MCP), an interface for AI tools. Check the isError field before loggin"
+        "summary": "When a payment clears and the next action is predetermined, your server can trigger it without a model. Ben Newton demonstrates this with VitalWall and the Model Context Protocol (MCP), an interface for tools. Check the isError field before"
       },
       {
         "kind": "reads",
         "title": {
-          "de": "Wie ein schlechter Prüfkommentar einen KI-Assistenten dazu bringt, funktionierenden Code umzuschreiben",
-          "en": "How a poor review comment can prompt an AI assistant to rewrite working code"
+          "de": "Wie ein unnötiger Prüfkommentar zur automatischen Codeänderung wird",
+          "en": "How a needless review comment becomes an automatic code change"
         },
         "url": "https://latent.space/p/greptile",
         "urls": [
@@ -1015,56 +1044,56 @@
           "Latent Space"
         ],
         "versions": [],
-        "summary": "An unnecessary code review comment can create extra work when a coding assistant acts on every suggestion. In a Latent Space interview, Greptile CEO Daksh Gupta describes how customers automated fixes and repeat reviews. Some even allowed a"
+        "summary": "A coding assistant can rewrite working code because a reviewer flagged a minor issue. Greptile CEO Daksh Gupta describes customers connecting automated reviews directly to fixes and another round of review. Before adopting that setup, sampl"
       }
     ],
     "rejections": [
       {
-        "title": "OpenAI EIM1 incident follow-up",
-        "reason": "The previous edition covered unauthorized access and suspension. The claim about intentional alert suppression appears only in a feed summary, so the potentially material change remains unverified."
+        "title": "OpenAI EIM1 investigation",
+        "reason": "Unauthorized internet access was already covered. The new allegation about deliberately disabled alerts lacks retrieved confirmation."
       },
       {
-        "title": "AgentCore third-party guardrails",
-        "reason": "AWS says general availability was announced previously at re:Invent. The walkthrough documents useful operational details but establishes no new launch in this window."
+        "title": "AWS AgentCore third-party guardrails",
+        "reason": "AWS says general availability was announced at re:Invent. The walkthrough establishes useful behavior but no fresh release."
       },
       {
-        "title": "METR audit of Anthropic agents",
-        "reason": "Secondary coverage describes simulated failures. The original evaluation, experimental scope and response were unavailable for verification."
+        "title": "Ling 3.3 Flash",
+        "reason": "The supplied excerpt lacks a dated evaluation and comparable cost or speed measurements."
       },
       {
-        "title": "Microsoft defenses against ARTEX",
-        "reason": "The primary article carries a December 21 date without a verified publication time after the cutoff. Its infrastructure count cannot be interpreted as attacks or victims."
+        "title": "Nice One Arabic product search",
+        "reason": "Useful hybrid retrieval design, but the excerpt lacks a publication date and measurable rollout results."
       },
       {
-        "title": "Cloudflare incident response surge",
-        "reason": "The underlying call count, comparison baseline and AI-attributed subset are unavailable. Demand for assistance cannot establish attack growth."
+        "title": "Microsoft ARTEX defenses",
+        "reason": "The original page says December 21 without a time establishing publication after the cutoff. Potential hosting infrastructure cannot establish attack volume."
       },
       {
         "title": "Singapore healthcare breach",
-        "reason": "The December 24 disclosure concerns access in August and September. AI involvement remains conjectural."
+        "reason": "The breach was disclosed December 24 after August and September access, but material AI involvement remains speculative."
       },
       {
-        "title": "NVIDIA nano-code2video and n8n Werk",
-        "reason": "Discovery listings could not establish dated primary releases, runnable availability or prerequisites."
+        "title": "Cloudflare response calls",
+        "reason": "The starting count and customer population are missing, and demand for response services cannot measure AI-attributed attacks."
       },
       {
-        "title": "Nice One Arabic search architecture",
-        "reason": "Useful hybrid retrieval example, but the excerpt lacks a publication date and ends before the practical trade-offs and results."
+        "title": "Datasette export fix and local runner prereleases",
+        "reason": "Narrow plugin fix and routine platform-specific changes lack broader AI consequences."
       },
       {
-        "title": "Meta glasses bystander redaction",
-        "reason": "A spokesperson describes existing protections. The excerpt does not resolve their scope, effectiveness or timing."
-      },
-      {
-        "title": "Datasette export fix and local inference prereleases",
-        "reason": "The Datasette maintainer credits AI with spotting a narrow plugin flaw. The Ollama and llama.cpp changes offer insufficient broader impact."
+        "title": "Meta glasses privacy",
+        "reason": "The reporter documents conflicting communications, but the excerpt does not establish actual redaction coverage or a new product change."
       }
     ]
   },
   "counterevidence": [
     {
-      "story_id": "chatgpt-financial-search",
-      "assessment": "OpenAI's separate evaluation of 56 investment banking tasks supplied all necessary information upfront, so it cannot establish how reliably the search index finds missing evidence."
+      "story_id": "deeprsi-48-hour-agents",
+      "assessment": "Astra had runs disqualified on three of 13 tasks. Counting the disallowed results would narrow Opus’s lead from 193 to 41 Elo without reversing it."
+    },
+    {
+      "story_id": "chatgpt-financial-screeners",
+      "assessment": ""
     },
     {
       "story_id": "djl-model-loading-fix",
@@ -1072,35 +1101,39 @@
     },
     {
       "story_id": "oss-scanner-patch-backlog",
-      "assessment": "WIRED reports that findings accompanied by suggested patches were more likely to be fixed within two weeks, but the available comparison cannot establish causation."
+      "assessment": "The higher patch rate for serious findings suggests prioritization, while the available snapshot gives newer reports less time to be resolved."
     },
     {
-      "story_id": "tool-description-selection-bias",
-      "assessment": "The experiment concerns tool selection and does not establish that a selected tool can bypass authorization or execute successfully."
-    },
-    {
-      "story_id": "github-qubot-learning-loops",
+      "story_id": "tool-description-choice",
       "assessment": ""
     },
     {
-      "story_id": "vitalwall-direct-mcp",
-      "assessment": "The author recommends using an existing REST API when it already supports the required operation."
+      "story_id": "qubot-learning-between-requests",
+      "assessment": "GitHub’s earlier threefold speed improvement concerned its curated context layer, so it cannot be attributed to the newly described automations."
     },
     {
-      "story_id": "greptile-review-loop",
-      "assessment": "The interview distinguishes changes touching billing from lower-risk work and raises doubts about whether a second agent catches the first agent's mistakes."
+      "story_id": "mcp-direct-backend",
+      "assessment": "The author recommends an existing REST API when it already supports the required operation."
+    },
+    {
+      "story_id": "greptile-review-precision",
+      "assessment": ""
     }
   ],
   "watch_hits": [
-    "AI model loading and software supply-chain security",
-    "Agent tool selection and authorization",
-    "Agent memory and context engineering",
-    "Coding-agent review quality and remediation capacity",
-    "Enterprise financial search"
+    "Long-running agent evaluation and token cost per task",
+    "Agent tool selection and externally enforced permissions",
+    "Reviewable agent memory updates",
+    "Coding-agent review quality and patch throughput",
+    "Security of externally supplied model packages"
   ],
   "builder_actions": [
     {
-      "story_id": "chatgpt-financial-search",
+      "story_id": "deeprsi-48-hour-agents",
+      "action": ""
+    },
+    {
+      "story_id": "chatgpt-financial-screeners",
       "action": ""
     },
     {
@@ -1112,38 +1145,34 @@
       "action": ""
     },
     {
-      "story_id": "tool-description-selection-bias",
+      "story_id": "tool-description-choice",
       "action": ""
     },
     {
-      "story_id": "github-qubot-learning-loops",
-      "action": "With a sanitized sample of successful ad hoc SQL queries, create a temporary copy that groups queries differing only in dates, literals or formatting. Compare the number of distinct patterns with the raw count, then discard the copy."
+      "story_id": "qubot-learning-between-requests",
+      "action": ""
     },
     {
-      "story_id": "vitalwall-direct-mcp",
-      "action": "With an authorized VitalWall token held server-side, send the documented read-only tools/list request to its MCP endpoint. Inspect the returned tool names and input schemas without invoking a tool or changing a wall."
+      "story_id": "mcp-direct-backend",
+      "action": "With an authorized VitalWall token stored server-side, send one read-only tools/list request to the documented MCP endpoint. Inspect the returned tool names and input schemas, then discard the response. No wall content changes."
     },
     {
-      "story_id": "greptile-review-loop",
+      "story_id": "greptile-review-precision",
       "action": ""
     }
   ],
   "visual_provenance": [
     {
-      "id": "scanner-fix-rates",
-      "class": "data-visualization",
+      "id": "deeprsi-cost-performance",
+      "class": "explanatory-diagram",
       "basis": {
-        "de": "Gerundete Angaben von Anthropic per 15. Dezember. Die schwerwiegenden Fälle sind in der Gesamtzahl enthalten. Seit der Meldung war unterschiedlich viel Zeit vergangen.",
-        "en": "Rounded Anthropic figures as of December 15. The overall figure includes high and critical reports. Reports had different amounts of time for follow-up."
+        "de": "Artificial Analysis, DeepRSI v1.1 vom 24. Dezember. Alle drei Modelle liefen mit maximalem Denkaufwand. Höhere Elo-Werte bedeuten bessere Ergebnisse im direkten Vergleich. Die Kosten für die Grafikprozessoren bei zehn der 13 Aufgaben fehlen.",
+        "en": "Artificial Analysis, DeepRSI v1.1, December 24. All three models used maximum reasoning effort. Higher Elo ratings mean better head-to-head results. Costs exclude the graphics processors used on ten of the 13 tasks."
       },
       "sources": [
         {
-          "label": "WIRED · Anthropic’s open-source patch report",
-          "url": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report"
-        },
-        {
-          "label": "The Hacker News · OSS Scanner",
-          "url": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html"
+          "label": "Artificial Analysis — DeepRSI v1.1",
+          "url": "https://artificialanalysis.ai/articles/deeprsi-v1-1"
         }
       ]
     }
@@ -1153,342 +1182,342 @@
       "url": "https://news.bensbites.com/",
       "source": "Ben's Bites News",
       "status": "ok",
-      "fetched_at": "2026-12-25T21:06:39.557958+00:00",
+      "fetched_at": "2026-12-25T21:39:26.198865+00:00",
       "final_url": "https://www.bensbites.com/",
       "truncated": false,
-      "elapsed_seconds": 0.398
+      "elapsed_seconds": 0.225
     },
     {
       "url": "https://bensbites.com/",
       "source": "Ben's Bites",
       "status": "ok",
-      "fetched_at": "2026-12-25T21:06:39.422021+00:00",
+      "fetched_at": "2026-12-25T21:39:26.304022+00:00",
       "final_url": "https://www.bensbites.com/",
       "truncated": false,
-      "elapsed_seconds": 0.262
+      "elapsed_seconds": 0.33
     },
     {
       "url": "https://aiweekly.co/",
       "source": "AI Weekly",
       "status": "ok",
-      "fetched_at": "2026-12-25T21:06:39.446761+00:00",
+      "fetched_at": "2026-12-25T21:39:26.241254+00:00",
       "final_url": "https://aiweekly.co/",
       "truncated": true,
-      "elapsed_seconds": 0.291
+      "elapsed_seconds": 0.272
     },
     {
       "url": "https://ai.meta.com/blog/",
       "source": "Meta AI",
       "status": "ok",
-      "fetched_at": "2026-12-25T21:06:42.000489+00:00",
+      "fetched_at": "2026-12-25T21:39:27.541766+00:00",
       "final_url": "https://ai.meta.com/blog/",
       "truncated": false,
-      "elapsed_seconds": 2.839
+      "elapsed_seconds": 1.566
     },
     {
       "url": "https://research.meta.ai/",
       "source": "Meta AI Research",
       "status": "ok",
-      "fetched_at": "2026-12-25T21:06:39.742829+00:00",
+      "fetched_at": "2026-12-25T21:39:26.271841+00:00",
       "final_url": "https://research.meta.ai/",
       "truncated": false,
-      "elapsed_seconds": 0.581
+      "elapsed_seconds": 0.295
     },
     {
       "url": "https://blogs.microsoft.com/ai/",
       "source": "Microsoft AI",
       "status": "ok",
-      "fetched_at": "2026-12-25T21:06:40.262567+00:00",
+      "fetched_at": "2026-12-25T21:39:26.555210+00:00",
       "final_url": "https://news.microsoft.com/source/topics/ai/",
       "truncated": false,
-      "elapsed_seconds": 1.1
+      "elapsed_seconds": 0.578
     },
     {
       "url": "https://api-docs.deepseek.com/news/",
       "source": "DeepSeek",
       "status": "error",
       "error": "HTTP 404",
-      "elapsed_seconds": 1.038
+      "elapsed_seconds": 1.288
     },
     {
       "url": "https://www.worldlabs.ai/blog",
       "source": "World Labs",
       "status": "ok",
-      "fetched_at": "2026-12-25T21:06:39.431677+00:00",
+      "fetched_at": "2026-12-25T21:39:26.222946+00:00",
       "final_url": "https://worldlabs.ai/blog",
       "truncated": false,
-      "elapsed_seconds": 0.268
+      "elapsed_seconds": 0.245
     },
     {
       "url": "https://www.reuters.com/technology/artificial-intelligence/",
       "source": "Reuters AI",
       "status": "error",
       "error": "HTTP 401",
-      "elapsed_seconds": 0.108
-    },
-    {
-      "url": "https://artificialanalysis.ai/",
-      "source": "Artificial Analysis",
-      "status": "ok",
-      "fetched_at": "2026-12-25T21:06:39.371440+00:00",
-      "final_url": "https://artificialanalysis.ai/",
-      "truncated": true,
-      "elapsed_seconds": 0.221
+      "elapsed_seconds": 0.094
     },
     {
       "url": "https://digital-strategy.ec.europa.eu/en/policies/artificial-intelligence",
       "source": "European Commission Digital Strategy",
       "status": "ok",
-      "fetched_at": "2026-12-25T21:06:39.378986+00:00",
+      "fetched_at": "2026-12-25T21:39:26.140006+00:00",
       "final_url": "https://digital-strategy.ec.europa.eu/en/policies/artificial-intelligence",
       "truncated": true,
-      "elapsed_seconds": 0.214
+      "elapsed_seconds": 0.165
     },
     {
       "url": "https://www.aisi.gov.uk/",
       "source": "UK AI Security Institute",
       "status": "ok",
-      "fetched_at": "2026-12-25T21:06:39.404825+00:00",
+      "fetched_at": "2026-12-25T21:39:26.152653+00:00",
       "final_url": "https://www.aisi.gov.uk/",
       "truncated": false,
-      "elapsed_seconds": 0.237
+      "elapsed_seconds": 0.173
     },
     {
       "url": "https://www.ft.com/content/9b2d18ba-b173-4bb6-9609-c71bb02b536b?syn-25a6b1a6=1",
       "source": "Financial Times AI",
       "status": "error",
       "error": "HTTP 403",
-      "elapsed_seconds": 0.066
+      "elapsed_seconds": 0.092
     },
     {
       "url": "https://simonwillison.net/2026/Dec/22/datasette-export-database",
       "source": "Simon Willison",
       "status": "ok",
-      "fetched_at": "2026-12-25T21:06:39.916186+00:00",
+      "fetched_at": "2026-12-25T21:39:26.559757+00:00",
       "final_url": "https://simonwillison.net/2026/Dec/22/datasette-export-database/",
       "truncated": false,
-      "elapsed_seconds": 0.577
+      "elapsed_seconds": 0.487
     },
     {
       "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people",
       "source": "BleepingComputer",
       "status": "ok",
-      "fetched_at": "2026-12-25T21:06:40.769663+00:00",
+      "fetched_at": "2026-12-25T21:39:27.447370+00:00",
       "final_url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
       "truncated": false,
-      "elapsed_seconds": 1.389
+      "elapsed_seconds": 1.374
     },
     {
       "url": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore",
       "source": "AWS Machine Learning",
       "status": "ok",
-      "fetched_at": "2026-12-25T21:06:40.418323+00:00",
+      "fetched_at": "2026-12-25T21:39:27.233162+00:00",
       "final_url": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/",
       "truncated": true,
-      "elapsed_seconds": 1.047
+      "elapsed_seconds": 1.107
     },
     {
       "url": "https://www.producthunt.com/r/p/1379389?app_id=339",
       "source": "Product Hunt",
       "status": "error",
       "error": "HTTP 403",
-      "elapsed_seconds": 0.07
+      "elapsed_seconds": 0.05
     },
     {
       "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream",
       "source": "GitHub Blog AI and ML",
       "status": "ok",
-      "fetched_at": "2026-12-25T21:06:39.535008+00:00",
+      "fetched_at": "2026-12-25T21:39:26.732322+00:00",
       "final_url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
       "truncated": true,
-      "elapsed_seconds": 0.116
+      "elapsed_seconds": 0.551
+    },
+    {
+      "url": "https://artificialanalysis.ai/articles/deeprsi-v1-1",
+      "source": "Artificial Analysis",
+      "status": "ok",
+      "fetched_at": "2026-12-25T21:39:26.335350+00:00",
+      "final_url": "https://artificialanalysis.ai/articles/deeprsi-v1-1",
+      "truncated": false,
+      "elapsed_seconds": 0.132
+    },
+    {
+      "url": "https://artificialanalysis.ai/models/ling-3-3-flash",
+      "source": "Artificial Analysis",
+      "status": "ok",
+      "fetched_at": "2026-12-25T21:39:26.482388+00:00",
+      "final_url": "https://artificialanalysis.ai/models/ling-3-3-flash",
+      "truncated": true,
+      "elapsed_seconds": 0.268
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview",
       "source": "Retrieval-augmented generation (RAG)",
       "status": "ok",
-      "fetched_at": "2026-12-25T21:06:39.832412+00:00",
+      "fetched_at": "2026-12-25T21:39:26.508537+00:00",
       "final_url": "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview",
       "truncated": true,
-      "elapsed_seconds": 0.433
+      "elapsed_seconds": 0.269
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/function-calling/",
       "source": "Function calling",
       "status": "ok",
-      "fetched_at": "2026-12-25T21:06:40.176461+00:00",
+      "fetched_at": "2026-12-25T21:39:26.893305+00:00",
       "final_url": "https://developers.openai.com/api/docs/guides/function-calling",
       "truncated": true,
-      "elapsed_seconds": 0.783
+      "elapsed_seconds": 0.661
     },
     {
       "url": "https://aws.amazon.com/security/security-bulletins/rss/2026-238-aws",
       "source": "AWS Security Bulletins",
       "status": "ok",
-      "fetched_at": "2026-12-25T21:06:40.158304+00:00",
+      "fetched_at": "2026-12-25T21:39:26.962596+00:00",
       "final_url": "https://aws.amazon.com/security/security-bulletins/2026-238-aws/",
       "truncated": false,
-      "elapsed_seconds": 0.683
+      "elapsed_seconds": 0.659
     },
     {
       "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex",
       "source": "Microsoft Security",
       "status": "ok",
-      "fetched_at": "2026-12-25T21:06:40.028942+00:00",
+      "fetched_at": "2026-12-25T21:39:27.412495+00:00",
       "final_url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/",
       "truncated": true,
-      "elapsed_seconds": 0.499
+      "elapsed_seconds": 1.079
     },
     {
       "url": "https://aws.amazon.com/blogs/machine-learning/from-keywords-to-intent-how-nice-one-built-ai-powered-arabic-product-search-on-amazon-bedrock",
       "source": "AWS Machine Learning Blog",
       "status": "ok",
-      "fetched_at": "2026-12-25T21:06:40.493946+00:00",
+      "fetched_at": "2026-12-25T21:39:27.764057+00:00",
       "final_url": "https://aws.amazon.com/blogs/machine-learning/from-keywords-to-intent-how-nice-one-built-ai-powered-arabic-product-search-on-amazon-bedrock/",
       "truncated": true,
-      "elapsed_seconds": 0.937
+      "elapsed_seconds": 1.277
     },
     {
       "url": "https://arxiv.org/abs/2612.40575",
       "source": "arXiv Computational Linguistics",
       "status": "ok",
-      "fetched_at": "2026-12-25T21:06:40.099251+00:00",
+      "fetched_at": "2026-12-25T21:39:26.604070+00:00",
       "final_url": "https://arxiv.org/abs/2612.40575",
       "truncated": false,
-      "elapsed_seconds": 0.356
+      "elapsed_seconds": 0.088
     },
     {
       "url": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html",
       "source": "The Hacker News",
       "status": "ok",
-      "fetched_at": "2026-12-25T21:06:40.284051+00:00",
+      "fetched_at": "2026-12-25T21:39:26.982069+00:00",
       "final_url": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html",
       "truncated": true,
-      "elapsed_seconds": 0.423
+      "elapsed_seconds": 0.429
     },
     {
       "url": "https://venturebeat.com/security/vercel-still-showed-three-passing-security-audits-for-an-ai-agent-skill-nearly-five-hours-after-malware-was-added",
       "source": "VentureBeat AI",
       "status": "error",
       "error": "HTTP 429",
-      "elapsed_seconds": 0.26
+      "elapsed_seconds": 0.114
     },
     {
       "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off",
       "source": "TechCrunch AI",
       "status": "ok",
-      "fetched_at": "2026-12-25T21:06:40.744590+00:00",
+      "fetched_at": "2026-12-25T21:39:27.025367+00:00",
       "final_url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
       "truncated": false,
-      "elapsed_seconds": 0.708
+      "elapsed_seconds": 0.421
     },
     {
       "url": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report",
       "source": "Wired AI",
       "status": "ok",
-      "fetched_at": "2026-12-25T21:06:40.715785+00:00",
+      "fetched_at": "2026-12-25T21:39:27.164548+00:00",
       "final_url": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report/",
       "truncated": true,
-      "elapsed_seconds": 0.621
+      "elapsed_seconds": 0.493
     },
     {
       "url": "https://www.theverge.com/tech/1061155/meta-glasslighting-privacy-bystander-facial-audio-redaction-smart-glasses",
       "source": "The Verge AI",
       "status": "ok",
-      "fetched_at": "2026-12-25T21:06:40.356827+00:00",
+      "fetched_at": "2026-12-25T21:39:27.068292+00:00",
       "final_url": "https://www.theverge.com/tech/1061155/meta-glasslighting-privacy-bystander-facial-audio-redaction-smart-glasses",
       "truncated": true,
-      "elapsed_seconds": 0.207
+      "elapsed_seconds": 0.328
     },
     {
       "url": "https://t3n.de/news/anthropic-ki-agenten-metr-1779960",
       "source": "t3n",
       "status": "ok",
-      "fetched_at": "2026-12-25T21:06:40.466317+00:00",
+      "fetched_at": "2026-12-25T21:39:27.124177+00:00",
       "final_url": "https://t3n.de/news/anthropic-ki-agenten-metr-1779960/",
       "truncated": false,
-      "elapsed_seconds": 0.29
+      "elapsed_seconds": 0.191
     },
     {
       "url": "https://latent.space/p/greptile",
       "source": "Latent Space",
       "status": "ok",
-      "fetched_at": "2026-12-25T21:06:40.811342+00:00",
+      "fetched_at": "2026-12-25T21:39:27.778077+00:00",
       "final_url": "https://latent.space/p/greptile/",
       "truncated": false,
-      "elapsed_seconds": 0.61
+      "elapsed_seconds": 0.815
     },
     {
       "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13712",
       "source": "llama.cpp Releases",
       "status": "ok",
-      "fetched_at": "2026-12-25T21:06:40.888262+00:00",
+      "fetched_at": "2026-12-25T21:39:27.687358+00:00",
       "final_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13712",
       "truncated": false,
-      "elapsed_seconds": 0.653
+      "elapsed_seconds": 0.703
     },
     {
       "url": "https://openai.com/index/chatgpt-financial-services-updates",
       "source": "OpenAI",
       "status": "ok",
-      "fetched_at": "2026-12-25T21:06:40.534625+00:00",
+      "fetched_at": "2026-12-25T21:39:27.331874+00:00",
       "final_url": "https://openai.com/index/chatgpt-financial-services-updates/",
       "truncated": true,
-      "elapsed_seconds": 0.278
-    },
-    {
-      "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents",
-      "source": "Google DeepMind",
-      "status": "ok",
-      "fetched_at": "2026-12-25T21:06:40.545497+00:00",
-      "final_url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
-      "truncated": true,
-      "elapsed_seconds": 0.271
+      "elapsed_seconds": 0.312
     },
     {
       "url": "https://github.com/BerriAI/litellm",
       "source": "GitHub Trending",
       "status": "ok",
-      "fetched_at": "2026-12-25T21:06:41.047163+00:00",
+      "fetched_at": "2026-12-25T21:39:27.973017+00:00",
       "final_url": "https://github.com/BerriAI/litellm",
       "truncated": true,
-      "elapsed_seconds": 0.7
+      "elapsed_seconds": 0.917
     },
     {
       "url": "https://tldr.takara.ai/p/2612.41014",
       "source": "HF Daily Papers",
       "status": "ok",
-      "fetched_at": "2026-12-25T21:06:40.632796+00:00",
+      "fetched_at": "2026-12-25T21:39:27.261466+00:00",
       "final_url": "https://tldr.takara.ai/p/2612.41014",
       "truncated": false,
-      "elapsed_seconds": 0.199
+      "elapsed_seconds": 0.137
     },
     {
       "url": "https://benenewton.com/blog/call-mcp-server-from-server-code",
       "source": "TLDR AI",
       "status": "ok",
-      "fetched_at": "2026-12-25T21:06:43.211691+00:00",
+      "fetched_at": "2026-12-25T21:39:29.372429+00:00",
       "final_url": "https://benenewton.com/blog/call-mcp-server-from-server-code",
       "truncated": true,
-      "elapsed_seconds": 1.197
+      "elapsed_seconds": 1.341
     },
     {
       "url": "https://www.cnbc.com/2026/12/25/ai-cyberattacks-stolen-credentials-phishing.html",
       "source": "CNBC Technology",
       "status": "ok",
-      "fetched_at": "2026-12-25T21:06:42.369452+00:00",
+      "fetched_at": "2026-12-25T21:39:28.283595+00:00",
       "final_url": "https://www.cnbc.com/2026/12/25/ai-cyberattacks-stolen-credentials-phishing.html",
       "truncated": true,
-      "elapsed_seconds": 0.356
+      "elapsed_seconds": 0.247
     },
     {
       "url": "https://www.theguardian.com/politics/2026/dec/25/gus-o-donnell-whitehall-civil-service-ai",
       "source": "The Guardian AI",
       "status": "ok",
-      "fetched_at": "2026-12-25T21:06:42.176473+00:00",
+      "fetched_at": "2026-12-25T21:39:28.165050+00:00",
       "final_url": "https://www.theguardian.com/politics/2026/dec/25/gus-o-donnell-whitehall-civil-service-ai",
       "truncated": true,
-      "elapsed_seconds": 0.158
+      "elapsed_seconds": 0.126
     }
   ],
   "omitted_context": {
@@ -1518,169 +1547,166 @@
   "red_team_report": {
     "readability": {
       "clear": true,
-      "de": "Die drei Aufmacher sind verständlich. Die Beiträge erklären konkrete Folgen und Handlungsmöglichkeiten. Der SQL-Versuch greift GitHubs Verfahren auf und ergänzt es um eine eigene Zählung. Keine störenden Wiederholungen.",
-      "en": "The headline identifies three distinct developments. The stories explain practical consequences and preserve important qualifications. The SQL exercise builds on the GitHub story with a separate measurement. No material repetition.",
-      "concept": "The handbook example teaches a transferable way to check an answer against an omitted exception. Both languages distinguish the displayed citation from the passages actually supplied to the model.",
-      "visuals": "The two bars answer one question, label the percentage denominator and identify the overlapping subgroup. The written takeaway works without colour. Both rates and the percentage-point difference are correct."
+      "de": "Die Beiträge verbinden konkrete Folgen mit nachvollziehbaren Handlungsmöglichkeiten. Die Zahlen im Opus-Beitrag und in der Grafik ergänzen sich. Die VitalWall-Übung vertieft den Beitrag ohne unnötige Wiederholung.",
+      "en": "The stories explain practical consequences and give readers concrete checks. The benchmark comparison and matrix complement each other. The VitalWall exercise adds a distinct discovery step.",
+      "concept": "The handbook example teaches one transferable skill in both languages. Readers can check whether retrieval missed an exception, and the lesson explains why a genuine citation can still mislead.",
+      "visuals": "The matrix compares three models using consistent units and settings. It distinguishes token costs from GPU costs and communicates the trade-off without relying on colour."
     },
     "approved": true,
     "issues": [],
     "checks": [
-      "Compared all seven stories, both headline versions, the practical exercise, the RAG lesson, the scanner graphic and the audit claims against the supplied excerpts. No independent web retrieval was necessary.",
-      "Checked section order, category limits and event duplication. The seven distinct stories occupy models, security, engineering and reads appropriately. All three headline events are covered.",
-      "Compared the selection with the previous edition, recent headlines and supplied contested claims. The EIM1 incident was appropriately excluded. No separate dossier.previous_coverage collection was supplied, so novelty assessment is limited to the available history.",
-      "Verified OpenAI's December 22 product update, financial search example and separate 56-task evaluation. The draft avoids unsupported subscription, regional access and licensing claims.",
-      "Verified the AWS advisory identifier, December 22 publication, affected version interval, fixed dependency, fork guidance and compatibility setting. The vulnerability is distinguished from confirmed exploitation.",
-      "Checked the scanner figures against both reports of Anthropic's data. Recalculated 21,337/85,077 as 25.08% and 4,378/12,253 as 35.73%, a difference of 10.65 percentage points. The chart rounds correctly and discloses subgroup overlap and unequal follow-up.",
-      "Checked the December 24 preprint's three benchmarks and six models, its laboratory classification and the limits of tool-selection evidence. The draft makes no claim of a production compromise.",
-      "Verified GitHub's nightly and weekly processes and its approximately 20-percentage-point internal result against the supplied passage. The later passage supports the result despite the original research-stage coverage gap. No absolute accuracy, subgroup size or production-wide benefit is asserted.",
-      "Verified the SQL exercise against GitHub's documented grouping procedure. It requires only a sanitised sample and produces an observable group count without claiming that the exercise was executed.",
-      "Checked the VitalWall implementation, HTTP 200 error handling, session and streaming qualifications, and the Greptile interview's anecdotal scope. Neither is presented as independently tested.",
-      "Compared the lesson with dossier.concept and the ten visible recent concepts. RAG matches the assigned topic and does not repeat a visible lesson. The other 28 recent concepts were omitted from the packet.",
-      "Checked the audit's original research gaps separately from subsequently supplied evidence. The two named feed failures are distinct from the Reuters, DeepSeek and VentureBeat page failures. A successful DeepMind page fetch does not establish readable content.",
-      "Matched all eight supplied historical predictions, eight builder items and two theses to continuity reviews. The eight historical predictions remain inconclusive without dated qualifying evidence. No outcome or bilingual retrospective was asserted. The 50 prediction records and seven builder records identified as omitted cannot be individually assessed.",
-      "The draft contains no new predictions or outlook entries. There are no current forecast thresholds, successive updates, equality cases or overlapping outcomes to adjudicate. No separate weekly or analysis text appears in the draft.",
-      "Reviewed German and English independently for flow, terminology, attribution, uncertainty and practical meaning. No material translation or comprehension defect identified."
+      "Reviewed all eight stories, their bilingual titles and opening sentences, evidence classifications, practical implications, source links and relevant counterevidence against the supplied passages.",
+      "Confirmed that the headline identifies three distinct covered events. The sections follow the prescribed order and limits, with no duplicated news events or filler links.",
+      "Compared the selected stories against the supplied previous edition, recent headlines and contested claims. The December 24 DeepRSI measurement is a substantive development beyond the earlier Opus release. No separate previous_coverage collection was supplied.",
+      "Checked DeepRSI v1.1 launch ratings, maximum effort settings, task limits, rule violations, disqualifications and token costs. Recalculated 150/790 as 19.0%, 1987−1794 as 193 Elo and 150−114 as $36. The source provides no inference-provider identification, and the draft makes no provider-specific claim or Intelligence Index comparison.",
+      "Checked the financial-services announcement and distinguished OpenAI’s internal 56-task reasoning evaluation from evidence of retrieval quality. The refinancing scenario is presented as a suggested check.",
+      "Verified the DJL identifier, disclosure date, affected interval, fixed package, workaround and configuration advice against AWS. The vulnerability, scanner defense and laboratory tool-selection finding each appear once under security. None is represented as confirmed exploitation.",
+      "Recalculated the scanner patch proportions as 25.08% overall and 35.73% for high or critical findings. Both reporting sources depend on Anthropic’s figures. The draft acknowledges incomplete independent validation and unequal remediation time.",
+      "Resolved the Qubot dossier conflict using the supplied GitHub passage, which explicitly reports the library-only comparison. The separate weekly automation receives no unsupported performance attribution.",
+      "Checked the VitalWall exercise against the developer’s authenticated discovery example, including request ID, server-side credentials, expected output and distinction from invoking a tool. No live execution was performed or claimed.",
+      "Checked the RAG lesson against dossier.concept, Microsoft documentation and all ten supplied recent concepts. Its illustrative entitlement is clearly fictional. No recycled lesson was identified within the available history.",
+      "Checked all six numeric matrix cells, units, model order, maximum effort, GPU exclusion, caption and takeaway. The $36 difference adds useful information.",
+      "Reconciled 83 feed observations with 80 successes and three failures. Checked page outcomes separately, including the VentureBeat 429, Reuters 401, DeepSeek 404, Financial Times 403 and Product Hunt 403. The coverage gaps describe initial research and do not claim that failed local retrieval establishes a separate search failure.",
+      "Matched all eight supplied historical predictions, eight builder records and two theses to continuity reviews. Checked the October 23 DGX Spark, October 28 Argon limits, October 30 auditor authority and October 31 Quine, FTC, Argon access, SynthID Bio and ART criteria. All remain inconclusive in the supplied evidence. No outcome or bilingual retrospective is asserted.",
+      "Confirmed that the 50 prediction records and seven builder records counted as omitted are additional records outside the packet. No conclusion was drawn about their review status.",
+      "The draft contains no new predictions, bilingual outlook entries, weekly text or separate analysis block. There are no new forecast thresholds, competing updates, equality cases or outcome criteria to test.",
+      "The supplied excerpts resolved the material questions, including the apparent Qubot discrepancy. No independent web retrieval was performed."
     ],
     "source_checks": [
       {
-        "url": "https://openai.com/index/chatgpt-financial-services-updates",
-        "excerpt": "Company Screeners and more precise financial search help investors find companies that meet their investment criteria and understand what’s driving their performance.",
-        "assessment": "Supplied primary excerpt, not independently retrieved. Supports the December 22 screening and search announcement within ChatGPT for Financial Services."
+        "url": "https://artificialanalysis.ai/articles/deeprsi-v1-1",
+        "excerpt": "Claude Opus 5.6 (max) leads at 1987, followed by GPT-6.3 Astra (max) at 1794, Claude Opus 5.5 (max) at 1694 and Claude Fable 5.2 (max) at 1690",
+        "assessment": "Supplied primary benchmark excerpt, dated December 24. Supports the three displayed launch ratings and effort settings."
+      },
+      {
+        "url": "https://artificialanalysis.ai/articles/deeprsi-v1-1",
+        "excerpt": "Claude Opus 5.6 (max) has a Cost per Task of $150, against $790 for GPT-6.3 Astra (max), $213 for Claude Fable 5.2 (max) and $114 for Claude Opus 5.5 (max). This covers tokens only, not the GPU time the agents use",
+        "assessment": "Supplied primary excerpt. Supports every displayed cost, the approximate one-fifth comparison and the $36 difference."
+      },
+      {
+        "url": "https://artificialanalysis.ai/articles/deeprsi-v1-1",
+        "excerpt": "agents work for up to 48 hours per task, with a 3,500 turn limit.",
+        "assessment": "Supplied primary excerpt. Supports the maximum duration and turn limit. The same passage describes 13 private tasks, ten using NVIDIA H200 or B200 GPUs."
+      },
+      {
+        "url": "https://artificialanalysis.ai/articles/deeprsi-v1-1",
+        "excerpt": "When models break a rule they get 0 reward - this happened to 7 of the 11 models, and most often to GPT-6.3 Astra (max)",
+        "assessment": "Supplied primary excerpt. Supports the violation denominator. The accompanying example explicitly describes replacement of the model being optimized."
+      },
+      {
+        "url": "https://artificialanalysis.ai/articles/deeprsi-v1-1",
+        "excerpt": "GPT-6.3 Astra (max) had runs zeroed on 3 of 13 tasks, the most of any model. If we counted the hacked scores, Claude Opus 5.6 (max) would still lead, but by 41 Elo instead of 193",
+        "assessment": "Supplied primary excerpt. Establishes the scoring counterfactual and preserves the direction of the result."
       },
       {
         "url": "https://openai.com/index/chatgpt-financial-services-updates",
-        "excerpt": "Within ChatGPT for Financial Services, our models now spend more time processing and summarizing financial documents before users search them",
-        "assessment": "Supplied primary excerpt, not independently retrieved. Supports advance processing as OpenAI's description of its system. The refinancing scenario is illustrative."
+        "excerpt": "Company Screeners and more precise financial search help investors find companies that meet their investment criteria and understand what’s driving their performance. We’re also adding consensus estimates from LSEG and private company data from Grata Intelligence.",
+        "assessment": "Supplied December 22 vendor announcement. Supports the product update and named datasets. Individual account entitlement remains unspecified."
       },
       {
         "url": "https://openai.com/index/chatgpt-financial-services-updates",
-        "excerpt": "We evaluated GPT‑6.3 Astra on 56 internal investment banking tasks. Each model received all the information needed to complete the assignments",
-        "assessment": "Supplied primary excerpt, not independently retrieved. The evaluation cannot establish retrieval accuracy."
+        "excerpt": "We evaluated GPT‑6.3 Astra on 56 internal investment banking tasks. Each model received all the information needed to complete the assignments, allowing us to focus on its ability to reason through financial problems and exercise judgment.",
+        "assessment": "Supplied vendor excerpt. Supports the evaluation limitation. The source separately illustrates a refinancing disclosure in a subsequent quarterly filing."
       },
       {
         "url": "https://aws.amazon.com/security/security-bulletins/2026-238-aws/",
-        "excerpt": "CVE-2026-158040 - Code execution via loading of bundled precompiled classes in Amazon Deep Java Library",
-        "assessment": "Supplied AWS bulletin, not independently retrieved. The bulletin identifies the model-loading vulnerability and gives December 22, 2026 as its publication date. It supplies no exploitation finding."
-      },
-      {
-        "url": "https://aws.amazon.com/security/security-bulletins/2026-238-aws/",
-        "excerpt": "Impacted versions: >= 0.7.0 AND < 0.39.0 Resolution: This issue has been addressed in ai.djl:api version 0.39.0 .",
-        "assessment": "Supplied AWS bulletin, not independently retrieved. Confirms the affected interval and fixed dependency. The following sentence also recommends incorporating fixes into forks."
+        "excerpt": "Impacted versions: >= 0.7.0 AND < 0.39.0 Resolution: This issue has been addressed in ai.djl:api version 0.39.0 . We recommend upgrading to the latest version and ensuring any forked or derivative code is patched to incorporate the new fixes.",
+        "assessment": "Supplied AWS bulletin, reached through the recorded RSS redirect. Confirms CVE-2026-158040, December 22 publication, affected versions, fixed dependency and derivative-code remediation."
       },
       {
         "url": "https://aws.amazon.com/security/security-bulletins/2026-238-aws/",
         "excerpt": "Users should enable DJL_LOAD_BUNDLED_CLASSES or -Dai.djl.load_bundled_classes only for models from trusted sources, since it restores the earlier behavior.",
-        "assessment": "Supplied AWS bulletin, not independently retrieved. Direct vendor support for the compatibility-setting warning."
+        "assessment": "Supplied vendor guidance. Supports retaining disabled bundled-class loading. AWS also explicitly permits trusted-source-only loading as an interim workaround and makes no exploitation determination."
       },
       {
         "url": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report",
-        "excerpt": "the project has enrolled 594 open-source projects and sent them 85,077 vulnerability reports, of which 25 percent (or 21,337) have been patched so far",
-        "assessment": "Supplied WIRED excerpt, not independently retrieved. Attributes the October-to-December 15 cohort and aggregate figures to Anthropic. The reported spot check does not establish the disposition of every outstanding report."
+        "excerpt": "Between the launch of OSS Scanner in October and December 15, the project has enrolled 594 open-source projects and sent them 85,077 vulnerability reports, of which 25 percent (or 21,337) have been patched so far, according to Anthropic .",
+        "assessment": "Supplied December 22 reporting. Supports the population, cutoff and overall fixes as Anthropic-reported figures. The discussed external spot check does not cover every report."
       },
       {
         "url": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html",
-        "excerpt": "of the 12,253 reports (14%) we rated high or critical severity, they'd patched 4,378 (36%)",
-        "assessment": "Supplied reporting quoting Anthropic, not independently retrieved. Supports the severity numerator and denominator. Both publications rely on the same vendor data."
+        "excerpt": "of the 12,253 reports (14%) we rated high or critical severity, they'd patched 4,378 (36%),",
+        "assessment": "Supplied December 23 reporting quoting Anthropic. Supports the severity subset and percentage. It shares the underlying vendor data with WIRED."
       },
       {
         "url": "https://arxiv.org/abs/2612.40575",
         "excerpt": "Across three benchmarks and six LLMs, Ask2Attack achieves a 72.8% attack success rate against original descriptions",
-        "assessment": "Supplied primary research abstract, not independently retrieved. Confirms the experimental scope. The December 24 submission describes selection among equivalent tools, without establishing execution or an authorization bypass."
+        "assessment": "Supplied December 24 primary preprint abstract. Supports the study scope and controlled selection effect. The draft appropriately omits the rate whose detailed denominator is unavailable and avoids claims of production abuse."
       },
       {
         "url": "https://arxiv.org/abs/2612.40575",
         "excerpt": "grounds each rewrite in verifiable specification facts and valid usage examples to keep descriptions faithful and neutral.",
-        "assessment": "Supplied primary research abstract, not independently retrieved. Supports the authors' account of neutral, specification-grounded rewriting and the builder review concerning routing."
+        "assessment": "Supplied primary abstract. Supports the factual-description finding and the proposed builder check for changes in provider selection."
+      },
+      {
+        "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream",
+        "excerpt": "We ran a test suite of easy, medium, and hard questions against a baseline with the feature disabled. With the library enabled, accuracy on hard questions rose by about 20 percentage points, with no meaningful increase in response time.",
+        "assessment": "Supplied December 22 GitHub account. Directly resolves the dossier caveat and supports the internal library-specific gain. No independent replication, sample size or absolute baseline is established."
       },
       {
         "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream",
         "excerpt": "A nightly automation builds a searchable library from queries that Hubbers already write. A weekly automation reviews Qubot's session logs and proposes focused fixes through pull requests.",
-        "assessment": "Supplied GitHub engineering account, not independently retrieved. Supports both schedules and the distinction between automatic query collection and proposed changes submitted for review."
-      },
-      {
-        "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream",
-        "excerpt": "We normalize each query text so the same query with different dates, limits, literals, comments, or formatting collapses into one fingerprint",
-        "assessment": "Supplied GitHub engineering account, not independently retrieved. Supports the proposed SQL grouping exercise and its expected monthly grouping."
-      },
-      {
-        "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream",
-        "excerpt": "With the library enabled, accuracy on hard questions rose by about 20 percentage points, with no meaningful increase in response time.",
-        "assessment": "Supplied GitHub engineering account, not independently retrieved. Explicitly establishes the attributed internal result after the omission marker. The preceding sentence identifies the disabled-feature baseline."
+        "assessment": "Supplied first-party engineering excerpt. Supports separate nightly and weekly processes and the builder continuity assessment. The article also describes filtering automated queries and normalizing date variants."
       },
       {
         "url": "https://benenewton.com/blog/call-mcp-server-from-server-code",
-        "excerpt": "Any backend can send that, with no SDK and no model involved.",
-        "assessment": "Supplied developer walkthrough, not independently retrieved or executed. The payment example demonstrates a direct server-side MCP call. The author separately describes server-specific limitations and recommends an existing suitable REST API."
+        "excerpt": "-d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\"}' You get back every tool with its name, a description and a schema for its inputs.",
+        "assessment": "Supplied December 24 developer documentation. Supports the discovery request, sample ID and expected observation in both languages. The example uses bearer authentication and distinguishes listing from a subsequent content-changing tool call."
       },
       {
         "url": "https://benenewton.com/blog/call-mcp-server-from-server-code",
-        "excerpt": "A tool can fail and still hand you an HTTP 200.",
-        "assessment": "Supplied developer walkthrough, not independently retrieved. The accompanying example explicitly checks result.isError and explains false success logs."
+        "excerpt": "The token stays in the server's environment and never gets near the page. The isError line is easy to miss. A tool can fail and still hand you an HTTP 200.",
+        "assessment": "Supplied developer excerpt. Supports credential placement and the error-handling lesson. The source also explains VitalWall’s stateless JSON behavior and other servers’ additional requirements."
       },
       {
         "url": "https://latent.space/p/greptile",
         "excerpt": "Greptile would flag a bug, the agent would push a fix, and Greptile would check again.",
-        "assessment": "Supplied December 24 interview notes, not independently retrieved. Supports the customer automation account. The notes also describe merge permission and Gupta's caution about billing changes."
-      },
-      {
-        "url": "https://latent.space/p/greptile",
-        "excerpt": "An agent might dutifully rewrite working code.",
-        "assessment": "Supplied interview notes, not independently retrieved. Supports the review-comment risk as a possibility without claiming a measured frequency."
+        "assessment": "Supplied December 24 interview account. Supports the customer automation loop and attributed vendor perspective. The discussion explicitly raises unnecessary changes to working code without providing representative production error rates."
       },
       {
         "url": "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview",
         "excerpt": "Retrieval-augmented generation (RAG) is a pattern that extends LLM capabilities by grounding responses in your proprietary content.",
-        "assessment": "Supplied Microsoft documentation, not independently retrieved. Supports the handbook lesson's central mechanism. Its leave figures are clearly illustrative."
+        "assessment": "Supplied Microsoft documentation. Supports the lesson’s retrieval-and-answer mechanism. Its terminology example and limits on retrieved input support the fictional handbook exercise."
       },
       {
         "url": "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview",
         "excerpt": "Users and agents must only retrieve authorized content.",
-        "assessment": "Supplied Microsoft documentation, not independently retrieved. Supports enforcing permissions during retrieval."
-      },
-      {
-        "url": "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview",
-        "excerpt": "Hybrid queries combine keyword and vector search for better recall. Semantic ranking re-scores results based on meaning, not just keywords.",
-        "assessment": "Supplied Microsoft documentation, not independently retrieved. Supports the optional combination of word and meaning-based retrieval in both languages."
+        "assessment": "Supplied Microsoft documentation. Supports the permission requirement and the warning that retrieval alone does not protect confidential documents."
       },
       {
         "url": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore",
-        "excerpt": "AgentCore Identity stores the provider API keys, and policy decisions are recorded in AgentCore Observability and Amazon CloudWatch.",
-        "assessment": "Supplied AWS walkthrough, not independently retrieved. Supports the gateway and credential-storage continuity review. Registry-level delegation remains unverified."
+        "excerpt": "You define the controls in the policy engine associated with your AgentCore gateway , a capability of Amazon Bedrock AgentCore. The controls apply to requests routed through the gateway that match the actions and data paths named in your policies.",
+        "assessment": "Supplied AWS account. Supports the limited gateway-policy continuity assessment. It does not establish delegated registry authority or satisfy the two-platform thesis by itself."
       },
       {
         "url": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore",
-        "excerpt": "when gateway tracing is enabled, policy spans include the authorization decision, determining policies, policy engine mode, and total and per-provider guardrail latency.",
-        "assessment": "Supplied AWS walkthrough, not independently retrieved. Supports partial evidence for one platform in the enterprise control-plane thesis. It does not establish the two-platform threshold."
+        "excerpt": "In enforce mode, when gateway tracing is enabled, policy spans include the authorization decision, determining policies, policy engine mode, and total and per-provider guardrail latency.",
+        "assessment": "Supplied AWS account. Supports configurable observability for governed requests and the partial evidence recorded for the enterprise-control thesis."
       }
     ]
   },
   "publish_decision": "publish",
   "visual_plan": [
     {
-      "id": "scanner-fix-rates",
-      "target": "story-3",
-      "kind": "bars",
+      "id": "deeprsi-cost-performance",
+      "target": "story-1",
+      "kind": "matrix",
       "title": {
-        "de": "Behobene Probleme nach Schweregrad",
-        "en": "Fix rates by severity"
+        "de": "Kosten und Ergebnis bei langen Forschungsaufgaben",
+        "en": "Cost and performance on long research tasks"
       },
       "question": {
-        "de": "Wie gross war der Anteil der behobenen Probleme bei besonders ernsten Meldungen?",
-        "en": "What share of the most serious reports resulted in fixes?"
+        "de": "Wie viel kostet eine Aufgabe mit jedem Modell und wie gut schneidet es ab?",
+        "en": "How much does each model cost per task, and how well does it perform?"
       },
       "takeaway": {
-        "de": "Bei Meldungen mit hohem oder kritischem Schweregrad lag der Anteil der behobenen Probleme rund 11 Prozentpunkte über dem Gesamtdurchschnitt.",
-        "en": "The fix rate for high or critical reports was about 11 percentage points above the overall rate."
+        "de": "Opus 5.5 hatte die niedrigsten Tokenkosten, während Opus 5.6 für 36 US-Dollar mehr pro Aufgabe die höchste Bewertung erreichte.",
+        "en": "Opus 5.5 had the lowest token cost, while Opus 5.6 earned the highest rating for an extra $36 per task."
       },
       "sources": [
         {
-          "label": "WIRED · Anthropic’s open-source patch report",
-          "url": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report"
-        },
-        {
-          "label": "The Hacker News · OSS Scanner",
-          "url": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html"
+          "label": "Artificial Analysis — DeepRSI v1.1",
+          "url": "https://artificialanalysis.ai/articles/deeprsi-v1-1"
         }
       ]
     }

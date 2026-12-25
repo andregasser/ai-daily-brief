@@ -116,7 +116,7 @@
         },
         {
           "date": "2026-12-25",
-          "note": "The supplied material adds no evidence about third-party accelerators using NVIDIA rack architecture.",
+          "note": "The benchmark’s use of NVIDIA GPUs provides no evidence about third-party accelerator integration through NVLink.",
           "sources": []
         }
       ]
@@ -284,10 +284,10 @@
         },
         {
           "date": "2026-12-25",
-          "note": "AWS documents configurable gateway policies and customer-visible decisions and latency traces, supporting one platform toward the two-platform criterion.",
+          "note": "AWS documents customer-defined gateway policies and traceable enforcement decisions for governed requests, supporting one platform toward the two-platform criterion.",
           "sources": [
             {
-              "label": "AWS policy and observability walkthrough",
+              "label": "AWS AgentCore policy and observability",
               "url": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore"
             }
           ]

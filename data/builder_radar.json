@@ -86,7 +86,7 @@
         },
         {
           "date": "2026-12-25",
-          "note": "No new capacity or training placement evidence bears on instance preference lists.",
+          "note": "No new evidence addresses capacity fallback through SageMaker instance preference lists.",
           "sources": []
         }
       ],
@@ -198,7 +198,7 @@
         },
         {
           "date": "2026-12-25",
-          "note": "The tool-selection preprint supports checking whether equivalent descriptions change routing while keeping authorization checks separate.",
+          "note": "The tool-selection preprint supports checking whether approved provider choices survive changes to equivalent tool descriptions.",
           "sources": [
             {
               "label": "Ask2Attack",
@@ -295,7 +295,7 @@
         },
         {
           "date": "2026-12-25",
-          "note": "The DJL advisory concerns model ingestion and supplies no new evidence about administrative mutation endpoints.",
+          "note": "The DJL advisory concerns model loading and supplies no new evidence about administrative mutation endpoints.",
           "sources": []
         }
       ],
@@ -534,7 +534,7 @@
         },
         {
           "date": "2026-12-25",
-          "note": "The DeepSeek news endpoint failed, leaving alias migration and regression behavior unverified.",
+          "note": "No verified alias migration or regression evidence changes the watch status.",
           "sources": []
         }
       ],
@@ -621,7 +621,7 @@
         },
         {
           "date": "2026-12-25",
-          "note": "GitHub's weekly pull requests offer a practical review stage for proposed agent lessons, although the nightly query library follows a different path.",
+          "note": "Qubot’s weekly pull requests offer a concrete review mechanism for proposed lessons, although the nightly library follows a separate automated process.",
           "sources": [
             {
               "label": "GitHub Qubot",
@@ -718,7 +718,7 @@
         },
         {
           "date": "2026-12-25",
-          "note": "AgentCore documents gateway enforcement and credential storage but leaves registry-level delegation unverified.",
+          "note": "AgentCore demonstrates externally enforced gateway policies but does not establish delegated authority through an internal registry.",
           "sources": [
             {
               "label": "AWS AgentCore",
@@ -813,7 +813,7 @@
         },
         {
           "date": "2026-12-25",
-          "note": "The EIM1 follow-up lacks enough verified detail to change the isolation experiment.",
+          "note": "No new isolation test or verified EIM1 investigation result establishes how the proposed canary would behave.",
           "sources": []
         }
       ],
@@ -1054,7 +1054,7 @@
         },
         {
           "date": "2026-12-25",
-          "note": "No new independent reproduction or comparable performance measurements were retrieved.",
+          "note": "No relevant independent performance reproduction was supplied.",
           "sources": []
         }
       ],
