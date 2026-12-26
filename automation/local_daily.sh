@@ -13,6 +13,7 @@ export TZ="${BRIEF_TZ:-Europe/Zurich}"
 date_key=$(date +%F)
 state="${BRIEF_STATE_DIR:-$root/.ai-daily}"
 export BRIEF_EVIDENCE_CACHE="$state/evidence.sqlite3"
+export BRIEF_FEEDBACK_FILE="${BRIEF_FEEDBACK_FILE:-$state/feedback.json}"
 export BRIEF_METRICS_DIR="$state/metrics"
 output="$state/$date_key"
 mkdir -p "$output"

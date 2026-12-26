@@ -7,9 +7,9 @@ import json
 import re
 
 try:
-    from . import curation
+    from . import curation, newsletter
 except ImportError:
-    import curation
+    import curation, newsletter
 
 
 HIGH_SCORE = 70
@@ -18,6 +18,8 @@ REASONS = {
     "low_relevance": "Wenig relevant",
     "too_specialized": "Zu spezialisiert",
     "low_novelty": "Wenig Neues",
+    "tip_only": "Tipp ohne Nachrichtenwert",
+    "product_niche": "Nur für einzelne Produktnutzer",
     "already_covered": "Bereits behandelt",
     "insufficient_evidence": "Belege fehlen",
     "unverified_date": "Datum ungeklärt",
@@ -215,6 +217,8 @@ def details(item):
              f"{item['score']} − {item['penalty']} = {item['ranking_score']} Punkte"]
     if item.get("priority_slot"):
         order.append("reservierter Platz für " + item["priority_slot"])
+    if item.get("limited_scope"):
+        order.append("Begrenzter Nutzen · " + clean(item["limited_scope"]))
     if item.get("low_priority"):
         order.append("nachrangig")
     if item.get("previous"):
@@ -308,6 +312,20 @@ def render(output, run_date, entries, report=None):
         for e in group:
             lines.append(f"- {e['candidate_id']} · {e['score']} · {clean(e['source'])} · {clean(e['title'])} — {outcome(e)}")
 
+    examples = metadata.get("reader_examples", {})
+    narrow = [e for e in entries if e.get("limited_scope")]
+    lines.extend(["", "## Nachrichtenwert und Leserfeedback", "",
+                  "Die Beispiele dienen der Recherche als Orientierung. Sie verändern die Punktzahl nicht.", ""])
+    for rating, label in (("more", "Mehr davon"), ("less", "Weniger davon")):
+        for example in examples.get(rating, []):
+            lines.append(f"- {label} · {clean(example['title'])} — {clean(example['reason'])}")
+    if not examples:
+        lines.append("Keine Beispiele hinterlegt.")
+    lines.extend(["", f"### Nachrangige Anleitungen und Spezialfälle ({len(narrow)})", ""])
+    for e in narrow:
+        lines.append(f"- {e['candidate_id']} · {e['score']} · {clean(e['title'])} "
+                     f"({clean(e['limited_scope'])}) — {outcome(e)}")
+
     lines.extend(["", "## Rangliste der Vorauswahl", "",
                   "Die Reihenfolge berücksichtigt reservierte Plätze und nachrangige Themen. "
                   "Die Punkte zeigen den Rohwert und den Wert nach dem Quellenabzug.",
@@ -323,13 +341,15 @@ def render(output, run_date, entries, report=None):
             ids = [k for k, d in decisions.items() if d.get("story_id") == key]
             final = approved.get(key)
             lines.append(f"- {', '.join(ids) or 'Ohne Feed-Zuordnung'} · {clean(pick['title'])} — {clean(pick['why'])}")
+            if pick.get("news_value") in newsletter.NEWS_VALUES:
+                lines.append(f"  - {newsletter.NEWS_VALUES[pick['news_value']]} · {clean(pick['changed'])}")
             if complete:
                 lines.append("  - " + (clean(final["title"]) if final else "Im Entwurf entfallen"))
             lines.extend("  - " + clean(url) for url in (final or pick)["urls"])
     lines.extend(["", *source_table(output, run_date, stats, reviewed, complete),
                   "", "## Einzelbewertungen", "",
-                  "Maximal 100 Punkte aus Relevanz (25), Neuigkeit (20), Überraschung (25), "
-                  "Praxisnutzen (15) und Auswirkung (15).", ""])
+                  "Maximal 100 Punkte aus Relevanz (25), Neuigkeit (30), Überraschung (20), "
+                  "Praxisnutzen (10) und Auswirkung (15).", ""])
     if "publisher_penalty" in metadata:
         lines.extend([f"Pro früherem Beitrag desselben Herausgebers werden {metadata['publisher_penalty']} Punkte "
                       f"abgezogen. Das Limit liegt bei {metadata['limits']['max_per_source']} Beiträgen.", ""])

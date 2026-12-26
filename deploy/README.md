@@ -5,6 +5,42 @@ Der systemd-Timer startet täglich einen kurzlebigen Container. Für jeden Tages
 - In `/srv/docker/ai-daily-brief` liegen `Dockerfile`, `compose.yaml`, `.env` und `entrypoint.sh`.
 - In `/srv/data/ai-daily-brief` bleiben der ChatGPT-Login unter `.codex`, der GitHub-Schlüssel unter `.ssh` und die Laufdaten unter `runs`. Im Container ist das Verzeichnis als `/home/developer` eingebunden.
 
+## Themenauswahl mit Feedback steuern
+
+Beim ersten Lauf mit der neuen Vorauswahl legt der Container die Datei
+`/srv/data/ai-daily-brief/runs/feedback.json` mit VitalWall als Beispiel
+für «weniger davon» an. Die Datei bleibt beim nächsten Start erhalten.
+Zum Bearbeiten genügt auf dem Server
+
+```bash
+nano /srv/data/ai-daily-brief/runs/feedback.json
+```
+
+Trage Beispiele als JSON-Liste ein. Mit `more` wünschst du dir mehr solcher
+Beiträge, mit `less` weniger. Am hilfreichsten ist der konkrete Grund.
+So kann die Liste beispielsweise aussehen.
+
+```json
+[
+  {
+    "rating": "less",
+    "title": "VitalWall und direkte MCP-Aufrufe",
+    "reason": "Ein Integrationstipp für Bestandskunden ohne neue Erkenntnis."
+  },
+  {
+    "rating": "more",
+    "title": "Lokales Sprachmodell auf einem gewöhnlichen Laptop",
+    "reason": "Der Test vergleicht Laufzeit und Speicher auf zwei nachvollziehbaren Aufgaben."
+  }
+]
+```
+
+Bei der nächsten neuen Recherche erhält Codex je die letzten vier Beispiele
+pro Bewertung. Titel und Begründung stehen auch im lokalen Auswahlbericht.
+Trage keine vertraulichen Informationen ein. Mit `[]` deaktivierst du das
+Feedback. Ist die Datei fehlerhaft, läuft die Auswahl ohne Beispiele weiter
+und schreibt eine Warnung ins Protokoll. Die Datei bleibt unverändert.
+
 ## Bestehenden Server umstellen
 
 Prüfe zuerst den effektiven Startbefehl des Dienstes.

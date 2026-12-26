@@ -45,6 +45,29 @@ INFRA = re.compile(r"\b(?:gpu[s]?|vram|inference|inferenz|ai chips?|ki.chips?|mo
                    r"modell.routing|datacenters?|data centers?|rechenzentr\w*|latency|latenz|benchmark\w*)\b")
 NICHE = re.compile(r"\b(?:case study|internal workflow|in.house|for financial services|for legal teams|"
                    r"customer story|fallstudie|firmenintern\w*|für finanzteams|für rechtsabteilungen)\b")
+TUTORIAL = re.compile(
+    r"\b(?:how to|how (?:i|we) (?:use|call|connect|configure|integrate)|i never thought to|tutorial|"
+    r"step.by.step|walkthrough|quickstart|getting started|integration guide|setup guide|"
+    r"(?:connect|configure|integrate|set up) (?:your|an?)|einrichten|konfigurieren|"
+    r"anleitung|schritt für schritt|einstieg in|so (?:richtest|verbindest|nutzt|geht)|"
+    r"wie (?:ich|wir|man) .{0,60}(?:einrichte\w*|aufruf\w*|nutz\w*|verbind\w*))\b")
+RESTRICTED = re.compile(
+    r"\b(?:existing (?:customer|account|subscription)|customers only|enterprise (?:customers|account|plan)|"
+    r"requires? (?:an? )?(?:paid|enterprise|api key)|bestandskunden|bestehende\w* (?:zugang|konto|abo)|"
+    r"firmenzugang|unternehmenskonto|zugriffsschlüssel)\b")
+DEVELOPMENT = re.compile(
+    r"\b(?:new (?:open.source |ai )?(?:tool|agent|app|benchmark)|released?|announc\w*|"
+    r"first (?:free|open.source)|erstmals (?:kostenlos|frei)|"
+    r"discontinu\w*|shuts? down|deprecat\w*|acquires?|adopted|bans?|court|übernimmt|verbietet|"
+    r"beschliesst|verabschiedet|neu\w* (?:ki.)?(?:tool|funktion|version)|jetzt verfügbar|"
+    r"v?\d+\.\d+\.\d+)\b")
+INCIDENT = re.compile(
+    r"\b(?:cve-\d+|ghsa-|advisory|patched|patches|exploited|compromised|breached|leaked|"
+    r"angriff auf|kompromittiert\w*|ausgenutzt|schliesst|schließt|sicherheitsupdate)\b")
+RESULT = re.compile(
+    r"(?:\d+(?:[.,]\d+)?\s*(?:%|[×x]\b|gb\b|gib\b|ms\b)|\b(?:benchmark results|postmortem|"
+    r"measured|outperforms?|beats|bypasses|scheitert|übertrifft|umgeht|messwerte|testergebnisse)\b)")
+
 IMPACT = re.compile(r"\b(cost\w*|spart|einspart|günstiger\w*|preis\w*|pric\w*|cheaper|faster|kosten\w*|privacy|datenschutz|"
                     r"security|outage|ausfall|court|gericht|license|lizenz\w*|access|zugang|free|"
                     r"acquisition|acquires?|merger|investment|funding round|legislation|regulations?|antitrust|"
@@ -189,7 +212,14 @@ def score(item, previous=(), *, signal=None, covered=False, trace=None):
     topical = bool(AI.search(title) or CODING.search(title) or signal or "/releases/tag/" in item["url"])
     relevant = bool(topical or AI.search(text) or INFRA.search(text))
     # Rate transferable skills above a single sector or internal rollout.
-    niche = NICHE.search(title) or (signal == "field report" and not CODING.search(title))
+    # A recently posted recipe can describe a capability that has existed for years.
+    result = RESULT.search(title)
+    change = CAPABILITY.search(title) or DEVELOPMENT.search(title)
+    tutorial = TUTORIAL.search(title) or RESTRICTED.search(text)
+    specialist = NICHE.search(title)
+    narrow = (signal not in {"security", "benchmark"} and not result
+              and (specialist or (tutorial and not change)))
+    niche = narrow or (signal == "field report" and not CODING.search(title) and not result)
     research = host(item["url"]) == "arxiv.org" or item.get("source") == "HF Daily Papers"
     if signal == "security":
         relevance = 25 if SECURITY_AI.search(title) or "primary" in item.get("roles", []) else 15
@@ -214,21 +244,32 @@ def score(item, previous=(), *, signal=None, covered=False, trace=None):
                   (signal == "local model" and re.search(r"\d+\s*gb\b", title)) or
                   (practical and re.search(r"\b(?:first|erstmals)\b", title)))
     impact = signal == "security" or IMPACT.search(title)
+    event = result or change or (signal == "security" and INCIDENT.search(text))
+    if not event and signal == "experiment":
+        event = DEMO.search(title)
+    if covered or routine or narrow:
+        novelty = 0
+        rule = "bereits behandelt" if covered else "Routine" if routine else "Anleitung oder Spezialfall"
+    elif event or signal == "benchmark":
+        novelty = 30 if item.get("published_at") else 15
+        clue = event[0] if isinstance(event, re.Match) else signal
+        rule = f"{clue}, " + ("mit Datum" if novelty == 30 else "Datum ungeklärt")
+    else:
+        novelty = 10 if item.get("published_at") else 0
+        rule = "nur Publikationsdatum" if novelty else "kein erkennbares Ereignis oder Datum"
     points = {
         "relevance": relevance,
-        "novelty": 0 if routine or covered else 20 if item.get("published_at") else 10,
-        "surprise": 25 if unexpected else 10 if SURPRISE.search(text) else 0,
-        "practical": 15 if practical else 8 if PRACTICE.search(text) else 0,
+        "novelty": novelty,
+        "surprise": 20 if unexpected else 10 if SURPRISE.search(text) else 0,
+        "practical": 10 if practical else 5 if PRACTICE.search(text) else 0,
         "impact": 15 if impact else 7 if IMPACT.search(text) else 0,
     }
     if not active:
         points.update(surprise=0, practical=0, impact=0)
     if trace is not None:
-        trace["rules"] = {
-            "relevance": relevance_rule,
-            "novelty": "bereits behandelt" if covered else "Routine" if routine else
-                       "mit Datum" if item.get("published_at") else "ohne Datum",
-        }
+        trace["rules"] = {"relevance": relevance_rule, "novelty": rule}
+        if narrow:
+            trace["limited_scope"] = (specialist or tutorial)[0]
         for field, pattern in (("surprise", SURPRISE), ("practical", PRACTICE), ("impact", IMPACT)):
             if not active:
                 trace["rules"][field] = "Routine" if routine else "kein KI-Bezug"
@@ -330,9 +371,9 @@ def shortlist(items, headlines, limit, per_source):
         if signal == "security":
             # A patch or confirmed incident can follow an earlier warning at the same URL.
             item = dict(item, discovery="security")
-        elif signal in DISCOVERY_MINIMUM and not prior:
+        elif signal in DISCOVERY_MINIMUM and not prior and not entry.get("limited_scope"):
             item = dict(item, discovery=signal)
-        if (prior and signal != "security") or signal in {"maintenance", "announcement"}:
+        if entry.get("limited_scope") or (prior and signal != "security") or signal in {"maintenance", "announcement"}:
             item = dict(item, low_priority=True)
             entry["low_priority"] = True
         ranked.append((entry, item))

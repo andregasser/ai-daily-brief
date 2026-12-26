@@ -187,7 +187,11 @@ the new development. The independent review checks that follow-ups explain
 the difference. No additional Codex calls are required.
 
 **Topic selection.** Score the titles and summaries locally for reader relevance
-(25%), novelty (20%), surprise (25%), practical value (15%) and impact (15%).
+(25%), novelty (30%), surprise (20%), practical value (10%) and impact (15%).
+A fresh publication date alone earns at most ten novelty points. A dated
+event, finding or release can earn all thirty. Tutorials and narrow customer
+examples without a material development or result lose priority and receive
+no novelty points. Security alerts retain their protected places.
 Each additional item from one publisher costs four ranking points. Up to six
 can qualify. Credible supporting evidence is mandatory. Prioritise new AI
 capabilities, coding agents, open tools, self-hosting, local models, security
@@ -210,6 +214,26 @@ summary with failures. Editorial repairs cannot change these measurements.
 A finding confined to the measurements goes straight to independent rechecking.
 Approval is still required. The published audit retains the full observations,
 which the publication validator checks against the source metrics.
+
+**Reader feedback.** The first preparation creates `feedback.json` in the
+persistent run directory (`.ai-daily` locally) from [the example](config/feedback.example.json).
+Edit the persistent file to keep your preferences across disposable checkouts.
+Set `BRIEF_FEEDBACK_FILE` to an absolute path to override its location.
+An empty array disables examples. Invalid JSON produces a warning and leaves
+the file untouched. A restored run retains its original selection inputs.
+
+Each example has a `rating` of `more` or `less`, a `title` and a short `reason`.
+The latest four entries per rating guide research and full research revisions.
+Their titles and reasons (up to 160 and 200 characters respectively) are
+sent to Codex and saved in the local selection report and run inputs. Keep
+sensitive details out. The examples are excluded from the public audit and
+do not grant ranking points or block an entire product or source.
+
+Each new research pick must identify a change, finding, decision or risk,
+explain what happened and justify its value. The optional hands-on exercise
+needs a documented, reversible experiment with an observable result. Prefer
+a public demo or free local tool. A documented free personal account is
+acceptable. Omit restricted and unlinked exercises before review.
 
 **Local selection report.** Each fresh run writes a German Markdown report and
 three JSON files in its private `.ai-daily` directory. Use the run name printed

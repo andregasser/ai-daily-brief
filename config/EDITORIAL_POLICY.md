@@ -148,8 +148,8 @@ useful benchmarks, price changes, infrastructure, chips and strategic decisions.
 Research must connect to a practical example. A specialist rollout or internal
 case study needs a result readers can apply elsewhere.
 
-Score relevance to these interests (25%), novelty (20%), surprise (25%),
-practical value (15%) and impact (15%). Require trustworthy retrieved evidence
+Score relevance to these interests (25%), novelty (30%), surprise (20%),
+practical value (10%) and impact (15%). Require trustworthy retrieved evidence
 for every story. Treat popularity, newsletter listings and feed text as leads.
 Group similar events and retain alternate sources. Allow six candidates per
 publisher. Deduct four ranking points per earlier candidate from the same
@@ -158,6 +158,14 @@ publisher to favour variety among closely matched items. Keep the raw score.
 Check new GitHub projects, coding workflows, runnable local models, unexpected
 agent behaviour, demos and unusual automations daily. Use the existing page
 and search budgets. Verify availability and compare with known alternatives.
+Require a dated change, finding, decision or risk in addition to a reader
+benefit. Record the category in `news_value` and the development in `changed`.
+Publication of an implementation tip alone does not qualify, even as a quick
+link. For product-specific examples, explain which new result would matter
+to readers outside the customer base. Retain material security alerts for
+the people affected. Apply private positive and negative reader examples
+by analogy. Never cite them as evidence or repeat them in the publication.
+
 Record one reader_value and a concrete why for each research pick. Could a
 reader share specific news with a colleague, try something, understand a new
 technical capability, save time or money, learn something surprising or respond
@@ -172,7 +180,7 @@ Retain the normalized ranking inputs in `feed-items.json` and trace every
 discovery decision in `selection.json`. Give each submitted candidate exactly
 one decision in the research response. Link `selected` to a unique research
 story ID, including when a stronger source replaces the feed URL. Use
-`low_relevance`, `too_specialized`, `low_novelty`, `already_covered`,
+`tip_only`, `product_niche`, `low_relevance`, `too_specialized`, `low_novelty`, `already_covered`,
 `insufficient_evidence`, `unverified_date`, `duplicate` or `better_alternative`
 for other candidates. Include a concrete German reason for every rejection
 with at least 70 raw points. This threshold only determines reporting detail.
@@ -237,6 +245,12 @@ Every edition is built from one canonical research set and then rendered in Germ
   steps together have at most 80 words per language. Cite retrieved primary
   documentation in the claim audit and the exercise. Share at least one
   source with the story. Omit unverified steps, shell commands and estimates.
+  Prefer a public browser demo or a free local experiment on ordinary
+  hardware. A free personal account is acceptable when documentation
+  confirms access. Record `builder_access` as `public`, `local` or
+  `free_account`. Omit paid or invitation-only products, company logins,
+  special keys and administrator access. Skip basic setup, tool listings
+  and login tests. Aim for an effect readers can observe or compare.
   This exercise is separate from the news count and the daily lesson.
 - Teach one practical concept independently of the news. Use an everyday task,
   a worked example, an observable mistake and a check the reader can try.

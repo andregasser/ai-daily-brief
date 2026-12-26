@@ -99,7 +99,12 @@ Keep the exercise separate from incident response.
 ## Optional hands-on check
 
 Include try_today only for one genuinely useful, documented builder_action
-from today's stories. Otherwise omit the key. This is separate from the
+from today's stories. Choose a public browser demo or free local tool on ordinary
+hardware first. A documented free personal account is acceptable. Omit exercises
+requiring special keys, paid tiers, invitations, company access or admin rights.
+Skip mere setup, authentication checks and listing tools. Prefer experiments
+that show a surprising effect or let the reader compare two outcomes. If
+access or value is unclear, omit the key. This is separate from the
 story count and the evergreen lesson. Give a new check readers can perform
 with sample data. Use at most 80 words total per language across title,
 requires (access, setup), action (one reversible step) and result (what to

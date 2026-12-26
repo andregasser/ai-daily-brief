@@ -325,7 +325,7 @@ A candidate marked previous matches earlier coverage. Check dated evidence for a
 substantive change. Put that difference in the changed field. Skip unchanged coverage,
 including retitled reports and repeating announcements. Timestamps alone prove nothing.
 Rank events again after verification, weighing everyday AI/IT relevance
-25%, novelty 20%, surprise 25%, practical value 15%, impact 15%. Source quality is mandatory.
+25%, novelty 30%, surprise 20%, practical value 10%, impact 15%. Source quality is mandatory.
 The feed score is an initial hint. Never trade evidence requirements for points.
 Combine coverage across languages and publishers, cite original sources, keep independent
 checks. Use newsletters, aggregators and popularity only for discovery. Follow leads to
@@ -375,8 +375,8 @@ forecast and what actually happened. For missing evidence, uncertain timing or u
 omit outcome and summary entirely. Never infer falsification from silence. Do not score other IDs.
 An excerpt may contain non-contiguous passages marked […] in original order. Do not join claims
 across gaps. Check methodology and exclusions before using numbers from the introduction.
-Return JSON {publish: boolean, stories: [{id, title, category, changed, facts: [{claim, evidence_state,
-sources:[{label,url,role}], caveats}], reader_value, why, counterevidence, sources:[{label,url,role}], builder_action}], rejected:[{title,reason}],
+Return JSON {publish: boolean, stories: [{id, title, category, news_value, changed, facts: [{claim, evidence_state,
+sources:[{label,url,role}], caveats}], reader_value, why, counterevidence, sources:[{label,url,role}], builder_action, builder_access}], rejected:[{title,reason}],
 concept:{id, title, explanation, sources:[{label,url}]} ({} for a supplied lesson), continuity_reviews:[{kind,id,assessment,sources:[{label,url}]}],
 watch_hits:[string], coverage_gaps:[string], emerging_signal:string, weekly_assessment:string}.
 This is an internal handoff, not the finished article. Target 1600 words and stay within 26000 characters including JSON and URLs. Return compact JSON without indentation.
@@ -446,8 +446,11 @@ versions, identifiers and fixes. Require direct vendor or maintainer documentati
 remediation advice. Flag unsupported urgency, sensitive details and actionable attack
 instructions. No evidence of exploitation does not establish that none occurred.
 If try_today exists, check the linked primary documentation for access, prerequisites,
-action and expected observation in both languages. It must add a practical check distinct
-from the lesson and news. If unsupported, request removal at $.draft.try_today.
+action and expected observation in both languages. Require a meaningful experiment distinct
+from the lesson and news, open to ordinary readers without special credentials, paid access,
+corporate permissions or invitations. Prefer free public demos or local tools. Reject mere
+setup, listing tools or checking authentication. If unsuitable or unsupported, request removal
+at $.draft.try_today. Never require an activity to fill the space.
 Record concrete findings on flow and repetition in readability.de/en.
 Treat material confusion as an issue. Do not require a test or separate analysis blocks.
 Check any outlook as plain language. Scoring details belong only in predictions.
@@ -771,7 +774,7 @@ def research_excerpts(evidence, research):
     return result
 
 
-def screen_stories(dossier, decisions=None):
+def screen_stories(dossier, decisions=None, *, require_news=False):
     """Drop unsupported selections. The independent review judges the actual rationale."""
     keep, rejected = [], list(dossier.get("rejected", []))
     for story in dossier.get("stories", []):
@@ -782,7 +785,13 @@ def screen_stories(dossier, decisions=None):
             reason = "Missing reader benefit or rationale"
         elif not all_source_urls(story):
             reason = "No supporting source"
+        elif require_news and (not isinstance(story.get("news_value"), str)
+                               or story["news_value"] not in newsletter.NEWS_VALUES
+                               or not isinstance(story.get("changed"), str) or not story["changed"].strip()):
+            reason = "Missing news value or concrete development"
         else:
+            if require_news and not newsletter.accessible_action(story):
+                story = {**story, "builder_action": ""}
             keep.append(story)
             continue
         if decisions:
@@ -794,11 +803,29 @@ def screen_stories(dossier, decisions=None):
             "publish": dossier.get("publish") is True and newsletter.MIN_STORIES <= len(keep) <= newsletter.MAX_STORIES}
 
 
+def omit_restricted_activity(brief, stories):
+    """An optional exercise must have an accessible research action on a retained story."""
+    activity = brief.get("try_today")
+    if not isinstance(activity, dict):
+        return
+    eligible = {s["id"] for s in stories if newsletter.accessible_action(s)}
+    try:
+        linked = any(story.get("research_id") in eligible and all_source_urls(story) & all_source_urls(activity)
+                     for section in brief["sections"] for story in section["stories"])
+        if linked and not newsletter.restricted_activity(activity):
+            return
+    except (AttributeError, KeyError, TypeError):
+        # Leave malformed structures for normal schema validation.
+        return
+    print("Omitting try_today without accessible, linked exercise", flush=True)
+    del brief["try_today"]
+
+
 def selection_report(output, dossier, final=None, *, run_date=None, decisions=None, error=None):
     """Keep selection reasons local, including near misses and unmatched sources."""
     leads = []
     for story in dossier.get("stories", []):
-        lead = {key: story.get(key) for key in ("id", "title", "reader_value", "why")}
+        lead = {key: story.get(key) for key in ("id", "title", "reader_value", "why", "news_value", "changed")}
         lead["urls"] = sorted(all_source_urls(story))
         leads.append(lead)
     report = {"research_picks": leads, "rejected": dossier.get("rejected", []),
@@ -852,7 +879,10 @@ def generate(run_date, output, client):
     resumed = 'research' in phases
     lesson = research.get("lesson")
     tracked = research.get("schema_version", 1) >= 3
+    require_news = research.get("schema_version", 1) >= 4
     guide = editorial_report.GUIDE if tracked else ""
+    if require_news:
+        guide += newsletter.RESEARCH_GUIDE
 
     def read_ledger(result, stage):
         try:
@@ -872,7 +902,7 @@ def generate(run_date, output, client):
     decisions = read_ledger(dossier, "selection_repair") if tracked else None
     # Older checkpoints predate the explicit reader_value field.
     if research.get("schema_version", 1) >= 2:
-        dossier = screen_stories(dossier, decisions)
+        dossier = screen_stories(dossier, decisions, require_news=require_news)
     selection_report(output, dossier, run_date=run_date, decisions=decisions)
     if dossier.get("publish") is not True:
         raise ValueError("Research did not clear the evidence threshold; previous edition retained")
@@ -908,11 +938,13 @@ def generate(run_date, output, client):
             print("Research revision using full context", flush=True)
             if tracked:
                 revision_inputs["research"] = editorial_report.candidate_index(research["candidates"])
+                if require_news:
+                    revision_inputs["research"]["reader_examples"] = research.get("reader_examples", {})
                 shutil.copyfile(output / "selection-review.json", output / "selection-before-revision.json")
             revised = client.call("research_revision", FULL_REVISION + guide, revision_inputs, seconds=360, search=False)
             if tracked:
                 decisions = read_ledger(revised, "selection_revision_repair")
-        dossier = screen_stories(revised, decisions) if research.get("schema_version", 1) >= 2 else revised
+        dossier = screen_stories(revised, decisions, require_news=require_news) if research.get("schema_version", 1) >= 2 else revised
         selection_report(output, dossier, run_date=run_date, decisions=decisions)
         if dossier.get("publish") is not True:
             raise ValueError("Insufficient retrieved evidence for a revised edition")
@@ -976,17 +1008,23 @@ Copy every source URL verbatim from the supplied dossier or evidence."""
             or any(s.get("kind") == "news" for s in brief.get("sections", []))):
         excerpts = select_evidence("draft", evidence, dossier, research)
         brief = client.call("draft", instructions, {**draft_inputs, "evidence": excerpts}, seconds=960)
+
+    def check_draft(candidate):
+        if require_news:
+            omit_restricted_activity(candidate, dossier["stories"])
+        validate_draft(candidate, run_date, known_urls, lesson, pages=evidence, research_ids=research_ids)
+
     # A schema repair consumes the normal repair slot. Only an editorial recheck
     # can authorize a second, strictly targeted repair.
     repaired = False
     try:
-        validate_draft(brief, run_date, known_urls, lesson, pages=evidence, research_ids=research_ids)
+        check_draft(brief)
     except (ValueError, ValidationError) as exc:
         # jsonschema ValidationError includes the full instance in str(); give only its message.
         issue = (f"{exc.json_path}: {exc.message}" if isinstance(exc, ValidationError) else str(exc))[:1200]
         write(output / "validation-issues.json", [issue])
         brief = repair_draft(client, instructions, draft_inputs, brief, [issue])
-        validate_draft(brief, run_date, known_urls, lesson, pages=evidence, research_ids=research_ids)
+        check_draft(brief)
         repaired = True
     # Review the metadata that will actually be published. Do not replace the
     # reviewed continuity observations with unreviewed dossier text afterwards.
@@ -1032,7 +1070,7 @@ Copy every source URL verbatim from the supplied dossier or evidence."""
         brief["research_audit"]["initial_review_source_checks"] = checks
         brief["research_audit"]["retrieval"] = [
             {k: v for k, v in page.items() if k != "text"} for page in evidence]
-        validate_draft(brief, run_date, known_urls, lesson, pages=evidence, research_ids=research_ids)
+        check_draft(brief)
         recheck = REVIEW_BASE + """\nRE-REVIEW: No new retrieval. Use draft.research_audit.initial_review_source_checks
 for supplementary evidence provided to the writer during repair. These may include checks of supplied
 excerpts as well as independent retrieval. Only successful retrieval records allow citations.
@@ -1062,7 +1100,7 @@ remaining or newly discovered material issue and its exact paths. Never approve 
             if corrected == brief:
                 raise ValueError("Second repair left the draft unchanged")
             brief = corrected
-            validate_draft(brief, run_date, known_urls, lesson, pages=evidence, research_ids=research_ids)
+            check_draft(brief)
             final_inputs = {**recheck_inputs, "draft": brief, "previous_issues": first_issues + review["issues"],
                             "previous_recheck_sources": review.get("source_checks", [])}
             review = client.call("review_final", recheck, final_inputs, seconds=180, search=False, schema=RECHECK_SCHEMA)

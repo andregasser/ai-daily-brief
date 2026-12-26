@@ -29,13 +29,13 @@ from typing import Any
 
 try:
     from . import artificial_analysis
-    from . import concept_plan, curation, feed_coverage, selection_report
+    from . import concept_plan, curation, editorial_feedback, feed_coverage, selection_report
     from .curation import canonical_url
     from .evidence_cache import retrieval_warnings
     from .fetch_evidence import prefetch, PublicRedirect, public_url
 except ImportError:
     import artificial_analysis
-    import concept_plan, curation, feed_coverage, selection_report
+    import concept_plan, curation, editorial_feedback, feed_coverage, selection_report
     from curation import canonical_url
     from evidence_cache import retrieval_warnings
     from fetch_evidence import prefetch, PublicRedirect, public_url
@@ -520,7 +520,9 @@ def build(run_date: str, output_dir: Path) -> None:
     limits = {"max_candidates": MAX_CANDIDATES, "max_research_candidates": MAX_RESEARCH_CANDIDATES,
               "max_per_source": MAX_PER_SOURCE, "summary_chars": MAX_SUMMARY_CHARS}
     items = [item for feed in feed_results for item in feed["items"]]
+    feedback = editorial_feedback.load(output_dir)
     snapshot = {
+        "reader_examples": feedback,
         "schema_version": 1, "run_date": run_date, "window_start": cutoff.isoformat(),
         "limits": limits, "publisher_penalty": curation.PUBLISHER_PENALTY,
         "items": [dict(item, candidate_id=f"F{i:03d}") for i, item in enumerate(items, 1)],
@@ -538,7 +540,8 @@ def build(run_date: str, output_dir: Path) -> None:
     benchmarks = artificial_analysis.comparison_pages(candidates, models)
     research = {
         "benchmark_references": benchmarks,
-        "schema_version": 3,
+        "schema_version": 4,
+        "reader_examples": feedback,
         "run_date": run_date,
         "window_start": cutoff.isoformat(),
         "limits": limits,

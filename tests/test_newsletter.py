@@ -20,8 +20,8 @@ class CurationTests(unittest.TestCase):
         news = item("release", "First free Docker tool for local AI models")
         scores = curation.score(news, [])
         self.assertEqual(curation.score(news, [curation.terms("Ollama opens chats")]), scores)
-        self.assertEqual(scores, dict(relevance=25, novelty=20, practical=15,
-                                      surprise=25, impact=15))
+        self.assertEqual(scores, dict(relevance=25, novelty=30, practical=10,
+                                      surprise=20, impact=15))
         _, log = curation.shortlist([news], ["Another · " + news["title"] + " · Third"], 1, 1)
         self.assertEqual(log[0]["points"]["novelty"], 0)
 
@@ -98,7 +98,7 @@ class CurationTests(unittest.TestCase):
         later = item("e", "Ollama v1.2.4")
         chosen, log = curation.shortlist(repeated + [later], history, 5, 5)
         self.assertEqual(log[0]["decision"], "already covered")
-        self.assertEqual([r["points"]["novelty"] for r in log], [0, 0, 0, 0, 20])
+        self.assertEqual([r["points"]["novelty"] for r in log], [0, 0, 0, 0, 30])
         self.assertEqual(chosen[0]["url"], later["url"])
         self.assertEqual(chosen[1]["previous"]["date"], "2026-12-11")
         upgrade = dict(later, url=URL, published_at=None)
